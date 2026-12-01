@@ -118,7 +118,7 @@ class FilamentPhysicsEngineTest {
         assertFalse(FilamentPhysicsEngine.isLowSpool(150.0, thresholdGrams = 100.0))
         assertTrue(FilamentPhysicsEngine.isLowSpool(100.0, thresholdGrams = 100.0))
 
-        val spool = sampleSpool(remainingGrams = 165.0, initialNetGrams = 1000.0, purchasePrice = 24.99)
+        val spool = sampleSpool(remainingGrams = 165.0, purchasePrice = 24.99)
         assertTrue(spool.isLow)
         assertEquals(0.165f, spool.remainingFraction, 1e-6f)
         assertEquals(24.99, spool.costPerKg, 1e-6)
