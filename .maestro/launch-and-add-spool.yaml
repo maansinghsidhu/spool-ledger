@@ -1,0 +1,35 @@
+appId: io.appfactory.spoolledger
+---
+- launchApp:
+    clearState: true
+- runFlow:
+    when:
+      visible: "Wait"
+    commands:
+      - tapOn: "Wait"
+- extendedWaitUntil:
+    visible: "SpoolLedger"
+    timeout: 15000
+- extendedWaitUntil:
+    visible: "PLA Prusa Orange"
+    timeout: 10000
+- takeScreenshot: "01-vault-launch"
+- tapOn:
+    id: "fab_add_spool"
+- extendedWaitUntil:
+    visible: "Add Filament Spool"
+    timeout: 5000
+- tapOn:
+    id: "input_spool_brand"
+- inputText: "Overture"
+- hideKeyboard
+- tapOn:
+    id: "input_spool_name"
+- inputText: "Matte PLA Brick"
+- hideKeyboard
+- tapOn:
+    id: "btn_save_spool"
+- extendedWaitUntil:
+    visible: "Matte PLA Brick"
+    timeout: 8000
+- takeScreenshot: "02-spool-added"

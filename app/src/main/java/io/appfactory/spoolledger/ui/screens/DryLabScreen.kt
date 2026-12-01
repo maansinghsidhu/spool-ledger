@@ -9,7 +9,9 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
+import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.text.KeyboardOptions
+import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.Button
 import androidx.compose.material3.CircularProgressIndicator
@@ -53,7 +55,8 @@ fun DryLabScreen(
     onOpenProPreview: () -> Unit,
     modifier: Modifier = Modifier,
 ) {
-    var dryingTarget by remember { mutableStateOf<FilamentSpool?>(null) }
+    var dryingTargetId by rememberSaveable { mutableStateOf<Long?>(null) }
+    val dryingTarget = if (state.isPro) state.spools.firstOrNull { it.id == dryingTargetId } else null
     val nowMs = remember(state.spools) { System.currentTimeMillis() }
 
     LazyColumn(
@@ -84,7 +87,7 @@ fun DryLabScreen(
                 spool = spool,
                 status = MoistureEvaluator.evaluate(spool, nowMs),
                 isPro = state.isPro,
-                onLogDryClick = { dryingTarget = spool },
+                onLogDryClick = { dryingTargetId = spool.id },
                 onUnlockPro = onOpenProPreview,
             )
         }
@@ -96,10 +99,10 @@ fun DryLabScreen(
     dryingTarget?.let { target ->
         LogDryingDialog(
             spool = target,
-            onDismiss = { dryingTarget = null },
+            onDismiss = { dryingTargetId = null },
             onConfirm = { temp, hrs, rh, note ->
                 onLogDrying(target.id, temp, hrs, rh, note)
-                dryingTarget = null
+                dryingTargetId = null
             },
         )
     }
@@ -122,7 +125,13 @@ private fun AiAdvisorSectionCard(
                 horizontalArrangement = Arrangement.SpaceBetween,
                 verticalAlignment = Alignment.CenterVertically,
             ) {
-                Text("AI Print-Pricing & Filament Advisor", style = MaterialTheme.typography.titleMedium)
+                Text(
+                    text = "AI Print-Pricing & Filament Advisor",
+                    style = MaterialTheme.typography.titleMedium,
+                    maxLines = 2,
+                    overflow = TextOverflow.Ellipsis,
+                    modifier = Modifier.weight(1f).padding(end = 8.dp),
+                )
                 ProBadge()
             }
             Text(
@@ -296,7 +305,10 @@ private fun LogDryingDialog(
         onDismissRequest = onDismiss,
         title = { Text("Log Drying Cycle", style = MaterialTheme.typography.titleLarge) },
         text = {
-            Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
+            Column(
+                modifier = Modifier.verticalScroll(rememberScrollState()),
+                verticalArrangement = Arrangement.spacedBy(8.dp),
+            ) {
                 Text("${spool.brand} ${spool.name}", style = MaterialTheme.typography.bodyMedium)
                 Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                     OutlinedTextField(

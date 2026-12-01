@@ -3,13 +3,17 @@ package io.appfactory.spoolledger.ui.screens
 import android.app.Activity
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.ExperimentalLayoutApi
+import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.lazy.LazyColumn
+import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.text.KeyboardOptions
+import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.Button
 import androidx.compose.material3.FilledTonalButton
@@ -157,6 +161,7 @@ private fun TierPreviewCard(
     }
 }
 
+@OptIn(ExperimentalLayoutApi::class)
 @Composable
 private fun AppearanceCard(
     darkTheme: String,
@@ -170,7 +175,10 @@ private fun AppearanceCard(
             verticalArrangement = Arrangement.spacedBy(10.dp),
         ) {
             Text("Appearance", style = MaterialTheme.typography.titleMedium)
-            Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+            FlowRow(
+                horizontalArrangement = Arrangement.spacedBy(8.dp),
+                verticalArrangement = Arrangement.spacedBy(6.dp),
+            ) {
                 listOf("SYSTEM" to "System", "LIGHT" to "Light", "DARK" to "Dark").forEach { (key, label) ->
                     FilterChip(
                         selected = darkTheme == key,
@@ -331,14 +339,16 @@ private fun ImportBackupDialog(
         onDismissRequest = onDismiss,
         title = { Text("Paste JSON Backup", style = MaterialTheme.typography.titleLarge) },
         text = {
-            OutlinedTextField(
-                value = rawJson,
-                onValueChange = { rawJson = it },
-                label = { Text("SpoolVaultBackup JSON") },
-                minLines = 4,
-                maxLines = 8,
-                modifier = Modifier.fillMaxWidth(),
-            )
+            Column(modifier = Modifier.verticalScroll(rememberScrollState())) {
+                OutlinedTextField(
+                    value = rawJson,
+                    onValueChange = { rawJson = it },
+                    label = { Text("SpoolVaultBackup JSON") },
+                    minLines = 4,
+                    maxLines = 8,
+                    modifier = Modifier.fillMaxWidth(),
+                )
+            }
         },
         confirmButton = {
             Button(onClick = { onImport(rawJson) }, enabled = rawJson.isNotBlank()) {

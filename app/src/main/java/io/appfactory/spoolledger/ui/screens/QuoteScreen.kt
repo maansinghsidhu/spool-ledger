@@ -362,10 +362,17 @@ private fun CommercialQuoteCard(
                 verticalAlignment = Alignment.CenterVertically,
             ) {
                 Row(
+                    modifier = Modifier.weight(1f).padding(end = 8.dp),
                     horizontalArrangement = Arrangement.spacedBy(8.dp),
                     verticalAlignment = Alignment.CenterVertically,
                 ) {
-                    Text("Commercial Quote Builder", style = MaterialTheme.typography.titleMedium)
+                    Text(
+                        text = "Commercial Quote Builder",
+                        style = MaterialTheme.typography.titleMedium,
+                        maxLines = 2,
+                        overflow = TextOverflow.Ellipsis,
+                        modifier = Modifier.weight(1f, fill = false),
+                    )
                     ProBadge()
                 }
                 Switch(

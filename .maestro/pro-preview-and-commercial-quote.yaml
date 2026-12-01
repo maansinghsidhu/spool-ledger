@@ -1,0 +1,50 @@
+appId: io.appfactory.spoolledger
+---
+- launchApp:
+    clearState: true
+- runFlow:
+    when:
+      visible: "Wait"
+    commands:
+      - tapOn: "Wait"
+- extendedWaitUntil:
+    visible: "SpoolLedger"
+    timeout: 15000
+- tapOn:
+    id: "nav_settings"
+- extendedWaitUntil:
+    visible: "Plan & Pro Preview"
+    timeout: 8000
+- tapOn:
+    id: "toggle_tier_pro"
+- extendedWaitUntil:
+    visible: "PRO PREVIEW"
+    timeout: 8000
+- takeScreenshot: "05-pro-preview-enabled"
+- tapOn:
+    id: "nav_quote"
+- extendedWaitUntil:
+    visible: "TRUE BASE PRINT COST"
+    timeout: 8000
+- scrollUntilVisible:
+    element:
+      id: "switch_commercial_mode"
+    direction: DOWN
+- tapOn:
+    id: "switch_commercial_mode"
+- scrollUntilVisible:
+    element:
+      text: "Batch Quantity Discount Matrix"
+    direction: DOWN
+- takeScreenshot: "06-commercial-quote-matrix"
+- tapOn:
+    id: "nav_dry_ai"
+- extendedWaitUntil:
+    visible: "AI Print-Pricing & Filament Advisor"
+    timeout: 8000
+- tapOn:
+    id: "btn_run_ai_advisor"
+- extendedWaitUntil:
+    visible: ".*Pricing & Filament Audit.*"
+    timeout: 8000
+- takeScreenshot: "07-ai-advisor-result"

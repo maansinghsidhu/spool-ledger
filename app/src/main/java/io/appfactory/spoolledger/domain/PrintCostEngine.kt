@@ -62,31 +62,39 @@ data class PrintCostBreakdown(
 object PrintCostEngine {
     private val batchTiers = listOf(1 to 0, 5 to 8, 10 to 15, 25 to 22, 50 to 28)
 
+    private fun finiteNonNeg(value: Double): Double = if (value.isFinite()) max(0.0, value) else 0.0
+
+    private fun finiteCoerce(
+        value: Double,
+        minVal: Double,
+        maxVal: Double,
+    ): Double = if (value.isFinite()) value.coerceIn(minVal, maxVal) else minVal
+
     fun calculate(input: PrintCostInput): PrintCostBreakdown {
-        val totalGrams = input.allocations.sumOf { max(0.0, it.gramsUsed) }
+        val totalGrams = input.allocations.sumOf { finiteNonNeg(it.gramsUsed) }
         val materialCost =
             input.allocations.sumOf { alloc ->
-                (max(0.0, alloc.gramsUsed) / 1000.0) * max(0.0, alloc.costPerKg)
+                (finiteNonNeg(alloc.gramsUsed) / 1000.0) * finiteNonNeg(alloc.costPerKg)
             }
-        val safeHours = max(0.0, input.printDurationHours)
-        val safeWatts = max(0.0, input.printerWatts)
+        val safeHours = finiteNonNeg(input.printDurationHours)
+        val safeWatts = finiteNonNeg(input.printerWatts)
         val electricityKwh = (safeWatts * safeHours) / 1000.0
-        val electricityCost = electricityKwh * max(0.0, input.electricityRatePerKwh)
+        val electricityCost = electricityKwh * finiteNonNeg(input.electricityRatePerKwh)
 
-        val failureRatio = input.failureBufferPercent.coerceIn(0.0, 100.0) / 100.0
+        val failureRatio = finiteCoerce(input.failureBufferPercent, 0.0, 100.0) / 100.0
         val failureAllowanceCost = (materialCost + electricityCost) * failureRatio
 
         val depreciationCost =
-            if (input.commercialMode) safeHours * max(0.0, input.printerDepreciationPerHour) else 0.0
+            if (input.commercialMode) safeHours * finiteNonNeg(input.printerDepreciationPerHour) else 0.0
         val laborCost =
             if (input.commercialMode) {
-                (max(0.0, input.laborMinutes) / 60.0) * max(0.0, input.laborHourlyRate)
+                (finiteNonNeg(input.laborMinutes) / 60.0) * finiteNonNeg(input.laborHourlyRate)
             } else {
                 0.0
             }
         val extrasCost =
             if (input.commercialMode) {
-                max(0.0, input.hardwareInsertsCost) + max(0.0, input.packagingCost)
+                finiteNonNeg(input.hardwareInsertsCost) + finiteNonNeg(input.packagingCost)
             } else {
                 0.0
             }
@@ -95,9 +103,9 @@ object PrintCostEngine {
             materialCost + electricityCost + failureAllowanceCost + depreciationCost + laborCost + extrasCost
 
         val marginRatio =
-            if (input.commercialMode) input.profitMarginPercent.coerceIn(0.0, 90.0) / 100.0 else 0.0
+            if (input.commercialMode) finiteCoerce(input.profitMarginPercent, 0.0, 90.0) / 100.0 else 0.0
         val feeRatio =
-            if (input.commercialMode) input.marketplaceFeePercent.coerceIn(0.0, 45.0) / 100.0 else 0.0
+            if (input.commercialMode) finiteCoerce(input.marketplaceFeePercent, 0.0, 45.0) / 100.0 else 0.0
 
         val denominator = (1.0 - feeRatio - marginRatio).coerceAtLeast(0.08)
         val suggestedUnitPrice =

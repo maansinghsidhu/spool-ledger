@@ -203,13 +203,15 @@ class SpoolLedgerViewModel(
 
     val uiState: StateFlow<SpoolLedgerUiState> =
         combine(dataFlow, platformFlow, localState) { data, platform, local ->
+            val isPro = platform.tier == AppTier.PRO
             val effectiveDraft =
-                if (platform.tier == AppTier.FREE && local.quoteDraft.commercialMode) {
+                if (!isPro) {
                     local.quoteDraft.copy(commercialMode = false, extraAllocations = emptyList())
                 } else {
                     local.quoteDraft
                 }
-            val input = buildCostInput(effectiveDraft, data.spools, platform.tier == AppTier.PRO)
+            val effectiveAdvisor = if (isPro) local.advisor else AdvisorUiState()
+            val input = buildCostInput(effectiveDraft, data.spools, isPro)
             SpoolLedgerUiState(
                 spools = data.spools,
                 recentPrintJobs = data.jobs,
@@ -223,7 +225,7 @@ class SpoolLedgerViewModel(
                 preferences = platform.prefs,
                 quoteDraft = effectiveDraft,
                 quoteBreakdown = PrintCostEngine.calculate(input),
-                advisor = local.advisor,
+                advisor = effectiveAdvisor,
                 advisorEngineDescription = aiAdvisorRepository.engineDescription,
                 statusMessage = local.statusMessage,
                 exportedBackupPayload = local.exportedBackupPayload,
@@ -286,14 +288,18 @@ class SpoolLedgerViewModel(
                     )
                 }
                 is SpoolAction.LogDrying -> {
-                    spoolRepository.logDryingSession(
-                        action.spoolId,
-                        action.tempC,
-                        action.durationHours,
-                        action.humidityPct,
-                        action.notes,
-                    )
-                    postStatus("Logged ${action.tempC}C drying cycle (${action.humidityPct}% RH)")
+                    if (!uiState.value.isPro) {
+                        postStatus("Enable Pro Preview to log drying cycles")
+                    } else {
+                        spoolRepository.logDryingSession(
+                            action.spoolId,
+                            action.tempC,
+                            action.durationHours,
+                            action.humidityPct,
+                            action.notes,
+                        )
+                        postStatus("Logged ${action.tempC}C drying cycle (${action.humidityPct}% RH)")
+                    }
                 }
                 else -> handleSettingsAction(action)
             }
@@ -302,10 +308,7 @@ class SpoolLedgerViewModel(
 
     private suspend fun handleSettingsAction(action: SpoolAction) {
         when (action) {
-            is SpoolAction.SetTier -> {
-                entitlementRepository.setPreviewTier(action.tier)
-                postStatus(if (action.tier == AppTier.PRO) "Pro Preview enabled" else "Switched to Free tier")
-            }
+            is SpoolAction.SetTier -> applyTierChange(action.tier)
             is SpoolAction.SetDarkTheme -> preferencesRepository.setDarkThemeOverride(action.mode)
             is SpoolAction.SetDynamicColor -> preferencesRepository.setDynamicColor(action.enabled)
             is SpoolAction.DismissOnboarding -> preferencesRepository.dismissOnboarding()
@@ -340,6 +343,19 @@ class SpoolLedgerViewModel(
             }
             else -> Unit
         }
+    }
+
+    private suspend fun applyTierChange(tier: AppTier) {
+        entitlementRepository.setPreviewTier(tier)
+        if (tier == AppTier.FREE) {
+            localState.update {
+                it.copy(
+                    quoteDraft = it.quoteDraft.copy(commercialMode = false, extraAllocations = emptyList()),
+                    advisor = AdvisorUiState(),
+                )
+            }
+        }
+        postStatus(if (tier == AppTier.PRO) "Pro Preview enabled" else "Switched to Free tier")
     }
 
     private fun saveCurrentQuote() {
@@ -387,8 +403,10 @@ class SpoolLedgerViewModel(
         viewModelScope.launch {
             aiAdvisorRepository.analyzeQuoteAndSpools(request).fold(
                 onSuccess = { resp ->
-                    localState.update {
-                        it.copy(advisor = it.advisor.copy(isLoading = false, response = resp, error = null))
+                    if (uiState.value.isPro) {
+                        localState.update {
+                            it.copy(advisor = it.advisor.copy(isLoading = false, response = resp, error = null))
+                        }
                     }
                 },
                 onFailure = { err ->
@@ -428,7 +446,10 @@ private fun resolvePrimarySpool(
 private fun parseDoubleOr(
     raw: String,
     fallback: Double,
-): Double = raw.toDoubleOrNull() ?: fallback
+): Double {
+    val parsed = raw.toDoubleOrNull()
+    return if (parsed != null && parsed.isFinite()) parsed else fallback
+}
 
 private fun buildCostInput(
     draft: QuoteDraft,
