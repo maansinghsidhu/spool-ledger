@@ -246,20 +246,20 @@ private fun SwatchColorRow(
             val isSelected = selectedHex == preset.hex
             Box(
                 modifier =
-                    Modifier
-                        .size(32.dp)
-                        .clip(CircleShape)
-                        .background(Color(preset.hex))
-                        .border(
-                            width = if (isSelected) 3.dp else 1.dp,
-                            color =
-                                if (isSelected) {
-                                    MaterialTheme.colorScheme.onSurface
-                                } else {
-                                    MaterialTheme.colorScheme.outlineVariant
-                                },
-                            shape = CircleShape,
-                        ).clickable { onSelect(preset.hex, preset.name) },
+                Modifier
+                    .size(32.dp)
+                    .clip(CircleShape)
+                    .background(Color(preset.hex))
+                    .border(
+                        width = if (isSelected) 3.dp else 1.dp,
+                        color =
+                            if (isSelected) {
+                                MaterialTheme.colorScheme.onSurface
+                            } else {
+                                MaterialTheme.colorScheme.outlineVariant
+                            },
+                        shape = CircleShape,
+                    ).clickable { onSelect(preset.hex, preset.name) },
             )
         }
     }

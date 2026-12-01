@@ -460,8 +460,8 @@ private fun CommercialProPromoCard(onUnlockProPreview: () -> Unit) {
             }
             Text(
                 text =
-                    "Add printer depreciation, post-processing labor, hardware inserts, " +
-                        "marketplace fees, multi-color spools, and branded PDF/Markdown quotes.",
+                "Add printer depreciation, post-processing labor, hardware inserts, " +
+                    "marketplace fees, multi-color spools, and branded PDF/Markdown quotes.",
                 style = MaterialTheme.typography.bodyMedium,
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
             )

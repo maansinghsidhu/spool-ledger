@@ -135,8 +135,8 @@ private fun AiAdvisorSectionCard(
             if (!state.isPro) {
                 Text(
                     text =
-                        "Reviews your active print quote margins, flags moisture-sensitive spools, " +
-                            "and suggests drying temps & material swaps.",
+                    "Reviews your active print quote margins, flags moisture-sensitive spools, " +
+                        "and suggests drying temps & material swaps.",
                     style = MaterialTheme.typography.bodyMedium,
                     color = MaterialTheme.colorScheme.onSurfaceVariant,
                 )
@@ -248,8 +248,8 @@ private fun SpoolHumidityCard(
                 }
                 Text(
                     text =
-                        "Storage: ${spool.storageHumidityPct}% RH " +
-                            "(Safe <= ${spool.material.maxSafeHumidityPct}%) · $statusLabel",
+                    "Storage: ${spool.storageHumidityPct}% RH " +
+                        "(Safe <= ${spool.material.maxSafeHumidityPct}%) · $statusLabel",
                     style = MaterialTheme.typography.bodySmall,
                     color = statusColor,
                     maxLines = 2,

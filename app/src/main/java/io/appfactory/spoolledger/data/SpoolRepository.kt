@@ -84,7 +84,11 @@ class AppPreferencesRepository(
 class SpoolRepository(
     private val database: SpoolLedgerDatabase,
 ) {
-    private val json = Json { prettyPrint = true; ignoreUnknownKeys = true }
+    private val json =
+        Json {
+            prettyPrint = true
+            ignoreUnknownKeys = true
+        }
 
     val spools: Flow<List<FilamentSpool>> =
         database.spoolDao().observeAll().map { list -> list.map { it.toDomain() } }

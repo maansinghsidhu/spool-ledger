@@ -67,24 +67,24 @@ fun SpoolRingGaugeCanvas(
 
     Box(
         modifier =
-            modifier
-                .size(size)
-                .semantics {
-                    contentDescription = "Spool gauge ${remainingGrams.toInt()} grams remaining, $pct percent full"
-                },
+        modifier
+            .size(size)
+            .semantics {
+                contentDescription = "Spool gauge ${remainingGrams.toInt()} grams remaining, $pct percent full"
+            },
         contentAlignment = Alignment.Center,
     ) {
         Canvas(modifier = Modifier.size(size)) {
             drawSpoolRings(
                 animatedFraction = animatedFraction,
                 colors =
-                    SpoolGaugeColors(
-                        filamentColor = filamentColor,
-                        flangeColor = flangeColor,
-                        trackColor = trackColor,
-                        outlineColor = outlineColor,
-                        hubColor = hubColor,
-                    ),
+                SpoolGaugeColors(
+                    filamentColor = filamentColor,
+                    flangeColor = flangeColor,
+                    trackColor = trackColor,
+                    outlineColor = outlineColor,
+                    hubColor = hubColor,
+                ),
             )
         }
 
@@ -205,10 +205,10 @@ fun QuoteBreakdownBar(
 
     Canvas(
         modifier =
-            modifier
-                .fillMaxWidth()
-                .height(14.dp)
-                .semantics { contentDescription = "Quote cost breakdown bar" },
+        modifier
+            .fillMaxWidth()
+            .height(14.dp)
+            .semantics { contentDescription = "Quote cost breakdown bar" },
     ) {
         drawRoundRect(
             color = trackColor,

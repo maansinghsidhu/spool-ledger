@@ -126,8 +126,8 @@ private fun TierPreviewCard(
             }
             Text(
                 text =
-                    "Billing is disabled in this build (zero paywalls). Switch freely between " +
-                        "Free and Pro Preview to test Commercial Quotes, Humidity Logs, and the AI Advisor.",
+                "Billing is disabled in this build (zero paywalls). Switch freely between " +
+                    "Free and Pro Preview to test Commercial Quotes, Humidity Logs, and the AI Advisor.",
                 style = MaterialTheme.typography.bodyMedium,
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
             )
@@ -269,8 +269,8 @@ private fun BackupExportCard(
             Text("Offline Spool Inventory Backup", style = MaterialTheme.typography.titleMedium)
             Text(
                 text =
-                    "Your data stays 100% on-device. Export or restore your spool vault " +
-                        "as open JSON or CSV anytime.",
+                "Your data stays 100% on-device. Export or restore your spool vault " +
+                    "as open JSON or CSV anytime.",
                 style = MaterialTheme.typography.bodyMedium,
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
             )

@@ -18,15 +18,15 @@ class PrintCostEngineTest {
             PrintCostInput(
                 jobName = "Calibration Cube",
                 allocations =
-                    listOf(
-                        SpoolAllocation(
-                            spoolId = 1L,
-                            spoolName = "Prusament PLA",
-                            material = FilamentMaterial.PLA,
-                            gramsUsed = 100.0,
-                            costPerKg = 25.0,
-                        ),
+                listOf(
+                    SpoolAllocation(
+                        spoolId = 1L,
+                        spoolName = "Prusament PLA",
+                        material = FilamentMaterial.PLA,
+                        gramsUsed = 100.0,
+                        costPerKg = 25.0,
                     ),
+                ),
                 printDurationHours = 2.0,
                 printerWatts = 200.0,
                 electricityRatePerKwh = 0.20,
@@ -65,22 +65,22 @@ class PrintCostEngineTest {
             PrintCostInput(
                 jobName = "Dual-Color Enclosure",
                 allocations =
-                    listOf(
-                        SpoolAllocation(
-                            spoolId = 1L,
-                            spoolName = "PETG Teal",
-                            material = FilamentMaterial.PETG,
-                            gramsUsed = 150.0,
-                            costPerKg = 24.0,
-                        ),
-                        SpoolAllocation(
-                            spoolId = 2L,
-                            spoolName = "ABS Graphite",
-                            material = FilamentMaterial.ABS,
-                            gramsUsed = 50.0,
-                            costPerKg = 30.0,
-                        ),
+                listOf(
+                    SpoolAllocation(
+                        spoolId = 1L,
+                        spoolName = "PETG Teal",
+                        material = FilamentMaterial.PETG,
+                        gramsUsed = 150.0,
+                        costPerKg = 24.0,
                     ),
+                    SpoolAllocation(
+                        spoolId = 2L,
+                        spoolName = "ABS Graphite",
+                        material = FilamentMaterial.ABS,
+                        gramsUsed = 50.0,
+                        costPerKg = 30.0,
+                    ),
+                ),
                 printDurationHours = 4.0,
                 printerWatts = 180.0,
                 electricityRatePerKwh = 0.15,
@@ -130,14 +130,14 @@ class PrintCostEngineTest {
             PrintCostInput(
                 jobName = "Invalid Edge Case",
                 allocations =
-                    listOf(
-                        SpoolAllocation(
-                            spoolName = "Bad Spool",
-                            material = FilamentMaterial.PLA,
-                            gramsUsed = -45.0,
-                            costPerKg = -20.0,
-                        ),
+                listOf(
+                    SpoolAllocation(
+                        spoolName = "Bad Spool",
+                        material = FilamentMaterial.PLA,
+                        gramsUsed = -45.0,
+                        costPerKg = -20.0,
                     ),
+                ),
                 printDurationHours = -3.0,
                 printerWatts = -180.0,
                 electricityRatePerKwh = -0.25,
@@ -171,14 +171,14 @@ class PrintCostEngineTest {
         val clampedDenominatorInput =
             PrintCostInput(
                 allocations =
-                    listOf(
-                        SpoolAllocation(
-                            spoolName = "PLA",
-                            material = FilamentMaterial.PLA,
-                            gramsUsed = 100.0,
-                            costPerKg = 20.0,
-                        ),
+                listOf(
+                    SpoolAllocation(
+                        spoolName = "PLA",
+                        material = FilamentMaterial.PLA,
+                        gramsUsed = 100.0,
+                        costPerKg = 20.0,
                     ),
+                ),
                 printDurationHours = 0.0,
                 failureBufferPercent = 0.0,
                 commercialMode = true,
@@ -199,14 +199,14 @@ class PrintCostEngineTest {
             PrintCostEngine.calculate(
                 PrintCostInput(
                     allocations =
-                        listOf(
-                            SpoolAllocation(
-                                spoolName = "PLA",
-                                material = FilamentMaterial.PLA,
-                                gramsUsed = 80.0,
-                                costPerKg = 25.0,
-                            ),
+                    listOf(
+                        SpoolAllocation(
+                            spoolName = "PLA",
+                            material = FilamentMaterial.PLA,
+                            gramsUsed = 80.0,
+                            costPerKg = 25.0,
                         ),
+                    ),
                     printDurationHours = 2.0,
                     failureBufferPercent = 10.0,
                     commercialMode = false,
@@ -259,14 +259,14 @@ class PrintCostEngineTest {
             PrintCostEngine.calculate(
                 PrintCostInput(
                     allocations =
-                        listOf(
-                            SpoolAllocation(
-                                spoolName = "Polymaker Teal",
-                                material = FilamentMaterial.PETG,
-                                gramsUsed = 200.0,
-                                costPerKg = 25.0,
-                            ),
+                    listOf(
+                        SpoolAllocation(
+                            spoolName = "Polymaker Teal",
+                            material = FilamentMaterial.PETG,
+                            gramsUsed = 200.0,
+                            costPerKg = 25.0,
                         ),
+                    ),
                     printDurationHours = 3.0,
                     failureBufferPercent = 2.0,
                     commercialMode = true,

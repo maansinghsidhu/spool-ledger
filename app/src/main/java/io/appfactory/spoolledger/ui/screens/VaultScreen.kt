@@ -174,8 +174,8 @@ private fun WelcomeBenchCard(onDismiss: () -> Unit) {
                 )
                 Text(
                     text =
-                        "Track remaining grams & meters, weigh spools minus tare, " +
-                            "and quote true FDM print costs with zero cloud or ads.",
+                    "Track remaining grams & meters, weigh spools minus tare, " +
+                        "and quote true FDM print costs with zero cloud or ads.",
                     style = MaterialTheme.typography.bodyMedium,
                     color = MaterialTheme.colorScheme.onSurfaceVariant,
                 )
@@ -210,11 +210,11 @@ private fun BenchKpiRow(state: SpoolLedgerUiState) {
             label = "LOW (<200g)",
             value = "${state.lowSpoolCount}",
             accentColor =
-                if (state.lowSpoolCount > 0) {
-                    MaterialTheme.colorScheme.error
-                } else {
-                    MaterialTheme.colorScheme.tertiary
-                },
+            if (state.lowSpoolCount > 0) {
+                MaterialTheme.colorScheme.error
+            } else {
+                MaterialTheme.colorScheme.tertiary
+            },
             modifier = Modifier.weight(1f),
         )
     }
@@ -311,9 +311,9 @@ private fun SpoolVaultCard(
                 FilledTonalButton(
                     onClick = onDeduct,
                     modifier =
-                        Modifier
-                            .weight(1f)
-                            .then(if (isFirstCard) Modifier.testTag(TestTags.BTN_DEDUCT_FIRST) else Modifier),
+                    Modifier
+                        .weight(1f)
+                        .then(if (isFirstCard) Modifier.testTag(TestTags.BTN_DEDUCT_FIRST) else Modifier),
                 ) {
                     Text("Deduct Print", maxLines = 1, overflow = TextOverflow.Ellipsis)
                 }

@@ -83,12 +83,12 @@ class SpoolLedgerGlanceWidget : GlanceAppWidget() {
     private fun WidgetContent(summary: WidgetSummary) {
         Column(
             modifier =
-                GlanceModifier
-                    .fillMaxSize()
-                    .cornerRadius(16.dp)
-                    .background(ColorProvider(Color(0xFF141619)))
-                    .clickable(actionStartActivity<MainActivity>())
-                    .padding(14.dp),
+            GlanceModifier
+                .fillMaxSize()
+                .cornerRadius(16.dp)
+                .background(ColorProvider(Color(0xFF141619)))
+                .clickable(actionStartActivity<MainActivity>())
+                .padding(14.dp),
             verticalAlignment = Alignment.Top,
         ) {
             Row(
@@ -98,31 +98,31 @@ class SpoolLedgerGlanceWidget : GlanceAppWidget() {
                 Text(
                     text = "SpoolLedger",
                     style =
-                        TextStyle(
-                            color = ColorProvider(Color(0xFFFB923C)),
-                            fontSize = 15.sp,
-                            fontWeight = FontWeight.Bold,
-                        ),
+                    TextStyle(
+                        color = ColorProvider(Color(0xFFFB923C)),
+                        fontSize = 15.sp,
+                        fontWeight = FontWeight.Bold,
+                    ),
                 )
                 Spacer(modifier = GlanceModifier.defaultWeight())
                 Text(
                     text = "${summary.totalSpools} spools · ${summary.lowSpoolCount} low",
                     style =
-                        TextStyle(
-                            color = ColorProvider(Color(0xFFA6AFBD)),
-                            fontSize = 11.sp,
-                        ),
+                    TextStyle(
+                        color = ColorProvider(Color(0xFFA6AFBD)),
+                        fontSize = 11.sp,
+                    ),
                 )
             }
             Spacer(modifier = GlanceModifier.height(8.dp))
             Text(
                 text = "LOWEST SPOOL",
                 style =
-                    TextStyle(
-                        color = ColorProvider(Color(0xFFA78BFA)),
-                        fontSize = 10.sp,
-                        fontWeight = FontWeight.Bold,
-                    ),
+                TextStyle(
+                    color = ColorProvider(Color(0xFFA78BFA)),
+                    fontSize = 10.sp,
+                    fontWeight = FontWeight.Bold,
+                ),
             )
             Text(
                 text = summary.lowestSpoolLine,
@@ -133,11 +133,11 @@ class SpoolLedgerGlanceWidget : GlanceAppWidget() {
             Text(
                 text = "LAST QUOTE",
                 style =
-                    TextStyle(
-                        color = ColorProvider(Color(0xFF34D399)),
-                        fontSize = 10.sp,
-                        fontWeight = FontWeight.Bold,
-                    ),
+                TextStyle(
+                    color = ColorProvider(Color(0xFF34D399)),
+                    fontSize = 10.sp,
+                    fontWeight = FontWeight.Bold,
+                ),
             )
             Text(
                 text = summary.lastQuoteLine,

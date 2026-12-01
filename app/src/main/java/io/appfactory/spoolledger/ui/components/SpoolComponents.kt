@@ -86,10 +86,10 @@ fun ColorSwatchDot(
 ) {
     Box(
         modifier =
-            modifier
-                .size(12.dp)
-                .clip(CircleShape)
-                .background(Color(hexColor)),
+        modifier
+            .size(12.dp)
+            .clip(CircleShape)
+            .background(Color(hexColor)),
     )
 }
 
@@ -102,9 +102,9 @@ fun IndustrialCard(
         modifier = modifier.fillMaxWidth(),
         shape = RoundedCornerShape(16.dp),
         colors =
-            CardDefaults.cardColors(
-                containerColor = MaterialTheme.colorScheme.surfaceContainerLowest,
-            ),
+        CardDefaults.cardColors(
+            containerColor = MaterialTheme.colorScheme.surfaceContainerLowest,
+        ),
         elevation = CardDefaults.cardElevation(defaultElevation = 1.dp),
     ) {
         content()
@@ -135,11 +135,11 @@ fun KeyValueRow(
             text = value,
             style = if (highlightValue) SpoolMonoMedium else MaterialTheme.typography.labelMedium,
             color =
-                if (highlightValue) {
-                    MaterialTheme.colorScheme.primary
-                } else {
-                    MaterialTheme.colorScheme.onSurface
-                },
+            if (highlightValue) {
+                MaterialTheme.colorScheme.primary
+            } else {
+                MaterialTheme.colorScheme.onSurface
+            },
             maxLines = 1,
         )
     }
