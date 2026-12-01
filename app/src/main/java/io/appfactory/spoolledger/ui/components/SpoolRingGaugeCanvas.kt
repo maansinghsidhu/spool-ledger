@@ -127,7 +127,12 @@ private fun DrawScope.drawSpoolRings(
     val midRadius = innerHubRadius + trackStrokeWidth / 2f
 
     drawCircle(color = colors.flangeColor, radius = outerRadius, center = center)
-    drawCircle(color = colors.outlineColor, radius = outerRadius, center = center, style = Stroke(width = 1.5.dp.toPx()))
+    drawCircle(
+        color = colors.outlineColor,
+        radius = outerRadius,
+        center = center,
+        style = Stroke(width = 1.5.dp.toPx()),
+    )
     drawCircle(color = colors.trackColor, radius = outerRadius - 3.dp.toPx(), center = center)
 
     val filamentThickness = (trackStrokeWidth * (0.28f + 0.72f * animatedFraction)).coerceAtLeast(3.dp.toPx())
