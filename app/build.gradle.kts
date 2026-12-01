@@ -125,6 +125,7 @@ spotless {
         target("src/**/*.kt")
         ktlint("1.4.1").editorConfigOverride(
             mapOf(
+                "ktlint_code_style" to "android_studio",
                 "ktlint_function_naming_ignore_when_annotated_with" to "Composable",
                 "max_line_length" to "120",
             ),
