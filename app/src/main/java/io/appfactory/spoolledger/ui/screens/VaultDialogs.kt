@@ -28,6 +28,7 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
+import androidx.compose.ui.ExperimentalComposeUiApi
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
@@ -35,6 +36,7 @@ import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.selected
 import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.semantics.testTagsAsResourceId
 import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.unit.dp
 import io.appfactory.spoolledger.domain.FilamentMaterial
@@ -45,6 +47,7 @@ import io.appfactory.spoolledger.ui.components.TestTags
 import io.appfactory.spoolledger.ui.theme.SpoolSwatchPresets
 import java.util.Locale
 
+@OptIn(ExperimentalComposeUiApi::class)
 @Composable
 fun AddEditSpoolDialog(
     initialSpool: FilamentSpool?,
@@ -58,6 +61,7 @@ fun AddEditSpoolDialog(
 
     AlertDialog(
         onDismissRequest = onDismiss,
+        modifier = Modifier.semantics { testTagsAsResourceId = true },
         title = {
             Text(
                 text = if (initialSpool == null) "Add Filament Spool" else "Edit Spool",
@@ -351,6 +355,7 @@ private fun SpoolMetricsInputs(
     }
 }
 
+@OptIn(ExperimentalComposeUiApi::class)
 @Composable
 fun DeductPrintDialog(
     spool: FilamentSpool,
@@ -367,6 +372,7 @@ fun DeductPrintDialog(
 
     AlertDialog(
         onDismissRequest = onDismiss,
+        modifier = Modifier.semantics { testTagsAsResourceId = true },
         title = { Text("Log Print & Deduct", style = MaterialTheme.typography.titleLarge) },
         text = {
             Column(

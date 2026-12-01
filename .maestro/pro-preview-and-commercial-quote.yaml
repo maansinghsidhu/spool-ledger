@@ -24,7 +24,7 @@ appId: io.appfactory.spoolledger
 - tapOn:
     id: "nav_quote"
 - extendedWaitUntil:
-    visible: "Commercial Quote Builder"
+    visible: "TRUE BASE PRINT COST"
     timeout: 8000
 - scrollUntilVisible:
     element:
@@ -32,9 +32,10 @@ appId: io.appfactory.spoolledger
     direction: DOWN
 - tapOn:
     id: "switch_commercial_mode"
-- extendedWaitUntil:
-    visible: "Batch Quantity Discount Matrix"
-    timeout: 8000
+- scrollUntilVisible:
+    element:
+      text: "Batch Quantity Discount Matrix"
+    direction: DOWN
 - takeScreenshot: "06-commercial-quote-matrix"
 - tapOn:
     id: "nav_dry_ai"
