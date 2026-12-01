@@ -1,8 +1,20 @@
-SpoolLedger is an open-source, offline-first Android app built for speed, clarity, and privacy.
+SpoolLedger is the ultimate offline 3D printing filament inventory tracker and print pricing calculator for FDM and resin makers. Stop guessing your material costs and accurately track every gram of PLA, PETG, ABS, TPU, and ASA in your workshop.
 
-Features:
-- Works 100% offline with zero account required
-- Zero ads, zero analytics, zero tracking
-- Modern Material 3 design with dark mode
+Whether you run a commercial print farm or hobbyist maker bench, SpoolLedger gives you complete control over your filament vault, print cost quotes, and inventory deductions.
 
-Open source under an OSI-approved license.
+KEY FREE FEATURES (100% Offline & Ad-Free):
+- Unlimited Spool Vault: Track brand, material type, exact color swatches, nozzle/bed temperatures, and remaining weight.
+- Smart Scale Weight Calculator: Convert net spool weight (gross minus empty spool tare) into precise remaining meters and print hours.
+- Accurate Print Cost Quoter: Calculate exact material cost factoring in print weight, electricity kWh rates, print duration, and failure safety buffers.
+- Automatic Inventory Deduction: Log completed print jobs to instantly deduct consumed grams from your active spools.
+- Data Portability: Backup and restore your entire spool inventory and print history via offline JSON and CSV export.
+
+PRO TIER FEATURES (Test instantly with the built-in Free ↔ Pro Preview switcher):
+- Commercial Quote Builder: Factor in printer hourly depreciation, post-processing labor, hardware inserts, marketplace platform fees, and profit margins.
+- Multi-Spool & Batch Pricing: Manage complex multi-material print jobs with granular spool usage breakdowns.
+- Storage & Drying Logs: Monitor moisture-sensitive materials (Nylon, PETG, TPU) with drying history logs.
+- Professional Invoices: Export branded customer-ready print quote PDFs and Markdown invoices.
+- AI Print Advisor: Intelligent margin recommendations and material swap suggestions.
+
+PRIVACY & OPEN SOURCE GUARANTEE:
+SpoolLedger is built with privacy first. The FOSS flavor contains zero ads, zero trackers, and requires zero internet permissions. All data stays securely on your device in a local Room database.

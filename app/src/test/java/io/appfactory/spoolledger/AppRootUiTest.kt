@@ -1,27 +1,265 @@
 package io.appfactory.spoolledger
 
+import android.app.Activity
+import android.content.Context
 import androidx.compose.ui.test.assertIsDisplayed
 import androidx.compose.ui.test.junit4.createComposeRule
+import androidx.compose.ui.test.onAllNodesWithTag
+import androidx.compose.ui.test.onAllNodesWithText
+import androidx.compose.ui.test.onNodeWithTag
 import androidx.compose.ui.test.onNodeWithText
+import androidx.compose.ui.test.performClick
+import androidx.datastore.preferences.core.PreferenceDataStoreFactory
+import androidx.room.Room
+import androidx.test.core.app.ApplicationProvider
+import io.appfactory.spoolledger.data.AppPreferencesRepository
+import io.appfactory.spoolledger.data.SpoolLedgerDatabase
+import io.appfactory.spoolledger.data.SpoolRepository
+import io.appfactory.spoolledger.domain.AiAdvisorRepository
+import io.appfactory.spoolledger.domain.AiAdvisorRequest
+import io.appfactory.spoolledger.domain.AiAdvisorResponse
+import io.appfactory.spoolledger.domain.OfflineFilamentAdvisorEngine
+import io.appfactory.spoolledger.platform.AccountAuthRepository
+import io.appfactory.spoolledger.platform.AccountState
+import io.appfactory.spoolledger.platform.LocalPreviewEntitlementRepository
 import io.appfactory.spoolledger.ui.AppRoot
-import io.appfactory.spoolledger.ui.theme.AppFactoryTheme
+import io.appfactory.spoolledger.ui.SpoolLedgerViewModel
+import io.appfactory.spoolledger.ui.components.TestTags
+import io.appfactory.spoolledger.ui.theme.SpoolLedgerTheme
+import kotlinx.coroutines.CoroutineScope
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.SupervisorJob
+import kotlinx.coroutines.cancel
+import kotlinx.coroutines.flow.MutableStateFlow
+import kotlinx.coroutines.flow.StateFlow
+import kotlinx.coroutines.flow.asStateFlow
+import kotlinx.coroutines.flow.first
+import kotlinx.coroutines.runBlocking
+import org.junit.After
+import org.junit.Assert.assertEquals
+import org.junit.Assert.assertTrue
+import org.junit.Before
 import org.junit.Rule
 import org.junit.Test
+import org.junit.rules.TemporaryFolder
 import org.junit.runner.RunWith
 import org.robolectric.RobolectricTestRunner
+import org.robolectric.annotation.Config
+import org.robolectric.shadows.ShadowLooper
+import java.io.File
 
+@Config(qualifiers = "w412dp-h915dp")
 @RunWith(RobolectricTestRunner::class)
 class AppRootUiTest {
     @get:Rule
     val composeRule = createComposeRule()
 
+    @get:Rule
+    val tempFolder = TemporaryFolder()
+
+    private lateinit var database: SpoolLedgerDatabase
+    private lateinit var spoolRepository: SpoolRepository
+    private lateinit var preferencesRepository: AppPreferencesRepository
+    private lateinit var entitlementRepository: LocalPreviewEntitlementRepository
+    private lateinit var dataStoreScope: CoroutineScope
+
+    @Before
+    fun setUp() {
+        val context = ApplicationProvider.getApplicationContext<Context>()
+        database =
+            Room
+                .inMemoryDatabaseBuilder(context, SpoolLedgerDatabase::class.java)
+                .allowMainThreadQueries()
+                .build()
+        spoolRepository = SpoolRepository(database)
+        dataStoreScope = CoroutineScope(SupervisorJob() + Dispatchers.IO)
+        val prefsStore =
+            PreferenceDataStoreFactory.create(
+                scope = dataStoreScope,
+                produceFile = { File(tempFolder.root, "prefs.preferences_pb") },
+            )
+        val entitlementStore =
+            PreferenceDataStoreFactory.create(
+                scope = dataStoreScope,
+                produceFile = { File(tempFolder.root, "entitlements.preferences_pb") },
+            )
+        preferencesRepository = AppPreferencesRepository(prefsStore)
+        entitlementRepository = LocalPreviewEntitlementRepository(entitlementStore, dataStoreScope)
+    }
+
+    @After
+    fun tearDown() {
+        database.close()
+        dataStoreScope.cancel()
+    }
+
+    private fun createViewModel(): SpoolLedgerViewModel =
+        SpoolLedgerViewModel(
+            spoolRepository = spoolRepository,
+            preferencesRepository = preferencesRepository,
+            entitlementRepository = entitlementRepository,
+            accountAuthRepository = FakeAccountAuthRepository(),
+            aiAdvisorRepository = FakeAiAdvisorRepository(),
+        )
+
     @Test
-    fun appRoot_displaysAppName() {
+    fun appRoot_rendersVaultAndNavigatesTabs() {
+        val viewModel = createViewModel()
         composeRule.setContent {
-            AppFactoryTheme {
-                AppRoot()
+            SpoolLedgerTheme {
+                AppRoot(viewModel = viewModel)
             }
         }
+
+        composeRule.waitUntil(timeoutMillis = 8_000L) {
+            ShadowLooper.idleMainLooper()
+            composeRule.onAllNodesWithText("PLA Prusa Orange").fetchSemanticsNodes().isNotEmpty()
+        }
+
         composeRule.onNodeWithText("SpoolLedger").assertIsDisplayed()
+        composeRule.onNodeWithText("PLA Prusa Orange").assertIsDisplayed()
+        composeRule.onNodeWithTag(TestTags.FAB_ADD_SPOOL).assertIsDisplayed()
+
+        composeRule.onNodeWithTag(TestTags.NAV_QUOTE).performClick()
+        composeRule.waitForIdle()
+        composeRule.onNodeWithText("TRUE BASE PRINT COST").assertIsDisplayed()
+        composeRule.onNodeWithTag(TestTags.BTN_SAVE_QUOTE).assertIsDisplayed()
+
+        composeRule.onNodeWithTag(TestTags.NAV_DRY_AI).performClick()
+        composeRule.waitForIdle()
+        composeRule.onNodeWithText("AI Print-Pricing & Filament Advisor").assertIsDisplayed()
+        composeRule.onNodeWithText("Spool Humidity & Drying Watch").assertIsDisplayed()
+
+        composeRule.onNodeWithTag(TestTags.NAV_SETTINGS).performClick()
+        composeRule.waitForIdle()
+        composeRule.onNodeWithText("Plan & Pro Preview").assertIsDisplayed()
+        composeRule.onNodeWithTag(TestTags.TOGGLE_TIER_PRO).assertIsDisplayed()
+
+        composeRule.onNodeWithTag(TestTags.NAV_VAULT).performClick()
+        composeRule.waitForIdle()
+        composeRule.onNodeWithTag(TestTags.FAB_ADD_SPOOL).assertIsDisplayed()
+    }
+
+    @Test
+    fun appRoot_togglesProPreviewAndRunsAiAdvisor() {
+        val viewModel = createViewModel()
+        composeRule.setContent {
+            SpoolLedgerTheme {
+                AppRoot(viewModel = viewModel)
+            }
+        }
+
+        composeRule.waitUntil(timeoutMillis = 8_000L) {
+            ShadowLooper.idleMainLooper()
+            composeRule.onAllNodesWithText("PLA Prusa Orange").fetchSemanticsNodes().isNotEmpty()
+        }
+
+        composeRule.onNodeWithTag(TestTags.NAV_SETTINGS).performClick()
+        composeRule.waitForIdle()
+        composeRule.onNodeWithTag(TestTags.TOGGLE_TIER_PRO).performClick()
+
+        composeRule.waitUntil(timeoutMillis = 5_000L) {
+            ShadowLooper.idleMainLooper()
+            composeRule.onAllNodesWithText("PRO").fetchSemanticsNodes().isNotEmpty()
+        }
+
+        composeRule.onNodeWithTag(TestTags.NAV_DRY_AI).performClick()
+        composeRule.waitUntil(timeoutMillis = 5_000L) {
+            ShadowLooper.idleMainLooper()
+            composeRule.onAllNodesWithTag(TestTags.BTN_RUN_AI_ADVISOR).fetchSemanticsNodes().isNotEmpty()
+        }
+
+        composeRule.onNodeWithTag(TestTags.BTN_RUN_AI_ADVISOR).performClick()
+        composeRule.waitUntil(timeoutMillis = 5_000L) {
+            ShadowLooper.idleMainLooper()
+            composeRule.onAllNodesWithTag(TestTags.AI_ADVISOR_RESULT).fetchSemanticsNodes().isNotEmpty()
+        }
+
+        composeRule.onNodeWithTag(TestTags.AI_ADVISOR_RESULT).assertIsDisplayed()
+        composeRule.onNodeWithText("Pricing & Filament Audit", substring = true).assertIsDisplayed()
+    }
+
+    @Test
+    fun spoolRepository_seedsDeductsAndExportsBackup() =
+        runBlocking {
+            spoolRepository.seedIfEmpty(nowEpochMs = 1_700_000_000_000L)
+            spoolRepository.seedIfEmpty(nowEpochMs = 1_700_000_010_000L)
+
+            val seededSpools = spoolRepository.spools.first()
+            assertEquals(4, seededSpools.size)
+            assertEquals(1, spoolRepository.recentQuotes.first().size)
+
+            val prusament = seededSpools.first { it.brand == "Prusament" }
+            assertEquals(740.0, prusament.remainingGrams, 1e-6)
+
+            val deducted =
+                spoolRepository.logPrintJobAndDeduct(
+                    spoolId = prusament.id,
+                    jobName = "Cable Clip Batch",
+                    gramsUsed = 40.0,
+                    durationHours = 1.5,
+                    estimatedCost = 1.45,
+                )
+            assertTrue(deducted)
+
+            val updatedSpool = spoolRepository.spools.first().first { it.id == prusament.id }
+            assertEquals(700.0, updatedSpool.remainingGrams, 1e-6)
+            val recentJobs = spoolRepository.recentPrintJobs.first()
+            assertEquals(1, recentJobs.size)
+            assertEquals("Cable Clip Batch", recentJobs.first().jobName)
+
+            val jsonBackup = spoolRepository.exportSpoolsToJson()
+            assertTrue(jsonBackup.contains("\"schemaVersion\": 1"))
+            assertTrue(jsonBackup.contains("Prusament"))
+            assertTrue(jsonBackup.contains("PLA Prusa Orange"))
+
+            val csvBackup = spoolRepository.exportSpoolsToCsv()
+            assertTrue(
+                csvBackup.startsWith(
+                    "brand,name,material,color,diameter_mm,remaining_g,initial_g,tare_g,price_usd,humidity_pct",
+                ),
+            )
+            assertTrue(csvBackup.contains("Prusament,PLA Prusa Orange,PLA,Prusa Orange,1.75,700,1000,201,29.99,28"))
+
+            val imported = spoolRepository.importSpoolsFromJson(jsonBackup)
+            assertTrue(imported.isSuccess)
+            assertEquals(4, imported.getOrNull())
+            assertEquals(8, spoolRepository.spools.first().size)
+            assertTrue(spoolRepository.importSpoolsFromJson("{not-valid-json").isFailure)
+        }
+
+    private class FakeAccountAuthRepository : AccountAuthRepository {
+        private val _accountState = MutableStateFlow<AccountState>(AccountState.SignedOut)
+        override val accountState: StateFlow<AccountState> = _accountState.asStateFlow()
+        override val isFirebaseConfigured: Boolean = false
+
+        override suspend fun signIn(activity: Activity?): Result<AccountState.SignedIn> {
+            val signedIn =
+                AccountState.SignedIn(
+                    uid = "test-uid",
+                    displayName = "Bench Tester",
+                    email = "tester@local.test",
+                    provider = "local-test",
+                    isPreviewSession = true,
+                )
+            _accountState.value = signedIn
+            return Result.success(signedIn)
+        }
+
+        override suspend fun signOut() {
+            _accountState.value = AccountState.SignedOut
+        }
+    }
+
+    private class FakeAiAdvisorRepository : AiAdvisorRepository {
+        override val engineDescription: String = "Offline Smart Heuristic Engine (Test Double)"
+
+        override suspend fun analyzeQuoteAndSpools(request: AiAdvisorRequest): Result<AiAdvisorResponse> =
+            Result.success(
+                OfflineFilamentAdvisorEngine.analyze(
+                    request = request,
+                    engineLabel = engineDescription,
+                ),
+            )
     }
 }

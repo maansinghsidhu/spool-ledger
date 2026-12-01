@@ -1,4 +1,11 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="app_name">SpoolLedger</string>
+    <string name="widget_description">Track low-filament spools and your latest 3D print cost quote.</string>
+    <string name="shortcut_deduct_short">Deduct Grams</string>
+    <string name="shortcut_deduct_long">Deduct Print Grams from Spool</string>
+    <string name="shortcut_quote_short">New Quote</string>
+    <string name="shortcut_quote_long">New 3D Print Cost Quote</string>
+    <string name="shortcut_add_spool_short">Add Spool</string>
+    <string name="shortcut_add_spool_long">Add Filament Spool to Vault</string>
 </resources>

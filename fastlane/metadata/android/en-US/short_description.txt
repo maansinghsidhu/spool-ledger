@@ -1,1 +1,1 @@
-Fast, offline, open-source Android utility — zero ads, zero tracking.
+Offline 3D filament spool tracker & print cost quoter. No ads, open source.
