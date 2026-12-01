@@ -36,10 +36,8 @@ object FilamentPhysicsEngine {
         diameterMm: Double,
         material: FilamentMaterial,
     ): Double {
-        if (grams <= 0.0) return 0.0
         val gpm = gramsPerMeter(diameterMm, material)
-        if (gpm <= 0.0) return 0.0
-        return grams / gpm
+        return if (grams <= 0.0 || gpm <= 0.0) 0.0 else grams / gpm
     }
 
     fun metersToGrams(

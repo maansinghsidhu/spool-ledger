@@ -43,7 +43,6 @@ import io.appfactory.spoolledger.ui.components.TestTags
 import io.appfactory.spoolledger.ui.theme.SpoolSwatchPresets
 import java.util.Locale
 
-@OptIn(ExperimentalLayoutApi::class)
 @Composable
 fun AddEditSpoolDialog(
     initialSpool: FilamentSpool?,
@@ -51,8 +50,8 @@ fun AddEditSpoolDialog(
     onSave: (FilamentSpool) -> Unit,
     onDelete: ((Long) -> Unit)? = null,
 ) {
-    var brand by rememberSaveable { mutableStateOf(initialSpool?.brand ?: "") }
-    var name by rememberSaveable { mutableStateOf(initialSpool?.name ?: "") }
+    var brand by rememberSaveable { mutableStateOf(initialSpool?.brand.orEmpty()) }
+    var name by rememberSaveable { mutableStateOf(initialSpool?.name.orEmpty()) }
     var material by rememberSaveable { mutableStateOf(initialSpool?.material ?: FilamentMaterial.PLA) }
     var colorName by rememberSaveable { mutableStateOf(initialSpool?.colorName ?: SpoolSwatchPresets.first().name) }
     var colorHex by rememberSaveable { mutableLongStateOf(initialSpool?.colorHex ?: SpoolSwatchPresets.first().hex) }
@@ -86,30 +85,14 @@ fun AddEditSpoolDialog(
                 modifier = Modifier.verticalScroll(rememberScrollState()),
                 verticalArrangement = Arrangement.spacedBy(10.dp),
             ) {
-                OutlinedTextField(
-                    value = brand,
-                    onValueChange = { brand = it },
-                    label = { Text("Brand (e.g. Prusament, Polymaker)") },
-                    singleLine = true,
-                    modifier = Modifier.fillMaxWidth().testTag(TestTags.INPUT_SPOOL_BRAND),
+                SpoolIdentityFields(
+                    brand = brand,
+                    name = name,
+                    material = material,
+                    onBrandChange = { brand = it },
+                    onNameChange = { name = it },
+                    onMaterialSelect = { material = it },
                 )
-                OutlinedTextField(
-                    value = name,
-                    onValueChange = { name = it },
-                    label = { Text("Spool Name / Line") },
-                    singleLine = true,
-                    modifier = Modifier.fillMaxWidth().testTag(TestTags.INPUT_SPOOL_NAME),
-                )
-                Text("Material", style = MaterialTheme.typography.labelLarge)
-                FlowRow(horizontalArrangement = Arrangement.spacedBy(6.dp)) {
-                    FilamentMaterial.entries.forEach { mat ->
-                        FilterChip(
-                            selected = material == mat,
-                            onClick = { material = mat },
-                            label = { Text(mat.displayName) },
-                        )
-                    }
-                }
                 Text("Color Swatch ($colorName)", style = MaterialTheme.typography.labelLarge)
                 SwatchColorRow(
                     selectedHex = colorHex,
@@ -137,27 +120,21 @@ fun AddEditSpoolDialog(
         confirmButton = {
             Button(
                 onClick = {
-                    val safeInitial = initialGrams.toDoubleOrNull()?.coerceAtLeast(50.0) ?: 1000.0
-                    val safeRem = remainingGrams.toDoubleOrNull()?.coerceAtLeast(0.0) ?: safeInitial
-                    val spool =
-                        FilamentSpool(
-                            id = initialSpool?.id ?: 0L,
-                            brand = brand.trim().ifEmpty { "Generic" },
-                            name = name.trim().ifEmpty { "${material.displayName} $colorName" },
+                    val form =
+                        SpoolFormValues(
+                            brand = brand,
+                            name = name,
                             material = material,
                             colorName = colorName,
                             colorHex = colorHex,
-                            diameterMm = diameterMm.toDoubleOrNull()?.coerceIn(1.0, 3.2) ?: 1.75,
-                            initialNetGrams = safeInitial,
-                            remainingGrams = safeRem,
-                            emptySpoolTareGrams = tareGrams.toDoubleOrNull()?.coerceAtLeast(0.0) ?: 200.0,
-                            purchasePrice = price.toDoubleOrNull()?.coerceAtLeast(0.0) ?: 24.99,
-                            nozzleTempC = initialSpool?.nozzleTempC ?: material.defaultNozzleC,
-                            bedTempC = initialSpool?.bedTempC ?: material.defaultBedC,
-                            storageHumidityPct = humidity.toIntOrNull()?.coerceIn(5, 99) ?: 30,
-                            lastDriedEpochMs = initialSpool?.lastDriedEpochMs ?: 0L,
+                            diameterMm = diameterMm,
+                            remainingGrams = remainingGrams,
+                            initialGrams = initialGrams,
+                            tareGrams = tareGrams,
+                            price = price,
+                            humidity = humidity,
                         )
-                    onSave(spool)
+                    onSave(buildSpoolFromForm(initialSpool, form))
                 },
                 modifier = Modifier.testTag(TestTags.BTN_SAVE_SPOOL),
             ) {
@@ -171,12 +148,85 @@ fun AddEditSpoolDialog(
                         Text("Delete", color = MaterialTheme.colorScheme.error)
                     }
                 }
-                TextButton(onClick = onDismiss) {
-                    Text("Cancel")
-                }
+                TextButton(onClick = onDismiss) { Text("Cancel") }
             }
         },
     )
+}
+
+private data class SpoolFormValues(
+    val brand: String,
+    val name: String,
+    val material: FilamentMaterial,
+    val colorName: String,
+    val colorHex: Long,
+    val diameterMm: String,
+    val remainingGrams: String,
+    val initialGrams: String,
+    val tareGrams: String,
+    val price: String,
+    val humidity: String,
+)
+
+private fun buildSpoolFromForm(
+    initialSpool: FilamentSpool?,
+    form: SpoolFormValues,
+): FilamentSpool {
+    val safeInitial = form.initialGrams.toDoubleOrNull()?.coerceAtLeast(50.0) ?: 1000.0
+    val safeRem = form.remainingGrams.toDoubleOrNull()?.coerceAtLeast(0.0) ?: safeInitial
+    return FilamentSpool(
+        id = initialSpool?.id ?: 0L,
+        brand = form.brand.trim().ifEmpty { "Generic" },
+        name = form.name.trim().ifEmpty { "${form.material.displayName} ${form.colorName}" },
+        material = form.material,
+        colorName = form.colorName,
+        colorHex = form.colorHex,
+        diameterMm = form.diameterMm.toDoubleOrNull()?.coerceIn(1.0, 3.2) ?: 1.75,
+        initialNetGrams = safeInitial,
+        remainingGrams = safeRem,
+        emptySpoolTareGrams = form.tareGrams.toDoubleOrNull()?.coerceAtLeast(0.0) ?: 200.0,
+        purchasePrice = form.price.toDoubleOrNull()?.coerceAtLeast(0.0) ?: 24.99,
+        nozzleTempC = initialSpool?.nozzleTempC ?: form.material.defaultNozzleC,
+        bedTempC = initialSpool?.bedTempC ?: form.material.defaultBedC,
+        storageHumidityPct = form.humidity.toIntOrNull()?.coerceIn(5, 99) ?: 30,
+        lastDriedEpochMs = initialSpool?.lastDriedEpochMs ?: 0L,
+    )
+}
+
+@OptIn(ExperimentalLayoutApi::class)
+@Composable
+private fun SpoolIdentityFields(
+    brand: String,
+    name: String,
+    material: FilamentMaterial,
+    onBrandChange: (String) -> Unit,
+    onNameChange: (String) -> Unit,
+    onMaterialSelect: (FilamentMaterial) -> Unit,
+) {
+    OutlinedTextField(
+        value = brand,
+        onValueChange = onBrandChange,
+        label = { Text("Brand (e.g. Prusament, Polymaker)") },
+        singleLine = true,
+        modifier = Modifier.fillMaxWidth().testTag(TestTags.INPUT_SPOOL_BRAND),
+    )
+    OutlinedTextField(
+        value = name,
+        onValueChange = onNameChange,
+        label = { Text("Spool Name / Line") },
+        singleLine = true,
+        modifier = Modifier.fillMaxWidth().testTag(TestTags.INPUT_SPOOL_NAME),
+    )
+    Text("Material", style = MaterialTheme.typography.labelLarge)
+    FlowRow(horizontalArrangement = Arrangement.spacedBy(6.dp)) {
+        FilamentMaterial.entries.forEach { mat ->
+            FilterChip(
+                selected = material == mat,
+                onClick = { onMaterialSelect(mat) },
+                label = { Text(mat.displayName) },
+            )
+        }
+    }
 }
 
 @OptIn(ExperimentalLayoutApi::class)

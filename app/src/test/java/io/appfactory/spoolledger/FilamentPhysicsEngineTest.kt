@@ -15,7 +15,6 @@ class FilamentPhysicsEngineTest {
     private fun sampleSpool(
         material: FilamentMaterial = FilamentMaterial.PLA,
         remainingGrams: Double = 750.0,
-        initialNetGrams: Double = 1000.0,
         purchasePrice: Double = 24.99,
         storageHumidityPct: Int = 30,
         lastDriedEpochMs: Long = 1_700_000_000_000L,
@@ -28,7 +27,7 @@ class FilamentPhysicsEngineTest {
             colorName = "Orange",
             colorHex = 0xFFEA580C,
             diameterMm = FilamentPhysicsEngine.DIAMETER_175_MM,
-            initialNetGrams = initialNetGrams,
+            initialNetGrams = 1000.0,
             remainingGrams = remainingGrams,
             emptySpoolTareGrams = 200.0,
             purchasePrice = purchasePrice,

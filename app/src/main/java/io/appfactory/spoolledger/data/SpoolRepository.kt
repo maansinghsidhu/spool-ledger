@@ -171,8 +171,6 @@ class SpoolRepository(
 
     suspend fun saveQuote(quote: SavedQuote): Long = database.savedQuoteDao().insert(quote.toEntity())
 
-    suspend fun deleteQuote(quoteId: Long) = database.savedQuoteDao().deleteById(quoteId)
-
     suspend fun logDryingSession(
         spoolId: Long,
         dryingTempC: Int,
@@ -243,85 +241,85 @@ class SpoolRepository(
             database.spoolDao().insertAll(entities)
             entities.size
         }
-
-    private fun csvEscape(raw: String): String {
-        val clean = raw.replace("\"", "\"\"")
-        return if (clean.contains(",") || clean.contains("\n")) "\"$clean\"" else clean
-    }
-
-    private fun buildStarterSpools(now: Long): List<FilamentSpool> =
-        listOf(
-            FilamentSpool(
-                brand = "Prusament",
-                name = "PLA Prusa Orange",
-                material = FilamentMaterial.PLA,
-                colorName = "Prusa Orange",
-                colorHex = 0xFFEA580C,
-                diameterMm = 1.75,
-                initialNetGrams = 1000.0,
-                remainingGrams = 740.0,
-                emptySpoolTareGrams = 201.0,
-                purchasePrice = 29.99,
-                nozzleTempC = 215,
-                bedTempC = 60,
-                storageHumidityPct = 28,
-                lastDriedEpochMs = now - 5 * 86_400_000L,
-                notes = "Primary prototyping spool",
-                updatedAtEpochMs = now,
-            ),
-            FilamentSpool(
-                brand = "Polymaker",
-                name = "PolyLite PETG Teal",
-                material = FilamentMaterial.PETG,
-                colorName = "Machined Teal",
-                colorHex = 0xFF0D9488,
-                diameterMm = 1.75,
-                initialNetGrams = 1000.0,
-                remainingGrams = 165.0,
-                emptySpoolTareGrams = 140.0,
-                purchasePrice = 24.99,
-                nozzleTempC = 240,
-                bedTempC = 80,
-                storageHumidityPct = 44,
-                lastDriedEpochMs = now - 26 * 86_400_000L,
-                notes = "Low filament — functional brackets",
-                updatedAtEpochMs = now - 10_000L,
-            ),
-            FilamentSpool(
-                brand = "eSUN",
-                name = "ABS+ Graphite",
-                material = FilamentMaterial.ABS,
-                colorName = "Graphite",
-                colorHex = 0xFF475569,
-                diameterMm = 1.75,
-                initialNetGrams = 1000.0,
-                remainingGrams = 590.0,
-                emptySpoolTareGrams = 230.0,
-                purchasePrice = 22.99,
-                nozzleTempC = 250,
-                bedTempC = 100,
-                storageHumidityPct = 30,
-                lastDriedEpochMs = now - 10 * 86_400_000L,
-                notes = "Enclosed printhead mounts",
-                updatedAtEpochMs = now - 20_000L,
-            ),
-            FilamentSpool(
-                brand = "Bambu Lab",
-                name = "TPU 95A HF Violet",
-                material = FilamentMaterial.TPU,
-                colorName = "Calibration Violet",
-                colorHex = 0xFF7C3AED,
-                diameterMm = 1.75,
-                initialNetGrams = 1000.0,
-                remainingGrams = 860.0,
-                emptySpoolTareGrams = 250.0,
-                purchasePrice = 39.99,
-                nozzleTempC = 228,
-                bedTempC = 50,
-                storageHumidityPct = 38,
-                lastDriedEpochMs = now - 18 * 86_400_000L,
-                notes = "Vibration dampers & gaskets",
-                updatedAtEpochMs = now - 30_000L,
-            ),
-        )
 }
+
+private fun csvEscape(raw: String): String {
+    val clean = raw.replace("\"", "\"\"")
+    return if (clean.contains(",") || clean.contains("\n")) "\"$clean\"" else clean
+}
+
+private fun buildStarterSpools(now: Long): List<FilamentSpool> =
+    listOf(
+        FilamentSpool(
+            brand = "Prusament",
+            name = "PLA Prusa Orange",
+            material = FilamentMaterial.PLA,
+            colorName = "Prusa Orange",
+            colorHex = 0xFFEA580C,
+            diameterMm = 1.75,
+            initialNetGrams = 1000.0,
+            remainingGrams = 740.0,
+            emptySpoolTareGrams = 201.0,
+            purchasePrice = 29.99,
+            nozzleTempC = 215,
+            bedTempC = 60,
+            storageHumidityPct = 28,
+            lastDriedEpochMs = now - 5 * 86_400_000L,
+            notes = "Primary prototyping spool",
+            updatedAtEpochMs = now,
+        ),
+        FilamentSpool(
+            brand = "Polymaker",
+            name = "PolyLite PETG Teal",
+            material = FilamentMaterial.PETG,
+            colorName = "Machined Teal",
+            colorHex = 0xFF0D9488,
+            diameterMm = 1.75,
+            initialNetGrams = 1000.0,
+            remainingGrams = 165.0,
+            emptySpoolTareGrams = 140.0,
+            purchasePrice = 24.99,
+            nozzleTempC = 240,
+            bedTempC = 80,
+            storageHumidityPct = 44,
+            lastDriedEpochMs = now - 26 * 86_400_000L,
+            notes = "Low filament — functional brackets",
+            updatedAtEpochMs = now - 10_000L,
+        ),
+        FilamentSpool(
+            brand = "eSUN",
+            name = "ABS+ Graphite",
+            material = FilamentMaterial.ABS,
+            colorName = "Graphite",
+            colorHex = 0xFF475569,
+            diameterMm = 1.75,
+            initialNetGrams = 1000.0,
+            remainingGrams = 590.0,
+            emptySpoolTareGrams = 230.0,
+            purchasePrice = 22.99,
+            nozzleTempC = 250,
+            bedTempC = 100,
+            storageHumidityPct = 30,
+            lastDriedEpochMs = now - 10 * 86_400_000L,
+            notes = "Enclosed printhead mounts",
+            updatedAtEpochMs = now - 20_000L,
+        ),
+        FilamentSpool(
+            brand = "Bambu Lab",
+            name = "TPU 95A HF Violet",
+            material = FilamentMaterial.TPU,
+            colorName = "Calibration Violet",
+            colorHex = 0xFF7C3AED,
+            diameterMm = 1.75,
+            initialNetGrams = 1000.0,
+            remainingGrams = 860.0,
+            emptySpoolTareGrams = 250.0,
+            purchasePrice = 39.99,
+            nozzleTempC = 228,
+            bedTempC = 50,
+            storageHumidityPct = 38,
+            lastDriedEpochMs = now - 18 * 86_400_000L,
+            notes = "Vibration dampers & gaskets",
+            updatedAtEpochMs = now - 30_000L,
+        ),
+    )

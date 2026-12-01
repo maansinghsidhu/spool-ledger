@@ -194,19 +194,7 @@ class PrintCostEngineTest {
     }
 
     @Test
-    fun offlineFilamentAdvisorEngine_evaluatesMarginsSpoolWarningsAndDryingGuidance() {
-        val lowHumidSpool =
-            FilamentSpool(
-                id = 1L,
-                brand = "Polymaker",
-                name = "PolyLite PETG",
-                material = FilamentMaterial.PETG,
-                colorName = "Teal",
-                colorHex = 0xFF0D9488,
-                remainingGrams = 150.0,
-                storageHumidityPct = 44,
-            )
-
+    fun offlineFilamentAdvisorEngine_evaluatesFreeHobbyModeAndResinGuidance() {
         val freeBreakdown =
             PrintCostEngine.calculate(
                 PrintCostInput(
@@ -240,6 +228,33 @@ class PrintCostEngineTest {
         assertTrue(freeAdvice.materialSwapTip.contains("PETG"))
         assertEquals("Custom Offline Label", freeAdvice.engineLabel)
 
+        val resinAdvice =
+            OfflineFilamentAdvisorEngine.analyze(
+                AiAdvisorRequest(
+                    jobName = "Miniature Bust",
+                    breakdown = freeBreakdown,
+                    commercialMode = true,
+                    spools = emptyList(),
+                    selectedMaterial = FilamentMaterial.RESIN,
+                ),
+            )
+        assertTrue(resinAdvice.dryingGuidance.contains("UV-shielded"))
+        assertTrue(resinAdvice.materialSwapTip.contains("Hollow large models"))
+    }
+
+    @Test
+    fun offlineFilamentAdvisorEngine_flagsThinMarginLowSpoolsAndHumidity() {
+        val lowHumidSpool =
+            FilamentSpool(
+                id = 1L,
+                brand = "Polymaker",
+                name = "PolyLite PETG",
+                material = FilamentMaterial.PETG,
+                colorName = "Teal",
+                colorHex = 0xFF0D9488,
+                remainingGrams = 150.0,
+                storageHumidityPct = 44,
+            )
         val thinCommercial =
             PrintCostEngine.calculate(
                 PrintCostInput(
@@ -279,18 +294,5 @@ class PrintCostEngineTest {
         assertTrue(thinAdvice.recommendations.any { it.contains("Outdoor UV exposure") })
         assertTrue(thinAdvice.dryingGuidance.contains("80 C for 8h"))
         assertTrue(thinAdvice.materialSwapTip.contains("active drybox"))
-
-        val resinAdvice =
-            OfflineFilamentAdvisorEngine.analyze(
-                AiAdvisorRequest(
-                    jobName = "Miniature Bust",
-                    breakdown = freeBreakdown,
-                    commercialMode = true,
-                    spools = emptyList(),
-                    selectedMaterial = FilamentMaterial.RESIN,
-                ),
-            )
-        assertTrue(resinAdvice.dryingGuidance.contains("UV-shielded"))
-        assertTrue(resinAdvice.materialSwapTip.contains("Hollow large models"))
     }
 }

@@ -5,10 +5,6 @@ import android.content.Intent
 import androidx.compose.foundation.layout.padding
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.outlined.Add
-import androidx.compose.material.icons.outlined.AutoAwesome
-import androidx.compose.material.icons.outlined.Calculate
-import androidx.compose.material.icons.outlined.Inventory2
-import androidx.compose.material.icons.outlined.Settings
 import androidx.compose.material3.CenterAlignedTopAppBar
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.FloatingActionButton
@@ -28,7 +24,6 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.text.style.TextOverflow
@@ -44,17 +39,6 @@ import io.appfactory.spoolledger.ui.screens.QuoteScreen
 import io.appfactory.spoolledger.ui.screens.ScaleWeightDialog
 import io.appfactory.spoolledger.ui.screens.SettingsScreen
 import io.appfactory.spoolledger.ui.screens.VaultScreen
-
-enum class SpoolTab(
-    val label: String,
-    val icon: ImageVector,
-    val testTag: String,
-) {
-    VAULT("Vault", Icons.Outlined.Inventory2, TestTags.NAV_VAULT),
-    QUOTE("Quote", Icons.Outlined.Calculate, TestTags.NAV_QUOTE),
-    DRY_AI("Dry & AI", Icons.Outlined.AutoAwesome, TestTags.NAV_DRY_AI),
-    SETTINGS("Settings", Icons.Outlined.Settings, TestTags.NAV_SETTINGS),
-}
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
@@ -87,7 +71,7 @@ fun AppRoot(
         }
         state.statusMessage?.let { msg ->
             snackbarHostState.showSnackbar(msg)
-            viewModel.clearStatusAndPayload()
+            viewModel.onAction(SpoolAction.ClearStatus)
         }
     }
 
@@ -116,9 +100,7 @@ fun AppRoot(
                 }
             }
         },
-        bottomBar = {
-            SpoolBottomNavBar(currentTab = currentTab, onSelect = { currentTab = it })
-        },
+        bottomBar = { SpoolBottomNavBar(currentTab = currentTab, onSelect = { currentTab = it }) },
     ) { innerPadding ->
         AppTabContent(
             currentTab = currentTab,
@@ -182,8 +164,8 @@ private fun AppTabContent(
         SpoolTab.VAULT ->
             VaultScreen(
                 state = state,
-                onSelectMaterial = viewModel::selectMaterialFilter,
-                onDismissOnboarding = { viewModel.updatePreferences(dismissOnboarding = true) },
+                onSelectMaterial = { viewModel.onAction(SpoolAction.SelectMaterial(it)) },
+                onDismissOnboarding = { viewModel.onAction(SpoolAction.DismissOnboarding) },
                 onAddSpoolClick = onAddSpool,
                 onEditSpoolClick = onEditSpool,
                 onDeductClick = onDeductSpool,
@@ -193,9 +175,9 @@ private fun AppTabContent(
         SpoolTab.QUOTE ->
             QuoteScreen(
                 state = state,
-                onUpdateDraft = viewModel::updateQuoteDraft,
+                onUpdateDraft = { viewModel.onAction(SpoolAction.UpdateQuote(it)) },
                 onLogPrintAndDeduct = { deductFromCurrentQuote(state, viewModel) },
-                onSaveQuote = viewModel::saveCurrentQuote,
+                onSaveQuote = { viewModel.onAction(SpoolAction.SaveCurrentQuote) },
                 onShareMarkdown = { shareQuoteMarkdown(context, state, viewModel) },
                 onExportPdf = { shareQuotePdf(context, state, viewModel) },
                 onOpenProPreview = onOpenSettings,
@@ -204,25 +186,27 @@ private fun AppTabContent(
         SpoolTab.DRY_AI ->
             DryLabScreen(
                 state = state,
-                onUpdateAdvisorPrompt = viewModel::updateAdvisorPrompt,
-                onRunAiAdvisor = viewModel::runAiAdvisor,
-                onLogDrying = viewModel::logDryingSession,
+                onUpdateAdvisorPrompt = { viewModel.onAction(SpoolAction.UpdateAdvisorPrompt(it)) },
+                onRunAiAdvisor = { viewModel.onAction(SpoolAction.RunAiAdvisor) },
+                onLogDrying = { id, temp, hrs, rh, note ->
+                    viewModel.onAction(SpoolAction.LogDrying(id, temp, hrs, rh, note))
+                },
                 onOpenProPreview = onOpenSettings,
                 modifier = modifier,
             )
         SpoolTab.SETTINGS ->
             SettingsScreen(
                 state = state,
-                onSetTier = viewModel::setPreviewTier,
-                onSetDarkTheme = { viewModel.updatePreferences(darkTheme = it) },
-                onSetDynamicColor = { viewModel.updatePreferences(dynamicColor = it) },
+                onSetTier = { viewModel.onAction(SpoolAction.SetTier(it)) },
+                onSetDarkTheme = { viewModel.onAction(SpoolAction.SetDarkTheme(it)) },
+                onSetDynamicColor = { viewModel.onAction(SpoolAction.SetDynamicColor(it)) },
                 onSaveWorkshopDefaults = { kwh, w, brand ->
-                    viewModel.updatePreferences(kwhRate = kwh, watts = w, studioName = brand)
+                    viewModel.onAction(SpoolAction.SaveWorkshopDefaults(kwh, w, brand))
                 },
-                onExportJson = { viewModel.triggerBackupExport(asCsv = false) },
-                onExportCsv = { viewModel.triggerBackupExport(asCsv = true) },
-                onImportJson = viewModel::importJsonBackup,
-                onToggleAccount = viewModel::toggleAccountSignIn,
+                onExportJson = { viewModel.onAction(SpoolAction.ExportBackup(asCsv = false)) },
+                onExportCsv = { viewModel.onAction(SpoolAction.ExportBackup(asCsv = true)) },
+                onImportJson = { viewModel.onAction(SpoolAction.ImportBackup(it)) },
+                onToggleAccount = { viewModel.onAction(SpoolAction.ToggleSignIn(it)) },
                 modifier = modifier,
             )
     }
@@ -245,7 +229,7 @@ private fun AppModalDialogs(
             initialSpool = null,
             onDismiss = onDismissAdd,
             onSave = {
-                viewModel.saveSpool(it)
+                viewModel.onAction(SpoolAction.SaveSpool(it))
                 onDismissAdd()
             },
         )
@@ -255,11 +239,11 @@ private fun AppModalDialogs(
             initialSpool = spool,
             onDismiss = onDismissEdit,
             onSave = {
-                viewModel.saveSpool(it)
+                viewModel.onAction(SpoolAction.SaveSpool(it))
                 onDismissEdit()
             },
             onDelete = {
-                viewModel.deleteSpool(it)
+                viewModel.onAction(SpoolAction.DeleteSpool(it))
                 onDismissEdit()
             },
         )
@@ -269,7 +253,7 @@ private fun AppModalDialogs(
             spool = spool,
             onDismiss = onDismissDeduct,
             onConfirm = { job, grams, hrs, cost ->
-                viewModel.deductPrintJob(spool.id, job, grams, hrs, cost)
+                viewModel.onAction(SpoolAction.DeductPrintJob(spool.id, job, grams, hrs, cost))
                 onDismissDeduct()
             },
         )
@@ -279,7 +263,7 @@ private fun AppModalDialogs(
             spool = spool,
             onDismiss = onDismissScale,
             onApply = { netGrams ->
-                viewModel.applyScaleWeight(spool.id, netGrams)
+                viewModel.onAction(SpoolAction.ApplyScaleWeight(spool.id, netGrams))
                 onDismissScale()
             },
         )
@@ -294,12 +278,14 @@ private fun deductFromCurrentQuote(
         state.spools.firstOrNull { it.id == state.quoteDraft.primarySpoolId }
             ?: state.spools.firstOrNull()
     if (primary != null) {
-        viewModel.deductPrintJob(
-            spoolId = primary.id,
-            jobName = state.quoteDraft.jobName,
-            gramsUsed = state.quoteBreakdown.totalGrams,
-            durationHours = state.quoteDraft.durationHoursText.toDoubleOrNull() ?: 0.0,
-            estimatedCost = state.quoteBreakdown.suggestedUnitPrice,
+        viewModel.onAction(
+            SpoolAction.DeductPrintJob(
+                spoolId = primary.id,
+                jobName = state.quoteDraft.jobName,
+                gramsUsed = state.quoteBreakdown.totalGrams,
+                durationHours = state.quoteDraft.durationHoursText.toDoubleOrNull() ?: 0.0,
+                estimatedCost = state.quoteBreakdown.suggestedUnitPrice,
+            ),
         )
     }
 }

@@ -94,12 +94,82 @@ data class SpoolLedgerUiState(
     val lowSpoolCount: Int get() = spools.count { it.isLow }
 }
 
+sealed interface SpoolAction {
+    data class SelectMaterial(val material: FilamentMaterial?) : SpoolAction
+
+    data class UpdateQuote(val transform: (QuoteDraft) -> QuoteDraft) : SpoolAction
+
+    data class SaveSpool(val spool: FilamentSpool) : SpoolAction
+
+    data class DeleteSpool(val spoolId: Long) : SpoolAction
+
+    data class ApplyScaleWeight(val spoolId: Long, val newRemainingGrams: Double) : SpoolAction
+
+    data class DeductPrintJob(
+        val spoolId: Long,
+        val jobName: String,
+        val gramsUsed: Double,
+        val durationHours: Double,
+        val estimatedCost: Double,
+    ) : SpoolAction
+
+    data object SaveCurrentQuote : SpoolAction
+
+    data class LogDrying(
+        val spoolId: Long,
+        val tempC: Int,
+        val durationHours: Double,
+        val humidityPct: Int,
+        val notes: String,
+    ) : SpoolAction
+
+    data class UpdateAdvisorPrompt(val prompt: String) : SpoolAction
+
+    data object RunAiAdvisor : SpoolAction
+
+    data class SetTier(val tier: AppTier) : SpoolAction
+
+    data class SetDarkTheme(val mode: String) : SpoolAction
+
+    data class SetDynamicColor(val enabled: Boolean) : SpoolAction
+
+    data object DismissOnboarding : SpoolAction
+
+    data class SaveWorkshopDefaults(
+        val kwhRate: Double,
+        val watts: Double,
+        val studioName: String,
+    ) : SpoolAction
+
+    data class ExportBackup(val asCsv: Boolean) : SpoolAction
+
+    data class ImportBackup(val rawJson: String) : SpoolAction
+
+    data class ToggleSignIn(val activity: Activity?) : SpoolAction
+
+    data object ClearStatus : SpoolAction
+}
+
 private data class LocalUiState(
     val materialFilter: FilamentMaterial? = null,
     val quoteDraft: QuoteDraft = QuoteDraft(),
     val advisor: AdvisorUiState = AdvisorUiState(),
     val statusMessage: String? = null,
     val exportedBackupPayload: String? = null,
+)
+
+private data class DataSnapshot(
+    val spools: List<FilamentSpool>,
+    val jobs: List<PrintJobRecord>,
+    val quotes: List<SavedQuote>,
+    val logs: List<DryingLogEntry>,
+)
+
+private data class PlatformSnapshot(
+    val tier: AppTier,
+    val source: EntitlementSource,
+    val account: AccountState,
+    val prefs: AppPreferences,
 )
 
 class SpoolLedgerViewModel(
@@ -140,7 +210,6 @@ class SpoolLedgerViewModel(
                     local.quoteDraft
                 }
             val input = buildCostInput(effectiveDraft, data.spools, platform.tier == AppTier.PRO)
-            val breakdown = PrintCostEngine.calculate(input)
             SpoolLedgerUiState(
                 spools = data.spools,
                 recentPrintJobs = data.jobs,
@@ -153,7 +222,7 @@ class SpoolLedgerViewModel(
                 accountState = platform.account,
                 preferences = platform.prefs,
                 quoteDraft = effectiveDraft,
-                quoteBreakdown = breakdown,
+                quoteBreakdown = PrintCostEngine.calculate(input),
                 advisor = local.advisor,
                 advisorEngineDescription = aiAdvisorRepository.engineDescription,
                 statusMessage = local.statusMessage,
@@ -166,63 +235,119 @@ class SpoolLedgerViewModel(
         )
 
     init {
-        viewModelScope.launch {
-            spoolRepository.seedIfEmpty()
+        viewModelScope.launch { spoolRepository.seedIfEmpty() }
+    }
+
+    fun onAction(action: SpoolAction) {
+        when (action) {
+            is SpoolAction.SelectMaterial -> localState.update { it.copy(materialFilter = action.material) }
+            is SpoolAction.UpdateQuote -> localState.update { it.copy(quoteDraft = action.transform(it.quoteDraft)) }
+            is SpoolAction.UpdateAdvisorPrompt ->
+                localState.update { it.copy(advisor = it.advisor.copy(prompt = action.prompt)) }
+            is SpoolAction.ClearStatus ->
+                localState.update { it.copy(statusMessage = null, exportedBackupPayload = null) }
+            is SpoolAction.RunAiAdvisor -> runAiAdvisor()
+            is SpoolAction.SaveCurrentQuote -> saveCurrentQuote()
+            else -> handleAsyncAction(action)
         }
     }
 
-    fun selectMaterialFilter(material: FilamentMaterial?) {
-        localState.update { it.copy(materialFilter = material) }
+    fun currentCostInput(): PrintCostInput {
+        val state = uiState.value
+        return buildCostInput(state.quoteDraft, state.spools, state.isPro)
     }
 
-    fun updateQuoteDraft(transform: (QuoteDraft) -> QuoteDraft) {
-        localState.update { it.copy(quoteDraft = transform(it.quoteDraft)) }
-    }
-
-    fun saveSpool(spool: FilamentSpool) {
+    private fun handleAsyncAction(action: SpoolAction) {
         viewModelScope.launch {
-            spoolRepository.upsertSpool(spool)
-            postStatus("Saved ${spool.brand} ${spool.colorName}")
+            when (action) {
+                is SpoolAction.SaveSpool -> {
+                    spoolRepository.upsertSpool(action.spool)
+                    postStatus("Saved ${action.spool.brand} ${action.spool.colorName}")
+                }
+                is SpoolAction.DeleteSpool -> {
+                    spoolRepository.deleteSpool(action.spoolId)
+                    postStatus("Spool removed from vault")
+                }
+                is SpoolAction.ApplyScaleWeight -> {
+                    spoolRepository.updateSpoolRemainingGrams(action.spoolId, action.newRemainingGrams)
+                    postStatus("Updated spool weight to ${action.newRemainingGrams.toInt()} g")
+                }
+                is SpoolAction.DeductPrintJob -> {
+                    val ok =
+                        spoolRepository.logPrintJobAndDeduct(
+                            action.spoolId,
+                            action.jobName,
+                            action.gramsUsed,
+                            action.durationHours,
+                            action.estimatedCost,
+                        )
+                    postStatus(
+                        if (ok) "Deducted ${action.gramsUsed.toInt()} g for ${action.jobName}" else "Select a spool",
+                    )
+                }
+                is SpoolAction.LogDrying -> {
+                    spoolRepository.logDryingSession(
+                        action.spoolId,
+                        action.tempC,
+                        action.durationHours,
+                        action.humidityPct,
+                        action.notes,
+                    )
+                    postStatus("Logged ${action.tempC}C drying cycle (${action.humidityPct}% RH)")
+                }
+                else -> handleSettingsAction(action)
+            }
         }
     }
 
-    fun deleteSpool(spoolId: Long) {
-        viewModelScope.launch {
-            spoolRepository.deleteSpool(spoolId)
-            postStatus("Spool removed from vault")
+    private suspend fun handleSettingsAction(action: SpoolAction) {
+        when (action) {
+            is SpoolAction.SetTier -> {
+                entitlementRepository.setPreviewTier(action.tier)
+                postStatus(if (action.tier == AppTier.PRO) "Pro Preview enabled" else "Switched to Free tier")
+            }
+            is SpoolAction.SetDarkTheme -> preferencesRepository.setDarkThemeOverride(action.mode)
+            is SpoolAction.SetDynamicColor -> preferencesRepository.setDynamicColor(action.enabled)
+            is SpoolAction.DismissOnboarding -> preferencesRepository.dismissOnboarding()
+            is SpoolAction.SaveWorkshopDefaults -> {
+                preferencesRepository.updateWorkshopDefaults(action.kwhRate, action.watts, action.studioName)
+                postStatus("Workshop defaults updated")
+            }
+            is SpoolAction.ExportBackup -> {
+                val payload =
+                    if (action.asCsv) spoolRepository.exportSpoolsToCsv() else spoolRepository.exportSpoolsToJson()
+                localState.update {
+                    it.copy(
+                        exportedBackupPayload = payload,
+                        statusMessage = if (action.asCsv) "CSV inventory ready" else "JSON backup ready",
+                    )
+                }
+            }
+            is SpoolAction.ImportBackup -> {
+                spoolRepository.importSpoolsFromJson(action.rawJson).fold(
+                    onSuccess = { count -> postStatus("Imported $count spool(s) into vault") },
+                    onFailure = { postStatus("Invalid JSON backup format") },
+                )
+            }
+            is SpoolAction.ToggleSignIn -> {
+                if (uiState.value.accountState is AccountState.SignedIn) {
+                    accountAuthRepository.signOut()
+                    postStatus("Signed out")
+                } else {
+                    accountAuthRepository.signIn(action.activity)
+                    postStatus("Signed in")
+                }
+            }
+            else -> Unit
         }
     }
 
-    fun applyScaleWeight(
-        spoolId: Long,
-        newRemainingGrams: Double,
-    ) {
-        viewModelScope.launch {
-            spoolRepository.updateSpoolRemainingGrams(spoolId, newRemainingGrams)
-            postStatus("Updated spool weight to ${newRemainingGrams.toInt()} g")
-        }
-    }
-
-    fun deductPrintJob(
-        spoolId: Long,
-        jobName: String,
-        gramsUsed: Double,
-        durationHours: Double,
-        estimatedCost: Double,
-    ) {
-        viewModelScope.launch {
-            val ok = spoolRepository.logPrintJobAndDeduct(spoolId, jobName, gramsUsed, durationHours, estimatedCost)
-            postStatus(if (ok) "Deducted ${gramsUsed.toInt()} g for $jobName" else "Select a spool first")
-        }
-    }
-
-    fun saveCurrentQuote() {
+    private fun saveCurrentQuote() {
         val state = uiState.value
         val draft = state.quoteDraft
         val b = state.quoteBreakdown
         val spool = resolvePrimarySpool(draft, state.spools)
-        val summary =
-            if (spool != null) "${spool.material.displayName} · ${spool.colorName}" else "Custom Filament"
+        val summary = spool?.let { "${it.material.displayName} · ${it.colorName}" } ?: "Custom Filament"
         viewModelScope.launch {
             spoolRepository.saveQuote(
                 SavedQuote(
@@ -242,24 +367,7 @@ class SpoolLedgerViewModel(
         }
     }
 
-    fun logDryingSession(
-        spoolId: Long,
-        tempC: Int,
-        durationHours: Double,
-        humidityPct: Int,
-        notes: String,
-    ) {
-        viewModelScope.launch {
-            spoolRepository.logDryingSession(spoolId, tempC, durationHours, humidityPct, notes)
-            postStatus("Logged ${tempC}C drying cycle ($humidityPct% RH)")
-        }
-    }
-
-    fun updateAdvisorPrompt(prompt: String) {
-        localState.update { it.copy(advisor = it.advisor.copy(prompt = prompt)) }
-    }
-
-    fun runAiAdvisor() {
+    private fun runAiAdvisor() {
         val state = uiState.value
         if (!state.isPro) {
             postStatus("Enable Pro Preview in Settings to run the AI Print Advisor")
@@ -277,8 +385,7 @@ class SpoolLedgerViewModel(
             )
         localState.update { it.copy(advisor = it.advisor.copy(isLoading = true, error = null)) }
         viewModelScope.launch {
-            val result = aiAdvisorRepository.analyzeQuoteAndSpools(request)
-            result.fold(
+            aiAdvisorRepository.analyzeQuoteAndSpools(request).fold(
                 onSuccess = { resp ->
                     localState.update {
                         it.copy(advisor = it.advisor.copy(isLoading = false, response = resp, error = null))
@@ -293,136 +400,9 @@ class SpoolLedgerViewModel(
         }
     }
 
-    fun setPreviewTier(tier: AppTier) {
-        viewModelScope.launch {
-            entitlementRepository.setPreviewTier(tier)
-            postStatus(if (tier == AppTier.PRO) "Pro Preview enabled" else "Switched to Free tier")
-        }
-    }
-
-    fun updatePreferences(
-        darkTheme: String? = null,
-        dynamicColor: Boolean? = null,
-        dismissOnboarding: Boolean = false,
-        kwhRate: Double? = null,
-        watts: Double? = null,
-        studioName: String? = null,
-    ) {
-        viewModelScope.launch {
-            darkTheme?.let { preferencesRepository.setDarkThemeOverride(it) }
-            dynamicColor?.let { preferencesRepository.setDynamicColor(it) }
-            if (dismissOnboarding) preferencesRepository.dismissOnboarding()
-            if (kwhRate != null || watts != null || studioName != null) {
-                val cur = uiState.value.preferences
-                preferencesRepository.updateWorkshopDefaults(
-                    kwhRate = kwhRate ?: cur.defaultKwhRate,
-                    printerWatts = watts ?: cur.defaultPrinterWatts,
-                    studioBrandName = studioName ?: cur.studioBrandName,
-                )
-                postStatus("Workshop defaults updated")
-            }
-        }
-    }
-
-    fun triggerBackupExport(asCsv: Boolean) {
-        viewModelScope.launch {
-            val payload = if (asCsv) spoolRepository.exportSpoolsToCsv() else spoolRepository.exportSpoolsToJson()
-            localState.update {
-                it.copy(
-                    exportedBackupPayload = payload,
-                    statusMessage = if (asCsv) "CSV inventory ready" else "JSON backup ready",
-                )
-            }
-        }
-    }
-
-    fun importJsonBackup(rawJson: String) {
-        viewModelScope.launch {
-            val result = spoolRepository.importSpoolsFromJson(rawJson)
-            result.fold(
-                onSuccess = { count -> postStatus("Imported $count spool(s) into vault") },
-                onFailure = { postStatus("Invalid JSON backup format") },
-            )
-        }
-    }
-
-    fun toggleAccountSignIn(activity: Activity?) {
-        viewModelScope.launch {
-            if (uiState.value.accountState is AccountState.SignedIn) {
-                accountAuthRepository.signOut()
-                postStatus("Signed out")
-            } else {
-                accountAuthRepository.signIn(activity)
-                postStatus("Signed in")
-            }
-        }
-    }
-
-    fun clearStatusAndPayload() {
-        localState.update { it.copy(statusMessage = null, exportedBackupPayload = null) }
-    }
-
-    fun currentCostInput(): PrintCostInput {
-        val state = uiState.value
-        return buildCostInput(state.quoteDraft, state.spools, state.isPro)
-    }
-
     private fun postStatus(message: String) {
         localState.update { it.copy(statusMessage = message) }
     }
-
-    private fun resolvePrimarySpool(
-        draft: QuoteDraft,
-        spools: List<FilamentSpool>,
-    ): FilamentSpool? = spools.firstOrNull { it.id == draft.primarySpoolId } ?: spools.firstOrNull()
-
-    private fun buildCostInput(
-        draft: QuoteDraft,
-        spools: List<FilamentSpool>,
-        isPro: Boolean,
-    ): PrintCostInput {
-        val primary = resolvePrimarySpool(draft, spools)
-        val primaryGrams = draft.gramsUsedText.toDoubleOrNull() ?: 0.0
-        val primaryAlloc =
-            SpoolAllocation(
-                spoolId = primary?.id ?: 0L,
-                spoolName = primary?.let { "${it.brand} ${it.colorName}" } ?: "Generic PLA",
-                material = primary?.material ?: FilamentMaterial.PLA,
-                gramsUsed = primaryGrams,
-                costPerKg = primary?.costPerKg ?: 24.99,
-            )
-        val allocations = if (isPro) listOf(primaryAlloc) + draft.extraAllocations else listOf(primaryAlloc)
-        return PrintCostInput(
-            jobName = draft.jobName.ifBlank { "Untitled Print" },
-            allocations = allocations,
-            printDurationHours = draft.durationHoursText.toDoubleOrNull() ?: 0.0,
-            printerWatts = draft.printerWattsText.toDoubleOrNull() ?: 180.0,
-            electricityRatePerKwh = draft.kwhRateText.toDoubleOrNull() ?: 0.16,
-            failureBufferPercent = draft.failureBufferText.toDoubleOrNull() ?: 10.0,
-            commercialMode = isPro && draft.commercialMode,
-            printerDepreciationPerHour = draft.depreciationPerHourText.toDoubleOrNull() ?: 0.45,
-            laborMinutes = draft.laborMinutesText.toDoubleOrNull() ?: 0.0,
-            laborHourlyRate = draft.laborHourlyRateText.toDoubleOrNull() ?: 25.0,
-            hardwareInsertsCost = draft.hardwareCostText.toDoubleOrNull() ?: 0.0,
-            packagingCost = draft.packagingCostText.toDoubleOrNull() ?: 0.0,
-            marketplaceFeePercent = draft.marketplaceFeeText.toDoubleOrNull() ?: 0.0,
-            profitMarginPercent = draft.profitMarginText.toDoubleOrNull() ?: 35.0,
-        )
-    }
-
-    private data class DataSnapshot(
-        val spools: List<FilamentSpool>,
-        val jobs: List<PrintJobRecord>,
-        val quotes: List<SavedQuote>,
-        val logs: List<DryingLogEntry>,
-    )
-
-    private data class PlatformSnapshot(
-        val tier: AppTier,
-        val source: EntitlementSource,
-        val account: AccountState,
-        val prefs: AppPreferences,
-    )
 
     companion object {
         fun factory(container: AppContainer): ViewModelProvider.Factory =
@@ -438,4 +418,47 @@ class SpoolLedgerViewModel(
                     ) as T
             }
     }
+}
+
+private fun resolvePrimarySpool(
+    draft: QuoteDraft,
+    spools: List<FilamentSpool>,
+): FilamentSpool? = spools.firstOrNull { it.id == draft.primarySpoolId } ?: spools.firstOrNull()
+
+private fun parseDoubleOr(
+    raw: String,
+    fallback: Double,
+): Double = raw.toDoubleOrNull() ?: fallback
+
+private fun buildCostInput(
+    draft: QuoteDraft,
+    spools: List<FilamentSpool>,
+    isPro: Boolean,
+): PrintCostInput {
+    val primary = resolvePrimarySpool(draft, spools)
+    val primaryAlloc =
+        SpoolAllocation(
+            spoolId = primary?.id ?: 0L,
+            spoolName = primary?.let { "${it.brand} ${it.colorName}" } ?: "Generic PLA",
+            material = primary?.material ?: FilamentMaterial.PLA,
+            gramsUsed = parseDoubleOr(draft.gramsUsedText, 0.0),
+            costPerKg = primary?.costPerKg ?: 24.99,
+        )
+    val allocations = if (isPro) listOf(primaryAlloc) + draft.extraAllocations else listOf(primaryAlloc)
+    return PrintCostInput(
+        jobName = draft.jobName.ifBlank { "Untitled Print" },
+        allocations = allocations,
+        printDurationHours = parseDoubleOr(draft.durationHoursText, 0.0),
+        printerWatts = parseDoubleOr(draft.printerWattsText, 180.0),
+        electricityRatePerKwh = parseDoubleOr(draft.kwhRateText, 0.16),
+        failureBufferPercent = parseDoubleOr(draft.failureBufferText, 10.0),
+        commercialMode = isPro && draft.commercialMode,
+        printerDepreciationPerHour = parseDoubleOr(draft.depreciationPerHourText, 0.45),
+        laborMinutes = parseDoubleOr(draft.laborMinutesText, 0.0),
+        laborHourlyRate = parseDoubleOr(draft.laborHourlyRateText, 25.0),
+        hardwareInsertsCost = parseDoubleOr(draft.hardwareCostText, 0.0),
+        packagingCost = parseDoubleOr(draft.packagingCostText, 0.0),
+        marketplaceFeePercent = parseDoubleOr(draft.marketplaceFeeText, 0.0),
+        profitMarginPercent = parseDoubleOr(draft.profitMarginText, 35.0),
+    )
 }

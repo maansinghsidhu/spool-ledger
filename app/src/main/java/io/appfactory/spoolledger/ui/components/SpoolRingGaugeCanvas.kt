@@ -77,11 +77,14 @@ fun SpoolRingGaugeCanvas(
         Canvas(modifier = Modifier.size(size)) {
             drawSpoolRings(
                 animatedFraction = animatedFraction,
-                filamentColor = filamentColor,
-                flangeColor = flangeColor,
-                trackColor = trackColor,
-                outlineColor = outlineColor,
-                hubColor = hubColor,
+                colors =
+                    SpoolGaugeColors(
+                        filamentColor = filamentColor,
+                        flangeColor = flangeColor,
+                        trackColor = trackColor,
+                        outlineColor = outlineColor,
+                        hubColor = hubColor,
+                    ),
             )
         }
 
@@ -105,13 +108,17 @@ fun SpoolRingGaugeCanvas(
     }
 }
 
+private data class SpoolGaugeColors(
+    val filamentColor: Color,
+    val flangeColor: Color,
+    val trackColor: Color,
+    val outlineColor: Color,
+    val hubColor: Color,
+)
+
 private fun DrawScope.drawSpoolRings(
     animatedFraction: Float,
-    filamentColor: Color,
-    flangeColor: Color,
-    trackColor: Color,
-    outlineColor: Color,
-    hubColor: Color,
+    colors: SpoolGaugeColors,
 ) {
     val center = Offset(size.width / 2f, size.height / 2f)
     val outerRadius = size.minDimension / 2f - 2.dp.toPx()
@@ -119,15 +126,15 @@ private fun DrawScope.drawSpoolRings(
     val trackStrokeWidth = outerRadius - innerHubRadius - 3.dp.toPx()
     val midRadius = innerHubRadius + trackStrokeWidth / 2f
 
-    drawCircle(color = flangeColor, radius = outerRadius, center = center)
-    drawCircle(color = outlineColor, radius = outerRadius, center = center, style = Stroke(width = 1.5.dp.toPx()))
-    drawCircle(color = trackColor, radius = outerRadius - 3.dp.toPx(), center = center)
+    drawCircle(color = colors.flangeColor, radius = outerRadius, center = center)
+    drawCircle(color = colors.outlineColor, radius = outerRadius, center = center, style = Stroke(width = 1.5.dp.toPx()))
+    drawCircle(color = colors.trackColor, radius = outerRadius - 3.dp.toPx(), center = center)
 
     val filamentThickness = (trackStrokeWidth * (0.28f + 0.72f * animatedFraction)).coerceAtLeast(3.dp.toPx())
     val arcRadius = innerHubRadius + filamentThickness / 2f + 1.dp.toPx()
 
     drawArc(
-        color = filamentColor.copy(alpha = 0.22f),
+        color = colors.filamentColor.copy(alpha = 0.22f),
         startAngle = -90f,
         sweepAngle = 360f,
         useCenter = false,
@@ -138,7 +145,7 @@ private fun DrawScope.drawSpoolRings(
 
     if (animatedFraction > 0.005f) {
         drawArc(
-            color = filamentColor,
+            color = colors.filamentColor,
             startAngle = -90f,
             sweepAngle = 360f * animatedFraction,
             useCenter = false,
@@ -148,8 +155,13 @@ private fun DrawScope.drawSpoolRings(
         )
     }
 
-    drawCircle(color = hubColor, radius = innerHubRadius, center = center)
-    drawCircle(color = outlineColor, radius = innerHubRadius, center = center, style = Stroke(width = 1.25.dp.toPx()))
+    drawCircle(color = colors.hubColor, radius = innerHubRadius, center = center)
+    drawCircle(
+        color = colors.outlineColor,
+        radius = innerHubRadius,
+        center = center,
+        style = Stroke(width = 1.25.dp.toPx()),
+    )
     for (i in 0 until 4) {
         val rad = (i * 90.0 + 45.0) * PI / 180.0
         val start =
@@ -162,7 +174,7 @@ private fun DrawScope.drawSpoolRings(
                 x = center.x + (innerHubRadius * 0.98f * cos(rad)).toFloat(),
                 y = center.y + (innerHubRadius * 0.98f * sin(rad)).toFloat(),
             )
-        drawLine(color = outlineColor, start = start, end = end, strokeWidth = 1.5.dp.toPx())
+        drawLine(color = colors.outlineColor, start = start, end = end, strokeWidth = 1.5.dp.toPx())
     }
 }
 
