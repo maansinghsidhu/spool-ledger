@@ -25,7 +25,6 @@ import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
-import androidx.compose.runtime.mutableLongStateOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
@@ -50,27 +49,9 @@ fun AddEditSpoolDialog(
     onSave: (FilamentSpool) -> Unit,
     onDelete: ((Long) -> Unit)? = null,
 ) {
-    var brand by rememberSaveable { mutableStateOf(initialSpool?.brand.orEmpty()) }
-    var name by rememberSaveable { mutableStateOf(initialSpool?.name.orEmpty()) }
-    var material by rememberSaveable { mutableStateOf(initialSpool?.material ?: FilamentMaterial.PLA) }
-    var colorName by rememberSaveable { mutableStateOf(initialSpool?.colorName ?: SpoolSwatchPresets.first().name) }
-    var colorHex by rememberSaveable { mutableLongStateOf(initialSpool?.colorHex ?: SpoolSwatchPresets.first().hex) }
-    var diameterMm by rememberSaveable {
-        mutableStateOf((initialSpool?.diameterMm ?: FilamentPhysicsEngine.DIAMETER_175_MM).toString())
+    var form by rememberSaveable(stateSaver = SpoolFormSaver) {
+        mutableStateOf(initialFormValues(initialSpool))
     }
-    var remainingGrams by rememberSaveable {
-        mutableStateOf((initialSpool?.remainingGrams ?: 1000.0).toInt().toString())
-    }
-    var initialGrams by rememberSaveable {
-        mutableStateOf((initialSpool?.initialNetGrams ?: 1000.0).toInt().toString())
-    }
-    var tareGrams by rememberSaveable {
-        mutableStateOf((initialSpool?.emptySpoolTareGrams ?: 200.0).toInt().toString())
-    }
-    var price by rememberSaveable {
-        mutableStateOf(String.format(Locale.US, "%.2f", initialSpool?.purchasePrice ?: 24.99))
-    }
-    var humidity by rememberSaveable { mutableStateOf((initialSpool?.storageHumidityPct ?: 30).toString()) }
 
     AlertDialog(
         onDismissRequest = onDismiss,
@@ -86,56 +67,29 @@ fun AddEditSpoolDialog(
                 verticalArrangement = Arrangement.spacedBy(10.dp),
             ) {
                 SpoolIdentityFields(
-                    brand = brand,
-                    name = name,
-                    material = material,
-                    onBrandChange = { brand = it },
-                    onNameChange = { name = it },
-                    onMaterialSelect = { material = it },
+                    brand = form.brand,
+                    name = form.name,
+                    material = form.material,
+                    onBrandChange = { form = form.copy(brand = it) },
+                    onNameChange = { form = form.copy(name = it) },
+                    onMaterialSelect = { form = form.copy(material = it) },
                 )
-                Text("Color Swatch ($colorName)", style = MaterialTheme.typography.labelLarge)
+                Text("Color Swatch (${form.colorName})", style = MaterialTheme.typography.labelLarge)
                 SwatchColorRow(
-                    selectedHex = colorHex,
+                    selectedHex = form.colorHex,
                     onSelect = { presetHex, presetName ->
-                        colorHex = presetHex
-                        colorName = presetName
+                        form = form.copy(colorHex = presetHex, colorName = presetName)
                     },
                 )
                 SpoolMetricsInputs(
-                    remainingGrams = remainingGrams,
-                    initialGrams = initialGrams,
-                    price = price,
-                    tareGrams = tareGrams,
-                    diameterMm = diameterMm,
-                    humidity = humidity,
-                    onRemainingChange = { remainingGrams = it },
-                    onInitialChange = { initialGrams = it },
-                    onPriceChange = { price = it },
-                    onTareChange = { tareGrams = it },
-                    onDiameterChange = { diameterMm = it },
-                    onHumidityChange = { humidity = it },
+                    form = form,
+                    onFormChange = { form = it },
                 )
             }
         },
         confirmButton = {
             Button(
-                onClick = {
-                    val form =
-                        SpoolFormValues(
-                            brand = brand,
-                            name = name,
-                            material = material,
-                            colorName = colorName,
-                            colorHex = colorHex,
-                            diameterMm = diameterMm,
-                            remainingGrams = remainingGrams,
-                            initialGrams = initialGrams,
-                            tareGrams = tareGrams,
-                            price = price,
-                            humidity = humidity,
-                        )
-                    onSave(buildSpoolFromForm(initialSpool, form))
-                },
+                onClick = { onSave(buildSpoolFromForm(initialSpool, form)) },
                 modifier = Modifier.testTag(TestTags.BTN_SAVE_SPOOL),
             ) {
                 Text("Save Spool")
@@ -153,6 +107,55 @@ fun AddEditSpoolDialog(
         },
     )
 }
+
+private fun initialFormValues(initialSpool: FilamentSpool?): SpoolFormValues =
+    SpoolFormValues(
+        brand = initialSpool?.brand.orEmpty(),
+        name = initialSpool?.name.orEmpty(),
+        material = initialSpool?.material ?: FilamentMaterial.PLA,
+        colorName = initialSpool?.colorName ?: SpoolSwatchPresets.first().name,
+        colorHex = initialSpool?.colorHex ?: SpoolSwatchPresets.first().hex,
+        diameterMm = (initialSpool?.diameterMm ?: FilamentPhysicsEngine.DIAMETER_175_MM).toString(),
+        remainingGrams = (initialSpool?.remainingGrams ?: 1000.0).toInt().toString(),
+        initialGrams = (initialSpool?.initialNetGrams ?: 1000.0).toInt().toString(),
+        tareGrams = (initialSpool?.emptySpoolTareGrams ?: 200.0).toInt().toString(),
+        price = String.format(Locale.US, "%.2f", initialSpool?.purchasePrice ?: 24.99),
+        humidity = (initialSpool?.storageHumidityPct ?: 30).toString(),
+    )
+
+private val SpoolFormSaver =
+    androidx.compose.runtime.saveable.listSaver<SpoolFormValues, Any>(
+        save = {
+            listOf(
+                it.brand,
+                it.name,
+                it.material.name,
+                it.colorName,
+                it.colorHex,
+                it.diameterMm,
+                it.remainingGrams,
+                it.initialGrams,
+                it.tareGrams,
+                it.price,
+                it.humidity,
+            )
+        },
+        restore = { list ->
+            SpoolFormValues(
+                brand = list[0] as String,
+                name = list[1] as String,
+                material = FilamentMaterial.fromNameOrDefault(list[2] as String),
+                colorName = list[3] as String,
+                colorHex = list[4] as Long,
+                diameterMm = list[5] as String,
+                remainingGrams = list[6] as String,
+                initialGrams = list[7] as String,
+                tareGrams = list[8] as String,
+                price = list[9] as String,
+                humidity = list[10] as String,
+            )
+        },
+    )
 
 private data class SpoolFormValues(
     val brand: String,
@@ -264,32 +267,22 @@ private fun SwatchColorRow(
 
 @Composable
 private fun SpoolMetricsInputs(
-    remainingGrams: String,
-    initialGrams: String,
-    price: String,
-    tareGrams: String,
-    diameterMm: String,
-    humidity: String,
-    onRemainingChange: (String) -> Unit,
-    onInitialChange: (String) -> Unit,
-    onPriceChange: (String) -> Unit,
-    onTareChange: (String) -> Unit,
-    onDiameterChange: (String) -> Unit,
-    onHumidityChange: (String) -> Unit,
+    form: SpoolFormValues,
+    onFormChange: (SpoolFormValues) -> Unit,
 ) {
     Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
         Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
             OutlinedTextField(
-                value = remainingGrams,
-                onValueChange = onRemainingChange,
+                value = form.remainingGrams,
+                onValueChange = { onFormChange(form.copy(remainingGrams = it)) },
                 label = { Text("Remaining (g)") },
                 singleLine = true,
                 keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Number),
                 modifier = Modifier.weight(1f).testTag(TestTags.INPUT_SPOOL_GRAMS),
             )
             OutlinedTextField(
-                value = initialGrams,
-                onValueChange = onInitialChange,
+                value = form.initialGrams,
+                onValueChange = { onFormChange(form.copy(initialGrams = it)) },
                 label = { Text("Net Spool (g)") },
                 singleLine = true,
                 keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Number),
@@ -298,16 +291,16 @@ private fun SpoolMetricsInputs(
         }
         Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
             OutlinedTextField(
-                value = price,
-                onValueChange = onPriceChange,
+                value = form.price,
+                onValueChange = { onFormChange(form.copy(price = it)) },
                 label = { Text("Price ($)") },
                 singleLine = true,
                 keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Decimal),
                 modifier = Modifier.weight(1f).testTag(TestTags.INPUT_SPOOL_PRICE),
             )
             OutlinedTextField(
-                value = tareGrams,
-                onValueChange = onTareChange,
+                value = form.tareGrams,
+                onValueChange = { onFormChange(form.copy(tareGrams = it)) },
                 label = { Text("Empty Tare (g)") },
                 singleLine = true,
                 keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Number),
@@ -316,16 +309,16 @@ private fun SpoolMetricsInputs(
         }
         Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
             OutlinedTextField(
-                value = diameterMm,
-                onValueChange = onDiameterChange,
+                value = form.diameterMm,
+                onValueChange = { onFormChange(form.copy(diameterMm = it)) },
                 label = { Text("Dia (mm)") },
                 singleLine = true,
                 keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Decimal),
                 modifier = Modifier.weight(1f),
             )
             OutlinedTextField(
-                value = humidity,
-                onValueChange = onHumidityChange,
+                value = form.humidity,
+                onValueChange = { onFormChange(form.copy(humidity = it)) },
                 label = { Text("Humidity (%)") },
                 singleLine = true,
                 keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Number),
