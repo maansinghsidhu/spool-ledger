@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="utf-8"?>
+<shortcuts xmlns:android="http://schemas.android.com/apk/res/android">
+    <shortcut
+        android:shortcutId="deduct_print_grams"
+        android:enabled="true"
+        android:shortcutShortLabel="@string/shortcut_deduct_short"
+        android:shortcutLongLabel="@string/shortcut_deduct_long">
+        <intent
+            android:action="android.intent.action.VIEW"
+            android:targetPackage="io.appfactory.spoolledger"
+            android:targetClass="io.appfactory.spoolledger.MainActivity">
+            <extra android:name="shortcut_action" android:value="deduct" />
+        </intent>
+    </shortcut>
+
+    <shortcut
+        android:shortcutId="new_cost_quote"
+        android:enabled="true"
+        android:shortcutShortLabel="@string/shortcut_quote_short"
+        android:shortcutLongLabel="@string/shortcut_quote_long">
+        <intent
+            android:action="android.intent.action.VIEW"
+            android:targetPackage="io.appfactory.spoolledger"
+            android:targetClass="io.appfactory.spoolledger.MainActivity">
+            <extra android:name="shortcut_action" android:value="quote" />
+        </intent>
+    </shortcut>
+
+    <shortcut
+        android:shortcutId="add_spool"
+        android:enabled="true"
+        android:shortcutShortLabel="@string/shortcut_add_spool_short"
+        android:shortcutLongLabel="@string/shortcut_add_spool_long">
+        <intent
+            android:action="android.intent.action.VIEW"
+            android:targetPackage="io.appfactory.spoolledger"
+            android:targetClass="io.appfactory.spoolledger.MainActivity">
+            <extra android:name="shortcut_action" android:value="add_spool" />
+        </intent>
+    </shortcut>
+</shortcuts>

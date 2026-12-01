@@ -1,1 +1,7 @@
-Initial release of SpoolLedger.
+Initial release of SpoolLedger!
+- Complete offline filament spool vault and remaining-weight calculator.
+- FDM and resin 3D print cost quote calculator with electricity and failure rate factoring.
+- One-tap inventory deduction on print completion.
+- Commercial Pro quote builder with runtime Free <-> Pro preview toggle.
+- Glance widget and app shortcuts for quick logging.
+- 100% open-source with zero ads or tracking in the FOSS flavor.
