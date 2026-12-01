@@ -88,6 +88,7 @@ class SpoolRepository(
         Json {
             prettyPrint = true
             ignoreUnknownKeys = true
+            encodeDefaults = true
         }
 
     val spools: Flow<List<FilamentSpool>> =
