@@ -45,6 +45,6 @@ appId: io.appfactory.spoolledger
 - tapOn:
     id: "btn_run_ai_advisor"
 - extendedWaitUntil:
-    visible: "Pricing & Filament Audit"
+    visible: ".*Pricing & Filament Audit.*"
     timeout: 8000
 - takeScreenshot: "07-ai-advisor-result"
