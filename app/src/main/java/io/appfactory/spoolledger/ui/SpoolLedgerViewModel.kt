@@ -308,18 +308,7 @@ class SpoolLedgerViewModel(
 
     private suspend fun handleSettingsAction(action: SpoolAction) {
         when (action) {
-            is SpoolAction.SetTier -> {
-                entitlementRepository.setPreviewTier(action.tier)
-                if (action.tier == AppTier.FREE) {
-                    localState.update {
-                        it.copy(
-                            quoteDraft = it.quoteDraft.copy(commercialMode = false, extraAllocations = emptyList()),
-                            advisor = AdvisorUiState(),
-                        )
-                    }
-                }
-                postStatus(if (action.tier == AppTier.PRO) "Pro Preview enabled" else "Switched to Free tier")
-            }
+            is SpoolAction.SetTier -> applyTierChange(action.tier)
             is SpoolAction.SetDarkTheme -> preferencesRepository.setDarkThemeOverride(action.mode)
             is SpoolAction.SetDynamicColor -> preferencesRepository.setDynamicColor(action.enabled)
             is SpoolAction.DismissOnboarding -> preferencesRepository.dismissOnboarding()
@@ -354,6 +343,19 @@ class SpoolLedgerViewModel(
             }
             else -> Unit
         }
+    }
+
+    private suspend fun applyTierChange(tier: AppTier) {
+        entitlementRepository.setPreviewTier(tier)
+        if (tier == AppTier.FREE) {
+            localState.update {
+                it.copy(
+                    quoteDraft = it.quoteDraft.copy(commercialMode = false, extraAllocations = emptyList()),
+                    advisor = AdvisorUiState(),
+                )
+            }
+        }
+        postStatus(if (tier == AppTier.PRO) "Pro Preview enabled" else "Switched to Free tier")
     }
 
     private fun saveCurrentQuote() {

@@ -70,10 +70,8 @@ object FilamentPhysicsEngine {
         spoolPrice: Double,
         initialNetGrams: Double,
     ): Double {
-        if (!spoolPrice.isFinite() || !initialNetGrams.isFinite() || spoolPrice <= 0.0 || initialNetGrams <= 0.0) {
-            return 0.0
-        }
-        return spoolPrice / initialNetGrams
+        val finite = spoolPrice.isFinite() && initialNetGrams.isFinite()
+        return if (!finite || spoolPrice <= 0.0 || initialNetGrams <= 0.0) 0.0 else spoolPrice / initialNetGrams
     }
 
     fun costPerKg(

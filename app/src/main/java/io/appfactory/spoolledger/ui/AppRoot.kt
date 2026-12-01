@@ -89,16 +89,7 @@ fun AppRoot(
     Scaffold(
         modifier = modifier.semantics { testTagsAsResourceId = true },
         snackbarHost = { SnackbarHost(snackbarHostState) },
-        topBar = {
-            CenterAlignedTopAppBar(
-                title = { Text("SpoolLedger", maxLines = 1, overflow = TextOverflow.Ellipsis) },
-                actions = {
-                    if (state.isPro) {
-                        ProBadge(label = "PRO")
-                    }
-                },
-            )
-        },
+        topBar = { SpoolTopBar(isPro = state.isPro) },
         floatingActionButton = {
             if (currentTab == SpoolTab.VAULT) {
                 FloatingActionButton(
@@ -137,6 +128,19 @@ fun AppRoot(
         onDismissEdit = { editingSpoolId = null },
         onDismissDeduct = { deductingSpoolId = null },
         onDismissScale = { scaleSpoolId = null },
+    )
+}
+
+@OptIn(ExperimentalMaterial3Api::class)
+@Composable
+private fun SpoolTopBar(isPro: Boolean) {
+    CenterAlignedTopAppBar(
+        title = { Text("SpoolLedger", maxLines = 1, overflow = TextOverflow.Ellipsis) },
+        actions = {
+            if (isPro) {
+                ProBadge(label = "PRO")
+            }
+        },
     )
 }
 

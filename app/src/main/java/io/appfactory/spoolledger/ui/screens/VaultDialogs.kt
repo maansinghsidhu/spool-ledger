@@ -403,15 +403,8 @@ fun DeductPrintDialog(
                         modifier = Modifier.weight(1f),
                     )
                 }
-                Row(
-                    modifier = Modifier.fillMaxWidth(),
-                    horizontalArrangement = Arrangement.spacedBy(8.dp),
-                ) {
-                    MetricChip(
-                        label = "AFTER PRINT",
-                        value = "${afterGrams.toInt()} g",
-                        modifier = Modifier.weight(1f),
-                    )
+                Row(modifier = Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                    MetricChip(label = "AFTER PRINT", value = "${afterGrams.toInt()} g", modifier = Modifier.weight(1f))
                     MetricChip(
                         label = "FILAMENT COST",
                         value = String.format(Locale.US, "$%.2f", estMaterialCost),
@@ -423,21 +416,13 @@ fun DeductPrintDialog(
         confirmButton = {
             Button(
                 onClick = {
-                    onConfirm(
-                        jobName.trim().ifEmpty { "Print Job" },
-                        grams,
-                        hoursText.toDoubleOrNull() ?: 0.0,
-                        estMaterialCost,
-                    )
+                    val hrs = safeDouble(hoursText, 0.0)
+                    onConfirm(jobName.trim().ifEmpty { "Print Job" }, grams, hrs, estMaterialCost)
                 },
                 modifier = Modifier.testTag(TestTags.BTN_CONFIRM_DEDUCT),
-            ) {
-                Text("Deduct Grams")
-            }
+            ) { Text("Deduct Grams") }
         },
-        dismissButton = {
-            TextButton(onClick = onDismiss) { Text("Cancel") }
-        },
+        dismissButton = { TextButton(onClick = onDismiss) { Text("Cancel") } },
     )
 }
 
