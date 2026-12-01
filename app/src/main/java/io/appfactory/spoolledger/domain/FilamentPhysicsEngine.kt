@@ -14,7 +14,7 @@ object FilamentPhysicsEngine {
     const val DEFAULT_LOW_SPOOL_GRAMS: Double = 200.0
 
     fun crossSectionAreaMm2(diameterMm: Double): Double {
-        if (diameterMm <= 0.0) return 0.0
+        if (!diameterMm.isFinite() || diameterMm <= 0.0) return 0.0
         val radius = diameterMm / 2.0
         return PI * radius * radius
     }
@@ -27,7 +27,7 @@ object FilamentPhysicsEngine {
         diameterMm: Double,
         material: FilamentMaterial,
     ): Double {
-        if (material == FilamentMaterial.RESIN || diameterMm <= 0.0) return 0.0
+        if (material == FilamentMaterial.RESIN || !diameterMm.isFinite() || diameterMm <= 0.0) return 0.0
         return crossSectionAreaMm2(diameterMm) * material.densityGPerCm3
     }
 
@@ -37,7 +37,7 @@ object FilamentPhysicsEngine {
         material: FilamentMaterial,
     ): Double {
         val gpm = gramsPerMeter(diameterMm, material)
-        return if (grams <= 0.0 || gpm <= 0.0) 0.0 else grams / gpm
+        return if (!grams.isFinite() || grams <= 0.0 || gpm <= 0.0) 0.0 else grams / gpm
     }
 
     fun metersToGrams(
@@ -45,20 +45,24 @@ object FilamentPhysicsEngine {
         diameterMm: Double,
         material: FilamentMaterial,
     ): Double {
-        if (meters <= 0.0) return 0.0
+        if (!meters.isFinite() || meters <= 0.0) return 0.0
         return meters * gramsPerMeter(diameterMm, material)
     }
 
     fun remainingFromScale(
         grossWeightGrams: Double,
         emptySpoolTareGrams: Double,
-    ): Double = max(0.0, grossWeightGrams - max(0.0, emptySpoolTareGrams))
+    ): Double {
+        val safeGross = if (grossWeightGrams.isFinite()) grossWeightGrams else 0.0
+        val safeTare = if (emptySpoolTareGrams.isFinite()) max(0.0, emptySpoolTareGrams) else 0.0
+        return max(0.0, safeGross - safeTare)
+    }
 
     fun remainingFraction(
         remainingGrams: Double,
         initialNetGrams: Double,
     ): Float {
-        if (initialNetGrams <= 0.0) return 0f
+        if (!remainingGrams.isFinite() || !initialNetGrams.isFinite() || initialNetGrams <= 0.0) return 0f
         return (remainingGrams / initialNetGrams).toFloat().coerceIn(0f, 1f)
     }
 
@@ -66,7 +70,9 @@ object FilamentPhysicsEngine {
         spoolPrice: Double,
         initialNetGrams: Double,
     ): Double {
-        if (spoolPrice <= 0.0 || initialNetGrams <= 0.0) return 0.0
+        if (!spoolPrice.isFinite() || !initialNetGrams.isFinite() || spoolPrice <= 0.0 || initialNetGrams <= 0.0) {
+            return 0.0
+        }
         return spoolPrice / initialNetGrams
     }
 

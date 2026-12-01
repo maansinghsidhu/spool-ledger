@@ -73,9 +73,11 @@ class AppPreferencesRepository(
         printerWatts: Double,
         studioBrandName: String,
     ) {
+        val safeKwh = if (kwhRate.isFinite()) kwhRate.coerceIn(0.01, 5.0) else 0.16
+        val safeWatts = if (printerWatts.isFinite()) printerWatts.coerceIn(20.0, 2500.0) else 180.0
         dataStore.edit { prefs ->
-            prefs[keyKwhRate] = kwhRate.coerceIn(0.01, 5.0)
-            prefs[keyWatts] = printerWatts.coerceIn(20.0, 2500.0)
+            prefs[keyKwhRate] = safeKwh
+            prefs[keyWatts] = safeWatts
             prefs[keyBrandName] = studioBrandName.trim().ifEmpty { "Maker Bench Studio" }
         }
     }
@@ -137,7 +139,8 @@ class SpoolRepository(
         newRemainingGrams: Double,
     ): FilamentSpool? {
         val current = database.spoolDao().getById(spoolId) ?: return null
-        val clamped = newRemainingGrams.coerceIn(0.0, max(current.initialNetGrams, newRemainingGrams))
+        val safeGrams = if (newRemainingGrams.isFinite()) newRemainingGrams else current.remainingGrams
+        val clamped = safeGrams.coerceIn(0.0, max(current.initialNetGrams, safeGrams).coerceAtMost(100_000.0))
         val updated = current.copy(remainingGrams = clamped, updatedAtEpochMs = System.currentTimeMillis())
         database.spoolDao().update(updated)
         return updated.toDomain()
@@ -151,7 +154,9 @@ class SpoolRepository(
         estimatedCost: Double,
     ): Boolean {
         val current = database.spoolDao().getById(spoolId) ?: return false
-        val safeGrams = max(0.0, gramsUsed)
+        val safeGrams = if (gramsUsed.isFinite()) max(0.0, gramsUsed) else 0.0
+        val safeHours = if (durationHours.isFinite()) max(0.0, durationHours) else 0.0
+        val safeCost = if (estimatedCost.isFinite()) max(0.0, estimatedCost) else 0.0
         val remaining = max(0.0, current.remainingGrams - safeGrams)
         val now = System.currentTimeMillis()
         database.spoolDao().update(
@@ -166,8 +171,8 @@ class SpoolRepository(
                 spoolLabel = "${current.brand} ${current.colorName}",
                 jobName = jobName.trim().ifEmpty { "Print Job" },
                 gramsUsed = safeGrams,
-                durationHours = max(0.0, durationHours),
-                estimatedCost = max(0.0, estimatedCost),
+                durationHours = safeHours,
+                estimatedCost = safeCost,
                 loggedAtEpochMs = now,
             ).toEntity(),
         )

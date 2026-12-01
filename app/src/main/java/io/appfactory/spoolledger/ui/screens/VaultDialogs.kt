@@ -27,10 +27,14 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
+import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.testTag
+import androidx.compose.ui.semantics.contentDescription
+import androidx.compose.ui.semantics.selected
+import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.unit.dp
 import io.appfactory.spoolledger.domain.FilamentMaterial
@@ -170,12 +174,20 @@ private data class SpoolFormValues(
     val humidity: String,
 )
 
+private fun safeDouble(
+    raw: String,
+    fallback: Double,
+): Double {
+    val parsed = raw.toDoubleOrNull()
+    return if (parsed != null && parsed.isFinite()) parsed else fallback
+}
+
 private fun buildSpoolFromForm(
     initialSpool: FilamentSpool?,
     form: SpoolFormValues,
 ): FilamentSpool {
-    val safeInitial = form.initialGrams.toDoubleOrNull()?.coerceAtLeast(50.0) ?: 1000.0
-    val safeRem = form.remainingGrams.toDoubleOrNull()?.coerceAtLeast(0.0) ?: safeInitial
+    val safeInitial = safeDouble(form.initialGrams, 1000.0).coerceIn(50.0, 50_000.0)
+    val safeRem = safeDouble(form.remainingGrams, safeInitial).coerceIn(0.0, 50_000.0)
     return FilamentSpool(
         id = initialSpool?.id ?: 0L,
         brand = form.brand.trim().ifEmpty { "Generic" },
@@ -183,11 +195,11 @@ private fun buildSpoolFromForm(
         material = form.material,
         colorName = form.colorName,
         colorHex = form.colorHex,
-        diameterMm = form.diameterMm.toDoubleOrNull()?.coerceIn(1.0, 3.2) ?: 1.75,
+        diameterMm = safeDouble(form.diameterMm, 1.75).coerceIn(1.0, 3.2),
         initialNetGrams = safeInitial,
         remainingGrams = safeRem,
-        emptySpoolTareGrams = form.tareGrams.toDoubleOrNull()?.coerceAtLeast(0.0) ?: 200.0,
-        purchasePrice = form.price.toDoubleOrNull()?.coerceAtLeast(0.0) ?: 24.99,
+        emptySpoolTareGrams = safeDouble(form.tareGrams, 200.0).coerceIn(0.0, 5_000.0),
+        purchasePrice = safeDouble(form.price, 24.99).coerceIn(0.0, 5_000.0),
         nozzleTempC = initialSpool?.nozzleTempC ?: form.material.defaultNozzleC,
         bedTempC = initialSpool?.bedTempC ?: form.material.defaultBedC,
         storageHumidityPct = form.humidity.toIntOrNull()?.coerceIn(5, 99) ?: 30,
@@ -246,20 +258,32 @@ private fun SwatchColorRow(
             Box(
                 modifier =
                 Modifier
-                    .size(32.dp)
-                    .clip(CircleShape)
-                    .background(Color(preset.hex))
-                    .border(
-                        width = if (isSelected) 3.dp else 1.dp,
-                        color =
-                        if (isSelected) {
-                            MaterialTheme.colorScheme.onSurface
-                        } else {
-                            MaterialTheme.colorScheme.outlineVariant
-                        },
-                        shape = CircleShape,
-                    ).clickable { onSelect(preset.hex, preset.name) },
-            )
+                    .size(48.dp)
+                    .semantics {
+                        contentDescription = preset.name
+                        selected = isSelected
+                    }
+                    .clickable { onSelect(preset.hex, preset.name) },
+                contentAlignment = Alignment.Center,
+            ) {
+                Box(
+                    modifier =
+                    Modifier
+                        .size(32.dp)
+                        .clip(CircleShape)
+                        .background(Color(preset.hex))
+                        .border(
+                            width = if (isSelected) 3.dp else 1.dp,
+                            color =
+                            if (isSelected) {
+                                MaterialTheme.colorScheme.onSurface
+                            } else {
+                                MaterialTheme.colorScheme.outlineVariant
+                            },
+                            shape = CircleShape,
+                        ),
+                )
+            }
         }
     }
 }
@@ -337,7 +361,7 @@ fun DeductPrintDialog(
     var gramsText by rememberSaveable { mutableStateOf("45") }
     var hoursText by rememberSaveable { mutableStateOf("2.0") }
 
-    val grams = gramsText.toDoubleOrNull()?.coerceAtLeast(0.0) ?: 0.0
+    val grams = safeDouble(gramsText, 0.0).coerceAtLeast(0.0)
     val estMaterialCost = (grams / 1000.0) * spool.costPerKg
     val afterGrams = (spool.remainingGrams - grams).coerceAtLeast(0.0)
 
@@ -345,7 +369,10 @@ fun DeductPrintDialog(
         onDismissRequest = onDismiss,
         title = { Text("Log Print & Deduct", style = MaterialTheme.typography.titleLarge) },
         text = {
-            Column(verticalArrangement = Arrangement.spacedBy(10.dp)) {
+            Column(
+                modifier = Modifier.verticalScroll(rememberScrollState()),
+                verticalArrangement = Arrangement.spacedBy(10.dp),
+            ) {
                 Text(
                     text = "${spool.brand} ${spool.colorName} (${spool.remainingGrams.toInt()} g left)",
                     style = MaterialTheme.typography.bodyMedium,
@@ -425,8 +452,8 @@ fun ScaleWeightDialog(
     }
     var tareText by rememberSaveable { mutableStateOf(spool.emptySpoolTareGrams.toInt().toString()) }
 
-    val gross = grossText.toDoubleOrNull() ?: 0.0
-    val tare = tareText.toDoubleOrNull() ?: 0.0
+    val gross = safeDouble(grossText, 0.0)
+    val tare = safeDouble(tareText, 0.0)
     val netGrams = FilamentPhysicsEngine.remainingFromScale(gross, tare)
     val meters = FilamentPhysicsEngine.gramsToMeters(netGrams, spool.diameterMm, spool.material)
 
@@ -434,7 +461,10 @@ fun ScaleWeightDialog(
         onDismissRequest = onDismiss,
         title = { Text("Scale Weight -> Meters", style = MaterialTheme.typography.titleLarge) },
         text = {
-            Column(verticalArrangement = Arrangement.spacedBy(10.dp)) {
+            Column(
+                modifier = Modifier.verticalScroll(rememberScrollState()),
+                verticalArrangement = Arrangement.spacedBy(10.dp),
+            ) {
                 Text(
                     text = "Weigh ${spool.brand} ${spool.colorName} on a kitchen scale and subtract empty spool tare.",
                     style = MaterialTheme.typography.bodyMedium,

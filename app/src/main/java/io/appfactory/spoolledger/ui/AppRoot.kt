@@ -23,9 +23,12 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
+import androidx.compose.ui.ExperimentalComposeUiApi
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.testTag
+import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.semantics.testTagsAsResourceId
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import io.appfactory.spoolledger.data.QuoteDocumentExporter
@@ -40,7 +43,7 @@ import io.appfactory.spoolledger.ui.screens.ScaleWeightDialog
 import io.appfactory.spoolledger.ui.screens.SettingsScreen
 import io.appfactory.spoolledger.ui.screens.VaultScreen
 
-@OptIn(ExperimentalMaterial3Api::class)
+@OptIn(ExperimentalMaterial3Api::class, ExperimentalComposeUiApi::class)
 @Composable
 fun AppRoot(
     viewModel: SpoolLedgerViewModel,
@@ -53,30 +56,38 @@ fun AppRoot(
 
     var currentTab by rememberSaveable { mutableStateOf(SpoolTab.VAULT) }
     var showAddSpoolDialog by rememberSaveable { mutableStateOf(false) }
-    var editingSpool by remember { mutableStateOf<FilamentSpool?>(null) }
-    var deductingSpool by remember { mutableStateOf<FilamentSpool?>(null) }
-    var scaleSpool by remember { mutableStateOf<FilamentSpool?>(null) }
+    var editingSpoolId by rememberSaveable { mutableStateOf<Long?>(null) }
+    var deductingSpoolId by rememberSaveable { mutableStateOf<Long?>(null) }
+    var scaleSpoolId by rememberSaveable { mutableStateOf<Long?>(null) }
+
+    val editingSpool = state.spools.firstOrNull { it.id == editingSpoolId }
+    val deductingSpool = state.spools.firstOrNull { it.id == deductingSpoolId }
+    val scaleSpool = state.spools.firstOrNull { it.id == scaleSpoolId }
 
     LaunchedEffect(initialShortcutAction, state.spools.size) {
         when (initialShortcutAction) {
             "quote" -> currentTab = SpoolTab.QUOTE
             "add_spool" -> showAddSpoolDialog = true
-            "deduct" -> state.spools.firstOrNull()?.let { deductingSpool = it }
+            "deduct" -> state.spools.firstOrNull()?.let { deductingSpoolId = it.id }
         }
     }
 
     LaunchedEffect(state.statusMessage, state.exportedBackupPayload) {
-        state.exportedBackupPayload?.let { payload ->
-            sharePlainText(context, "SpoolLedger Inventory Backup", payload)
-        }
-        state.statusMessage?.let { msg ->
-            snackbarHostState.showSnackbar(msg)
+        val payload = state.exportedBackupPayload
+        val msg = state.statusMessage
+        if (payload != null || msg != null) {
             viewModel.onAction(SpoolAction.ClearStatus)
+            if (payload != null) {
+                sharePlainText(context, "SpoolLedger Inventory Backup", payload)
+            }
+            if (msg != null) {
+                snackbarHostState.showSnackbar(msg)
+            }
         }
     }
 
     Scaffold(
-        modifier = modifier,
+        modifier = modifier.semantics { testTagsAsResourceId = true },
         snackbarHost = { SnackbarHost(snackbarHostState) },
         topBar = {
             CenterAlignedTopAppBar(
@@ -109,9 +120,9 @@ fun AppRoot(
             context = context,
             onOpenSettings = { currentTab = SpoolTab.SETTINGS },
             onAddSpool = { showAddSpoolDialog = true },
-            onEditSpool = { editingSpool = it },
-            onDeductSpool = { deductingSpool = it },
-            onScaleSpool = { scaleSpool = it },
+            onEditSpool = { editingSpoolId = it.id },
+            onDeductSpool = { deductingSpoolId = it.id },
+            onScaleSpool = { scaleSpoolId = it.id },
             modifier = Modifier.padding(innerPadding),
         )
     }
@@ -123,9 +134,9 @@ fun AppRoot(
         scaleSpool = scaleSpool,
         viewModel = viewModel,
         onDismissAdd = { showAddSpoolDialog = false },
-        onDismissEdit = { editingSpool = null },
-        onDismissDeduct = { deductingSpool = null },
-        onDismissScale = { scaleSpool = null },
+        onDismissEdit = { editingSpoolId = null },
+        onDismissDeduct = { deductingSpoolId = null },
+        onDismissScale = { scaleSpoolId = null },
     )
 }
 
@@ -295,6 +306,7 @@ private fun shareQuoteMarkdown(
     state: SpoolLedgerUiState,
     viewModel: SpoolLedgerViewModel,
 ) {
+    if (!state.isPro) return
     val md =
         QuoteDocumentExporter.buildMarkdownQuote(
             studioName = state.preferences.studioBrandName,
@@ -310,6 +322,7 @@ private fun shareQuotePdf(
     state: SpoolLedgerUiState,
     viewModel: SpoolLedgerViewModel,
 ) {
+    if (!state.isPro) return
     runCatching {
         val uri =
             QuoteDocumentExporter.writeQuotePdf(

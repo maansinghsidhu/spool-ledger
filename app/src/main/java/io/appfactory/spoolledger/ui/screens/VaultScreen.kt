@@ -266,7 +266,7 @@ private fun SpoolVaultCard(
                     remainingFraction = spool.remainingFraction,
                     remainingGrams = spool.remainingGrams,
                     spoolColorHex = spool.colorHex,
-                    size = 82.dp,
+                    size = 92.dp,
                 )
                 Column(
                     modifier = Modifier.weight(1f),

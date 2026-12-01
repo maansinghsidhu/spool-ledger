@@ -23,10 +23,30 @@
     static <1>$Companion Companion;
 }
 
+# Enums resolved by name / valueOf at runtime
+-keepclassmembers enum io.appfactory.spoolledger.domain.FilamentMaterial {
+    public static **[] values();
+    public static ** valueOf(java.lang.String);
+}
+-keepclassmembers enum io.appfactory.spoolledger.platform.AppTier {
+    public static **[] values();
+    public static ** valueOf(java.lang.String);
+}
+
 # Room & domain models
 -keep class * extends androidx.room.RoomDatabase
 -keep @androidx.room.Entity class * { *; }
 -keep @androidx.room.Dao class * { *; }
+-keep class io.appfactory.spoolledger.data.** { *; }
+-keep class io.appfactory.spoolledger.domain.** { *; }
 
-# Coroutines
+# Jetpack Glance AppWidget & Receivers
+-keep class io.appfactory.spoolledger.platform.SpoolLedgerGlanceWidget { *; }
+-keep class io.appfactory.spoolledger.platform.SpoolLedgerWidgetReceiver { *; }
+-keep class * extends androidx.glance.appwidget.GlanceAppWidget { *; }
+-keep class * extends androidx.glance.appwidget.GlanceAppWidgetReceiver { *; }
+
+# Coroutines & Firebase AI Logic (Play flavor)
 -dontwarn kotlinx.coroutines.debug.**
+-dontwarn com.google.firebase.ai.**
+-dontwarn io.ktor.**
