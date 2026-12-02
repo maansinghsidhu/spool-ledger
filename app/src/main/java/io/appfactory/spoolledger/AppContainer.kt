@@ -29,7 +29,7 @@ class AppContainer(
     val cloudSyncRepository: CloudSyncRepository =
         PlatformCloudSyncRepository(
             context = appContext,
-            spoolRepository = spoolRepository,
+            database = database,
             preferencesRepository = preferencesRepository,
             entitlementRepository = entitlementRepository,
         )

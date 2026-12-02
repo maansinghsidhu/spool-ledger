@@ -99,11 +99,11 @@ class PlayFirebaseIsolationTest {
                 }
 
             try {
-                val spoolRepo = SpoolRepository(database).also { it.seedIfEmpty() }
+                SpoolRepository(database).seedIfEmpty()
                 val syncRepo =
                     PlatformCloudSyncRepository(
                         context = context,
-                        spoolRepository = spoolRepo,
+                        database = database,
                         preferencesRepository = AppPreferencesRepository(dataStore),
                         entitlementRepository = LocalPreviewEntitlementRepository(entStore, backgroundScope),
                     )

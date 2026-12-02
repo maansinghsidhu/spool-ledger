@@ -184,17 +184,6 @@ class SpoolRepository(
         database.savedQuoteDao().deleteById(quoteId)
     }
 
-    suspend fun getSpoolsSnapshot(): List<FilamentSpool> =
-        database.spoolDao().getAllSnapshot().map { it.toDomain() }
-
-    suspend fun getQuotesSnapshot(): List<SavedQuote> =
-        database.savedQuoteDao().getAllSnapshot().map { it.toDomain() }
-
-    suspend fun mergeRemoteSnapshot(
-        remoteSpools: List<FilamentSpool>,
-        remoteQuotes: List<SavedQuote>,
-    ) = mergeRemoteVaultSnapshot(database, remoteSpools, remoteQuotes)
-
     suspend fun logDryingSession(
         spoolId: Long,
         dryingTempC: Int,
@@ -230,11 +219,12 @@ class SpoolRepository(
         json.encodeToString(
             SpoolVaultBackup(
                 exportedAtEpochMs = System.currentTimeMillis(),
-                spools = getSpoolsSnapshot(),
+                spools = database.spoolDao().getAllSnapshot().map { it.toDomain() },
             ),
         )
 
-    suspend fun exportSpoolsToCsv(): String = formatSpoolsCsv(getSpoolsSnapshot())
+    suspend fun exportSpoolsToCsv(): String =
+        formatSpoolsCsv(database.spoolDao().getAllSnapshot().map { it.toDomain() })
 
     suspend fun importSpoolsFromJson(rawJson: String): Result<Int> =
         runCatching {

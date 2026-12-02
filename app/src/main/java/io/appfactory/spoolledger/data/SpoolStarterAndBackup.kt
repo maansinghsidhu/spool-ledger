@@ -106,34 +106,43 @@ private fun csvEscape(raw: String): String {
     return if (clean.contains(",") || clean.contains("\n")) "\"$clean\"" else clean
 }
 
-internal suspend fun mergeRemoteVaultSnapshot(
-    database: SpoolLedgerDatabase,
-    remoteSpools: List<FilamentSpool>,
-    remoteQuotes: List<SavedQuote>,
+class SpoolSyncStore(
+    private val database: SpoolLedgerDatabase,
 ) {
-    val existingSpoolKeys =
-        database
-            .spoolDao()
-            .getAllSnapshot()
-            .map { "${it.brand.lowercase()}|${it.name.lowercase()}|${it.material}" }
-            .toSet()
-    val missingSpools =
-        remoteSpools.filter {
-            "${it.brand.lowercase()}|${it.name.lowercase()}|${it.material.name}" !in existingSpoolKeys
-        }
-    if (missingSpools.isNotEmpty()) {
-        database.spoolDao().insertAll(missingSpools.map { it.copy(id = 0L).toEntity() })
-    }
+    suspend fun getSpoolsSnapshot(): List<FilamentSpool> =
+        database.spoolDao().getAllSnapshot().map { it.toDomain() }
 
-    val existingQuoteKeys =
-        database
-            .savedQuoteDao()
-            .getAllSnapshot()
-            .map { "${it.jobName.lowercase()}|${it.createdAtEpochMs}" }
-            .toSet()
-    remoteQuotes
-        .filter { "${it.jobName.lowercase()}|${it.createdAtEpochMs}" !in existingQuoteKeys }
-        .forEach { quote ->
-            database.savedQuoteDao().insert(quote.copy(id = 0L).toEntity())
+    suspend fun getQuotesSnapshot(): List<SavedQuote> =
+        database.savedQuoteDao().getAllSnapshot().map { it.toDomain() }
+
+    suspend fun mergeRemoteSnapshot(
+        remoteSpools: List<FilamentSpool>,
+        remoteQuotes: List<SavedQuote>,
+    ) {
+        val existingSpoolKeys =
+            database
+                .spoolDao()
+                .getAllSnapshot()
+                .map { "${it.brand.lowercase()}|${it.name.lowercase()}|${it.material}" }
+                .toSet()
+        val missingSpools =
+            remoteSpools.filter {
+                "${it.brand.lowercase()}|${it.name.lowercase()}|${it.material.name}" !in existingSpoolKeys
+            }
+        if (missingSpools.isNotEmpty()) {
+            database.spoolDao().insertAll(missingSpools.map { it.copy(id = 0L).toEntity() })
         }
+
+        val existingQuoteKeys =
+            database
+                .savedQuoteDao()
+                .getAllSnapshot()
+                .map { "${it.jobName.lowercase()}|${it.createdAtEpochMs}" }
+                .toSet()
+        remoteQuotes
+            .filter { "${it.jobName.lowercase()}|${it.createdAtEpochMs}" !in existingQuoteKeys }
+            .forEach { quote ->
+                database.savedQuoteDao().insert(quote.copy(id = 0L).toEntity())
+            }
+    }
 }

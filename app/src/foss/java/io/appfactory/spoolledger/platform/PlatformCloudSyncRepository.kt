@@ -2,7 +2,7 @@ package io.appfactory.spoolledger.platform
 
 import android.content.Context
 import io.appfactory.spoolledger.data.AppPreferencesRepository
-import io.appfactory.spoolledger.data.SpoolRepository
+import io.appfactory.spoolledger.data.SpoolLedgerDatabase
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
@@ -13,7 +13,7 @@ import kotlinx.coroutines.flow.asStateFlow
  */
 class PlatformCloudSyncRepository(
     @Suppress("UNUSED_PARAMETER") context: Context,
-    @Suppress("UNUSED_PARAMETER") spoolRepository: SpoolRepository,
+    @Suppress("UNUSED_PARAMETER") database: SpoolLedgerDatabase,
     @Suppress("UNUSED_PARAMETER") preferencesRepository: AppPreferencesRepository,
     @Suppress("UNUSED_PARAMETER") entitlementRepository: EntitlementRepository,
 ) : CloudSyncRepository {

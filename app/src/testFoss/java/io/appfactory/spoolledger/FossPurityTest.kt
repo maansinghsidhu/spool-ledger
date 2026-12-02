@@ -4,7 +4,6 @@ import androidx.datastore.preferences.core.PreferenceDataStoreFactory
 import androidx.room.Room
 import io.appfactory.spoolledger.data.AppPreferencesRepository
 import io.appfactory.spoolledger.data.SpoolLedgerDatabase
-import io.appfactory.spoolledger.data.SpoolRepository
 import io.appfactory.spoolledger.platform.AccountState
 import io.appfactory.spoolledger.platform.DeleteAccountResult
 import io.appfactory.spoolledger.platform.DistributionInfo
@@ -55,7 +54,7 @@ class FossPurityTest {
                 val syncRepo =
                     PlatformCloudSyncRepository(
                         context = context,
-                        spoolRepository = SpoolRepository(database),
+                        database = database,
                         preferencesRepository = AppPreferencesRepository(prefsStore),
                         entitlementRepository = LocalPreviewEntitlementRepository(entStore, backgroundScope),
                     )

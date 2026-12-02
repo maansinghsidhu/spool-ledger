@@ -111,51 +111,39 @@ fun AuthScreen(
             )
         },
     ) { innerPadding ->
-        Column(
+        AuthScrollBody(
+            isCreateAccount = isCreateAccount,
+            displayName = displayName,
+            email = email,
+            password = password,
+            passwordVisible = passwordVisible,
+            authFlow = authFlow,
+            isLiveFirebaseConfigured = isLiveFirebaseConfigured,
+            onSignInGoogle = { onSignInWithGoogle(activity) },
+            onToggleMode = { create ->
+                isCreateAccount = create
+                onClearMessages()
+            },
+            onDisplayNameChange = { displayName = it },
+            onEmailChange = { email = it },
+            onPasswordChange = { password = it },
+            onTogglePasswordVisible = { passwordVisible = !passwordVisible },
+            onForgotPassword = { showForgotDialog = true },
+            onSubmit = {
+                if (isCreateAccount) {
+                    onCreateAccountWithEmail(displayName, email, password)
+                } else {
+                    onSignInWithEmail(email, password)
+                }
+            },
+            onContinueOffline = onContinueOffline,
             modifier =
             Modifier
                 .fillMaxSize()
                 .padding(innerPadding)
                 .consumeWindowInsets(innerPadding)
-                .imePadding()
-                .verticalScroll(rememberScrollState())
-                .padding(horizontal = 16.dp, vertical = 12.dp),
-            verticalArrangement = Arrangement.spacedBy(14.dp),
-        ) {
-            AuthHeroCard(isCreateAccount = isCreateAccount, isLiveFirebaseConfigured = isLiveFirebaseConfigured)
-            AuthGoogleButtonCard(isBusy = authFlow.isBusy, onClick = { onSignInWithGoogle(activity) })
-            AuthEmailFormCard(
-                isCreateAccount = isCreateAccount,
-                displayName = displayName,
-                email = email,
-                password = password,
-                passwordVisible = passwordVisible,
-                authFlow = authFlow,
-                onToggleMode = { create ->
-                    isCreateAccount = create
-                    onClearMessages()
-                },
-                onDisplayNameChange = { displayName = it },
-                onEmailChange = { email = it },
-                onPasswordChange = { password = it },
-                onTogglePasswordVisible = { passwordVisible = !passwordVisible },
-                onForgotPassword = { showForgotDialog = true },
-                onSubmit = {
-                    if (isCreateAccount) {
-                        onCreateAccountWithEmail(displayName, email, password)
-                    } else {
-                        onSignInWithEmail(email, password)
-                    }
-                },
-            )
-            OutlinedButton(
-                onClick = onContinueOffline,
-                modifier = Modifier.fillMaxWidth().testTag(TestTags.BTN_AUTH_CONTINUE_OFFLINE),
-            ) {
-                Text("Continue Without Account (Offline Mode)", maxLines = 1, overflow = TextOverflow.Ellipsis)
-            }
-            Spacer(Modifier.height(12.dp))
-        }
+                .imePadding(),
+        )
     }
 
     if (showForgotDialog) {
@@ -167,6 +155,57 @@ fun AuthScreen(
                 showForgotDialog = false
             },
         )
+    }
+}
+
+@Composable
+private fun AuthScrollBody(
+    isCreateAccount: Boolean,
+    displayName: String,
+    email: String,
+    password: String,
+    passwordVisible: Boolean,
+    authFlow: AuthUiState,
+    isLiveFirebaseConfigured: Boolean,
+    onSignInGoogle: () -> Unit,
+    onToggleMode: (Boolean) -> Unit,
+    onDisplayNameChange: (String) -> Unit,
+    onEmailChange: (String) -> Unit,
+    onPasswordChange: (String) -> Unit,
+    onTogglePasswordVisible: () -> Unit,
+    onForgotPassword: () -> Unit,
+    onSubmit: () -> Unit,
+    onContinueOffline: () -> Unit,
+    modifier: Modifier = Modifier,
+) {
+    Column(
+        modifier = modifier.verticalScroll(rememberScrollState()).padding(horizontal = 16.dp, vertical = 12.dp),
+        verticalArrangement = Arrangement.spacedBy(14.dp),
+    ) {
+        AuthHeroCard(isCreateAccount = isCreateAccount, isLiveFirebaseConfigured = isLiveFirebaseConfigured)
+        AuthGoogleButtonCard(isBusy = authFlow.isBusy, onClick = onSignInGoogle)
+        AuthEmailFormCard(
+            isCreateAccount = isCreateAccount,
+            displayName = displayName,
+            email = email,
+            password = password,
+            passwordVisible = passwordVisible,
+            authFlow = authFlow,
+            onToggleMode = onToggleMode,
+            onDisplayNameChange = onDisplayNameChange,
+            onEmailChange = onEmailChange,
+            onPasswordChange = onPasswordChange,
+            onTogglePasswordVisible = onTogglePasswordVisible,
+            onForgotPassword = onForgotPassword,
+            onSubmit = onSubmit,
+        )
+        OutlinedButton(
+            onClick = onContinueOffline,
+            modifier = Modifier.fillMaxWidth().testTag(TestTags.BTN_AUTH_CONTINUE_OFFLINE),
+        ) {
+            Text("Continue Without Account (Offline Mode)", maxLines = 1, overflow = TextOverflow.Ellipsis)
+        }
+        Spacer(Modifier.height(12.dp))
     }
 }
 

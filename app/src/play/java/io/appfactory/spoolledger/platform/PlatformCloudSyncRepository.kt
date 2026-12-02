@@ -2,7 +2,8 @@ package io.appfactory.spoolledger.platform
 
 import android.content.Context
 import io.appfactory.spoolledger.data.AppPreferencesRepository
-import io.appfactory.spoolledger.data.SpoolRepository
+import io.appfactory.spoolledger.data.SpoolLedgerDatabase
+import io.appfactory.spoolledger.data.SpoolSyncStore
 import io.appfactory.spoolledger.domain.FilamentSpool
 import io.appfactory.spoolledger.domain.SavedQuote
 import kotlinx.coroutines.flow.MutableStateFlow
@@ -27,10 +28,11 @@ private data class SpoolCloudSnapshot(
  */
 class PlatformCloudSyncRepository(
     private val context: Context,
-    private val spoolRepository: SpoolRepository,
+    database: SpoolLedgerDatabase,
     private val preferencesRepository: AppPreferencesRepository,
     private val entitlementRepository: EntitlementRepository,
 ) : CloudSyncRepository {
+    private val syncStore = SpoolSyncStore(database)
     private val _syncState = MutableStateFlow(CloudSyncState())
     override val syncState: StateFlow<CloudSyncState> = _syncState.asStateFlow()
     override val isCloudSyncSupported: Boolean = true
@@ -48,8 +50,8 @@ class PlatformCloudSyncRepository(
         _syncState.value = _syncState.value.copy(status = CloudSyncStatus.SYNCING, lastError = null)
         val nowMs = System.currentTimeMillis()
         return if (!PlayFirebaseEnv.isFirebaseAuthReady(context)) {
-            val spools = spoolRepository.getSpoolsSnapshot()
-            val quotes = spoolRepository.getQuotesSnapshot()
+            val spools = syncStore.getSpoolsSnapshot()
+            val quotes = syncStore.getQuotesSnapshot()
             val synced =
                 CloudSyncState(
                     status = CloudSyncStatus.SYNCED,
@@ -78,8 +80,8 @@ class PlatformCloudSyncRepository(
             val remotePayload = PlayFirebaseEnv.awaitTask(backupRef.get()).getString("payloadJson")
             restoreMissingRemoteItems(remotePayload)
 
-            val spools = spoolRepository.getSpoolsSnapshot()
-            val quotes = spoolRepository.getQuotesSnapshot()
+            val spools = syncStore.getSpoolsSnapshot()
+            val quotes = syncStore.getQuotesSnapshot()
             val prefs = preferencesRepository.preferences.first()
             val currentTier = entitlementRepository.tier.value
 
@@ -152,7 +154,7 @@ class PlatformCloudSyncRepository(
     private suspend fun restoreMissingRemoteItems(remotePayload: String?) {
         if (remotePayload.isNullOrBlank()) return
         val remote = runCatching { json.decodeFromString<SpoolCloudSnapshot>(remotePayload) }.getOrNull() ?: return
-        spoolRepository.mergeRemoteSnapshot(
+        syncStore.mergeRemoteSnapshot(
             remoteSpools = remote.spools,
             remoteQuotes = remote.savedQuotes,
         )

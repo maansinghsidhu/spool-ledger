@@ -254,18 +254,7 @@ internal class SpoolDataActionExecutor(
 
     private suspend fun handleSettings(action: SpoolAction) {
         when (action) {
-            is SpoolAction.SetTier -> {
-                entitlementRepository.setPreviewTier(action.tier)
-                if (action.tier == AppTier.FREE) {
-                    localState.update {
-                        it.copy(
-                            quoteDraft = it.quoteDraft.copy(commercialMode = false, extraAllocations = emptyList()),
-                            advisor = AdvisorUiState(),
-                        )
-                    }
-                }
-                postStatus(if (action.tier == AppTier.PRO) "SpoolLedger Pro active" else "Switched to Free Bench")
-            }
+            is SpoolAction.SetTier -> applyTier(action.tier)
             is SpoolAction.RestorePurchases -> {
                 entitlementRepository.refreshEntitlements()
                 postStatus(
@@ -280,6 +269,25 @@ internal class SpoolDataActionExecutor(
             is SpoolAction.SetDynamicColor -> preferencesRepository.setDynamicColor(action.enabled)
             is SpoolAction.SetHapticsEnabled -> preferencesRepository.setHapticsEnabled(action.enabled)
             is SpoolAction.DismissOnboarding -> preferencesRepository.dismissOnboarding()
+            else -> handleWorkshopAndBackup(action)
+        }
+    }
+
+    private suspend fun applyTier(tier: AppTier) {
+        entitlementRepository.setPreviewTier(tier)
+        if (tier == AppTier.FREE) {
+            localState.update {
+                it.copy(
+                    quoteDraft = it.quoteDraft.copy(commercialMode = false, extraAllocations = emptyList()),
+                    advisor = AdvisorUiState(),
+                )
+            }
+        }
+        postStatus(if (tier == AppTier.PRO) "SpoolLedger Pro active" else "Switched to Free Bench")
+    }
+
+    private suspend fun handleWorkshopAndBackup(action: SpoolAction) {
+        when (action) {
             is SpoolAction.SaveWorkshopDefaults -> {
                 preferencesRepository.updateWorkshopDefaults(action.kwhRate, action.watts, action.studioName)
                 localState.update { state ->
