@@ -214,7 +214,7 @@ class AuthSyncAndSubscriptionTest {
         composeRule.onNode(hasScrollAction()).performScrollToNode(hasTestTag(TestTags.BTN_PRIVACY_POLICY))
         composeRule.onNodeWithTag(TestTags.BTN_PRIVACY_POLICY).performClick()
         composeRule.onNodeWithText("Close").assertIsDisplayed()
-        composeRule.onNodeWithText("local", substring = true, ignoreCase = true).assertIsDisplayed()
+        composeRule.onNodeWithText("zero ads", substring = true, ignoreCase = true).assertIsDisplayed()
         composeRule.onNodeWithText("Close").performClick()
 
         composeRule.onNode(hasScrollAction()).performScrollToNode(hasTestTag(TestTags.BTN_TOGGLE_DEV_SECTION))
