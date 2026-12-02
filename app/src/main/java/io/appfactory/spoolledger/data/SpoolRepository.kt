@@ -93,6 +93,7 @@ class AppPreferencesRepository(
 class SpoolRepository(
     private val database: SpoolLedgerDatabase,
 ) {
+    internal val syncStore: SpoolSyncStore = SpoolSyncStore(database)
     private val json =
         Json {
             prettyPrint = true
@@ -179,10 +180,6 @@ class SpoolRepository(
     }
 
     suspend fun saveQuote(quote: SavedQuote): Long = database.savedQuoteDao().insert(quote.toEntity())
-
-    suspend fun deleteQuote(quoteId: Long) {
-        database.savedQuoteDao().deleteById(quoteId)
-    }
 
     suspend fun logDryingSession(
         spoolId: Long,

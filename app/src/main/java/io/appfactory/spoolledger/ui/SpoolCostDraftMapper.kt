@@ -209,7 +209,7 @@ internal class SpoolDataActionExecutor(
                 postStatus("Spool removed from vault")
             }
             is SpoolAction.DeleteSavedQuote -> {
-                spoolRepository.deleteQuote(action.quoteId)
+                spoolRepository.syncStore.deleteQuote(action.quoteId)
                 postStatus("Saved quote deleted")
             }
             is SpoolAction.ApplyScaleWeight -> {

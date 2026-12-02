@@ -109,6 +109,10 @@ private fun csvEscape(raw: String): String {
 class SpoolSyncStore(
     private val database: SpoolLedgerDatabase,
 ) {
+    suspend fun deleteQuote(quoteId: Long) {
+        database.savedQuoteDao().deleteById(quoteId)
+    }
+
     suspend fun getSpoolsSnapshot(): List<FilamentSpool> =
         database.spoolDao().getAllSnapshot().map { it.toDomain() }
 
