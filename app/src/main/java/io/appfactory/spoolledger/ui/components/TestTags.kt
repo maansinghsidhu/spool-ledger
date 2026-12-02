@@ -34,4 +34,34 @@ object TestTags {
     const val TOGGLE_TIER_PRO = "toggle_tier_pro"
     const val BTN_UNLOCK_PRO_BANNER = "btn_unlock_pro_banner"
     const val BTN_DISMISS_ONBOARDING = "btn_dismiss_onboarding"
+
+    // Settings, Auth & Subscription tags
+    const val BTN_OPEN_AUTH = "btn_open_auth"
+    const val BTN_AUTH_GOOGLE = "btn_auth_google"
+    const val BTN_AUTH_CONTINUE_OFFLINE = "btn_auth_continue_offline"
+    const val TAB_AUTH_SIGN_IN = "tab_auth_sign_in"
+    const val TAB_AUTH_CREATE = "tab_auth_create"
+    const val INPUT_AUTH_NAME = "input_auth_name"
+    const val INPUT_AUTH_EMAIL = "input_auth_email"
+    const val INPUT_AUTH_PASSWORD = "input_auth_password"
+    const val BTN_AUTH_SUBMIT_EMAIL = "btn_auth_submit_email"
+    const val BTN_AUTH_FORGOT_PASSWORD = "btn_auth_forgot_password"
+
+    const val BTN_SYNC_NOW = "btn_sync_now"
+    const val BTN_LOGOUT = "btn_logout"
+    const val BTN_CONFIRM_LOGOUT = "btn_confirm_logout"
+    const val BTN_DELETE_ACCOUNT = "btn_delete_account"
+    const val BTN_DELETE_STEP1_CONFIRM = "btn_delete_step1_confirm"
+    const val BTN_DELETE_STEP2_CONFIRM = "btn_delete_step2_confirm"
+
+    const val BTN_OPEN_SUBSCRIPTION = "btn_open_subscription"
+    const val BTN_CLOSE_SUBSCRIPTION = "btn_close_subscription"
+    const val BTN_SUBSCRIPTION_TRY_PREVIEW = "btn_subscription_try_preview"
+    const val BTN_RESTORE_PURCHASES = "btn_restore_purchases"
+    const val BTN_MANAGE_SUBSCRIPTION = "btn_manage_subscription"
+
+    const val BTN_TOGGLE_DEV_SECTION = "btn_toggle_dev_section"
+    const val BTN_PRIVACY_POLICY = "btn_privacy_policy"
+    const val BTN_TERMS_OF_SERVICE = "btn_terms_of_service"
+    const val BTN_CLEAR_CACHE = "btn_clear_cache"
 }

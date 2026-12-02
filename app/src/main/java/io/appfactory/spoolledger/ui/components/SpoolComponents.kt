@@ -1,6 +1,7 @@
 package io.appfactory.spoolledger.ui.components
 
 import androidx.compose.foundation.background
+import androidx.compose.foundation.border
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -89,7 +90,8 @@ fun ColorSwatchDot(
         modifier
             .size(12.dp)
             .clip(CircleShape)
-            .background(Color(hexColor)),
+            .background(Color(hexColor))
+            .border(1.dp, MaterialTheme.colorScheme.outlineVariant, CircleShape),
     )
 }
 

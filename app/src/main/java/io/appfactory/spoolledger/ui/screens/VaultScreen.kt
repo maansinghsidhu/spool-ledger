@@ -1,5 +1,6 @@
 package io.appfactory.spoolledger.ui.screens
 
+import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.ExperimentalLayoutApi
@@ -94,10 +95,17 @@ fun VaultScreen(
                     spool = spool,
                     isFirstCard = index == 0,
                     onDeduct = {
-                        haptics.performHapticFeedback(HapticFeedbackType.TextHandleMove)
+                        if (state.preferences.hapticsEnabled) {
+                            haptics.performHapticFeedback(HapticFeedbackType.TextHandleMove)
+                        }
                         onDeductClick(spool)
                     },
-                    onScale = { onScaleClick(spool) },
+                    onScale = {
+                        if (state.preferences.hapticsEnabled) {
+                            haptics.performHapticFeedback(HapticFeedbackType.TextHandleMove)
+                        }
+                        onScaleClick(spool)
+                    },
                     onEdit = { onEditSpoolClick(spool) },
                 )
             }
@@ -267,6 +275,7 @@ private fun SpoolVaultCard(
                     remainingGrams = spool.remainingGrams,
                     spoolColorHex = spool.colorHex,
                     size = 92.dp,
+                    modifier = Modifier.clickable(onClickLabel = "Weigh spool on scale") { onScale() },
                 )
                 Column(
                     modifier = Modifier.weight(1f),

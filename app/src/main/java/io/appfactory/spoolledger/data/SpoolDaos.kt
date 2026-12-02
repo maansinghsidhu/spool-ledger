@@ -51,6 +51,9 @@ interface SavedQuoteDao {
     @Query("SELECT * FROM saved_quotes ORDER BY createdAtEpochMs DESC LIMIT 1")
     suspend fun getLatest(): SavedQuoteEntity?
 
+    @Query("SELECT * FROM saved_quotes ORDER BY createdAtEpochMs DESC")
+    suspend fun getAllSnapshot(): List<SavedQuoteEntity>
+
     @Insert(onConflict = OnConflictStrategy.REPLACE)
     suspend fun insert(entity: SavedQuoteEntity): Long
 

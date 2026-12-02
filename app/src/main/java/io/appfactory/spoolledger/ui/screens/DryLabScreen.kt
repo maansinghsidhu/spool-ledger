@@ -6,10 +6,12 @@ import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.imePadding
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.AlertDialog
@@ -20,6 +22,7 @@ import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.OutlinedTextField
+import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
@@ -52,7 +55,7 @@ fun DryLabScreen(
     onUpdateAdvisorPrompt: (String) -> Unit,
     onRunAiAdvisor: () -> Unit,
     onLogDrying: (spoolId: Long, tempC: Int, hours: Double, humidityPct: Int, notes: String) -> Unit,
-    onOpenProPreview: () -> Unit,
+    onOpenSubscription: () -> Unit,
     modifier: Modifier = Modifier,
 ) {
     var dryingTargetId by rememberSaveable { mutableStateOf<Long?>(null) }
@@ -60,7 +63,7 @@ fun DryLabScreen(
     val nowMs = remember(state.spools) { System.currentTimeMillis() }
 
     LazyColumn(
-        modifier = modifier.fillMaxSize(),
+        modifier = modifier.fillMaxSize().imePadding(),
         contentPadding = PaddingValues(start = 16.dp, end = 16.dp, top = 12.dp, bottom = 96.dp),
         verticalArrangement = Arrangement.spacedBy(12.dp),
     ) {
@@ -69,16 +72,22 @@ fun DryLabScreen(
                 state = state,
                 onUpdatePrompt = onUpdateAdvisorPrompt,
                 onRunAdvisor = onRunAiAdvisor,
-                onUnlockProPreview = onOpenProPreview,
+                onOpenSubscription = onOpenSubscription,
             )
         }
         item(key = "humidity_header") {
             Row(
                 modifier = Modifier.fillMaxWidth(),
-                horizontalArrangement = Arrangement.SpaceBetween,
+                horizontalArrangement = Arrangement.spacedBy(8.dp),
                 verticalAlignment = Alignment.CenterVertically,
             ) {
-                Text("Spool Humidity & Drying Watch", style = MaterialTheme.typography.titleMedium)
+                Text(
+                    text = "Spool Humidity & Drying Watch",
+                    style = MaterialTheme.typography.titleMedium,
+                    maxLines = 2,
+                    overflow = TextOverflow.Ellipsis,
+                    modifier = Modifier.weight(1f),
+                )
                 ProBadge(label = if (state.isPro) "PRO ACTIVE" else "PRO")
             }
         }
@@ -88,7 +97,7 @@ fun DryLabScreen(
                 status = MoistureEvaluator.evaluate(spool, nowMs),
                 isPro = state.isPro,
                 onLogDryClick = { dryingTargetId = spool.id },
-                onUnlockPro = onOpenProPreview,
+                onUnlockPro = onOpenSubscription,
             )
         }
         item(key = "dry_reference_card") {
@@ -113,7 +122,7 @@ private fun AiAdvisorSectionCard(
     state: SpoolLedgerUiState,
     onUpdatePrompt: (String) -> Unit,
     onRunAdvisor: () -> Unit,
-    onUnlockProPreview: () -> Unit,
+    onOpenSubscription: () -> Unit,
 ) {
     IndustrialCard {
         Column(
@@ -149,33 +158,60 @@ private fun AiAdvisorSectionCard(
                     style = MaterialTheme.typography.bodyMedium,
                     color = MaterialTheme.colorScheme.onSurfaceVariant,
                 )
-                FilledTonalButton(onClick = onUnlockProPreview) {
-                    Text("Enable Pro Preview")
+                FilledTonalButton(onClick = onOpenSubscription) {
+                    Text("Explore Pro Workshop")
                 }
             } else {
-                OutlinedTextField(
-                    value = state.advisor.prompt,
-                    onValueChange = onUpdatePrompt,
-                    label = { Text("Optional question (e.g. outdoor UV part?)") },
-                    singleLine = true,
-                    modifier = Modifier.fillMaxWidth(),
+                AiAdvisorProControls(
+                    state = state,
+                    onUpdatePrompt = onUpdatePrompt,
+                    onRunAdvisor = onRunAdvisor,
                 )
-                Button(
-                    onClick = onRunAdvisor,
-                    enabled = !state.advisor.isLoading,
-                    modifier = Modifier.fillMaxWidth().testTag(TestTags.BTN_RUN_AI_ADVISOR),
-                ) {
-                    if (state.advisor.isLoading) {
-                        CircularProgressIndicator(strokeWidth = 2.dp)
-                    } else {
-                        Text("Analyze Quote & Spools")
-                    }
-                }
-                state.advisor.response?.let { resp ->
-                    AiAdvisorResultBlock(response = resp)
-                }
             }
         }
+    }
+}
+
+@Composable
+private fun AiAdvisorProControls(
+    state: SpoolLedgerUiState,
+    onUpdatePrompt: (String) -> Unit,
+    onRunAdvisor: () -> Unit,
+) {
+    OutlinedTextField(
+        value = state.advisor.prompt,
+        onValueChange = onUpdatePrompt,
+        label = { Text("Optional question (e.g. outdoor UV part?)") },
+        singleLine = true,
+        modifier = Modifier.fillMaxWidth(),
+    )
+    Button(
+        onClick = onRunAdvisor,
+        enabled = !state.advisor.isLoading,
+        modifier = Modifier.fillMaxWidth().testTag(TestTags.BTN_RUN_AI_ADVISOR),
+    ) {
+        if (state.advisor.isLoading) {
+            CircularProgressIndicator(strokeWidth = 2.dp)
+        } else {
+            Text("Analyze Quote & Spools")
+        }
+    }
+    state.advisor.error?.let { err ->
+        Surface(
+            color = MaterialTheme.colorScheme.errorContainer,
+            shape = RoundedCornerShape(10.dp),
+            modifier = Modifier.fillMaxWidth(),
+        ) {
+            Text(
+                text = err,
+                style = MaterialTheme.typography.bodySmall,
+                color = MaterialTheme.colorScheme.onErrorContainer,
+                modifier = Modifier.padding(10.dp),
+            )
+        }
+    }
+    state.advisor.response?.let { resp ->
+        AiAdvisorResultBlock(response = resp)
     }
 }
 
@@ -266,7 +302,11 @@ private fun SpoolHumidityCard(
                 )
             }
             OutlinedButton(onClick = if (isPro) onLogDryClick else onUnlockPro) {
-                Text(if (isPro) "Log Dry" else "Pro")
+                Text(
+                    text = if (isPro) "Log Dry" else "Pro",
+                    maxLines = 1,
+                    overflow = TextOverflow.Ellipsis,
+                )
             }
         }
     }

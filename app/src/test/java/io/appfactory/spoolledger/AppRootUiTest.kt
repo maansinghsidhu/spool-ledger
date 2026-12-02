@@ -9,6 +9,7 @@ import androidx.compose.ui.test.onAllNodesWithText
 import androidx.compose.ui.test.onNodeWithTag
 import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.performClick
+import androidx.compose.ui.test.performScrollTo
 import androidx.datastore.preferences.core.PreferenceDataStoreFactory
 import androidx.room.Room
 import androidx.test.core.app.ApplicationProvider
@@ -21,6 +22,12 @@ import io.appfactory.spoolledger.domain.AiAdvisorResponse
 import io.appfactory.spoolledger.domain.OfflineFilamentAdvisorEngine
 import io.appfactory.spoolledger.platform.AccountAuthRepository
 import io.appfactory.spoolledger.platform.AccountState
+import io.appfactory.spoolledger.platform.AuthCapabilities
+import io.appfactory.spoolledger.platform.AuthProvider
+import io.appfactory.spoolledger.platform.CloudSyncRepository
+import io.appfactory.spoolledger.platform.CloudSyncState
+import io.appfactory.spoolledger.platform.CloudSyncStatus
+import io.appfactory.spoolledger.platform.DeleteAccountResult
 import io.appfactory.spoolledger.platform.LocalPreviewEntitlementRepository
 import io.appfactory.spoolledger.ui.AppRoot
 import io.appfactory.spoolledger.ui.SpoolLedgerViewModel
@@ -99,6 +106,7 @@ class AppRootUiTest {
             preferencesRepository = preferencesRepository,
             entitlementRepository = entitlementRepository,
             accountAuthRepository = FakeAccountAuthRepository(),
+            cloudSyncRepository = FakeCloudSyncRepository(),
             aiAdvisorRepository = FakeAiAdvisorRepository(),
         )
 
@@ -132,8 +140,8 @@ class AppRootUiTest {
 
         composeRule.onNodeWithTag(TestTags.NAV_SETTINGS).performClick()
         composeRule.waitForIdle()
-        composeRule.onNodeWithText("Plan & Pro Preview").assertIsDisplayed()
-        composeRule.onNodeWithTag(TestTags.TOGGLE_TIER_PRO).assertIsDisplayed()
+        composeRule.onNodeWithText("Subscription & Plan").assertIsDisplayed()
+        composeRule.onNodeWithTag(TestTags.BTN_OPEN_SUBSCRIPTION).assertIsDisplayed()
 
         composeRule.onNodeWithTag(TestTags.NAV_VAULT).performClick()
         composeRule.waitForIdle()
@@ -141,7 +149,7 @@ class AppRootUiTest {
     }
 
     @Test
-    fun appRoot_togglesProPreviewAndRunsAiAdvisor() {
+    fun appRoot_togglesProViaSubscriptionAndRunsAiAdvisor() {
         val viewModel = createViewModel()
         composeRule.setContent {
             SpoolLedgerTheme {
@@ -156,7 +164,13 @@ class AppRootUiTest {
 
         composeRule.onNodeWithTag(TestTags.NAV_SETTINGS).performClick()
         composeRule.waitForIdle()
-        composeRule.onNodeWithTag(TestTags.TOGGLE_TIER_PRO).performClick()
+        composeRule.onNodeWithTag(TestTags.BTN_OPEN_SUBSCRIPTION).performScrollTo().performClick()
+        composeRule.waitForIdle()
+
+        composeRule.onNodeWithText("SpoolLedger Plans").assertIsDisplayed()
+        composeRule.onNodeWithTag(TestTags.BTN_SUBSCRIPTION_TRY_PREVIEW).performClick()
+        composeRule.waitForIdle()
+        composeRule.onNodeWithTag(TestTags.BTN_CLOSE_SUBSCRIPTION).performClick()
 
         composeRule.waitUntil(timeoutMillis = 5_000L) {
             ShadowLooper.idleMainLooper()
@@ -232,18 +246,49 @@ class AppRootUiTest {
         private val _accountState = MutableStateFlow<AccountState>(AccountState.SignedOut)
         override val accountState: StateFlow<AccountState> = _accountState.asStateFlow()
         override val isFirebaseConfigured: Boolean = false
+        override val capabilities =
+            AuthCapabilities(
+                isSignInSupported = true,
+                isEmailAuthSupported = true,
+                isCloudSyncSupported = true,
+                isLiveFirebaseConfigured = false,
+            )
 
-        override suspend fun signIn(activity: Activity?): Result<AccountState.SignedIn> {
+        override suspend fun signInWithGoogle(activity: Activity?): Result<AccountState.SignedIn> {
             val signedIn =
                 AccountState.SignedIn(
                     uid = "test-uid",
                     displayName = "Bench Tester",
                     email = "tester@local.test",
-                    provider = "local-test",
+                    provider = AuthProvider.LOCAL_PREVIEW,
                     isPreviewSession = true,
                 )
             _accountState.value = signedIn
             return Result.success(signedIn)
+        }
+
+        override suspend fun signInWithEmail(
+            email: String,
+            password: String,
+        ): Result<AccountState.SignedIn> = signInWithGoogle(null)
+
+        override suspend fun createAccountWithEmail(
+            displayName: String,
+            email: String,
+            password: String,
+        ): Result<AccountState.SignedIn> = signInWithGoogle(null)
+
+        override suspend fun sendPasswordReset(email: String): Result<Unit> = Result.success(Unit)
+
+        override suspend fun reauthenticateWithGoogle(activity: Activity?): Result<Unit> = Result.success(Unit)
+
+        override suspend fun reauthenticateWithEmail(password: String): Result<Unit> = Result.success(Unit)
+
+        override suspend fun deleteAccount(
+            onDeleteCloudData: suspend (uid: String) -> Result<Unit>,
+        ): DeleteAccountResult {
+            _accountState.value = AccountState.SignedOut
+            return DeleteAccountResult.Success
         }
 
         override suspend fun signOut() {
@@ -251,15 +296,28 @@ class AppRootUiTest {
         }
     }
 
+    private class FakeCloudSyncRepository : CloudSyncRepository {
+        private val _syncState = MutableStateFlow(CloudSyncState())
+        override val syncState: StateFlow<CloudSyncState> = _syncState.asStateFlow()
+        override val isCloudSyncSupported: Boolean = true
+
+        override suspend fun syncNow(uid: String): Result<CloudSyncState> {
+            val synced = CloudSyncState(status = CloudSyncStatus.SYNCED, lastSyncedAtMs = 1_700_000_000_000L)
+            _syncState.value = synced
+            return Result.success(synced)
+        }
+
+        override suspend fun deleteUserCloudData(uid: String): Result<Unit> = Result.success(Unit)
+
+        override fun resetLocalSyncMetadata() {
+            _syncState.value = CloudSyncState()
+        }
+    }
+
     private class FakeAiAdvisorRepository : AiAdvisorRepository {
-        override val engineDescription: String = "Offline Smart Heuristic Engine (Test Double)"
+        override val engineDescription: String = "Offline Unit Test Heuristic"
 
         override suspend fun analyzeQuoteAndSpools(request: AiAdvisorRequest): Result<AiAdvisorResponse> =
-            Result.success(
-                OfflineFilamentAdvisorEngine.analyze(
-                    request = request,
-                    engineLabel = engineDescription,
-                ),
-            )
+            Result.success(OfflineFilamentAdvisorEngine.analyze(request, engineDescription))
     }
 }

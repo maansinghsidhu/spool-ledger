@@ -47,7 +47,7 @@ android {
             buildConfigField(
                 "String",
                 "FIREBASE_TENANT_ID",
-                "\"${project.findProperty("FIREBASE_TENANT_ID") ?: ""}\"",
+                "\"${project.findProperty("FIREBASE_TENANT_ID") ?: "spool-ledger-lpzp8"}\"",
             )
             buildConfigField(
                 "String",
@@ -162,12 +162,13 @@ dependencies {
     implementation(libs.kotlinx.coroutines.android)
     implementation(libs.kotlinx.serialization.json)
 
-    // Strictly Play-flavor Google OAuth (Credential Manager), Firebase Auth & Firebase AI Logic
+    // Strictly Play-flavor Google OAuth (Credential Manager), Firebase Auth, Firestore & Firebase AI Logic
     "playImplementation"(libs.androidx.credentials)
     "playImplementation"(libs.androidx.credentials.play.services.auth)
     "playImplementation"(libs.google.identity.googleid)
     "playImplementation"(platform(libs.firebase.bom))
     "playImplementation"(libs.firebase.auth)
+    "playImplementation"(libs.firebase.firestore)
     "playImplementation"(libs.firebase.ai)
     "playImplementation"(libs.kotlinx.coroutines.play.services)
 
@@ -202,6 +203,9 @@ if (file("src/play/google-services.json").exists() && wantsPlayPlugins) {
 }
 
 // Prevent parallel KSP + Room schema export race between foss and play flavors
+tasks.matching { it.name.startsWith("kspFossRelease") }.configureEach {
+    mustRunAfter(tasks.matching { it.name.startsWith("kspFossDebug") })
+}
 tasks.matching { it.name.startsWith("kspPlay") }.configureEach {
     mustRunAfter(tasks.matching { it.name.startsWith("kspFoss") })
 }

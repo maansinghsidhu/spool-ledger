@@ -13,13 +13,13 @@ import io.appfactory.spoolledger.domain.OfflineFilamentAdvisorEngine
 class PlatformAiAdvisorRepository(
     @Suppress("UNUSED_PARAMETER") context: Context? = null,
 ) : AiAdvisorRepository {
-    override val engineDescription: String = "Offline Smart Heuristic Engine (100% Local FOSS)"
+    override val engineDescription: String = "On-Device Smart Filament Advisor"
 
     override suspend fun analyzeQuoteAndSpools(request: AiAdvisorRequest): Result<AiAdvisorResponse> =
         Result.success(
             OfflineFilamentAdvisorEngine.analyze(
                 request = request,
-                engineLabel = "Offline Smart Heuristic Engine (FOSS)",
+                engineLabel = "On-Device Smart Advisor",
             ),
         )
 }

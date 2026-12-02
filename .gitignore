@@ -6,3 +6,6 @@ app/build/
 *.keystore
 *.jks
 keystore.properties
+google-services.json
+app/src/play/google-services.json
+graphify-out/

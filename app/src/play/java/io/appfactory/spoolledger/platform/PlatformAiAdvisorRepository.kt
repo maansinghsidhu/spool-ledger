@@ -25,16 +25,16 @@ class PlatformAiAdvisorRepository(
     override val engineDescription: String
         get() =
             if (isProvisioned) {
-                "Gemini 2.5 Flash via Firebase AI Logic"
+                "Gemini 2.5 Flash Smart Advisor"
             } else {
-                "Gemini AI Logic (Local Preview Fallback)"
+                "On-Device Smart Filament Advisor"
             }
 
     override suspend fun analyzeQuoteAndSpools(request: AiAdvisorRequest): Result<AiAdvisorResponse> {
         val baseline =
             OfflineFilamentAdvisorEngine.analyze(
                 request = request,
-                engineLabel = "Gemini AI Logic (Local Preview)",
+                engineLabel = "On-Device Smart Advisor",
             )
         if (!isProvisioned) {
             return Result.success(baseline)
