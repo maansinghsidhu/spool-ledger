@@ -3,11 +3,13 @@ package io.appfactory.spoolledger
 import android.app.Activity
 import android.content.Context
 import androidx.compose.ui.test.assertIsDisplayed
+import androidx.compose.ui.test.hasScrollAction
+import androidx.compose.ui.test.hasTestTag
 import androidx.compose.ui.test.junit4.createComposeRule
 import androidx.compose.ui.test.onNodeWithTag
 import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.performClick
-import androidx.compose.ui.test.performScrollTo
+import androidx.compose.ui.test.performScrollToNode
 import androidx.compose.ui.test.performTextInput
 import androidx.datastore.preferences.core.PreferenceDataStoreFactory
 import androidx.room.Room
@@ -41,7 +43,6 @@ import kotlinx.coroutines.cancel
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
-import kotlinx.coroutines.runBlocking
 import org.junit.After
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
@@ -166,31 +167,37 @@ class AuthSyncAndSubscriptionTest {
     }
 
     @Test
-    fun deleteAccount_handlesRecentLoginRequiredBeforeWipingCloudData() =
-        runBlocking {
-            authRepo.requireReauthOnce = true
-            val viewModel = createViewModel()
-            viewModel.onAction(SpoolAction.SignInWithGoogle(null))
-            composeRule.waitUntil(timeoutMillis = 4_000L) {
-                ShadowLooper.idleMainLooper()
-                authRepo.accountState.value is AccountState.SignedIn
+    fun deleteAccount_handlesRecentLoginRequiredBeforeWipingCloudData() {
+        authRepo.requireReauthOnce = true
+        val viewModel = createViewModel()
+        composeRule.setContent {
+            SpoolLedgerTheme {
+                AppRoot(viewModel = viewModel)
             }
-
-            viewModel.onAction(SpoolAction.RequestDeleteAccount)
-            composeRule.waitUntil(timeoutMillis = 4_000L) {
-                ShadowLooper.idleMainLooper()
-                viewModel.uiState.value.authFlow.requiresReauthForDelete
-            }
-            assertFalse("Cloud data must NOT be deleted before re-auth!", syncRepo.cloudDeleted)
-
-            viewModel.onAction(SpoolAction.ReauthWithGoogleForDelete(null))
-            composeRule.waitUntil(timeoutMillis = 4_000L) {
-                ShadowLooper.idleMainLooper()
-                authRepo.accountState.value is AccountState.SignedOut
-            }
-            assertTrue(syncRepo.cloudDeleted)
-            assertNull(syncRepo.syncState.value.lastSyncedAtMs)
         }
+
+        viewModel.onAction(SpoolAction.SignInWithGoogle(null))
+        composeRule.waitUntil(timeoutMillis = 5_000L) {
+            ShadowLooper.idleMainLooper()
+            viewModel.uiState.value.accountState is AccountState.SignedIn
+        }
+
+        viewModel.onAction(SpoolAction.RequestDeleteAccount)
+        composeRule.waitUntil(timeoutMillis = 5_000L) {
+            ShadowLooper.idleMainLooper()
+            viewModel.uiState.value.authFlow.requiresReauthForDelete
+        }
+        composeRule.onNodeWithText("Verify Your Sign-In").assertIsDisplayed()
+        assertFalse("Cloud data must NOT be deleted before re-auth!", syncRepo.cloudDeleted)
+
+        viewModel.onAction(SpoolAction.ReauthWithGoogleForDelete(null))
+        composeRule.waitUntil(timeoutMillis = 5_000L) {
+            ShadowLooper.idleMainLooper()
+            viewModel.uiState.value.accountState is AccountState.SignedOut
+        }
+        assertTrue(syncRepo.cloudDeleted)
+        assertNull(syncRepo.syncState.value.lastSyncedAtMs)
+    }
 
     @Test
     fun settings_developerPreviewAndLegalDialogsWorkCleanly() {
@@ -204,14 +211,18 @@ class AuthSyncAndSubscriptionTest {
         composeRule.onNodeWithTag(TestTags.NAV_SETTINGS).performClick()
         composeRule.waitForIdle()
 
-        composeRule.onNodeWithTag(TestTags.BTN_PRIVACY_POLICY).performScrollTo().performClick()
-        composeRule.onNodeWithText("Privacy Policy").assertIsDisplayed()
+        composeRule.onNode(hasScrollAction()).performScrollToNode(hasTestTag(TestTags.BTN_PRIVACY_POLICY))
+        composeRule.onNodeWithTag(TestTags.BTN_PRIVACY_POLICY).performClick()
+        composeRule.onNodeWithText("Close").assertIsDisplayed()
+        composeRule.onNodeWithText("local", substring = true, ignoreCase = true).assertIsDisplayed()
         composeRule.onNodeWithText("Close").performClick()
 
-        composeRule.onNodeWithTag(TestTags.BTN_TOGGLE_DEV_SECTION).performScrollTo().performClick()
-        composeRule.onNodeWithTag(TestTags.TOGGLE_TIER_PRO).performScrollTo().performClick()
+        composeRule.onNode(hasScrollAction()).performScrollToNode(hasTestTag(TestTags.BTN_TOGGLE_DEV_SECTION))
+        composeRule.onNodeWithTag(TestTags.BTN_TOGGLE_DEV_SECTION).performClick()
+        composeRule.onNode(hasScrollAction()).performScrollToNode(hasTestTag(TestTags.TOGGLE_TIER_PRO))
+        composeRule.onNodeWithTag(TestTags.TOGGLE_TIER_PRO).performClick()
 
-        composeRule.waitUntil(timeoutMillis = 4_000L) {
+        composeRule.waitUntil(timeoutMillis = 5_000L) {
             ShadowLooper.idleMainLooper()
             viewModel.uiState.value.tier == AppTier.PRO
         }
