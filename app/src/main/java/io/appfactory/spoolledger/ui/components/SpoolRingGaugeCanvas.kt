@@ -96,6 +96,7 @@ fun SpoolRingGaugeCanvas(
                     style = if (size >= 100.dp) SpoolMonoMedium else SpoolMonoSmall,
                     color = MaterialTheme.colorScheme.onSurface,
                     maxLines = 1,
+                    softWrap = false,
                     overflow = TextOverflow.Ellipsis,
                 )
                 Text(
@@ -103,6 +104,7 @@ fun SpoolRingGaugeCanvas(
                     style = MaterialTheme.typography.labelSmall,
                     color = MaterialTheme.colorScheme.onSurfaceVariant,
                     maxLines = 1,
+                    softWrap = false,
                 )
             }
         }

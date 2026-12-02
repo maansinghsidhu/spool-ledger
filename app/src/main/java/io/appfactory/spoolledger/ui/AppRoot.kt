@@ -2,6 +2,8 @@ package io.appfactory.spoolledger.ui
 
 import android.content.Context
 import android.content.Intent
+import android.net.Uri
+import androidx.activity.compose.BackHandler
 import androidx.compose.foundation.layout.padding
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.outlined.Add
@@ -21,6 +23,7 @@ import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.ExperimentalComposeUiApi
@@ -31,44 +34,69 @@ import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.semantics.testTagsAsResourceId
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
+import io.appfactory.spoolledger.BuildConfig
 import io.appfactory.spoolledger.data.QuoteDocumentExporter
 import io.appfactory.spoolledger.domain.FilamentSpool
+import io.appfactory.spoolledger.platform.DistributionInfo
 import io.appfactory.spoolledger.ui.components.ProBadge
 import io.appfactory.spoolledger.ui.components.TestTags
 import io.appfactory.spoolledger.ui.screens.AddEditSpoolDialog
+import io.appfactory.spoolledger.ui.screens.AuthScreen
 import io.appfactory.spoolledger.ui.screens.DeductPrintDialog
 import io.appfactory.spoolledger.ui.screens.DryLabScreen
+import io.appfactory.spoolledger.ui.screens.PrivacyPolicyDialog
 import io.appfactory.spoolledger.ui.screens.QuoteScreen
+import io.appfactory.spoolledger.ui.screens.ReauthenticateForDeleteDialog
 import io.appfactory.spoolledger.ui.screens.ScaleWeightDialog
 import io.appfactory.spoolledger.ui.screens.SettingsScreen
+import io.appfactory.spoolledger.ui.screens.SubscriptionScreen
+import io.appfactory.spoolledger.ui.screens.TermsOfServiceDialog
 import io.appfactory.spoolledger.ui.screens.VaultScreen
+import kotlinx.coroutines.CoroutineScope
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.launch
+import kotlinx.coroutines.withContext
 
-@OptIn(ExperimentalMaterial3Api::class, ExperimentalComposeUiApi::class)
+private enum class AppOverlay {
+    NONE,
+    AUTH,
+    SUBSCRIPTION,
+}
+
 @Composable
 fun AppRoot(
     viewModel: SpoolLedgerViewModel,
     initialShortcutAction: String? = null,
+    onConsumeShortcutAction: () -> Unit = {},
     modifier: Modifier = Modifier,
 ) {
     val state by viewModel.uiState.collectAsStateWithLifecycle()
     val context = LocalContext.current
+    val scope = rememberCoroutineScope()
     val snackbarHostState = remember { SnackbarHostState() }
 
     var currentTab by rememberSaveable { mutableStateOf(SpoolTab.VAULT) }
+    var overlay by rememberSaveable { mutableStateOf(AppOverlay.NONE) }
     var showAddSpoolDialog by rememberSaveable { mutableStateOf(false) }
     var editingSpoolId by rememberSaveable { mutableStateOf<Long?>(null) }
     var deductingSpoolId by rememberSaveable { mutableStateOf<Long?>(null) }
     var scaleSpoolId by rememberSaveable { mutableStateOf<Long?>(null) }
 
-    val editingSpool = state.spools.firstOrNull { it.id == editingSpoolId }
-    val deductingSpool = state.spools.firstOrNull { it.id == deductingSpoolId }
-    val scaleSpool = state.spools.firstOrNull { it.id == scaleSpoolId }
-
-    LaunchedEffect(initialShortcutAction, state.spools.size) {
+    LaunchedEffect(initialShortcutAction, state.spools.isNotEmpty()) {
         when (initialShortcutAction) {
-            "quote" -> currentTab = SpoolTab.QUOTE
-            "add_spool" -> showAddSpoolDialog = true
-            "deduct" -> state.spools.firstOrNull()?.let { deductingSpoolId = it.id }
+            "quote" -> {
+                currentTab = SpoolTab.QUOTE
+                onConsumeShortcutAction()
+            }
+            "add_spool" -> {
+                showAddSpoolDialog = true
+                onConsumeShortcutAction()
+            }
+            "deduct" ->
+                state.spools.firstOrNull()?.let { firstSpool ->
+                    deductingSpoolId = firstSpool.id
+                    onConsumeShortcutAction()
+                }
         }
     }
 
@@ -76,59 +104,142 @@ fun AppRoot(
         val payload = state.exportedBackupPayload
         val msg = state.statusMessage
         if (payload != null || msg != null) {
-            viewModel.onAction(SpoolAction.ClearStatus)
-            if (payload != null) {
-                sharePlainText(context, "SpoolLedger Inventory Backup", payload)
-            }
-            if (msg != null) {
-                snackbarHostState.showSnackbar(msg)
+            try {
+                if (payload != null) {
+                    sharePlainText(context, "SpoolLedger Inventory Backup", payload) {
+                        viewModel.onAction(SpoolAction.PostStatus(it))
+                    }
+                }
+                if (msg != null) {
+                    snackbarHostState.showSnackbar(msg)
+                }
+            } finally {
+                viewModel.onAction(SpoolAction.ClearStatus)
             }
         }
     }
 
-    Scaffold(
-        modifier = modifier.semantics { testTagsAsResourceId = true },
-        snackbarHost = { SnackbarHost(snackbarHostState) },
-        topBar = { SpoolTopBar(isPro = state.isPro) },
-        floatingActionButton = {
-            if (currentTab == SpoolTab.VAULT) {
-                FloatingActionButton(
-                    onClick = { showAddSpoolDialog = true },
-                    containerColor = MaterialTheme.colorScheme.primary,
-                    contentColor = MaterialTheme.colorScheme.onPrimary,
-                    modifier = Modifier.testTag(TestTags.FAB_ADD_SPOOL),
-                ) {
-                    Icon(Icons.Outlined.Add, contentDescription = "Add Filament Spool")
-                }
-            }
-        },
-        bottomBar = { SpoolBottomNavBar(currentTab = currentTab, onSelect = { currentTab = it }) },
-    ) { innerPadding ->
-        AppTabContent(
-            currentTab = currentTab,
-            state = state,
-            viewModel = viewModel,
-            context = context,
-            onOpenSettings = { currentTab = SpoolTab.SETTINGS },
-            onAddSpool = { showAddSpoolDialog = true },
-            onEditSpool = { editingSpoolId = it.id },
-            onDeductSpool = { deductingSpoolId = it.id },
-            onScaleSpool = { scaleSpoolId = it.id },
-            modifier = Modifier.padding(innerPadding),
-        )
+    BackHandler(enabled = overlay != AppOverlay.NONE) {
+        overlay = AppOverlay.NONE
     }
+
+    AppRootOverlayOrMain(
+        overlay = overlay,
+        currentTab = currentTab,
+        state = state,
+        viewModel = viewModel,
+        context = context,
+        scope = scope,
+        snackbarHostState = snackbarHostState,
+        onSelectTab = { currentTab = it },
+        onChangeOverlay = { overlay = it },
+        onAddSpool = { showAddSpoolDialog = true },
+        onEditSpool = { editingSpoolId = it.id },
+        onDeductSpool = { deductingSpoolId = it.id },
+        onScaleSpool = { scaleSpoolId = it.id },
+        modifier = modifier,
+    )
 
     AppModalDialogs(
         showAddSpool = showAddSpoolDialog,
-        editingSpool = editingSpool,
-        deductingSpool = deductingSpool,
-        scaleSpool = scaleSpool,
+        editingSpool = state.spools.firstOrNull { it.id == editingSpoolId },
+        deductingSpool = state.spools.firstOrNull { it.id == deductingSpoolId },
+        scaleSpool = state.spools.firstOrNull { it.id == scaleSpoolId },
+        state = state,
         viewModel = viewModel,
         onDismissAdd = { showAddSpoolDialog = false },
         onDismissEdit = { editingSpoolId = null },
         onDismissDeduct = { deductingSpoolId = null },
         onDismissScale = { scaleSpoolId = null },
     )
+}
+
+@OptIn(ExperimentalMaterial3Api::class, ExperimentalComposeUiApi::class)
+@Composable
+private fun AppRootOverlayOrMain(
+    overlay: AppOverlay,
+    currentTab: SpoolTab,
+    state: SpoolLedgerUiState,
+    viewModel: SpoolLedgerViewModel,
+    context: Context,
+    scope: CoroutineScope,
+    snackbarHostState: SnackbarHostState,
+    onSelectTab: (SpoolTab) -> Unit,
+    onChangeOverlay: (AppOverlay) -> Unit,
+    onAddSpool: () -> Unit,
+    onEditSpool: (FilamentSpool) -> Unit,
+    onDeductSpool: (FilamentSpool) -> Unit,
+    onScaleSpool: (FilamentSpool) -> Unit,
+    modifier: Modifier = Modifier,
+) {
+    var showSubscriptionPrivacy by rememberSaveable { mutableStateOf(false) }
+    var showSubscriptionTerms by rememberSaveable { mutableStateOf(false) }
+
+    when (overlay) {
+        AppOverlay.AUTH ->
+            AuthScreen(
+                accountState = state.accountState,
+                authFlow = state.authFlow,
+                isLiveFirebaseConfigured = state.authCapabilities.isLiveFirebaseConfigured,
+                onSignInWithGoogle = { viewModel.onAction(SpoolAction.SignInWithGoogle(it)) },
+                onSignInWithEmail = { email, pw -> viewModel.onAction(SpoolAction.SignInWithEmail(email, pw)) },
+                onCreateAccountWithEmail = { name, email, pw ->
+                    viewModel.onAction(SpoolAction.CreateAccountWithEmail(name, email, pw))
+                },
+                onSendPasswordReset = { viewModel.onAction(SpoolAction.SendPasswordReset(it)) },
+                onClearMessages = { viewModel.onAction(SpoolAction.ClearAuthMessages) },
+                onContinueOffline = { onChangeOverlay(AppOverlay.NONE) },
+                modifier = modifier,
+            )
+        AppOverlay.SUBSCRIPTION -> {
+            SubscriptionScreen(
+                state = state,
+                onSetTier = { viewModel.onAction(SpoolAction.SetTier(it)) },
+                onRestorePurchases = { viewModel.onAction(SpoolAction.RestorePurchases) },
+                onManageSubscription = { openPlaySubscriptions(context, viewModel) },
+                onOpenPrivacyPolicy = { showSubscriptionPrivacy = true },
+                onOpenTerms = { showSubscriptionTerms = true },
+                onClose = { onChangeOverlay(AppOverlay.NONE) },
+                modifier = modifier,
+            )
+            if (showSubscriptionPrivacy) PrivacyPolicyDialog { showSubscriptionPrivacy = false }
+            if (showSubscriptionTerms) TermsOfServiceDialog { showSubscriptionTerms = false }
+        }
+        AppOverlay.NONE ->
+            Scaffold(
+                modifier = modifier.semantics { testTagsAsResourceId = true },
+                snackbarHost = { SnackbarHost(snackbarHostState) },
+                topBar = { SpoolTopBar(isPro = state.isPro) },
+                floatingActionButton = {
+                    if (currentTab == SpoolTab.VAULT) {
+                        FloatingActionButton(
+                            onClick = onAddSpool,
+                            containerColor = MaterialTheme.colorScheme.primary,
+                            contentColor = MaterialTheme.colorScheme.onPrimary,
+                            modifier = Modifier.testTag(TestTags.FAB_ADD_SPOOL),
+                        ) {
+                            Icon(Icons.Outlined.Add, contentDescription = "Add Filament Spool")
+                        }
+                    }
+                },
+                bottomBar = { SpoolBottomNavBar(currentTab = currentTab, onSelect = onSelectTab) },
+            ) { innerPadding ->
+                AppTabContent(
+                    currentTab = currentTab,
+                    state = state,
+                    viewModel = viewModel,
+                    context = context,
+                    scope = scope,
+                    onOpenAuth = { onChangeOverlay(AppOverlay.AUTH) },
+                    onOpenSubscription = { onChangeOverlay(AppOverlay.SUBSCRIPTION) },
+                    onAddSpool = onAddSpool,
+                    onEditSpool = onEditSpool,
+                    onDeductSpool = onDeductSpool,
+                    onScaleSpool = onScaleSpool,
+                    modifier = Modifier.padding(innerPadding),
+                )
+            }
+    }
 }
 
 @OptIn(ExperimentalMaterial3Api::class)
@@ -168,7 +279,9 @@ private fun AppTabContent(
     state: SpoolLedgerUiState,
     viewModel: SpoolLedgerViewModel,
     context: Context,
-    onOpenSettings: () -> Unit,
+    scope: CoroutineScope,
+    onOpenAuth: () -> Unit,
+    onOpenSubscription: () -> Unit,
     onAddSpool: () -> Unit,
     onEditSpool: (FilamentSpool) -> Unit,
     onDeductSpool: (FilamentSpool) -> Unit,
@@ -193,9 +306,11 @@ private fun AppTabContent(
                 onUpdateDraft = { viewModel.onAction(SpoolAction.UpdateQuote(it)) },
                 onLogPrintAndDeduct = { deductFromCurrentQuote(state, viewModel) },
                 onSaveQuote = { viewModel.onAction(SpoolAction.SaveCurrentQuote) },
+                onLoadSavedQuote = { viewModel.onAction(SpoolAction.LoadSavedQuote(it)) },
+                onDeleteSavedQuote = { viewModel.onAction(SpoolAction.DeleteSavedQuote(it)) },
                 onShareMarkdown = { shareQuoteMarkdown(context, state, viewModel) },
-                onExportPdf = { shareQuotePdf(context, state, viewModel) },
-                onOpenProPreview = onOpenSettings,
+                onExportPdf = { shareQuotePdf(context, scope, state, viewModel) },
+                onOpenSubscription = onOpenSubscription,
                 modifier = modifier,
             )
         SpoolTab.DRY_AI ->
@@ -206,22 +321,31 @@ private fun AppTabContent(
                 onLogDrying = { id, temp, hrs, rh, note ->
                     viewModel.onAction(SpoolAction.LogDrying(id, temp, hrs, rh, note))
                 },
-                onOpenProPreview = onOpenSettings,
+                onOpenSubscription = onOpenSubscription,
                 modifier = modifier,
             )
         SpoolTab.SETTINGS ->
             SettingsScreen(
                 state = state,
+                onOpenAuth = onOpenAuth,
+                onOpenSubscription = onOpenSubscription,
+                onSyncNow = { viewModel.onAction(SpoolAction.SyncNow) },
+                onSignOut = { viewModel.onAction(SpoolAction.SignOut) },
+                onRequestDeleteAccount = { viewModel.onAction(SpoolAction.RequestDeleteAccount) },
                 onSetTier = { viewModel.onAction(SpoolAction.SetTier(it)) },
                 onSetDarkTheme = { viewModel.onAction(SpoolAction.SetDarkTheme(it)) },
                 onSetDynamicColor = { viewModel.onAction(SpoolAction.SetDynamicColor(it)) },
+                onSetHapticsEnabled = { viewModel.onAction(SpoolAction.SetHapticsEnabled(it)) },
                 onSaveWorkshopDefaults = { kwh, w, brand ->
                     viewModel.onAction(SpoolAction.SaveWorkshopDefaults(kwh, w, brand))
                 },
                 onExportJson = { viewModel.onAction(SpoolAction.ExportBackup(asCsv = false)) },
                 onExportCsv = { viewModel.onAction(SpoolAction.ExportBackup(asCsv = true)) },
                 onImportJson = { viewModel.onAction(SpoolAction.ImportBackup(it)) },
-                onToggleAccount = { viewModel.onAction(SpoolAction.ToggleSignIn(it)) },
+                onClearCache = { clearLocalAppCache(context, scope, viewModel) },
+                onRateApp = { openRateApp(context, viewModel) },
+                onShareApp = { shareAppLink(context, viewModel) },
+                onSendFeedback = { openFeedback(context, viewModel) },
                 modifier = modifier,
             )
     }
@@ -233,6 +357,7 @@ private fun AppModalDialogs(
     editingSpool: FilamentSpool?,
     deductingSpool: FilamentSpool?,
     scaleSpool: FilamentSpool?,
+    state: SpoolLedgerUiState,
     viewModel: SpoolLedgerViewModel,
     onDismissAdd: () -> Unit,
     onDismissEdit: () -> Unit,
@@ -283,6 +408,15 @@ private fun AppModalDialogs(
             },
         )
     }
+    if (state.authFlow.requiresReauthForDelete) {
+        ReauthenticateForDeleteDialog(
+            accountState = state.accountState,
+            authFlow = state.authFlow,
+            onReauthGoogle = { viewModel.onAction(SpoolAction.ReauthWithGoogleForDelete(it)) },
+            onReauthEmail = { viewModel.onAction(SpoolAction.ReauthWithEmailForDelete(it)) },
+            onDismiss = { viewModel.onAction(SpoolAction.DismissReauthPrompt) },
+        )
+    }
 }
 
 private fun deductFromCurrentQuote(
@@ -318,38 +452,121 @@ private fun shareQuoteMarkdown(
             input = viewModel.currentCostInput(),
             breakdown = state.quoteBreakdown,
         )
-    sharePlainText(context, "${state.quoteDraft.jobName} Quote", md)
+    sharePlainText(context, "${state.quoteDraft.jobName} Quote", md) {
+        viewModel.onAction(SpoolAction.PostStatus(it))
+    }
 }
 
 private fun shareQuotePdf(
     context: Context,
+    scope: CoroutineScope,
     state: SpoolLedgerUiState,
     viewModel: SpoolLedgerViewModel,
 ) {
     if (!state.isPro) return
-    runCatching {
-        val uri =
-            QuoteDocumentExporter.writeQuotePdf(
-                context = context,
-                studioName = state.preferences.studioBrandName,
-                customerName = state.quoteDraft.customerName,
-                input = viewModel.currentCostInput(),
-                breakdown = state.quoteBreakdown,
-            )
-        val intent =
-            Intent(Intent.ACTION_SEND).apply {
-                type = "application/pdf"
-                putExtra(Intent.EXTRA_STREAM, uri)
-                addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION)
-            }
-        context.startActivity(Intent.createChooser(intent, "Share Quote PDF"))
+    val costInput = viewModel.currentCostInput()
+    scope.launch {
+        runCatching {
+            val uri =
+                withContext(Dispatchers.IO) {
+                    QuoteDocumentExporter.writeQuotePdf(
+                        context = context,
+                        studioName = state.preferences.studioBrandName,
+                        customerName = state.quoteDraft.customerName,
+                        input = costInput,
+                        breakdown = state.quoteBreakdown,
+                    )
+                }
+            val intent =
+                Intent(Intent.ACTION_SEND).apply {
+                    type = "application/pdf"
+                    putExtra(Intent.EXTRA_STREAM, uri)
+                    addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION)
+                }
+            context.startActivity(Intent.createChooser(intent, "Share Quote PDF"))
+        }.onFailure {
+            viewModel.onAction(SpoolAction.PostStatus("No PDF sharing app available"))
+        }
     }
+}
+
+private fun clearLocalAppCache(
+    context: Context,
+    scope: CoroutineScope,
+    viewModel: SpoolLedgerViewModel,
+) {
+    scope.launch {
+        withContext(Dispatchers.IO) {
+            context.cacheDir.listFiles()?.forEach { file ->
+                if (file.name.endsWith(".pdf")) file.delete()
+            }
+        }
+        viewModel.onAction(SpoolAction.ClearAdvisorCache)
+    }
+}
+
+private fun openPlaySubscriptions(
+    context: Context,
+    viewModel: SpoolLedgerViewModel,
+) {
+    val url = "https://play.google.com/store/account/subscriptions"
+    openExternalUrl(context, url) {
+        viewModel.onAction(SpoolAction.PostStatus("Open Google Play Subscriptions in your browser"))
+    }
+}
+
+private fun openRateApp(
+    context: Context,
+    viewModel: SpoolLedgerViewModel,
+) {
+    val pkg = BuildConfig.APPLICATION_ID
+    val target =
+        if (DistributionInfo.IS_FOSS) {
+            "https://github.com/maansinghsidhu/spool-ledger"
+        } else {
+            "https://play.google.com/store/apps/details?id=$pkg"
+        }
+    openExternalUrl(context, target) {
+        viewModel.onAction(SpoolAction.PostStatus("Thanks for supporting SpoolLedger!"))
+    }
+}
+
+private fun shareAppLink(
+    context: Context,
+    viewModel: SpoolLedgerViewModel,
+) {
+    val msg =
+        "Check out SpoolLedger — an offline 3D filament spool inventory & print cost quoter: " +
+            "https://github.com/maansinghsidhu/spool-ledger"
+    sharePlainText(context, "SpoolLedger — 3D Print Cost & Filament Tracker", msg) {
+        viewModel.onAction(SpoolAction.PostStatus(it))
+    }
+}
+
+private fun openFeedback(
+    context: Context,
+    viewModel: SpoolLedgerViewModel,
+) {
+    openExternalUrl(context, "https://github.com/maansinghsidhu/spool-ledger/issues") {
+        viewModel.onAction(SpoolAction.PostStatus("Send feedback via GitHub Issues"))
+    }
+}
+
+private fun openExternalUrl(
+    context: Context,
+    url: String,
+    onFallback: () -> Unit,
+) {
+    runCatching {
+        context.startActivity(Intent(Intent.ACTION_VIEW, Uri.parse(url)))
+    }.onFailure { onFallback() }
 }
 
 private fun sharePlainText(
     context: Context,
     subject: String,
     body: String,
+    onError: (String) -> Unit,
 ) {
     runCatching {
         val intent =
@@ -359,5 +576,7 @@ private fun sharePlainText(
                 putExtra(Intent.EXTRA_TEXT, body)
             }
         context.startActivity(Intent.createChooser(intent, subject))
+    }.onFailure {
+        onError("No sharing app found on this device")
     }
 }

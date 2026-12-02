@@ -13,14 +13,21 @@ appId: io.appfactory.spoolledger
 - tapOn:
     id: "nav_settings"
 - extendedWaitUntil:
-    visible: "Plan & Pro Preview"
+    visible: "Subscription & Plan"
     timeout: 8000
 - tapOn:
-    id: "toggle_tier_pro"
+    id: "btn_open_subscription"
 - extendedWaitUntil:
-    visible: "PRO PREVIEW"
+    visible: "SpoolLedger Plans"
+    timeout: 8000
+- tapOn:
+    id: "btn_subscription_try_preview"
+- extendedWaitUntil:
+    visible: "PRO ACTIVE"
     timeout: 8000
 - takeScreenshot: "05-pro-preview-enabled"
+- tapOn:
+    id: "btn_close_subscription"
 - tapOn:
     id: "nav_quote"
 - extendedWaitUntil:

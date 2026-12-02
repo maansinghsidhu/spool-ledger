@@ -1,1 +1,1 @@
-Offline 3D filament spool tracker & print cost quoter. No ads, open source.
+Offline 3D filament tracker & print cost calculator. No ads, 100% private.

@@ -1,1 +1,1 @@
-SpoolLedger: 3D Print Cost
+SpoolLedger: Filament & Cost
