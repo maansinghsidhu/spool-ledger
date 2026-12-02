@@ -41,7 +41,6 @@ import kotlinx.coroutines.cancel
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
-import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.runBlocking
 import org.junit.After
 import org.junit.Assert.assertEquals
@@ -115,12 +114,12 @@ class AuthSyncAndSubscriptionTest {
             accountAuthRepository = authRepo,
             cloudSyncRepository = syncRepo,
             aiAdvisorRepository =
-                object : AiAdvisorRepository {
-                    override val engineDescription: String = "Test Engine"
+            object : AiAdvisorRepository {
+                override val engineDescription: String = "Test Engine"
 
-                    override suspend fun analyzeQuoteAndSpools(request: AiAdvisorRequest): Result<AiAdvisorResponse> =
-                        Result.success(OfflineFilamentAdvisorEngine.analyze(request, engineDescription))
-                },
+                override suspend fun analyzeQuoteAndSpools(request: AiAdvisorRequest): Result<AiAdvisorResponse> =
+                    Result.success(OfflineFilamentAdvisorEngine.analyze(request, engineDescription))
+            },
         )
 
     @Test

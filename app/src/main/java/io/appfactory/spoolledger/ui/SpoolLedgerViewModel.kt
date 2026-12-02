@@ -132,10 +132,10 @@ class SpoolLedgerViewModel(
             scope = viewModelScope,
             started = SharingStarted.WhileSubscribed(5_000L),
             initialValue =
-                SpoolLedgerUiState(
-                    authCapabilities = accountAuthRepository.capabilities,
-                    advisorEngineDescription = aiAdvisorRepository.engineDescription,
-                ),
+            SpoolLedgerUiState(
+                authCapabilities = accountAuthRepository.capabilities,
+                advisorEngineDescription = aiAdvisorRepository.engineDescription,
+            ),
         )
 
     init {
@@ -145,10 +145,10 @@ class SpoolLedgerViewModel(
             localState.update { state ->
                 state.copy(
                     quoteDraft =
-                        state.quoteDraft.copy(
-                            kwhRateText = prefs.defaultKwhRate.toString(),
-                            printerWattsText = prefs.defaultPrinterWatts.toInt().toString(),
-                        ),
+                    state.quoteDraft.copy(
+                        kwhRateText = prefs.defaultKwhRate.toString(),
+                        printerWattsText = prefs.defaultPrinterWatts.toInt().toString(),
+                    ),
                 )
             }
         }
@@ -168,11 +168,11 @@ class SpoolLedgerViewModel(
                 localState.update {
                     it.copy(
                         authFlow =
-                            it.authFlow.copy(
-                                requiresReauthForDelete = false,
-                                reauthPromptMessage = null,
-                                reauthErrorMessage = null,
-                            ),
+                        it.authFlow.copy(
+                            requiresReauthForDelete = false,
+                            reauthPromptMessage = null,
+                            reauthErrorMessage = null,
+                        ),
                     )
                 }
             is SpoolAction.ClearAdvisorCache ->
@@ -192,14 +192,14 @@ class SpoolLedgerViewModel(
         localState.update { state ->
             state.copy(
                 quoteDraft =
-                    state.quoteDraft.copy(
-                        jobName = quote.jobName,
-                        customerName = quote.customerName,
-                        gramsUsedText = quote.totalGrams.toInt().toString(),
-                        durationHoursText = quote.durationHours.toString(),
-                        profitMarginText = quote.marginPercent.toInt().toString(),
-                        commercialMode = quote.commercialMode && uiState.value.isPro,
-                    ),
+                state.quoteDraft.copy(
+                    jobName = quote.jobName,
+                    customerName = quote.customerName,
+                    gramsUsedText = quote.totalGrams.toInt().toString(),
+                    durationHoursText = quote.durationHours.toString(),
+                    profitMarginText = quote.marginPercent.toInt().toString(),
+                    commercialMode = quote.commercialMode && uiState.value.isPro,
+                ),
                 statusMessage = "Loaded quote \"${quote.jobName}\"",
             )
         }
