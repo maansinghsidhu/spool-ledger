@@ -1,0 +1,23 @@
+SpoolLedger es el gestor offline definitivo de inventario de filamento 3D y calculadora de precios de impresión para makers FDM y resina. Deja de adivinar tus costes de material y controla con precisión cada gramo de PLA, PETG, ABS, TPU y ASA en tu taller.
+
+Ya sea que gestiones una granja de impresión comercial o una mesa maker, SpoolLedger te da el control total sobre tu almacén de bobinas, presupuestos y descuentos de inventario.
+
+FUNCIONES GRATUITAS SIN CONEXIÓN:
+- Almacén ilimitado de bobinas: registra marca, tipo de material, muestra de color exacta, temperaturas de boquilla/cama y peso restante.
+- Calculadora de metros menos tara: convierte el peso neto en báscula (bruto menos tara de bobina vacía) en metros y horas restantes exactas.
+- Calculadora de coste y electricidad: calcula el coste real de material considerando gramos, tarifas kWh, duración de impresión y margen por fallos.
+- Descuento automático de gramos: registra trabajos completados para descontar al instante los gramos consumidos de tus bobinas activas.
+- Exportación e importación JSON/CSV: crea copias de seguridad y restaura tu inventario e historial localmente.
+- Widget de pantalla de inicio: controla alertas de bobinas con poco filamento y tu último presupuesto guardado.
+
+FUNCIONES DEL TALLER PRO:
+- Presupuestos comerciales: incluye depreciación por hora de impresora, mano de obra de posprocesado, insertos metálicos, comisiones de venta y márgenes de beneficio.
+- Asignaciones multibobina: gestiona trabajos multimaterial con desgloses detallados por bobina.
+- Matriz de precios por volumen: calcula precios escalonados para pedidos al por mayor.
+- Registros de humedad y secado: supervisa materiales higroscópicos (Nylon, PETG, TPU) con historial de secado.
+- Facturas PDF y presupuestos Markdown: exporta presupuestos profesionales listos para clientes.
+- Asesor IA de precios e impresión: recomendaciones inteligentes de margen y cambios de material.
+
+PRIVACIDAD Y TRANSPARENCIA:
+- Versión Play: incluye inicio de sesión opcional con Google, correo y sincronización aislada en la nube.
+- Versión FOSS: privacidad 100% offline sin rastreadores, sin permiso de red ni dependencias de GMS o Firebase.

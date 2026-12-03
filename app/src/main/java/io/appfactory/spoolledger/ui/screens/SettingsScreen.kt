@@ -54,10 +54,12 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.platform.testTag
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import io.appfactory.spoolledger.BuildConfig
+import io.appfactory.spoolledger.R
 import io.appfactory.spoolledger.platform.AccountState
 import io.appfactory.spoolledger.platform.AppTier
 import io.appfactory.spoolledger.platform.CloudSyncState
@@ -77,6 +79,7 @@ private enum class SettingsDialogKind {
     DELETE_STEP_1,
     DELETE_STEP_2,
     CLEAR_CACHE,
+    LANGUAGE,
     PRIVACY,
     TERMS,
     LICENSES,
@@ -132,6 +135,9 @@ fun SettingsScreen(
                 onSetDynamicColor = onSetDynamicColor,
                 onSetHapticsEnabled = onSetHapticsEnabled,
             )
+        }
+        item(key = "language") {
+            LanguageSectionCard(onOpenLanguagePicker = { activeDialog = SettingsDialogKind.LANGUAGE })
         }
         item(key = "workshop_defaults") {
             WorkshopDefaultsCard(
@@ -227,6 +233,7 @@ private fun SettingsDialogsHost(
                     onClearCache()
                 },
             )
+        SettingsDialogKind.LANGUAGE -> LanguagePickerDialog { onChangeDialog(SettingsDialogKind.NONE) }
         SettingsDialogKind.PRIVACY -> PrivacyPolicyDialog { onChangeDialog(SettingsDialogKind.NONE) }
         SettingsDialogKind.TERMS -> TermsOfServiceDialog { onChangeDialog(SettingsDialogKind.NONE) }
         SettingsDialogKind.LICENSES -> OpenSourceLicensesDialog { onChangeDialog(SettingsDialogKind.NONE) }
@@ -270,18 +277,16 @@ private fun FossOfflineAccountContent() {
     Row(horizontalArrangement = Arrangement.spacedBy(10.dp), verticalAlignment = Alignment.CenterVertically) {
         Icon(Icons.Outlined.CloudOff, contentDescription = null, tint = MaterialTheme.colorScheme.tertiary)
         Column(modifier = Modifier.weight(1f)) {
-            Text("100% Offline Vault", style = MaterialTheme.typography.titleMedium)
+            Text(stringResource(R.string.settings_foss_title), style = MaterialTheme.typography.titleMedium)
             Text(
-                text = "FOSS Edition · Zero network permissions, zero trackers.",
+                text = stringResource(R.string.settings_foss_subtitle),
                 style = MaterialTheme.typography.bodySmall,
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
             )
         }
     }
     Text(
-        text =
-        "All spools, print deductions, and quotes stay strictly on your device. " +
-            "Use JSON/CSV backup below anytime.",
+        text = stringResource(R.string.settings_foss_body),
         style = MaterialTheme.typography.bodyMedium,
         color = MaterialTheme.colorScheme.onSurfaceVariant,
     )
@@ -289,10 +294,9 @@ private fun FossOfflineAccountContent() {
 
 @Composable
 private fun SignedOutAccountContent(onOpenAuth: () -> Unit) {
-    Text("Account & Cloud Sync", style = MaterialTheme.typography.titleMedium)
+    Text(stringResource(R.string.settings_account_title), style = MaterialTheme.typography.titleMedium)
     Text(
-        text =
-        "Optional cloud backup keeps your filament spools, saved quotes, and studio defaults synced across devices.",
+        text = stringResource(R.string.settings_account_subtitle),
         style = MaterialTheme.typography.bodyMedium,
         color = MaterialTheme.colorScheme.onSurfaceVariant,
     )
@@ -302,7 +306,7 @@ private fun SignedOutAccountContent(onOpenAuth: () -> Unit) {
     ) {
         Icon(Icons.Outlined.CloudSync, contentDescription = null)
         Spacer(Modifier.size(8.dp))
-        Text("Sign In / Create Account", maxLines = 1, overflow = TextOverflow.Ellipsis)
+        Text(stringResource(R.string.settings_btn_sign_in), maxLines = 1, overflow = TextOverflow.Ellipsis)
     }
 }
 
@@ -325,14 +329,14 @@ private fun SignedInAccountContent(
             if (syncState.status == CloudSyncStatus.SYNCING) {
                 CircularProgressIndicator(modifier = Modifier.size(16.dp), strokeWidth = 2.dp)
             } else {
-                Text("Sync Now", maxLines = 1, overflow = TextOverflow.Ellipsis)
+                Text(stringResource(R.string.settings_btn_sync_now), maxLines = 1, overflow = TextOverflow.Ellipsis)
             }
         }
         OutlinedButton(
             onClick = onLogoutClick,
             modifier = Modifier.weight(1f).testTag(TestTags.BTN_LOGOUT),
         ) {
-            Text("Log Out", maxLines = 1, overflow = TextOverflow.Ellipsis)
+            Text(stringResource(R.string.settings_btn_log_out), maxLines = 1, overflow = TextOverflow.Ellipsis)
         }
     }
     TextButton(
@@ -342,7 +346,7 @@ private fun SignedInAccountContent(
     ) {
         Icon(Icons.Outlined.DeleteForever, contentDescription = null, modifier = Modifier.size(18.dp))
         Spacer(Modifier.size(6.dp))
-        Text("Delete Account", maxLines = 1, overflow = TextOverflow.Ellipsis)
+        Text(stringResource(R.string.settings_btn_delete_account), maxLines = 1, overflow = TextOverflow.Ellipsis)
     }
 }
 
@@ -390,16 +394,16 @@ private fun SignedInProfileHeader(account: AccountState.SignedIn) {
 private fun SignedInSyncStatusRow(syncState: CloudSyncState) {
     val syncText =
         when (syncState.status) {
-            CloudSyncStatus.IDLE -> "Ready to sync"
-            CloudSyncStatus.SYNCING -> "Syncing your vault..."
+            CloudSyncStatus.IDLE -> stringResource(R.string.settings_sync_idle)
+            CloudSyncStatus.SYNCING -> stringResource(R.string.settings_sync_syncing)
             CloudSyncStatus.SYNCED -> {
                 val time =
                     syncState.lastSyncedAtMs?.let {
                         DateFormat.getTimeInstance(DateFormat.SHORT).format(Date(it))
-                    } ?: "just now"
-                "Synced at $time · ${syncState.syncedSpoolsCount} spools"
+                    } ?: stringResource(R.string.settings_sync_just_now)
+                stringResource(R.string.settings_sync_synced, time, syncState.syncedSpoolsCount)
             }
-            CloudSyncStatus.ERROR -> syncState.lastError ?: "Sync failed"
+            CloudSyncStatus.ERROR -> syncState.lastError ?: stringResource(R.string.settings_sync_failed)
         }
     val tint =
         if (syncState.status == CloudSyncStatus.ERROR) {
@@ -440,23 +444,19 @@ private fun PlanOverviewCard(
                 verticalAlignment = Alignment.CenterVertically,
             ) {
                 Text(
-                    text = "Subscription & Plan",
+                    text = stringResource(R.string.settings_plan_title),
                     style = MaterialTheme.typography.titleMedium,
                     maxLines = 1,
                     overflow = TextOverflow.Ellipsis,
                     modifier = Modifier.weight(1f),
                 )
-                ProBadge(label = if (isPro) "PRO" else "FREE")
+                ProBadge(label = stringResource(if (isPro) R.string.badge_pro else R.string.badge_free))
             }
             Text(
                 text =
-                if (isPro) {
-                    "Pro Workshop active — Commercial Quotes, Multi-Spool allocations, " +
-                        "Drying Logs, PDF Invoices, and AI Advisor enabled."
-                } else {
-                    "Free Bench active — upgrade anytime for Commercial Quotes, " +
-                        "Drying Logs, PDF Invoices, and AI Advisor."
-                },
+                stringResource(
+                    if (isPro) R.string.settings_plan_pro_body else R.string.settings_plan_free_body,
+                ),
                 style = MaterialTheme.typography.bodyMedium,
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
             )
@@ -464,7 +464,7 @@ private fun PlanOverviewCard(
                 onClick = onOpenSubscription,
                 modifier = Modifier.fillMaxWidth().testTag(TestTags.BTN_OPEN_SUBSCRIPTION),
             ) {
-                Text("View Plans & Compare Features", maxLines = 1, overflow = TextOverflow.Ellipsis)
+                Text(stringResource(R.string.settings_btn_view_plans), maxLines = 1, overflow = TextOverflow.Ellipsis)
             }
         }
     }
@@ -485,28 +485,32 @@ private fun AppearanceAndPrefsCard(
             modifier = Modifier.fillMaxWidth().padding(16.dp),
             verticalArrangement = Arrangement.spacedBy(10.dp),
         ) {
-            Text("App Preferences", style = MaterialTheme.typography.titleMedium)
+            Text(stringResource(R.string.settings_prefs_title), style = MaterialTheme.typography.titleMedium)
             FlowRow(
                 horizontalArrangement = Arrangement.spacedBy(8.dp),
                 verticalArrangement = Arrangement.spacedBy(6.dp),
             ) {
-                listOf("SYSTEM" to "System", "LIGHT" to "Light", "DARK" to "Dark").forEach { (key, label) ->
+                listOf(
+                    "SYSTEM" to R.string.theme_system,
+                    "LIGHT" to R.string.theme_light,
+                    "DARK" to R.string.theme_dark,
+                ).forEach { (key, labelRes) ->
                     FilterChip(
                         selected = darkTheme == key,
                         onClick = { onSetDarkTheme(key) },
-                        label = { Text(label) },
+                        label = { Text(stringResource(labelRes)) },
                     )
                 }
             }
             PreferenceSwitchRow(
-                title = "Material You Dynamic Color",
-                subtitle = "Off by default to keep Extruder Industrial colors",
+                title = stringResource(R.string.settings_dynamic_color_title),
+                subtitle = stringResource(R.string.settings_dynamic_color_subtitle),
                 checked = dynamicColor,
                 onCheckedChange = onSetDynamicColor,
             )
             PreferenceSwitchRow(
-                title = "Tactile Haptics",
-                subtitle = "Subtle vibration on spool deduction & gauge taps",
+                title = stringResource(R.string.settings_haptics_title),
+                subtitle = stringResource(R.string.settings_haptics_subtitle),
                 checked = hapticsEnabled,
                 onCheckedChange = onSetHapticsEnabled,
             )
@@ -554,11 +558,11 @@ private fun WorkshopDefaultsCard(
             modifier = Modifier.fillMaxWidth().padding(16.dp),
             verticalArrangement = Arrangement.spacedBy(10.dp),
         ) {
-            Text("Workshop & Quote Branding", style = MaterialTheme.typography.titleMedium)
+            Text(stringResource(R.string.settings_workshop_title), style = MaterialTheme.typography.titleMedium)
             OutlinedTextField(
                 value = brand,
                 onValueChange = { brand = it },
-                label = { Text("Studio Name (for PDF Quotes)") },
+                label = { Text(stringResource(R.string.settings_workshop_studio_label)) },
                 singleLine = true,
                 modifier = Modifier.fillMaxWidth(),
             )
@@ -566,7 +570,7 @@ private fun WorkshopDefaultsCard(
                 OutlinedTextField(
                     value = kwh,
                     onValueChange = { kwh = it },
-                    label = { Text("Rate ($/kWh)") },
+                    label = { Text(stringResource(R.string.settings_workshop_rate_label)) },
                     singleLine = true,
                     keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Decimal),
                     modifier = Modifier.weight(1f),
@@ -574,7 +578,7 @@ private fun WorkshopDefaultsCard(
                 OutlinedTextField(
                     value = watts,
                     onValueChange = { watts = it },
-                    label = { Text("Printer (W)") },
+                    label = { Text(stringResource(R.string.settings_workshop_watts_label)) },
                     singleLine = true,
                     keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Number),
                     modifier = Modifier.weight(1f),
@@ -589,7 +593,7 @@ private fun WorkshopDefaultsCard(
                     )
                 },
             ) {
-                Text("Save Defaults")
+                Text(stringResource(R.string.settings_workshop_btn_save))
             }
         }
     }
@@ -609,29 +613,45 @@ private fun DataPrivacyCard(
             modifier = Modifier.fillMaxWidth().padding(16.dp),
             verticalArrangement = Arrangement.spacedBy(10.dp),
         ) {
-            Text("Data & Privacy", style = MaterialTheme.typography.titleMedium)
+            Text(stringResource(R.string.settings_data_privacy_title), style = MaterialTheme.typography.titleMedium)
             Text(
-                text = "Your inventory belongs to you. Export or restore your spool vault as open JSON or CSV anytime.",
+                text = stringResource(R.string.settings_data_privacy_body),
                 style = MaterialTheme.typography.bodyMedium,
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
             )
             Row(modifier = Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                 OutlinedButton(onClick = onExportJson, modifier = Modifier.weight(1f)) {
-                    Text("Export JSON", maxLines = 1, overflow = TextOverflow.Ellipsis)
+                    Text(
+                        stringResource(R.string.settings_btn_export_json),
+                        maxLines = 1,
+                        overflow = TextOverflow.Ellipsis,
+                    )
                 }
                 OutlinedButton(onClick = onExportCsv, modifier = Modifier.weight(1f)) {
-                    Text("Export CSV", maxLines = 1, overflow = TextOverflow.Ellipsis)
+                    Text(
+                        stringResource(R.string.settings_btn_export_csv),
+                        maxLines = 1,
+                        overflow = TextOverflow.Ellipsis,
+                    )
                 }
             }
             Row(modifier = Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                 FilledTonalButton(onClick = onOpenImport, modifier = Modifier.weight(1f)) {
-                    Text("Import JSON", maxLines = 1, overflow = TextOverflow.Ellipsis)
+                    Text(
+                        stringResource(R.string.settings_btn_import_json),
+                        maxLines = 1,
+                        overflow = TextOverflow.Ellipsis,
+                    )
                 }
                 OutlinedButton(
                     onClick = onOpenClearCache,
                     modifier = Modifier.weight(1f).testTag(TestTags.BTN_CLEAR_CACHE),
                 ) {
-                    Text("Clear Cache", maxLines = 1, overflow = TextOverflow.Ellipsis)
+                    Text(
+                        stringResource(R.string.settings_btn_clear_cache),
+                        maxLines = 1,
+                        overflow = TextOverflow.Ellipsis,
+                    )
                 }
             }
             HorizontalDivider()
@@ -640,13 +660,21 @@ private fun DataPrivacyCard(
                     onClick = onOpenPrivacy,
                     modifier = Modifier.weight(1f).testTag(TestTags.BTN_PRIVACY_POLICY),
                 ) {
-                    Text("Privacy Policy", maxLines = 1, overflow = TextOverflow.Ellipsis)
+                    Text(
+                        stringResource(R.string.settings_btn_privacy_policy),
+                        maxLines = 1,
+                        overflow = TextOverflow.Ellipsis,
+                    )
                 }
                 TextButton(
                     onClick = onOpenTerms,
                     modifier = Modifier.weight(1f).testTag(TestTags.BTN_TERMS_OF_SERVICE),
                 ) {
-                    Text("Terms of Service", maxLines = 1, overflow = TextOverflow.Ellipsis)
+                    Text(
+                        stringResource(R.string.settings_btn_terms),
+                        maxLines = 1,
+                        overflow = TextOverflow.Ellipsis,
+                    )
                 }
             }
         }
@@ -661,12 +689,14 @@ private fun AboutGrowthCard(
     onSendFeedback: () -> Unit,
     onOpenLicenses: () -> Unit,
 ) {
+    val channelLabel =
+        stringResource(if (DistributionInfo.IS_FOSS) R.string.dist_channel_foss else R.string.dist_channel_play)
     IndustrialCard {
         Column(
             modifier = Modifier.fillMaxWidth().padding(16.dp),
             verticalArrangement = Arrangement.spacedBy(8.dp),
         ) {
-            Text("About & Community", style = MaterialTheme.typography.titleMedium)
+            Text(stringResource(R.string.settings_about_title), style = MaterialTheme.typography.titleMedium)
             FlowRow(
                 modifier = Modifier.fillMaxWidth(),
                 horizontalArrangement = Arrangement.spacedBy(8.dp),
@@ -675,17 +705,17 @@ private fun AboutGrowthCard(
                 OutlinedButton(onClick = onRateApp) {
                     Icon(Icons.Outlined.StarOutline, contentDescription = null, modifier = Modifier.size(16.dp))
                     Spacer(Modifier.size(4.dp))
-                    Text("Rate", maxLines = 1)
+                    Text(stringResource(R.string.action_rate), maxLines = 1)
                 }
                 OutlinedButton(onClick = onShareApp) {
                     Icon(Icons.Outlined.Share, contentDescription = null, modifier = Modifier.size(16.dp))
                     Spacer(Modifier.size(4.dp))
-                    Text("Share", maxLines = 1)
+                    Text(stringResource(R.string.action_share), maxLines = 1)
                 }
                 OutlinedButton(onClick = onSendFeedback) {
                     Icon(Icons.Outlined.Feedback, contentDescription = null, modifier = Modifier.size(16.dp))
                     Spacer(Modifier.size(4.dp))
-                    Text("Feedback", maxLines = 1)
+                    Text(stringResource(R.string.action_feedback), maxLines = 1)
                 }
             }
             Row(
@@ -694,14 +724,14 @@ private fun AboutGrowthCard(
                 verticalAlignment = Alignment.CenterVertically,
             ) {
                 Text(
-                    text = "v${BuildConfig.VERSION_NAME} · ${DistributionInfo.CHANNEL}",
+                    text = stringResource(R.string.settings_version_channel, BuildConfig.VERSION_NAME, channelLabel),
                     style = MaterialTheme.typography.bodySmall,
                     color = MaterialTheme.colorScheme.onSurfaceVariant,
                     modifier = Modifier.weight(1f),
                     maxLines = 1,
                     overflow = TextOverflow.Ellipsis,
                 )
-                TextButton(onClick = onOpenLicenses) { Text("Open-Source Licenses") }
+                TextButton(onClick = onOpenLicenses) { Text(stringResource(R.string.settings_btn_licenses)) }
             }
         }
     }
@@ -729,16 +759,17 @@ private fun DeveloperPreviewSection(
                 verticalAlignment = Alignment.CenterVertically,
             ) {
                 Column(modifier = Modifier.weight(1f)) {
-                    Text("Developer & Preview Options", style = MaterialTheme.typography.titleSmall)
+                    Text(stringResource(R.string.settings_dev_title), style = MaterialTheme.typography.titleSmall)
                     Text(
-                        text = "Test Free & Pro Workshop modes locally",
+                        text = stringResource(R.string.settings_dev_subtitle),
                         style = MaterialTheme.typography.bodySmall,
                         color = MaterialTheme.colorScheme.onSurfaceVariant,
                     )
                 }
                 Icon(
                     imageVector = if (expanded) Icons.Outlined.ExpandLess else Icons.Outlined.ExpandMore,
-                    contentDescription = if (expanded) "Collapse" else "Expand",
+                    contentDescription =
+                    stringResource(if (expanded) R.string.action_collapse else R.string.action_expand),
                 )
             }
             if (expanded) {
@@ -749,13 +780,25 @@ private fun DeveloperPreviewSection(
                     FilterChip(
                         selected = tier == AppTier.FREE,
                         onClick = { onSetTier(AppTier.FREE) },
-                        label = { Text("Free Bench", maxLines = 1, overflow = TextOverflow.Ellipsis) },
+                        label = {
+                            Text(
+                                stringResource(R.string.settings_dev_free),
+                                maxLines = 1,
+                                overflow = TextOverflow.Ellipsis,
+                            )
+                        },
                         modifier = Modifier.weight(1f).testTag(TestTags.TOGGLE_TIER_FREE),
                     )
                     FilterChip(
                         selected = tier == AppTier.PRO,
                         onClick = { onSetTier(AppTier.PRO) },
-                        label = { Text("Pro Preview", maxLines = 1, overflow = TextOverflow.Ellipsis) },
+                        label = {
+                            Text(
+                                stringResource(R.string.settings_dev_pro),
+                                maxLines = 1,
+                                overflow = TextOverflow.Ellipsis,
+                            )
+                        },
                         modifier = Modifier.weight(1f).testTag(TestTags.TOGGLE_TIER_PRO),
                     )
                 }
@@ -772,20 +815,20 @@ private fun ImportBackupDialog(
     var rawJson by rememberSaveable { mutableStateOf("") }
     AlertDialog(
         onDismissRequest = onDismiss,
-        title = { Text("Paste JSON Backup", style = MaterialTheme.typography.titleLarge) },
+        title = { Text(stringResource(R.string.dialog_import_title), style = MaterialTheme.typography.titleLarge) },
         text = {
             Column(modifier = Modifier.verticalScroll(rememberScrollState())) {
                 OutlinedTextField(
                     value = rawJson,
                     onValueChange = { rawJson = it },
-                    label = { Text("SpoolLedger Backup JSON") },
+                    label = { Text(stringResource(R.string.dialog_import_label)) },
                     minLines = 4,
                     maxLines = 8,
                     modifier = Modifier.fillMaxWidth(),
                 )
             }
         },
-        confirmButton = { Button(onClick = { onImport(rawJson) }) { Text("Import") } },
-        dismissButton = { TextButton(onClick = onDismiss) { Text("Cancel") } },
+        confirmButton = { Button(onClick = { onImport(rawJson) }) { Text(stringResource(R.string.action_import)) } },
+        dismissButton = { TextButton(onClick = onDismiss) { Text(stringResource(R.string.action_cancel)) } },
     )
 }

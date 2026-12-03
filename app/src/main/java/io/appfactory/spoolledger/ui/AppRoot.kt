@@ -30,11 +30,13 @@ import androidx.compose.ui.ExperimentalComposeUiApi
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.testTag
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.semantics.testTagsAsResourceId
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import io.appfactory.spoolledger.BuildConfig
+import io.appfactory.spoolledger.R
 import io.appfactory.spoolledger.data.QuoteDocumentExporter
 import io.appfactory.spoolledger.domain.FilamentSpool
 import io.appfactory.spoolledger.platform.DistributionInfo
@@ -82,42 +84,16 @@ fun AppRoot(
     var deductingSpoolId by rememberSaveable { mutableStateOf<Long?>(null) }
     var scaleSpoolId by rememberSaveable { mutableStateOf<Long?>(null) }
 
-    LaunchedEffect(initialShortcutAction, state.spools.isNotEmpty()) {
-        when (initialShortcutAction) {
-            "quote" -> {
-                currentTab = SpoolTab.QUOTE
-                onConsumeShortcutAction()
-            }
-            "add_spool" -> {
-                showAddSpoolDialog = true
-                onConsumeShortcutAction()
-            }
-            "deduct" ->
-                state.spools.firstOrNull()?.let { firstSpool ->
-                    deductingSpoolId = firstSpool.id
-                    onConsumeShortcutAction()
-                }
-        }
-    }
-
-    LaunchedEffect(state.statusMessage, state.exportedBackupPayload) {
-        val payload = state.exportedBackupPayload
-        val msg = state.statusMessage
-        if (payload != null || msg != null) {
-            try {
-                if (payload != null) {
-                    sharePlainText(context, "SpoolLedger Inventory Backup", payload) {
-                        viewModel.onAction(SpoolAction.PostStatus(it))
-                    }
-                }
-                if (msg != null) {
-                    snackbarHostState.showSnackbar(msg)
-                }
-            } finally {
-                viewModel.onAction(SpoolAction.ClearStatus)
-            }
-        }
-    }
+    AppRootEffects(
+        state = state,
+        initialShortcutAction = initialShortcutAction,
+        snackbarHostState = snackbarHostState,
+        viewModel = viewModel,
+        onConsumeShortcutAction = onConsumeShortcutAction,
+        onSelectTab = { currentTab = it },
+        onShowAddSpool = { showAddSpoolDialog = true },
+        onDeductSpoolId = { deductingSpoolId = it },
+    )
 
     BackHandler(enabled = overlay != AppOverlay.NONE) {
         overlay = AppOverlay.NONE
@@ -152,6 +128,60 @@ fun AppRoot(
         onDismissDeduct = { deductingSpoolId = null },
         onDismissScale = { scaleSpoolId = null },
     )
+}
+
+@Composable
+private fun AppRootEffects(
+    state: SpoolLedgerUiState,
+    initialShortcutAction: String?,
+    snackbarHostState: SnackbarHostState,
+    viewModel: SpoolLedgerViewModel,
+    onConsumeShortcutAction: () -> Unit,
+    onSelectTab: (SpoolTab) -> Unit,
+    onShowAddSpool: () -> Unit,
+    onDeductSpoolId: (Long) -> Unit,
+) {
+    val context = LocalContext.current
+    LaunchedEffect(initialShortcutAction, state.spools.isNotEmpty()) {
+        when (initialShortcutAction) {
+            "quote" -> {
+                onSelectTab(SpoolTab.QUOTE)
+                onConsumeShortcutAction()
+            }
+            "add_spool" -> {
+                onShowAddSpool()
+                onConsumeShortcutAction()
+            }
+            "deduct" ->
+                state.spools.firstOrNull()?.let { firstSpool ->
+                    onDeductSpoolId(firstSpool.id)
+                    onConsumeShortcutAction()
+                }
+        }
+    }
+
+    LaunchedEffect(state.statusMessage, state.exportedBackupPayload) {
+        val payload = state.exportedBackupPayload
+        val msg = state.statusMessage?.asString(context)
+        if (payload != null || msg != null) {
+            try {
+                if (payload != null) {
+                    sharePlainText(
+                        context = context,
+                        subject = context.getString(R.string.share_backup_subject),
+                        body = payload,
+                    ) { errText ->
+                        viewModel.onAction(SpoolAction.PostStatus(errText))
+                    }
+                }
+                if (msg != null) {
+                    snackbarHostState.showSnackbar(msg)
+                }
+            } finally {
+                viewModel.onAction(SpoolAction.ClearStatus)
+            }
+        }
+    }
 }
 
 @OptIn(ExperimentalMaterial3Api::class, ExperimentalComposeUiApi::class)
@@ -218,7 +248,10 @@ private fun AppRootOverlayOrMain(
                             contentColor = MaterialTheme.colorScheme.onPrimary,
                             modifier = Modifier.testTag(TestTags.FAB_ADD_SPOOL),
                         ) {
-                            Icon(Icons.Outlined.Add, contentDescription = "Add Filament Spool")
+                            Icon(
+                                Icons.Outlined.Add,
+                                contentDescription = stringResource(R.string.cd_add_filament_spool),
+                            )
                         }
                     }
                 },
@@ -246,10 +279,10 @@ private fun AppRootOverlayOrMain(
 @Composable
 private fun SpoolTopBar(isPro: Boolean) {
     CenterAlignedTopAppBar(
-        title = { Text("SpoolLedger", maxLines = 1, overflow = TextOverflow.Ellipsis) },
+        title = { Text(stringResource(R.string.app_name), maxLines = 1, overflow = TextOverflow.Ellipsis) },
         actions = {
             if (isPro) {
-                ProBadge(label = "PRO")
+                ProBadge(label = stringResource(R.string.badge_pro))
             }
         },
     )
@@ -262,11 +295,12 @@ private fun SpoolBottomNavBar(
 ) {
     NavigationBar {
         SpoolTab.entries.forEach { tab ->
+            val tabLabel = stringResource(tab.labelRes)
             NavigationBarItem(
                 selected = currentTab == tab,
                 onClick = { onSelect(tab) },
-                icon = { Icon(tab.icon, contentDescription = tab.label) },
-                label = { Text(tab.label, maxLines = 1, overflow = TextOverflow.Ellipsis) },
+                icon = { Icon(tab.icon, contentDescription = tabLabel) },
+                label = { Text(tabLabel, maxLines = 1, overflow = TextOverflow.Ellipsis) },
                 modifier = Modifier.testTag(tab.testTag),
             )
         }
@@ -447,12 +481,17 @@ private fun shareQuoteMarkdown(
     if (!state.isPro) return
     val md =
         QuoteDocumentExporter.buildMarkdownQuote(
+            context = context,
             studioName = state.preferences.studioBrandName,
             customerName = state.quoteDraft.customerName,
             input = viewModel.currentCostInput(),
             breakdown = state.quoteBreakdown,
         )
-    sharePlainText(context, "${state.quoteDraft.jobName} Quote", md) {
+    sharePlainText(
+        context = context,
+        subject = context.getString(R.string.share_quote_subject, state.quoteDraft.jobName),
+        body = md,
+    ) {
         viewModel.onAction(SpoolAction.PostStatus(it))
     }
 }
@@ -483,9 +522,11 @@ private fun shareQuotePdf(
                     putExtra(Intent.EXTRA_STREAM, uri)
                     addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION)
                 }
-            context.startActivity(Intent.createChooser(intent, "Share Quote PDF"))
+            context.startActivity(
+                Intent.createChooser(intent, context.getString(R.string.share_quote_pdf_chooser)),
+            )
         }.onFailure {
-            viewModel.onAction(SpoolAction.PostStatus("No PDF sharing app available"))
+            viewModel.onAction(SpoolAction.PostStatus(UiText.Resource(R.string.err_no_pdf_app)))
         }
     }
 }
@@ -511,7 +552,7 @@ private fun openPlaySubscriptions(
 ) {
     val url = "https://play.google.com/store/account/subscriptions"
     openExternalUrl(context, url) {
-        viewModel.onAction(SpoolAction.PostStatus("Open Google Play Subscriptions in your browser"))
+        viewModel.onAction(SpoolAction.PostStatus(UiText.Resource(R.string.msg_open_play_subscriptions)))
     }
 }
 
@@ -527,7 +568,7 @@ private fun openRateApp(
             "https://play.google.com/store/apps/details?id=$pkg"
         }
     openExternalUrl(context, target) {
-        viewModel.onAction(SpoolAction.PostStatus("Thanks for supporting SpoolLedger!"))
+        viewModel.onAction(SpoolAction.PostStatus(UiText.Resource(R.string.msg_thanks_supporting)))
     }
 }
 
@@ -535,10 +576,8 @@ private fun shareAppLink(
     context: Context,
     viewModel: SpoolLedgerViewModel,
 ) {
-    val msg =
-        "Check out SpoolLedger — an offline 3D filament spool inventory & print cost quoter: " +
-            "https://github.com/maansinghsidhu/spool-ledger"
-    sharePlainText(context, "SpoolLedger — 3D Print Cost & Filament Tracker", msg) {
+    val msg = context.getString(R.string.share_app_message)
+    sharePlainText(context, context.getString(R.string.share_app_subject), msg) {
         viewModel.onAction(SpoolAction.PostStatus(it))
     }
 }
@@ -548,7 +587,7 @@ private fun openFeedback(
     viewModel: SpoolLedgerViewModel,
 ) {
     openExternalUrl(context, "https://github.com/maansinghsidhu/spool-ledger/issues") {
-        viewModel.onAction(SpoolAction.PostStatus("Send feedback via GitHub Issues"))
+        viewModel.onAction(SpoolAction.PostStatus(UiText.Resource(R.string.msg_feedback_github)))
     }
 }
 
@@ -566,7 +605,7 @@ private fun sharePlainText(
     context: Context,
     subject: String,
     body: String,
-    onError: (String) -> Unit,
+    onError: (UiText) -> Unit,
 ) {
     runCatching {
         val intent =
@@ -577,6 +616,6 @@ private fun sharePlainText(
             }
         context.startActivity(Intent.createChooser(intent, subject))
     }.onFailure {
-        onError("No sharing app found on this device")
+        onError(UiText.Resource(R.string.err_no_sharing_app))
     }
 }

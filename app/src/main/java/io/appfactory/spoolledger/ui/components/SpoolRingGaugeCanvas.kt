@@ -22,12 +22,16 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.StrokeCap
 import androidx.compose.ui.graphics.drawscope.DrawScope
 import androidx.compose.ui.graphics.drawscope.Stroke
+import androidx.compose.ui.platform.LocalLayoutDirection
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.clearAndSetSemantics
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.Dp
+import androidx.compose.ui.unit.LayoutDirection
 import androidx.compose.ui.unit.dp
+import io.appfactory.spoolledger.R
 import io.appfactory.spoolledger.domain.PrintCostBreakdown
 import io.appfactory.spoolledger.ui.theme.ChartDepreciation
 import io.appfactory.spoolledger.ui.theme.ChartElectricity
@@ -65,13 +69,16 @@ fun SpoolRingGaugeCanvas(
     val outlineColor = MaterialTheme.colorScheme.outlineVariant
     val hubColor = MaterialTheme.colorScheme.surfaceContainerLowest
     val pct = (animatedFraction * 100f).toInt()
+    val gaugeContentDesc = stringResource(R.string.cd_spool_gauge, remainingGrams.toInt(), pct)
+    val gramsText = stringResource(R.string.spool_gauge_grams, remainingGrams.toInt())
+    val pctText = stringResource(R.string.spool_gauge_percent, pct)
 
     Box(
         modifier =
         modifier
             .size(size)
             .clearAndSetSemantics {
-                contentDescription = "Spool gauge ${remainingGrams.toInt()} grams remaining, $pct percent full"
+                contentDescription = gaugeContentDesc
             },
         contentAlignment = Alignment.Center,
     ) {
@@ -92,7 +99,7 @@ fun SpoolRingGaugeCanvas(
         if (showCenterReadout) {
             Column(horizontalAlignment = Alignment.CenterHorizontally) {
                 Text(
-                    text = "${remainingGrams.toInt()}g",
+                    text = gramsText,
                     style = if (size >= 100.dp) SpoolMonoMedium else SpoolMonoSmall,
                     color = MaterialTheme.colorScheme.onSurface,
                     maxLines = 1,
@@ -100,7 +107,7 @@ fun SpoolRingGaugeCanvas(
                     overflow = TextOverflow.Ellipsis,
                 )
                 Text(
-                    text = "$pct%",
+                    text = pctText,
                     style = MaterialTheme.typography.labelSmall,
                     color = MaterialTheme.colorScheme.onSurfaceVariant,
                     maxLines = 1,
@@ -205,13 +212,15 @@ fun QuoteBreakdownBar(
         ).filter { it.first > 0.0 }
     val total = segments.sumOf { it.first }.coerceAtLeast(0.01)
     val trackColor = MaterialTheme.colorScheme.surfaceContainerHigh
+    val barContentDesc = stringResource(R.string.cd_quote_breakdown_bar)
+    val isRtl = LocalLayoutDirection.current == LayoutDirection.Rtl
 
     Canvas(
         modifier =
         modifier
             .fillMaxWidth()
             .height(14.dp)
-            .semantics { contentDescription = "Quote cost breakdown bar" },
+            .semantics { contentDescription = barContentDesc },
     ) {
         drawRoundRect(
             color = trackColor,
@@ -221,9 +230,10 @@ fun QuoteBreakdownBar(
         segments.forEach { (amount, color) ->
             val segWidth = ((amount / total) * size.width).toFloat()
             if (segWidth > 1f) {
+                val leftX = if (isRtl) size.width - xCursor - segWidth else xCursor
                 drawRoundRect(
                     color = color,
-                    topLeft = Offset(xCursor, 0f),
+                    topLeft = Offset(leftX, 0f),
                     size = Size(segWidth, size.height),
                     cornerRadius = CornerRadius(4.dp.toPx(), 4.dp.toPx()),
                 )

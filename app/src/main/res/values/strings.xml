@@ -8,4 +8,445 @@
     <string name="shortcut_quote_long">New 3D Print Cost Quote</string>
     <string name="shortcut_add_spool_short">Add Spool</string>
     <string name="shortcut_add_spool_long">Add Filament Spool to Vault</string>
+
+    <!-- Navigation & Common Actions -->
+    <string name="nav_vault">Vault</string>
+    <string name="nav_quote">Quote</string>
+    <string name="nav_dry_ai">Dry &amp; AI</string>
+    <string name="nav_settings">Settings</string>
+
+    <string name="badge_pro">PRO</string>
+    <string name="badge_pro_active">PRO ACTIVE</string>
+    <string name="badge_free">FREE</string>
+    <string name="badge_free_tier">FREE TIER</string>
+
+    <string name="action_cancel">Cancel</string>
+    <string name="action_close">Close</string>
+    <string name="action_delete">Delete</string>
+    <string name="action_back">Back</string>
+    <string name="action_continue">Continue</string>
+    <string name="action_import">Import</string>
+    <string name="action_rate">Rate</string>
+    <string name="action_share">Share</string>
+    <string name="action_feedback">Feedback</string>
+    <string name="action_expand">Expand</string>
+    <string name="action_collapse">Collapse</string>
+    <string name="action_explore_pro">Explore Pro Workshop</string>
+    <string name="cd_add_filament_spool">Add Filament Spool</string>
+
+    <!-- Language Picker -->
+    <string name="language_system_default">System Default</string>
+    <string name="settings_language_title">Language</string>
+    <string name="settings_language_change">Change</string>
+    <string name="settings_language_dialog_title">Choose Language</string>
+
+    <!-- Materials -->
+    <string name="material_pla">PLA</string>
+    <string name="material_petg">PETG</string>
+    <string name="material_abs">ABS</string>
+    <string name="material_tpu">TPU</string>
+    <string name="material_asa">ASA</string>
+    <string name="material_nylon">Nylon (PA)</string>
+    <string name="material_resin">Resin</string>
+
+    <!-- Swatch Colors -->
+    <string name="swatch_prusa_orange">Prusa Orange</string>
+    <string name="swatch_machined_teal">Machined Teal</string>
+    <string name="swatch_graphite">Graphite</string>
+    <string name="swatch_calibration_violet">Calibration Violet</string>
+    <string name="swatch_signal_yellow">Signal Yellow</string>
+    <string name="swatch_cobalt_blue">Cobalt Blue</string>
+    <string name="swatch_crimson_red">Crimson Red</string>
+    <string name="swatch_emerald_green">Emerald Green</string>
+    <string name="swatch_jet_black">Jet Black</string>
+    <string name="swatch_chalk_white">Chalk White</string>
+
+    <!-- Distribution Channels -->
+    <string name="dist_channel_foss">FOSS (F-Droid / GitHub)</string>
+    <string name="dist_channel_play">Google Play</string>
+
+    <!-- Canvas & Widget -->
+    <string name="cd_spool_gauge">%1$d grams remaining, %2$d%% full</string>
+    <string name="spool_gauge_grams">%1$dg</string>
+    <string name="spool_gauge_percent">%1$d%%</string>
+    <string name="cd_quote_breakdown_bar">Quote cost breakdown bar</string>
+    <string name="widget_summary_counts">%1$d spools · %2$d low</string>
+    <string name="widget_lowest_spool_header">LOWEST SPOOL</string>
+    <string name="widget_last_quote_header">LAST QUOTE</string>
+    <string name="widget_empty_spool">Tap to add your first spool</string>
+    <string name="widget_empty_quote">No saved quotes yet</string>
+    <string name="widget_spool_grams_format">%1$s %2$s: %3$d g</string>
+    <string name="widget_quote_line_format">%1$s · $%2$.2f</string>
+
+    <!-- Vault Screen -->
+    <string name="vault_recent_deductions">Recent Print Deductions</string>
+    <string name="vault_deducted_grams_format">-%1$d g</string>
+    <string name="vault_welcome_title">Offline Maker Bench Ready</string>
+    <string name="vault_welcome_body">Track remaining grams &amp; meters, weigh spools minus tare, and quote true FDM print costs with zero cloud or ads.</string>
+    <string name="cd_dismiss_welcome">Dismiss welcome card</string>
+    <string name="vault_kpi_spools">SPOOLS</string>
+    <string name="vault_kpi_on_rack">ON RACK</string>
+    <string name="vault_kpi_on_rack_value">%1$.2f kg</string>
+    <string name="vault_kpi_low" formatted="false">LOW (&lt;200g)</string>
+    <string name="vault_filter_all">All</string>
+    <string name="cd_weigh_spool">Weigh spool on scale</string>
+    <string name="cd_edit_spool">Edit %1$s</string>
+    <string name="vault_btn_deduct_print">Deduct Print</string>
+    <string name="vault_btn_scale">Scale</string>
+    <string name="vault_meters_left">%1$.0f m left</string>
+    <string name="vault_temps_format">%1$d°/%2$d°C</string>
+    <string name="vault_chip_low">LOW</string>
+    <string name="vault_empty_title">No spools match this filter</string>
+    <string name="vault_empty_body">Add a PLA, PETG, ABS, TPU, or ASA spool to track remaining grams and meters offline.</string>
+    <string name="vault_btn_add_spool">Add Spool</string>
+
+    <!-- Vault Dialogs -->
+    <string name="dialog_add_spool_title">Add Filament Spool</string>
+    <string name="dialog_edit_spool_title">Edit Spool</string>
+    <string name="dialog_color_swatch_label">Color Swatch (%1$s)</string>
+    <string name="dialog_btn_save_spool">Save Spool</string>
+    <string name="dialog_label_brand">Brand (e.g. Prusament, Polymaker)</string>
+    <string name="dialog_label_spool_name">Spool Name / Line</string>
+    <string name="dialog_label_material">Material</string>
+    <string name="dialog_label_remaining_g">Remaining (g)</string>
+    <string name="dialog_label_net_spool_g">Net Spool (g)</string>
+    <string name="dialog_label_price_usd">Price ($)</string>
+    <string name="dialog_label_empty_tare_g">Empty Tare (g)</string>
+    <string name="dialog_label_dia_mm">Dia (mm)</string>
+    <string name="dialog_label_humidity_pct" formatted="false">Humidity (%)</string>
+    <string name="dialog_default_brand">Generic</string>
+
+    <string name="dialog_deduct_title">Log Print &amp; Deduct</string>
+    <string name="dialog_deduct_default_job">Bench Bracket</string>
+    <string name="dialog_deduct_spool_left">%1$s %2$s (%3$d g left)</string>
+    <string name="dialog_deduct_label_job">Print Job Name</string>
+    <string name="dialog_deduct_label_grams">Grams Used</string>
+    <string name="dialog_deduct_label_hours">Hours</string>
+    <string name="dialog_deduct_after_print">AFTER PRINT</string>
+    <string name="dialog_deduct_after_grams_value">%1$d g</string>
+    <string name="dialog_deduct_filament_cost">FILAMENT COST</string>
+    <string name="dialog_deduct_fallback_job">Print Job</string>
+    <string name="dialog_deduct_btn_confirm">Deduct Grams</string>
+
+    <string name="dialog_scale_title">Scale Weight -&gt; Meters</string>
+    <string name="dialog_scale_body">Weigh %1$s %2$s on a kitchen scale and subtract empty spool tare.</string>
+    <string name="dialog_scale_label_gross">Gross Scale Weight (g)</string>
+    <string name="dialog_scale_label_tare">Empty Spool Tare (g)</string>
+    <string name="dialog_scale_net_filament">NET FILAMENT</string>
+    <string name="dialog_scale_remaining_len">REMAINING LEN</string>
+    <string name="dialog_scale_remaining_m_value">%1$.1f m</string>
+    <string name="dialog_scale_btn_apply">Update Spool</string>
+
+    <!-- Quote Screen -->
+    <string name="quote_saved_quotes_header">Saved Quotes</string>
+    <string name="quote_title_commercial">QUOTED UNIT PRICE</string>
+    <string name="quote_title_base">TRUE BASE PRINT COST</string>
+    <string name="quote_margin_badge">%1$s%% MARGIN</string>
+    <string name="quote_row_filament">Filament (%1$d g)</string>
+    <string name="quote_row_electricity">Electricity (%1$s kWh)</string>
+    <string name="quote_row_failure_buffer">Failure Buffer</string>
+    <string name="quote_row_depreciation_labor">Depreciation &amp; Labor</string>
+    <string name="quote_row_extras_fee">Extras &amp; Platform Fee</string>
+    <string name="quote_row_net_profit">Net Profit / Unit</string>
+    <string name="quote_btn_save">Save Quote</string>
+    <string name="quote_btn_log_deduct">Log &amp; Deduct</string>
+    <string name="quote_btn_markdown">Markdown</string>
+    <string name="quote_btn_pdf_invoice">PDF Invoice</string>
+    <string name="quote_core_inputs_title">Print Job &amp; Filament</string>
+    <string name="quote_label_job_name">Job Name</string>
+    <string name="quote_label_filament_g">Filament (g)</string>
+    <string name="quote_label_print_time_h">Print Time (h)</string>
+    <string name="quote_label_watts">Watts (W)</string>
+    <string name="quote_label_kwh_rate">$/kWh</string>
+    <string name="quote_label_failure_pct" formatted="false">Failure Buffer (%)</string>
+    <string name="quote_multispool_title">Multi-Color Spools</string>
+    <string name="quote_multispool_accent_default">Accent Color</string>
+    <string name="quote_multispool_item_format">%1$s · %2$d g</string>
+    <string name="cd_remove_extra_spool">Remove extra spool</string>
+    <string name="quote_commercial_title">Commercial Quote Builder</string>
+    <string name="quote_batch_matrix_title">Batch Quantity Discount Matrix</string>
+    <string name="quote_batch_row_label">%1$dx (%2$d%% off) · %3$s/ea</string>
+    <string name="quote_label_customer">Customer / Company Name</string>
+    <string name="quote_label_machine_hr">Machine $/hr</string>
+    <string name="quote_label_labor_min">Labor (min)</string>
+    <string name="quote_label_labor_hr">Labor $/hr</string>
+    <string name="quote_label_inserts">Inserts ($)</string>
+    <string name="quote_label_fee_pct" formatted="false">Fee (%)</string>
+    <string name="quote_label_margin_pct" formatted="false">Margin (%)</string>
+    <string name="quote_promo_title">Commercial Quote &amp; Batch Matrix</string>
+    <string name="quote_promo_body">Add printer depreciation, post-processing labor, hardware inserts, marketplace fees, multi-color spools, and branded PDF/Markdown quotes.</string>
+    <string name="quote_legend_filament">Filament</string>
+    <string name="quote_legend_power">Power</string>
+    <string name="quote_legend_buffer">Buffer</string>
+    <string name="quote_legend_machine">Machine</string>
+    <string name="quote_legend_labor_fees">Labor/Fees</string>
+    <string name="quote_legend_profit">Profit</string>
+    <string name="quote_saved_row_subtitle">%1$s · %2$d g · Tap to load</string>
+    <string name="cd_delete_quote">Delete quote %1$s</string>
+
+    <!-- Dry Lab & AI Screen -->
+    <string name="drylab_humidity_header">Spool Humidity &amp; Drying Watch</string>
+    <string name="drylab_ai_title">AI Print-Pricing &amp; Filament Advisor</string>
+    <string name="drylab_engine_label">Engine: %1$s</string>
+    <string name="drylab_ai_promo_body">Reviews your active print quote margins, flags moisture-sensitive spools, and suggests drying temps &amp; material swaps.</string>
+    <string name="drylab_prompt_label">Optional question (e.g. outdoor UV part?)</string>
+    <string name="drylab_btn_analyze">Analyze Quote &amp; Spools</string>
+    <string name="drylab_result_drying">Drying: %1$s</string>
+    <string name="drylab_result_swap">Swap Tip: %1$s</string>
+    <string name="drylab_result_source">Source: %1$s</string>
+    <string name="drylab_status_ok">DRY OK</string>
+    <string name="drylab_status_watch">CHECK RH</string>
+    <string name="drylab_status_dry_now">DRY NOW</string>
+    <string name="drylab_storage_line">Storage: %1$d%% RH (Safe &lt;= %2$d%%) · %3$s</string>
+    <string name="drylab_btn_log_dry">Log Dry</string>
+    <string name="drylab_btn_pro">Pro</string>
+    <string name="drylab_reference_title">Offline Filament Drying Reference</string>
+    <string name="drylab_reference_label">%1$s (max %2$d%% RH)</string>
+    <string name="drylab_reference_value">%1$d°C · %2$dh</string>
+    <string name="drylab_dialog_title">Log Drying Cycle</string>
+    <string name="drylab_dialog_default_notes">Filament dryer + fresh silica</string>
+    <string name="drylab_dialog_label_temp">Temp (°C)</string>
+    <string name="drylab_dialog_label_humidity" formatted="false">Post-Dry Storage Humidity (%)</string>
+    <string name="drylab_dialog_label_notes">Notes</string>
+    <string name="drylab_dialog_btn_save">Save Cycle</string>
+
+    <!-- Settings Screen -->
+    <string name="settings_foss_title" formatted="false">100% Offline Vault</string>
+    <string name="settings_foss_subtitle">FOSS Edition · Zero network permissions, zero trackers.</string>
+    <string name="settings_foss_body">All spools, print deductions, and quotes stay strictly on your device. Use JSON/CSV backup below anytime.</string>
+    <string name="settings_account_title">Account &amp; Cloud Sync</string>
+    <string name="settings_account_subtitle">Optional cloud backup keeps your filament spools, saved quotes, and studio defaults synced across devices.</string>
+    <string name="settings_btn_sign_in">Sign In / Create Account</string>
+    <string name="settings_btn_sync_now">Sync Now</string>
+    <string name="settings_btn_log_out">Log Out</string>
+    <string name="settings_btn_delete_account">Delete Account</string>
+    <string name="settings_sync_idle">Ready to sync</string>
+    <string name="settings_sync_syncing">Syncing your vault…</string>
+    <string name="settings_sync_just_now">just now</string>
+    <string name="settings_sync_synced">Synced at %1$s · %2$d spools</string>
+    <string name="settings_sync_failed">Sync failed</string>
+
+    <string name="settings_plan_title">Subscription &amp; Plan</string>
+    <string name="settings_plan_pro_body">Pro Workshop active — Commercial Quotes, Multi-Spool allocations, Drying Logs, PDF Invoices, and AI Advisor enabled.</string>
+    <string name="settings_plan_free_body">Free Bench active — upgrade anytime for Commercial Quotes, Drying Logs, PDF Invoices, and AI Advisor.</string>
+    <string name="settings_btn_view_plans">View Plans &amp; Compare Features</string>
+
+    <string name="settings_prefs_title">App Preferences</string>
+    <string name="theme_system">System</string>
+    <string name="theme_light">Light</string>
+    <string name="theme_dark">Dark</string>
+    <string name="settings_dynamic_color_title">Material You Dynamic Color</string>
+    <string name="settings_dynamic_color_subtitle">Off by default to keep Extruder Industrial colors</string>
+    <string name="settings_haptics_title">Tactile Haptics</string>
+    <string name="settings_haptics_subtitle">Subtle vibration on spool deduction &amp; gauge taps</string>
+
+    <string name="settings_workshop_title">Workshop &amp; Quote Branding</string>
+    <string name="settings_workshop_studio_label">Studio Name (for PDF Quotes)</string>
+    <string name="settings_workshop_rate_label">Rate ($/kWh)</string>
+    <string name="settings_workshop_watts_label">Printer (W)</string>
+    <string name="settings_workshop_btn_save">Save Defaults</string>
+
+    <string name="settings_data_privacy_title">Data &amp; Privacy</string>
+    <string name="settings_data_privacy_body">Your inventory belongs to you. Export or restore your spool vault as open JSON or CSV anytime.</string>
+    <string name="settings_btn_export_json">Export JSON</string>
+    <string name="settings_btn_export_csv">Export CSV</string>
+    <string name="settings_btn_import_json">Import JSON</string>
+    <string name="settings_btn_clear_cache">Clear Cache</string>
+    <string name="settings_btn_privacy_policy">Privacy Policy</string>
+    <string name="settings_btn_terms">Terms of Service</string>
+
+    <string name="settings_about_title">About &amp; Community</string>
+    <string name="settings_version_channel">v%1$s · %2$s</string>
+    <string name="settings_btn_licenses">Open-Source Licenses</string>
+
+    <string name="settings_dev_title">Developer &amp; Preview Options</string>
+    <string name="settings_dev_subtitle">Test Free &amp; Pro Workshop modes locally</string>
+    <string name="settings_dev_free">Free Bench</string>
+    <string name="settings_dev_pro">Pro Preview</string>
+
+    <string name="dialog_import_title">Paste JSON Backup</string>
+    <string name="dialog_import_label">SpoolLedger Backup JSON</string>
+
+    <!-- Subscription Screen -->
+    <string name="sub_title">SpoolLedger Plans</string>
+    <string name="cd_close_plans">Close plans</string>
+    <string name="sub_plan_monthly_title">Monthly</string>
+    <string name="sub_plan_monthly_price">$3.99 / mo</string>
+    <string name="sub_plan_monthly_subtitle">Flexible month-to-month</string>
+    <string name="sub_plan_yearly_title">Yearly</string>
+    <string name="sub_plan_yearly_price">$24.99 / yr</string>
+    <string name="sub_plan_yearly_subtitle">$2.08/mo billed annually</string>
+    <string name="sub_plan_yearly_badge" formatted="false">SAVE 48%</string>
+    <string name="sub_plan_lifetime_title">Lifetime</string>
+    <string name="sub_plan_lifetime_price">$49.99 once</string>
+    <string name="sub_plan_lifetime_subtitle">Pay once, keep Pro forever</string>
+    <string name="sub_plan_lifetime_badge">BEST VALUE</string>
+    <string name="sub_upgrade_dialog_title">Google Play Billing Launching Soon</string>
+    <string name="sub_upgrade_dialog_body">In-app Play Store checkout for %1$s (%2$s) is not connected in this release yet. You can unlock every Pro Workshop feature right now for free using Preview Mode.</string>
+    <string name="sub_upgrade_btn_enable">Enable Pro Preview</string>
+    <string name="sub_upgrade_btn_not_now">Not Now</string>
+    <string name="sub_current_plan_label">Current Plan</string>
+    <string name="sub_plan_pro_name">Pro Workshop</string>
+    <string name="sub_plan_pro_desc">Commercial Quote Builder, Multi-Spool allocations, Drying Logs, PDF Invoices, and AI Advisor unlocked.</string>
+    <string name="sub_plan_free_desc">Your core Spool Vault, Scale-Minus-Tare calculator, and Base Cost Quoter are free forever.</string>
+    <string name="sub_btn_switch_free">Switch Back to Free Bench</string>
+    <string name="sub_btn_try_pro">Try Pro Features Free (Preview)</string>
+    <string name="sub_choose_plan_title">Choose Pro Workshop Plan</string>
+    <string name="sub_btn_pro_active">Pro Workshop Active</string>
+    <string name="sub_btn_upgrade_with">Upgrade with %1$s</string>
+    <string name="sub_compare_title">Free Bench vs Pro Workshop</string>
+    <string name="sub_compare_free_header">Included Free Forever</string>
+    <string name="sub_free_f1">Unlimited Spool Vault &amp; Material Filters</string>
+    <string name="sub_free_f2">Scale-Minus-Tare Grams &amp; Meters Calculator</string>
+    <string name="sub_free_f3">True Base Print Cost (Filament + kWh + Failure Buffer)</string>
+    <string name="sub_free_f4">One-Tap Print Deduction &amp; Home Screen Widget</string>
+    <string name="sub_free_f5">JSON &amp; CSV Backup Export / Restore</string>
+    <string name="sub_compare_pro_header">Pro Workshop Upgrades</string>
+    <string name="sub_pro_f1">Commercial Quote Builder (Depreciation, Labor, Fees &amp; Margin)</string>
+    <string name="sub_pro_f2">Multi-Color / Multi-Spool Job Allocations</string>
+    <string name="sub_pro_f3">Batch Volume Discount Matrix (1x–50x Pricing)</string>
+    <string name="sub_pro_f4">Spool Humidity Watch &amp; Drying Cycle Logs</string>
+    <string name="sub_pro_f5">Branded Customer PDF Invoices &amp; Markdown Quotes</string>
+    <string name="sub_pro_f6">AI Print-Pricing &amp; Filament Advisor</string>
+    <string name="sub_btn_restore">Restore Purchases</string>
+    <string name="sub_btn_manage">Manage Plan</string>
+
+    <!-- Auth Screen -->
+    <string name="auth_title">Bench Account</string>
+    <string name="auth_btn_continue_offline">Continue Without Account (Offline Mode)</string>
+    <string name="auth_hero_title_create">Create Your Bench Account</string>
+    <string name="auth_hero_title_signin">Sync Your Maker Bench</string>
+    <string name="auth_hero_body">Optional encrypted cloud backup for your spool vault, saved quotes, and workshop defaults.</string>
+    <string name="auth_hero_demo_note">Local demo sign-in mode active on this build.</string>
+    <string name="auth_btn_google">Continue with Google</string>
+    <string name="auth_or_email">OR USE EMAIL</string>
+    <string name="auth_btn_create_submit">Create Bench Account</string>
+    <string name="auth_btn_email_submit">Sign In with Email</string>
+    <string name="auth_btn_forgot">Forgot Password?</string>
+    <string name="auth_tab_sign_in">Sign In</string>
+    <string name="auth_tab_create">Create Account</string>
+    <string name="auth_label_studio_name">Maker / Studio Name</string>
+    <string name="auth_label_email">Email Address</string>
+    <string name="auth_label_password">Password (min 6 chars)</string>
+    <string name="cd_hide_password">Hide password</string>
+    <string name="cd_show_password">Show password</string>
+    <string name="auth_reset_title">Reset Password</string>
+    <string name="auth_reset_body">Enter your account email and we\'ll send a password reset link.</string>
+    <string name="auth_reset_btn_send">Send Reset Link</string>
+
+    <!-- Legal & Account Dialogs -->
+    <string name="dialog_logout_title">Log Out of Cloud Account?</string>
+    <string name="dialog_logout_body">Your local on-device spool vault, print logs, and saved quotes stay safe on this device. Cloud backup will pause until you sign back in.</string>
+    <string name="dialog_delete1_title">Delete Cloud Account?</string>
+    <string name="dialog_delete1_body">This permanently removes your SpoolLedger cloud account and all synced cloud backups and preferences. Local spools stored on your device stay unless you uninstall the app.</string>
+    <string name="dialog_delete1_keep">Keep Account</string>
+    <string name="dialog_delete2_title">Confirm Permanent Deletion</string>
+    <string name="dialog_delete2_account_label">Account: %1$s</string>
+    <string name="dialog_delete2_fallback_profile">Signed-in Bench Profile</string>
+    <string name="dialog_delete2_warning">This action cannot be undone. Your cloud data and login credentials will be erased.</string>
+    <string name="dialog_delete2_btn_confirm">Delete Account Forever</string>
+    <string name="dialog_reauth_title">Verify Your Sign-In</string>
+    <string name="dialog_reauth_default_msg">For your security, verify your sign-in before deleting your cloud account.</string>
+    <string name="dialog_reauth_label_password">Current Password</string>
+    <string name="dialog_reauth_btn_google">Verify with Google</string>
+    <string name="dialog_reauth_btn_email">Verify &amp; Delete</string>
+    <string name="dialog_clear_cache_title">Clear Local Cache?</string>
+    <string name="dialog_clear_cache_body">Clears temporary exported quote PDFs and cached advisor responses. Your spools and saved quotes stay untouched.</string>
+
+    <string name="legal_privacy_foss" formatted="false">SpoolLedger (FOSS Edition) operates 100% offline with zero network permissions, zero ads, and zero analytics or telemetry.\n\nAll filament spools, print job deductions, drying cycles, and cost quotes are stored exclusively in your device\'s local database and preferences. You can export or delete your data anytime.</string>
+    <string name="legal_privacy_play">SpoolLedger stores your spool vault, print logs, and cost quotes locally on your device first.\n\nOptional Account &amp; Cloud Sync: If you choose to sign in with Google or Email/Password, SpoolLedger stores your encrypted vault snapshot and workshop preferences in a dedicated, isolated cloud workspace for SpoolLedger.\n\nZero Ads &amp; Zero Data Selling: SpoolLedger contains no ad SDKs and never sells your data. You can export JSON/CSV backups or permanently delete your cloud account and synced data anytime in Settings -&gt; Account.</string>
+    <string name="legal_terms_body">SpoolLedger is provided as a workshop utility for tracking 3D printing filament inventory, estimating print material and power costs, and logging drying cycles.\n\nCost quotes and smart material suggestions are estimates — always verify nozzle/bed temperatures, spool weights, and customer pricing before commercial production.\n\nSpoolLedger is open-source software licensed under the MIT License. Optional Google Play subscriptions or upgrades are governed by Google Play\'s billing and refund terms.</string>
+    <string name="legal_licenses_body">SpoolLedger — MIT License\n\nBundled Fonts (SIL Open Font License 1.1):\n• Space Grotesk\n• IBM Plex Sans\n• JetBrains Mono\n\nLibraries (Apache License 2.0):\n• Kotlin &amp; kotlinx.coroutines &amp; kotlinx.serialization\n• AndroidX Jetpack Compose, Material 3, Room, DataStore, Glance, Navigation</string>
+
+    <!-- Status, Errors & Sharing -->
+    <string name="status_cleared_cache">Cleared cached data</string>
+    <string name="status_loaded_quote">Loaded quote \"%1$s\"</string>
+    <string name="status_signed_out">Signed out — local spools remain safe on device</string>
+    <string name="status_signed_in_as">Signed in as %1$s</string>
+    <string name="err_sign_in_failed">Sign-in failed. Please try again.</string>
+    <string name="info_reset_sent">Password reset email sent to %1$s.</string>
+    <string name="err_reset_failed">Unable to send reset email.</string>
+    <string name="status_sign_in_to_sync">Sign in first to sync your spool vault</string>
+    <string name="status_synced_counts">Synced %1$d spools &amp; %2$d quotes</string>
+    <string name="err_cloud_sync_failed">Cloud sync failed</string>
+    <string name="status_cloud_deleted">Cloud account deleted. Local on-device spools preserved.</string>
+    <string name="err_verification_failed">Verification failed. Please try again.</string>
+    <string name="status_saved_spool">Saved %1$s %2$s</string>
+    <string name="status_removed_spool">Spool removed from vault</string>
+    <string name="status_deleted_quote">Saved quote deleted</string>
+    <string name="status_updated_weight">Updated spool weight to %1$d g</string>
+    <string name="status_deducted_grams">Deducted %1$d g for %2$s</string>
+    <string name="status_select_spool">Select a spool</string>
+    <string name="status_pro_for_drying">Upgrade or enable Pro to log drying cycles</string>
+    <string name="status_logged_drying">Logged %1$d°C drying cycle (%2$d%% RH)</string>
+    <string name="status_checked_play_purchases">Checked Google Play purchases</string>
+    <string name="status_no_play_purchases">No prior Play Store purchases found on this build</string>
+    <string name="status_pro_active">SpoolLedger Pro active</string>
+    <string name="status_free_bench">Switched to Free Bench</string>
+    <string name="status_defaults_updated">Workshop defaults updated</string>
+    <string name="status_csv_ready">CSV inventory ready</string>
+    <string name="status_json_ready">JSON backup ready</string>
+    <string name="status_imported_spools">Imported %1$d spool(s) into vault</string>
+    <string name="status_invalid_json">Invalid JSON backup format</string>
+    <string name="status_saved_quote">Saved quote for %1$s</string>
+    <string name="status_fallback_print_job">print job</string>
+    <string name="status_pro_for_advisor">Enable Pro to run the AI Print Advisor</string>
+    <string name="err_advisor_generic">Advisor error</string>
+    <string name="quote_fallback_material_summary">Custom Filament</string>
+    <string name="quote_fallback_job_name">3D Print Quote</string>
+    <string name="advisor_fallback_job_name">Current Print Quote</string>
+
+    <string name="share_backup_subject">SpoolLedger Inventory Backup</string>
+    <string name="share_quote_subject">%1$s Quote</string>
+    <string name="share_quote_pdf_chooser">Share Quote PDF</string>
+    <string name="err_no_pdf_app">No PDF sharing app available</string>
+    <string name="msg_open_play_subscriptions">Open Google Play Subscriptions in your browser</string>
+    <string name="msg_thanks_supporting">Thanks for supporting SpoolLedger!</string>
+    <string name="share_app_message">Check out SpoolLedger — an offline 3D filament spool inventory &amp; print cost quoter: https://github.com/maansinghsidhu/spool-ledger</string>
+    <string name="share_app_subject">SpoolLedger — 3D Print Cost &amp; Filament Tracker</string>
+    <string name="msg_feedback_github">Send feedback via GitHub Issues</string>
+    <string name="err_no_sharing_app">No sharing app found on this device</string>
+
+    <!-- Exported Markdown & PDF Quotes -->
+    <string name="export_md_title"># %1$s — 3D Print Quote</string>
+    <string name="export_md_job">- **Job**: %1$s</string>
+    <string name="export_md_customer">- **Customer**: %1$s</string>
+    <string name="export_md_filament">- **Filament**: %1$s</string>
+    <string name="export_md_duration">- **Estimated Print Time**: %1$s hrs</string>
+    <string name="export_md_cost_header">## Cost Breakdown</string>
+    <string name="export_md_table_header">| Line Item | Amount |</string>
+    <string name="export_md_row_material">| Material (%1$d g) | $%2$s |</string>
+    <string name="export_md_row_electricity">| Electricity (%1$s kWh) | $%2$s |</string>
+    <string name="export_md_row_failure">| Failure Buffer (%1$d%%) | $%2$s |</string>
+    <string name="export_md_row_depreciation">| Machine Depreciation | $%1$s |</string>
+    <string name="export_md_row_labor">| Post-Processing Labor | $%1$s |</string>
+    <string name="export_md_row_extras">| Hardware &amp; Packaging | $%1$s |</string>
+    <string name="export_md_row_fees">| Platform / Payment Fees | $%1$s |</string>
+    <string name="export_md_row_quoted_price">| **Quoted Unit Price** | **$%1$s** |</string>
+    <string name="export_md_row_base_cost">| **True Base Cost** | **$%1$s** |</string>
+    <string name="export_md_batch_header">## Batch Volume Pricing</string>
+    <string name="export_md_batch_table_header">| Qty | Discount | Unit Price | Batch Total |</string>
+    <string name="export_md_batch_row">| %1$d | %2$d%% | $%3$s | $%4$s |</string>
+    <string name="export_md_footer">_Generated offline with SpoolLedger_</string>
+
+    <string name="export_pdf_subtitle">3D PRINT PRODUCTION QUOTE</string>
+    <string name="export_pdf_job">Job: %1$s</string>
+    <string name="export_pdf_customer">Customer: %1$s</string>
+    <string name="export_pdf_summary">Filament: %1$d g  |  Duration: %2$s hrs</string>
+    <string name="export_pdf_batch_header">BATCH VOLUME TIERS</string>
+    <string name="export_pdf_batch_row">%1$d units (%2$d%% off): $%3$s/ea  -&gt;  $%4$s</string>
+    <string name="export_pdf_line_material">Material Cost</string>
+    <string name="export_pdf_line_electricity">Electricity (%1$s kWh)</string>
+    <string name="export_pdf_line_failure">Failure Buffer</string>
+    <string name="export_pdf_line_depreciation">Printer Depreciation</string>
+    <string name="export_pdf_line_labor">Post-Processing Labor</string>
+    <string name="export_pdf_line_extras">Hardware &amp; Packaging</string>
+    <string name="export_pdf_line_fees">Marketplace Fees</string>
+    <string name="export_pdf_line_quoted">QUOTED UNIT PRICE</string>
+    <string name="export_pdf_line_base">TOTAL BASE COST</string>
+
+    <!-- AI Advisor -->
+    <string name="advisor_engine_on_device">On-Device Smart Filament Advisor</string>
+    <string name="advisor_engine_gemini">Gemini 2.5 Flash Smart Advisor</string>
+    <string name="advisor_label_on_device">On-Device Smart Advisor</string>
 </resources>

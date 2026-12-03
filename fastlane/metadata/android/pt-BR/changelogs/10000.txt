@@ -1,0 +1,7 @@
+Lançamento inicial do SpoolLedger!
+- Estoque offline completo de carretéis e calculadora de peso restante.
+- Calculadora de custos 3D FDM e resina com energia e margem de falhas.
+- Dedução com um toque ao concluir a impressão.
+- Orçamento comercial Pro com múltiplos carretéis, lotes e faturas PDF.
+- Widget Glance e atalhos para registro rápido.
+- 100% código aberto sem anúncios ou rastreadores na versão FOSS.

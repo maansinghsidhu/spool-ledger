@@ -1,0 +1,452 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">SpoolLedger</string>
+    <string name="widget_description">Azalan filament makaralarını ve son 3B baskı maliyet teklifini takip edin.</string>
+    <string name="shortcut_deduct_short">Gram düş</string>
+    <string name="shortcut_deduct_long">Makaradan baskı gramı düş</string>
+    <string name="shortcut_quote_short">Yeni teklif</string>
+    <string name="shortcut_quote_long">Yeni 3B baskı maliyet teklifi</string>
+    <string name="shortcut_add_spool_short">Makara ekle</string>
+    <string name="shortcut_add_spool_long">Kasaya filament makarası ekle</string>
+
+    <!-- Navigation & Common Actions -->
+    <string name="nav_vault">Kasa</string>
+    <string name="nav_quote">Teklif</string>
+    <string name="nav_dry_ai">Kurutma &amp; YZ</string>
+    <string name="nav_settings">Ayarlar</string>
+
+    <string name="badge_pro">PRO</string>
+    <string name="badge_pro_active">PRO AKTİF</string>
+    <string name="badge_free">ÜCRETSİZ</string>
+    <string name="badge_free_tier">ÜCRETSİZ PLAN</string>
+
+    <string name="action_cancel">İptal</string>
+    <string name="action_close">Kapat</string>
+    <string name="action_delete">Sil</string>
+    <string name="action_back">Geri</string>
+    <string name="action_continue">Devam</string>
+    <string name="action_import">İçe aktar</string>
+    <string name="action_rate">Puanla</string>
+    <string name="action_share">Paylaş</string>
+    <string name="action_feedback">Geri bildirim</string>
+    <string name="action_expand">Genişlet</string>
+    <string name="action_collapse">Daralt</string>
+    <string name="action_explore_pro">Pro Atölye\'yi keşfet</string>
+    <string name="cd_add_filament_spool">Filament makarası ekle</string>
+
+    <!-- Language Picker -->
+    <string name="language_system_default">Sistem varsayılanı</string>
+    <string name="settings_language_title">Dil</string>
+    <string name="settings_language_change">Değiştir</string>
+    <string name="settings_language_dialog_title">Dil seçin</string>
+
+    <!-- Materials -->
+    <string name="material_pla">PLA</string>
+    <string name="material_petg">PETG</string>
+    <string name="material_abs">ABS</string>
+    <string name="material_tpu">TPU</string>
+    <string name="material_asa">ASA</string>
+    <string name="material_nylon">Naylon (PA)</string>
+    <string name="material_resin">Reçine</string>
+
+    <!-- Swatch Colors -->
+    <string name="swatch_prusa_orange">Prusa Turuncu</string>
+    <string name="swatch_machined_teal">İşlenmiş Turkuaz</string>
+    <string name="swatch_graphite">Grafit</string>
+    <string name="swatch_calibration_violet">Kalibrasyon Moru</string>
+    <string name="swatch_signal_yellow">Sinyal Sarısı</string>
+    <string name="swatch_cobalt_blue">Kobalt Mavisi</string>
+    <string name="swatch_crimson_red">Kızıl Kırmızı</string>
+    <string name="swatch_emerald_green">Zümrüt Yeşili</string>
+    <string name="swatch_jet_black">Kuzgun Siyah</string>
+    <string name="swatch_chalk_white">Tebeşir Beyazı</string>
+
+    <!-- Distribution Channels -->
+    <string name="dist_channel_foss">FOSS (F-Droid / GitHub)</string>
+    <string name="dist_channel_play">Google Play</string>
+
+    <!-- Canvas & Widget -->
+    <string name="cd_spool_gauge">Makara göstergesi: %1$d gram kaldı, %% %2$d dolu</string>
+    <string name="spool_gauge_grams">%1$dg</string>
+    <string name="spool_gauge_percent">%%%1$d</string>
+    <string name="cd_quote_breakdown_bar">Teklif maliyet dağılım çubuğu</string>
+    <string name="widget_summary_counts">%1$d makara · %2$d az</string>
+    <string name="widget_lowest_spool_header">EN AZ MAKARA</string>
+    <string name="widget_last_quote_header">SON TEKLİF</string>
+    <string name="widget_empty_spool">İlk makaranı eklemek için dokun</string>
+    <string name="widget_empty_quote">Henüz kayıtlı teklif yok</string>
+    <string name="widget_spool_grams_format">%1$s %2$s: %3$d g</string>
+    <string name="widget_quote_line_format">%1$s · $%2$.2f</string>
+
+    <!-- Vault Screen -->
+    <string name="vault_recent_deductions">Son baskı düşümleri</string>
+    <string name="vault_deducted_grams_format">-%1$d g</string>
+    <string name="vault_welcome_title">Çevrimdışı Maker Tezgahı hazır</string>
+    <string name="vault_welcome_body">Kalan gram ve metreyi takip edin, makaraları dara düşerek tartın ve bulut veya reklam olmadan gerçek FDM baskı maliyetlerini hesaplayın.</string>
+    <string name="cd_dismiss_welcome">Karşılama kartını kapat</string>
+    <string name="vault_kpi_spools">MAKARALAR</string>
+    <string name="vault_kpi_on_rack">RAFTA</string>
+    <string name="vault_kpi_on_rack_value">%1$.2f kg</string>
+    <string name="vault_kpi_low" formatted="false">AZ (&lt;200g)</string>
+    <string name="vault_filter_all">Tümü</string>
+    <string name="cd_weigh_spool">Makarayı terazide tart</string>
+    <string name="cd_edit_spool">%1$s düzenle</string>
+    <string name="vault_btn_deduct_print">Baskı düş</string>
+    <string name="vault_btn_scale">Terazi</string>
+    <string name="vault_meters_left">%1$.0f m kaldı</string>
+    <string name="vault_temps_format">%1$d°/%2$d°C</string>
+    <string name="vault_chip_low">AZ</string>
+    <string name="vault_empty_title">Bu filtreye uyan makara yok</string>
+    <string name="vault_empty_body">Gram ve metreyi çevrimdışı izlemek için PLA, PETG, ABS, TPU veya ASA makarası ekleyin.</string>
+    <string name="vault_btn_add_spool">Makara ekle</string>
+
+    <!-- Vault Dialogs -->
+    <string name="dialog_add_spool_title">Filament makarası ekle</string>
+    <string name="dialog_edit_spool_title">Makarayı düzenle</string>
+    <string name="dialog_color_swatch_label">Renk örneği (%1$s)</string>
+    <string name="dialog_btn_save_spool">Makarayı kaydet</string>
+    <string name="dialog_label_brand">Marka (ör. Prusament, Polymaker)</string>
+    <string name="dialog_label_spool_name">Makara adı / serisi</string>
+    <string name="dialog_label_material">Malzeme</string>
+    <string name="dialog_label_remaining_g">Kalan (g)</string>
+    <string name="dialog_label_net_spool_g">Net makara (g)</string>
+    <string name="dialog_label_price_usd">Fiyat ($)</string>
+    <string name="dialog_label_empty_tare_g">Boş dara (g)</string>
+    <string name="dialog_label_dia_mm">Çap (mm)</string>
+    <string name="dialog_label_humidity_pct" formatted="false">Nem (%)</string>
+    <string name="dialog_default_brand">Genel</string>
+
+    <string name="dialog_deduct_title">Baskıyı kaydet ve düş</string>
+    <string name="dialog_deduct_default_job">Tezgah braketi</string>
+    <string name="dialog_deduct_spool_left">%1$s %2$s (%3$d g kaldı)</string>
+    <string name="dialog_deduct_label_job">Baskı işi adı</string>
+    <string name="dialog_deduct_label_grams">Kullanılan gram</string>
+    <string name="dialog_deduct_label_hours">Saat</string>
+    <string name="dialog_deduct_after_print">BASKI SONRASI</string>
+    <string name="dialog_deduct_after_grams_value">%1$d g</string>
+    <string name="dialog_deduct_filament_cost">FİLAMENT MALİYETİ</string>
+    <string name="dialog_deduct_fallback_job">Baskı işi</string>
+    <string name="dialog_deduct_btn_confirm">Gram düş</string>
+
+    <string name="dialog_scale_title">Terazi ağırlığı -&gt; Metre</string>
+    <string name="dialog_scale_body">%1$s %2$s makarasını mutfak terazisinde tartın ve boş makara darasını çıkarın.</string>
+    <string name="dialog_scale_label_gross">Brüt terazi ağırlığı (g)</string>
+    <string name="dialog_scale_label_tare">Boş makara darası (g)</string>
+    <string name="dialog_scale_net_filament">NET FİLAMENT</string>
+    <string name="dialog_scale_remaining_len">KALAN UZUNLUK</string>
+    <string name="dialog_scale_remaining_m_value">%1$.1f m</string>
+    <string name="dialog_scale_btn_apply">Makarayı güncelle</string>
+
+    <!-- Quote Screen -->
+    <string name="quote_saved_quotes_header">Kayıtlı teklifler</string>
+    <string name="quote_title_commercial">TEKLİF BİRİM FİYATI</string>
+    <string name="quote_title_base">GERÇEK TEMEL MALİYET</string>
+    <string name="quote_margin_badge">%%%1$s MARJ</string>
+    <string name="quote_row_filament">Filament (%1$d g)</string>
+    <string name="quote_row_electricity">Elektrik (%1$s kWh)</string>
+    <string name="quote_row_failure_buffer">Fire payı</string>
+    <string name="quote_row_depreciation_labor">Amortisman ve işçilik</string>
+    <string name="quote_row_extras_fee">Ekstralar ve komisyon</string>
+    <string name="quote_row_net_profit">Net kâr / adet</string>
+    <string name="quote_btn_save">Teklifi kaydet</string>
+    <string name="quote_btn_log_deduct">Kaydet ve düş</string>
+    <string name="quote_btn_markdown">Markdown</string>
+    <string name="quote_btn_pdf_invoice">PDF Fatura</string>
+    <string name="quote_core_inputs_title">Baskı işi ve filament</string>
+    <string name="quote_label_job_name">İş adı</string>
+    <string name="quote_label_filament_g">Filament (g)</string>
+    <string name="quote_label_print_time_h">Baskı süresi (sa)</string>
+    <string name="quote_label_watts">Watt (W)</string>
+    <string name="quote_label_kwh_rate">$/kWh</string>
+    <string name="quote_label_failure_pct" formatted="false">Fire payı (%)</string>
+    <string name="quote_multispool_title">Çok renkli makaralar</string>
+    <string name="quote_multispool_accent_default">Vurgu rengi</string>
+    <string name="quote_multispool_item_format">%1$s · %2$d g</string>
+    <string name="cd_remove_extra_spool">Ek makarayı kaldır</string>
+    <string name="quote_commercial_title">Ticari teklif oluşturucu</string>
+    <string name="quote_batch_matrix_title">Toplu sipariş indirim matrisi</string>
+    <string name="quote_batch_row_label">%1$dx (%%%2$d ind.) · %3$s/ad</string>
+    <string name="quote_label_customer">Müşteri / Şirket adı</string>
+    <string name="quote_label_machine_hr">Makine $/sa</string>
+    <string name="quote_label_labor_min">İşçilik (dk)</string>
+    <string name="quote_label_labor_hr">İşçilik $/sa</string>
+    <string name="quote_label_inserts">Ek parça ($)</string>
+    <string name="quote_label_fee_pct" formatted="false">Komisyon (%)</string>
+    <string name="quote_label_margin_pct" formatted="false">Kâr marjı (%)</string>
+    <string name="quote_promo_title">Ticari teklif ve toplu fiyat</string>
+    <string name="quote_promo_body">Yazıcı amortismanı, son işlem işçiliği, vida/somun ekleri, pazaryeri komisyonları, çoklu makara ve markalı PDF/Markdown teklifleri ekleyin.</string>
+    <string name="quote_legend_filament">Filament</string>
+    <string name="quote_legend_power">Güç</string>
+    <string name="quote_legend_buffer">Fire</string>
+    <string name="quote_legend_machine">Makine</string>
+    <string name="quote_legend_labor_fees">İşçilik/Kom.</string>
+    <string name="quote_legend_profit">Kâr</string>
+    <string name="quote_saved_row_subtitle">%1$s · %2$d g · Yüklemek için dokun</string>
+    <string name="cd_delete_quote">%1$s teklifini sil</string>
+
+    <!-- Dry Lab & AI Screen -->
+    <string name="drylab_humidity_header">Makara nem ve kurutma takibi</string>
+    <string name="drylab_ai_title">YZ baskı fiyatı ve filament danışmanı</string>
+    <string name="drylab_engine_label">Motor: %1$s</string>
+    <string name="drylab_ai_promo_body">Aktif teklif marjlarınızı inceler, neme duyarlı makaraları işaretler ve kurutma sıcaklığı ile malzeme önerileri sunar.</string>
+    <string name="drylab_prompt_label">İsteğe bağlı soru (ör. dış mekan UV parça?)</string>
+    <string name="drylab_btn_analyze">Teklif ve makaraları analiz et</string>
+    <string name="drylab_result_drying">Kurutma: %1$s</string>
+    <string name="drylab_result_swap">Malzeme önerisi: %1$s</string>
+    <string name="drylab_result_source">Kaynak: %1$s</string>
+    <string name="drylab_status_ok">KURU İYİ</string>
+    <string name="drylab_status_watch">NEMİ KONTROL ET</string>
+    <string name="drylab_status_dry_now">HEMEN KURUT</string>
+    <string name="drylab_storage_line">Depo: %%%1$d RH (Güvenli &lt;= %%%2$d) · %3$s</string>
+    <string name="drylab_btn_log_dry">Kurutma gir</string>
+    <string name="drylab_btn_pro">Pro</string>
+    <string name="drylab_reference_title">Çevrimdışı filament kurutma tablosu</string>
+    <string name="drylab_reference_label">%1$s (maks %%%2$d RH)</string>
+    <string name="drylab_reference_value">%1$d°C · %2$d sa</string>
+    <string name="drylab_dialog_title">Kurutma döngüsü kaydet</string>
+    <string name="drylab_dialog_default_notes">Filament kurutucu + taze silika</string>
+    <string name="drylab_dialog_label_temp">Sıcaklık (°C)</string>
+    <string name="drylab_dialog_label_humidity" formatted="false">Kurutma sonrası nem (%)</string>
+    <string name="drylab_dialog_label_notes">Notlar</string>
+    <string name="drylab_dialog_btn_save">Döngüyü kaydet</string>
+
+    <!-- Settings Screen -->
+    <string name="settings_foss_title" formatted="false">%100 Çevrimdışı Kasa</string>
+    <string name="settings_foss_subtitle">FOSS Sürümü · İnternet izni yok, izleyici yok.</string>
+    <string name="settings_foss_body">Tüm makaralar, baskı düşümleri ve teklifler yalnızca cihazınızda saklanır. İstediğiniz zaman aşağıdaki JSON/CSV yedeğini kullanın.</string>
+    <string name="settings_account_title">Hesap ve bulut senkronizasyonu</string>
+    <string name="settings_account_subtitle">İsteğe bağlı bulut yedeği makaralarınızı, kayıtlı tekliflerinizi ve atölye varsayılanlarını cihazlar arasında senkron tutar.</string>
+    <string name="settings_btn_sign_in">Giriş yap / Hesap oluştur</string>
+    <string name="settings_btn_sync_now">Şimdi eşitle</string>
+    <string name="settings_btn_log_out">Çıkış yap</string>
+    <string name="settings_btn_delete_account">Hesabı sil</string>
+    <string name="settings_sync_idle">Eşitlemeye hazır</string>
+    <string name="settings_sync_syncing">Kasa eşitleniyor…</string>
+    <string name="settings_sync_just_now">az önce</string>
+    <string name="settings_sync_synced">%1$s tarihinde eşitlendi · %2$d makara</string>
+    <string name="settings_sync_failed">Eşitleme başarısız</string>
+
+    <string name="settings_plan_title">Abonelik ve plan</string>
+    <string name="settings_plan_pro_body">Pro Atölye aktif — Ticari teklifler, çoklu makara, kurutma günlükleri, PDF faturalar ve YZ danışmanı etkin.</string>
+    <string name="settings_plan_free_body">Ücretsiz Tezgah aktif — Ticari teklifler, kurutma günlükleri, PDF faturalar ve YZ danışmanı için istediğiniz zaman yükseltin.</string>
+    <string name="settings_btn_view_plans">Planları gör ve karşılaştır</string>
+
+    <string name="settings_prefs_title">Uygulama tercihleri</string>
+    <string name="theme_system">Sistem</string>
+    <string name="theme_light">Açık</string>
+    <string name="theme_dark">Koyu</string>
+    <string name="settings_dynamic_color_title">Material You dinamik renk</string>
+    <string name="settings_dynamic_color_subtitle">Extruder Industrial renklerini korumak için varsayılan kapalı</string>
+    <string name="settings_haptics_title">Dokunsal titreşim</string>
+    <string name="settings_haptics_subtitle">Makara düşümünde ve gösterge dokunuşlarında hafif titreşim</string>
+
+    <string name="settings_workshop_title">Atölye ve teklif markası</string>
+    <string name="settings_workshop_studio_label">Stüdyo adı (PDF teklifler için)</string>
+    <string name="settings_workshop_rate_label">Birim ($/kWh)</string>
+    <string name="settings_workshop_watts_label">Yazıcı (W)</string>
+    <string name="settings_workshop_btn_save">Varsayılanları kaydet</string>
+
+    <string name="settings_data_privacy_title">Veri ve gizlilik</string>
+    <string name="settings_data_privacy_body">Envanteriniz sizindir. Makara kasanızı istediğiniz zaman açık JSON veya CSV olarak dışa aktarın veya geri yükleyin.</string>
+    <string name="settings_btn_export_json">JSON dışa aktar</string>
+    <string name="settings_btn_export_csv">CSV dışa aktar</string>
+    <string name="settings_btn_import_json">JSON içe aktar</string>
+    <string name="settings_btn_clear_cache">Önbelleği temizle</string>
+    <string name="settings_btn_privacy_policy">Gizlilik Politikası</string>
+    <string name="settings_btn_terms">Hizmet Koşulları</string>
+
+    <string name="settings_about_title">Hakkında ve topluluk</string>
+    <string name="settings_version_channel">v%1$s · %2$s</string>
+    <string name="settings_btn_licenses">Açık kaynak lisansları</string>
+
+    <string name="settings_dev_title">Geliştirici ve önizleme seçenekleri</string>
+    <string name="settings_dev_subtitle">Ücretsiz ve Pro Atölye modlarını yerel test edin</string>
+    <string name="settings_dev_free">Ücretsiz Tezgah</string>
+    <string name="settings_dev_pro">Pro Önizleme</string>
+
+    <string name="dialog_import_title">JSON yedeğini yapıştır</string>
+    <string name="dialog_import_label">SpoolLedger Yedek JSON</string>
+
+    <!-- Subscription Screen -->
+    <string name="sub_title">SpoolLedger Planları</string>
+    <string name="cd_close_plans">Planları kapat</string>
+    <string name="sub_plan_monthly_title">Aylık</string>
+    <string name="sub_plan_monthly_price">$3.99 / ay</string>
+    <string name="sub_plan_monthly_subtitle">Aydan aya esnek</string>
+    <string name="sub_plan_yearly_title">Yıllık</string>
+    <string name="sub_plan_yearly_price">$24.99 / yıl</string>
+    <string name="sub_plan_yearly_subtitle">Yıllık $2.08/ay faturalanır</string>
+    <string name="sub_plan_yearly_badge" formatted="false">%48 TASARRUF</string>
+    <string name="sub_plan_lifetime_title">Ömür boyu</string>
+    <string name="sub_plan_lifetime_price">$49.99 tek sefer</string>
+    <string name="sub_plan_lifetime_subtitle">Bir kez öde, Pro hep senin olsun</string>
+    <string name="sub_plan_lifetime_badge">EN İYİ DEĞER</string>
+    <string name="sub_upgrade_dialog_title">Google Play Faturalandırma Yakında</string>
+    <string name="sub_upgrade_dialog_body">%1$s (%2$s) için Play Store ödemesi bu sürümde henüz bağlı değil. Önizleme Modu ile tüm Pro Atölye özelliklerini hemen ücretsiz deneyebilirsiniz.</string>
+    <string name="sub_upgrade_btn_enable">Pro Önizlemeyi Aç</string>
+    <string name="sub_upgrade_btn_not_now">Şimdi değil</string>
+    <string name="sub_current_plan_label">Mevcut plan</string>
+    <string name="sub_plan_pro_name">Pro Atölye</string>
+    <string name="sub_plan_pro_desc">Ticari teklif oluşturucu, çoklu makara, kurutma günlükleri, PDF faturalar ve YZ danışmanı açık.</string>
+    <string name="sub_plan_free_desc">Temel makara kasanız, dara hesaplayıcınız ve temel maliyet aracınız sonsuza dek ücretsizdir.</string>
+    <string name="sub_btn_switch_free">Ücretsiz Tezgah\'a dön</string>
+    <string name="sub_btn_try_pro">Pro özellikleri ücretsiz dene</string>
+    <string name="sub_choose_plan_title">Pro Atölye planı seçin</string>
+    <string name="sub_btn_pro_active">Pro Atölye aktif</string>
+    <string name="sub_btn_upgrade_with">%1$s ile yükselt</string>
+    <string name="sub_compare_title">Ücretsiz Tezgah vs Pro Atölye</string>
+    <string name="sub_compare_free_header">Sonsuza dek ücretsiz</string>
+    <string name="sub_free_f1">Sınırsız makara kasası ve malzeme filtreleri</string>
+    <string name="sub_free_f2">Dara düşen gram ve metre hesaplayıcı</string>
+    <string name="sub_free_f3">Gerçek temel maliyet (Filament + kWh + fire payı)</string>
+    <string name="sub_free_f4">Tek dokunuşla baskı düşümü ve ana ekran widget\'ı</string>
+    <string name="sub_free_f5">JSON ve CSV yedek dışa aktarma / geri yükleme</string>
+    <string name="sub_compare_pro_header">Pro Atölye yükseltmeleri</string>
+    <string name="sub_pro_f1">Ticari teklif oluşturucu (amortisman, işçilik, komisyon ve marj)</string>
+    <string name="sub_pro_f2">Çok renkli / çok makaralı iş dağılımları</string>
+    <string name="sub_pro_f3">Toplu miktar indirim matrisi (1x–50x)</string>
+    <string name="sub_pro_f4">Makara nem takibi ve kurutma döngüsü günlükleri</string>
+    <string name="sub_pro_f5">Markalı müşteri PDF faturaları ve Markdown teklifler</string>
+    <string name="sub_pro_f6">YZ baskı fiyatı ve filament danışmanı</string>
+    <string name="sub_btn_restore">Satın alımları geri yükle</string>
+    <string name="sub_btn_manage">Planı yönet</string>
+
+    <!-- Auth Screen -->
+    <string name="auth_title">Tezgah hesabı</string>
+    <string name="auth_btn_continue_offline">Hesapsız devam et (Çevrimdışı)</string>
+    <string name="auth_hero_title_create">Tezgah hesabınızı oluşturun</string>
+    <string name="auth_hero_title_signin">Maker tezgahınızı eşitleyin</string>
+    <string name="auth_hero_body">Makara kasanız, kayıtlı teklifleriniz ve atölye varsayılanlarınız için isteğe bağlı şifreli bulut yedeği.</string>
+    <string name="auth_hero_demo_note">Bu derlemede yerel demo giriş modu aktif.</string>
+    <string name="auth_btn_google">Google ile devam et</string>
+    <string name="auth_or_email">VEYA E-POSTA KULLAN</string>
+    <string name="auth_btn_create_submit">Tezgah hesabı oluştur</string>
+    <string name="auth_btn_email_submit">E-posta ile giriş yap</string>
+    <string name="auth_btn_forgot">Şifrenizi mi unuttunuz?</string>
+    <string name="auth_tab_sign_in">Giriş yap</string>
+    <string name="auth_tab_create">Hesap oluştur</string>
+    <string name="auth_label_studio_name">Maker / Stüdyo adı</string>
+    <string name="auth_label_email">E-posta adresi</string>
+    <string name="auth_label_password">Şifre (en az 6 karakter)</string>
+    <string name="cd_hide_password">Şifreyi gizle</string>
+    <string name="cd_show_password">Şifreyi göster</string>
+    <string name="auth_reset_title">Şifreyi sıfırla</string>
+    <string name="auth_reset_body">Hesap e-postanızı girin, şifre sıfırlama bağlantısı gönderelim.</string>
+    <string name="auth_reset_btn_send">Bağlantı gönder</string>
+
+    <!-- Legal & Account Dialogs -->
+    <string name="dialog_logout_title">Bulut hesabından çıkılsın mı?</string>
+    <string name="dialog_logout_body">Cihazdaki yerel makara kasanız, baskı günlükleriniz ve kayıtlı teklifleriniz güvende kalır. Tekrar giriş yapana kadar bulut yedekleme duraklatılır.</string>
+    <string name="dialog_delete1_title">Bulut hesabı silinsin mi?</string>
+    <string name="dialog_delete1_body">Bu işlem SpoolLedger bulut hesabınızı ve eşitlenen tüm bulut yedeklerini kalıcı olarak siler. Uygulamayı kaldırmadıkça cihazdaki yerel makaralar kalır.</string>
+    <string name="dialog_delete1_keep">Hesabı koru</string>
+    <string name="dialog_delete2_title">Kalıcı silmeyi onayla</string>
+    <string name="dialog_delete2_account_label">Hesap: %1$s</string>
+    <string name="dialog_delete2_fallback_profile">Oturum açılmış profil</string>
+    <string name="dialog_delete2_warning">Bu işlem geri alınamaz. Bulut verileriniz ve giriş bilgileriniz silinecektir.</string>
+    <string name="dialog_delete2_btn_confirm">Hesabı kalıcı olarak sil</string>
+    <string name="dialog_reauth_title">Girişinizi doğrulayın</string>
+    <string name="dialog_reauth_default_msg">Güvenliğiniz için bulut hesabınızı silmeden önce girişinizi doğrulayın.</string>
+    <string name="dialog_reauth_label_password">Mevcut şifre</string>
+    <string name="dialog_reauth_btn_google">Google ile doğrula</string>
+    <string name="dialog_reauth_btn_email">Doğrula ve sil</string>
+    <string name="dialog_clear_cache_title">Yerel önbellek temizlensin mi?</string>
+    <string name="dialog_clear_cache_body">Dışa aktarılan geçici PDF tekliflerini ve danışman önbelleğini temizler. Makaralarınız ve kayıtlı teklifleriniz korunur.</string>
+
+    <string name="legal_privacy_foss" formatted="false">SpoolLedger (FOSS Sürümü) ağ izni olmadan, reklamsız ve analiz veya telemetri olmadan %100 çevrimdışı çalışır.\n\nTüm filament makaraları, baskı düşümleri, kurutma döngüleri ve teklifler yalnızca cihazınızın yerel veritabanında saklanır. Verilerinizi istediğiniz zaman dışa aktarabilir veya silebilirsiniz.</string>
+    <string name="legal_privacy_play">SpoolLedger makara kasanızı, baskı günlüklerinizi ve tekliflerinizi öncelikle cihazınızda yerel olarak saklar.\n\nİsteğe Bağlı Hesap ve Bulut Senkronizasyonu: Google veya E-posta ile giriş yapmayı seçerseniz SpoolLedger şifreli kasa yedeğinizi izole bir bulut alanında saklar.\n\nReklamsız ve Veri Satışı Yok: Reklam SDK\'sı içermez. Ayarlar -&gt; Hesap bölümünden JSON/CSV dışa aktarabilir veya bulut hesabınızı kalıcı olarak silebilirsiniz.</string>
+    <string name="legal_terms_body">SpoolLedger, 3B baskı filament envanterini izlemek, malzeme ve elektrik maliyetlerini tahmin etmek ve kurutma döngülerini kaydetmek için bir atölye aracı olarak sunulur.\n\nMaliyet teklifleri ve malzeme önerileri tahminidir — ticari üretim öncesi nozul/tabla sıcaklıklarını, makara ağırlıklarını ve fiyatları mutlaka doğrulayın.\n\nMIT Lisansı altında açık kaynak yazılımdır. İsteğe bağlı Google Play abonelikleri Google Play koşullarına tabidir.</string>
+    <string name="legal_licenses_body">SpoolLedger — MIT Lisansı\n\nDahil Edilen Yazı Tipleri (SIL Open Font License 1.1):\n• Space Grotesk\n• IBM Plex Sans\n• JetBrains Mono\n\nKütüphaneler (Apache Lisansı 2.0):\n• Kotlin &amp; kotlinx.coroutines &amp; kotlinx.serialization\n• AndroidX Jetpack Compose, Material 3, Room, DataStore, Glance, Navigation</string>
+
+    <!-- Status, Errors & Sharing -->
+    <string name="status_cleared_cache">Önbellek temizlendi</string>
+    <string name="status_loaded_quote">\"%1$s\" teklifi yüklendi</string>
+    <string name="status_signed_out">Çıkış yapıldı — yerel makaralar cihazda güvende</string>
+    <string name="status_signed_in_as">%1$s olarak giriş yapıldı</string>
+    <string name="err_sign_in_failed">Giriş başarısız. Lütfen tekrar deneyin.</string>
+    <string name="info_reset_sent">Şifre sıfırlama e-postası %1$s adresine gönderildi.</string>
+    <string name="err_reset_failed">Sıfırlama e-postası gönderilemedi.</string>
+    <string name="status_sign_in_to_sync">Eşitlemek için önce giriş yapın</string>
+    <string name="status_synced_counts">%1$d makara ve %2$d teklif eşitlendi</string>
+    <string name="err_cloud_sync_failed">Bulut eşitleme başarısız</string>
+    <string name="status_cloud_deleted">Bulut hesabı silindi. Yerel makaralar korundu.</string>
+    <string name="err_verification_failed">Doğrulama başarısız. Lütfen tekrar deneyin.</string>
+    <string name="status_saved_spool">%1$s %2$s kaydedildi</string>
+    <string name="status_removed_spool">Makara kasadan kaldırıldı</string>
+    <string name="status_deleted_quote">Kayıtlı teklif silindi</string>
+    <string name="status_updated_weight">Makara ağırlığı %1$d g olarak güncellendi</string>
+    <string name="status_deducted_grams">%2$s için %1$d g düşüldü</string>
+    <string name="status_select_spool">Bir makara seçin</string>
+    <string name="status_pro_for_drying">Kurutma kaydetmek için Pro\'yu etkinleştirin</string>
+    <string name="status_logged_drying">%1$d°C kurutma döngüsü kaydedildi (%%%2$d RH)</string>
+    <string name="status_checked_play_purchases">Google Play satın alımları kontrol edildi</string>
+    <string name="status_no_play_purchases">Bu sürümde önceki Play Store satın alımı bulunamadı</string>
+    <string name="status_pro_active">SpoolLedger Pro aktif</string>
+    <string name="status_free_bench">Ücretsiz Tezgah\'a geçildi</string>
+    <string name="status_defaults_updated">Atölye varsayılanları güncellendi</string>
+    <string name="status_csv_ready">CSV envanteri hazır</string>
+    <string name="status_json_ready">JSON yedeği hazır</string>
+    <string name="status_imported_spools">Kasaya %1$d makara içe aktarıldı</string>
+    <string name="status_invalid_json">Geçersiz JSON yedek biçimi</string>
+    <string name="status_saved_quote">%1$s için teklif kaydedildi</string>
+    <string name="status_fallback_print_job">baskı işi</string>
+    <string name="status_pro_for_advisor">YZ Danışmanı çalıştırmak için Pro\'yu açın</string>
+    <string name="err_advisor_generic">Danışman hatası</string>
+    <string name="quote_fallback_material_summary">Özel Filament</string>
+    <string name="quote_fallback_job_name">3B Baskı Teklifi</string>
+    <string name="advisor_fallback_job_name">Geçerli Teklif</string>
+
+    <string name="share_backup_subject">SpoolLedger Envanter Yedeği</string>
+    <string name="share_quote_subject">%1$s Teklifi</string>
+    <string name="share_quote_pdf_chooser">PDF Teklifi Paylaş</string>
+    <string name="err_no_pdf_app">PDF paylaşım uygulaması bulunamadı</string>
+    <string name="msg_open_play_subscriptions">Tarayıcınızda Google Play Abonelikleri\'ni açın</string>
+    <string name="msg_thanks_supporting">SpoolLedger\'ı desteklediğiniz için teşekkürler!</string>
+    <string name="share_app_message">SpoolLedger\'a göz atın — çevrimdışı 3B filament makarası envanteri ve baskı maliyet hesaplayıcı: https://github.com/maansinghsidhu/spool-ledger</string>
+    <string name="share_app_subject">SpoolLedger — 3B Baskı Maliyet ve Filament Takibi</string>
+    <string name="msg_feedback_github">GitHub Issues üzerinden geri bildirim gönderin</string>
+    <string name="err_no_sharing_app">Bu cihazda paylaşım uygulaması bulunamadı</string>
+
+    <!-- Exported Markdown & PDF Quotes -->
+    <string name="export_md_title"># %1$s — 3B Baskı Teklifi</string>
+    <string name="export_md_job">- **İş**: %1$s</string>
+    <string name="export_md_customer">- **Müşteri**: %1$s</string>
+    <string name="export_md_filament">- **Filament**: %1$s</string>
+    <string name="export_md_duration">- **Tahmini Baskı Süresi**: %1$s sa</string>
+    <string name="export_md_cost_header">## Maliyet Dağılımı</string>
+    <string name="export_md_table_header">| Kalem | Tutar |</string>
+    <string name="export_md_row_material">| Malzeme (%1$d g) | $%2$s |</string>
+    <string name="export_md_row_electricity">| Elektrik (%1$s kWh) | $%2$s |</string>
+    <string name="export_md_row_failure">| Fire Payı (%%%1$d) | $%2$s |</string>
+    <string name="export_md_row_depreciation">| Makine Amortismanı | $%1$s |</string>
+    <string name="export_md_row_labor">| Son İşlem İşçiliği | $%1$s |</string>
+    <string name="export_md_row_extras">| Donanım ve Paketleme | $%1$s |</string>
+    <string name="export_md_row_fees">| Platform / Ödeme Ücretleri | $%1$s |</string>
+    <string name="export_md_row_quoted_price">| **Teklif Birim Fiyatı** | **$%1$s** |</string>
+    <string name="export_md_row_base_cost">| **Gerçek Temel Maliyet** | **$%1$s** |</string>
+    <string name="export_md_batch_header">## Toplu Hacim Fiyatları</string>
+    <string name="export_md_batch_table_header">| Adet | İndirim | Birim Fiyat | Toplam |</string>
+    <string name="export_md_batch_row">| %1$d | %%%2$d | $%3$s | $%4$s |</string>
+    <string name="export_md_footer">_SpoolLedger ile çevrimdışı oluşturuldu_</string>
+
+    <string name="export_pdf_subtitle">3B BASKI ÜRETİM TEKLİFİ</string>
+    <string name="export_pdf_job">İş: %1$s</string>
+    <string name="export_pdf_customer">Müşteri: %1$s</string>
+    <string name="export_pdf_summary">Filament: %1$d g  |  Süre: %2$s sa</string>
+    <string name="export_pdf_batch_header">TOPLU HACİM KADEMELERİ</string>
+    <string name="export_pdf_batch_row">%1$d adet (%%%2$d ind.): $%3$s/ad  -&gt;  $%4$s</string>
+    <string name="export_pdf_line_material">Malzeme Maliyeti</string>
+    <string name="export_pdf_line_electricity">Elektrik (%1$s kWh)</string>
+    <string name="export_pdf_line_failure">Fire Payı</string>
+    <string name="export_pdf_line_depreciation">Yazıcı Amortismanı</string>
+    <string name="export_pdf_line_labor">Son İşlem İşçiliği</string>
+    <string name="export_pdf_line_extras">Donanım ve Paketleme</string>
+    <string name="export_pdf_line_fees">Pazaryeri Ücretleri</string>
+    <string name="export_pdf_line_quoted">TEKLİF BİRİM FİYATI</string>
+    <string name="export_pdf_line_base">TOPLAM TEMEL MALİYET</string>
+
+    <!-- AI Advisor -->
+    <string name="advisor_engine_on_device">Cihaz İçi Akıllı Filament Danışmanı</string>
+    <string name="advisor_engine_gemini">Gemini 2.5 Flash Akıllı Danışman</string>
+    <string name="advisor_label_on_device">Cihaz İçi Akıllı Danışman</string>
+</resources>

@@ -34,9 +34,11 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.testTag
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
+import io.appfactory.spoolledger.R
 import io.appfactory.spoolledger.domain.AiAdvisorResponse
 import io.appfactory.spoolledger.domain.FilamentMaterial
 import io.appfactory.spoolledger.domain.FilamentSpool
@@ -82,13 +84,15 @@ fun DryLabScreen(
                 verticalAlignment = Alignment.CenterVertically,
             ) {
                 Text(
-                    text = "Spool Humidity & Drying Watch",
+                    text = stringResource(R.string.drylab_humidity_header),
                     style = MaterialTheme.typography.titleMedium,
                     maxLines = 2,
                     overflow = TextOverflow.Ellipsis,
                     modifier = Modifier.weight(1f),
                 )
-                ProBadge(label = if (state.isPro) "PRO ACTIVE" else "PRO")
+                ProBadge(
+                    label = stringResource(if (state.isPro) R.string.badge_pro_active else R.string.badge_pro),
+                )
             }
         }
         items(state.spools, key = { "humid_${it.id}" }) { spool ->
@@ -135,16 +139,16 @@ private fun AiAdvisorSectionCard(
                 verticalAlignment = Alignment.CenterVertically,
             ) {
                 Text(
-                    text = "AI Print-Pricing & Filament Advisor",
+                    text = stringResource(R.string.drylab_ai_title),
                     style = MaterialTheme.typography.titleMedium,
                     maxLines = 2,
                     overflow = TextOverflow.Ellipsis,
                     modifier = Modifier.weight(1f).padding(end = 8.dp),
                 )
-                ProBadge()
+                ProBadge(label = stringResource(R.string.badge_pro))
             }
             Text(
-                text = "Engine: ${state.advisorEngineDescription}",
+                text = stringResource(R.string.drylab_engine_label, state.advisorEngineDescription),
                 style = MaterialTheme.typography.labelMedium,
                 color = MaterialTheme.colorScheme.secondary,
                 maxLines = 2,
@@ -152,14 +156,12 @@ private fun AiAdvisorSectionCard(
             )
             if (!state.isPro) {
                 Text(
-                    text =
-                    "Reviews your active print quote margins, flags moisture-sensitive spools, " +
-                        "and suggests drying temps & material swaps.",
+                    text = stringResource(R.string.drylab_ai_promo_body),
                     style = MaterialTheme.typography.bodyMedium,
                     color = MaterialTheme.colorScheme.onSurfaceVariant,
                 )
                 FilledTonalButton(onClick = onOpenSubscription) {
-                    Text("Explore Pro Workshop")
+                    Text(stringResource(R.string.action_explore_pro))
                 }
             } else {
                 AiAdvisorProControls(
@@ -181,7 +183,7 @@ private fun AiAdvisorProControls(
     OutlinedTextField(
         value = state.advisor.prompt,
         onValueChange = onUpdatePrompt,
-        label = { Text("Optional question (e.g. outdoor UV part?)") },
+        label = { Text(stringResource(R.string.drylab_prompt_label)) },
         singleLine = true,
         modifier = Modifier.fillMaxWidth(),
     )
@@ -193,7 +195,7 @@ private fun AiAdvisorProControls(
         if (state.advisor.isLoading) {
             CircularProgressIndicator(strokeWidth = 2.dp)
         } else {
-            Text("Analyze Quote & Spools")
+            Text(stringResource(R.string.drylab_btn_analyze))
         }
     }
     state.advisor.error?.let { err ->
@@ -235,17 +237,17 @@ private fun AiAdvisorResultBlock(response: AiAdvisorResponse) {
             )
         }
         Text(
-            text = "Drying: ${response.dryingGuidance}",
+            text = stringResource(R.string.drylab_result_drying, response.dryingGuidance),
             style = MaterialTheme.typography.bodySmall,
             color = MaterialTheme.colorScheme.onSurfaceVariant,
         )
         Text(
-            text = "Swap Tip: ${response.materialSwapTip}",
+            text = stringResource(R.string.drylab_result_swap, response.materialSwapTip),
             style = MaterialTheme.typography.bodySmall,
             color = MaterialTheme.colorScheme.secondary,
         )
         Text(
-            text = "Source: ${response.engineLabel}",
+            text = stringResource(R.string.drylab_result_source, response.engineLabel),
             style = MaterialTheme.typography.labelSmall,
             color = MaterialTheme.colorScheme.onSurfaceVariant,
         )
@@ -267,11 +269,14 @@ private fun SpoolHumidityCard(
             HumidityStatus.DRY_REQUIRED -> MaterialTheme.colorScheme.error
         }
     val statusLabel =
-        when (status) {
-            HumidityStatus.OPTIMAL -> "DRY OK"
-            HumidityStatus.WATCH -> "CHECK RH"
-            HumidityStatus.DRY_REQUIRED -> "DRY NOW"
-        }
+        stringResource(
+            when (status) {
+                HumidityStatus.OPTIMAL -> R.string.drylab_status_ok
+                HumidityStatus.WATCH -> R.string.drylab_status_watch
+                HumidityStatus.DRY_REQUIRED -> R.string.drylab_status_dry_now
+            },
+        )
+    val matLabel = stringResource(spool.material.displayNameRes)
     IndustrialCard {
         Row(
             modifier = Modifier.fillMaxWidth().padding(14.dp),
@@ -285,7 +290,7 @@ private fun SpoolHumidityCard(
                 ) {
                     ColorSwatchDot(spool.colorHex)
                     Text(
-                        text = "${spool.brand} ${spool.material.displayName}",
+                        text = "${spool.brand} $matLabel",
                         style = MaterialTheme.typography.titleSmall,
                         maxLines = 1,
                         overflow = TextOverflow.Ellipsis,
@@ -293,8 +298,12 @@ private fun SpoolHumidityCard(
                 }
                 Text(
                     text =
-                    "Storage: ${spool.storageHumidityPct}% RH " +
-                        "(Safe <= ${spool.material.maxSafeHumidityPct}%) · $statusLabel",
+                    stringResource(
+                        R.string.drylab_storage_line,
+                        spool.storageHumidityPct,
+                        spool.material.maxSafeHumidityPct,
+                        statusLabel,
+                    ),
                     style = MaterialTheme.typography.bodySmall,
                     color = statusColor,
                     maxLines = 2,
@@ -303,7 +312,7 @@ private fun SpoolHumidityCard(
             }
             OutlinedButton(onClick = if (isPro) onLogDryClick else onUnlockPro) {
                 Text(
-                    text = if (isPro) "Log Dry" else "Pro",
+                    text = stringResource(if (isPro) R.string.drylab_btn_log_dry else R.string.drylab_btn_pro),
                     maxLines = 1,
                     overflow = TextOverflow.Ellipsis,
                 )
@@ -319,11 +328,12 @@ private fun DryingReferenceTableCard() {
             modifier = Modifier.fillMaxWidth().padding(14.dp),
             verticalArrangement = Arrangement.spacedBy(6.dp),
         ) {
-            Text("Offline Filament Drying Reference", style = MaterialTheme.typography.titleMedium)
+            Text(stringResource(R.string.drylab_reference_title), style = MaterialTheme.typography.titleMedium)
             FilamentMaterial.entries.filter { it.dryingTempC > 0 }.forEach { mat ->
+                val matName = stringResource(mat.displayNameRes)
                 KeyValueRow(
-                    label = "${mat.displayName} (max ${mat.maxSafeHumidityPct}% RH)",
-                    value = "${mat.dryingTempC}°C · ${mat.dryingHours}h",
+                    label = stringResource(R.string.drylab_reference_label, matName, mat.maxSafeHumidityPct),
+                    value = stringResource(R.string.drylab_reference_value, mat.dryingTempC, mat.dryingHours),
                 )
             }
         }
@@ -336,14 +346,15 @@ private fun LogDryingDialog(
     onDismiss: () -> Unit,
     onConfirm: (tempC: Int, hours: Double, humidityPct: Int, notes: String) -> Unit,
 ) {
+    val defaultNotes = stringResource(R.string.drylab_dialog_default_notes)
     var tempText by rememberSaveable { mutableStateOf(spool.material.dryingTempC.coerceAtLeast(45).toString()) }
     var hoursText by rememberSaveable { mutableStateOf(spool.material.dryingHours.coerceAtLeast(4).toString()) }
     var rhText by rememberSaveable { mutableStateOf("22") }
-    var notes by rememberSaveable { mutableStateOf("Filament dryer + fresh silica") }
+    var notes by rememberSaveable { mutableStateOf(defaultNotes) }
 
     AlertDialog(
         onDismissRequest = onDismiss,
-        title = { Text("Log Drying Cycle", style = MaterialTheme.typography.titleLarge) },
+        title = { Text(stringResource(R.string.drylab_dialog_title), style = MaterialTheme.typography.titleLarge) },
         text = {
             Column(
                 modifier = Modifier.verticalScroll(rememberScrollState()),
@@ -354,7 +365,7 @@ private fun LogDryingDialog(
                     OutlinedTextField(
                         value = tempText,
                         onValueChange = { tempText = it },
-                        label = { Text("Temp (°C)") },
+                        label = { Text(stringResource(R.string.drylab_dialog_label_temp)) },
                         singleLine = true,
                         keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Number),
                         modifier = Modifier.weight(1f),
@@ -362,7 +373,7 @@ private fun LogDryingDialog(
                     OutlinedTextField(
                         value = hoursText,
                         onValueChange = { hoursText = it },
-                        label = { Text("Hours") },
+                        label = { Text(stringResource(R.string.dialog_deduct_label_hours)) },
                         singleLine = true,
                         keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Decimal),
                         modifier = Modifier.weight(1f),
@@ -371,7 +382,7 @@ private fun LogDryingDialog(
                 OutlinedTextField(
                     value = rhText,
                     onValueChange = { rhText = it },
-                    label = { Text("Post-Dry Storage Humidity (%)") },
+                    label = { Text(stringResource(R.string.drylab_dialog_label_humidity)) },
                     singleLine = true,
                     keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Number),
                     modifier = Modifier.fillMaxWidth(),
@@ -379,7 +390,7 @@ private fun LogDryingDialog(
                 OutlinedTextField(
                     value = notes,
                     onValueChange = { notes = it },
-                    label = { Text("Notes") },
+                    label = { Text(stringResource(R.string.drylab_dialog_label_notes)) },
                     singleLine = true,
                     modifier = Modifier.fillMaxWidth(),
                 )
@@ -396,9 +407,9 @@ private fun LogDryingDialog(
                     )
                 },
             ) {
-                Text("Save Cycle")
+                Text(stringResource(R.string.drylab_dialog_btn_save))
             }
         },
-        dismissButton = { TextButton(onClick = onDismiss) { Text("Cancel") } },
+        dismissButton = { TextButton(onClick = onDismiss) { Text(stringResource(R.string.action_cancel)) } },
     )
 }

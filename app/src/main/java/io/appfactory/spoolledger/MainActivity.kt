@@ -1,5 +1,6 @@
 package io.appfactory.spoolledger
 
+import android.content.Context
 import android.content.Intent
 import android.os.Bundle
 import androidx.activity.ComponentActivity
@@ -13,6 +14,7 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.lifecycle.viewmodel.compose.viewModel
+import io.appfactory.spoolledger.platform.AppLocaleManager
 import io.appfactory.spoolledger.ui.AppRoot
 import io.appfactory.spoolledger.ui.SpoolLedgerViewModel
 import io.appfactory.spoolledger.ui.theme.SpoolLedgerTheme
@@ -20,6 +22,10 @@ import io.appfactory.spoolledger.ui.theme.SpoolLedgerTheme
 class MainActivity : ComponentActivity() {
     private val container by lazy { AppContainer(applicationContext) }
     private var shortcutActionState by mutableStateOf<String?>(null)
+
+    override fun attachBaseContext(newBase: Context) {
+        super.attachBaseContext(AppLocaleManager.wrapContext(newBase))
+    }
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)

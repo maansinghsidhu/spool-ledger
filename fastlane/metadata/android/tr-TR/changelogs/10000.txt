@@ -1,0 +1,7 @@
+SpoolLedger ilk sürümü yayında!
+- Tam çevrimdışı filament makara kasası ve kalan ağırlık hesaplayıcı.
+- Elektrik ve fire payı hesaplamalı FDM ve reçine 3B baskı maliyet teklif aracı.
+- Baskı tamamlandığında tek dokunuşla stok düşümü.
+- Çoklu makara, toplu fiyatlandırma ve PDF faturalı ticari Pro teklif oluşturucu.
+- Hızlı kayıt için Glance widget'ı ve uygulama kısayolları.
+- FOSS sürümünde reklamsız ve izleyicisiz %100 açık kaynak.

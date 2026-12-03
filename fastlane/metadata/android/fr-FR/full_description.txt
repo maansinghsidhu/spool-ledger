@@ -1,0 +1,23 @@
+SpoolLedger est l'application hors ligne de gestion de stock de filaments 3D et de chiffrage d'impressions pour les makers FDM et résine. Cessez d'estimer au hasard et suivez chaque gramme de PLA, PETG, ABS, TPU et ASA dans votre atelier.
+
+Que vous gériez une ferme d'impression commerciale ou un établi personnel, SpoolLedger vous offre un contrôle total sur vos bobines, devis d'impression et déductions de stock.
+
+FONCTIONS GRATUITES HORS LIGNE :
+- Stock illimité de bobines : suivez marque, matériau, nuance exacte, températures buse/plateau et poids restant.
+- Calculateur de mètres tare déduite : convertissez le poids net sur balance (brut moins tare à vide) en mètres et heures restants.
+- Calculateur de coût et d'électricité : chiffrez le coût matière exact selon le poids, le tarif kWh, la durée et la marge d'échec.
+- Déduction automatique des grammes : enregistrez les impressions terminées pour déduire aussitôt les grammes consommés.
+- Export et import JSON/CSV : sauvegardez et restaurez localement votre inventaire et votre historique.
+- Widget d'écran d'accueil : surveillez les bobines faibles et votre dernier devis enregistré.
+
+FONCTIONS ATELIER PRO :
+- Devis commercial : intégrez l'amortissement horaire machine, la main-d'œuvre, les inserts, les frais de plateforme et la marge.
+- Allocations multi-bobines : gérez les impressions multi-matériaux avec répartition par bobine.
+- Grille tarifaire par lots : calculez des tarifs dégressifs pour les commandes en volume.
+- Journaux d'humidité et de séchage : suivez les matériaux sensibles à l'humidité (Nylon, PETG, TPU).
+- Devis Markdown et factures PDF : exportez des documents professionnels prêts pour vos clients.
+- Conseiller IA tarifs & filaments : recommandations de marge et d'alternatives matériaux.
+
+CONFIDENTIALITÉ :
+- Version Play : connexion optionnelle Google/e-mail et synchro cloud isolée.
+- Version FOSS : confidentialité 100% hors ligne sans traceur, sans permission réseau, sans GMS ni Firebase.

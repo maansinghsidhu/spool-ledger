@@ -41,9 +41,11 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.platform.testTag
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
+import io.appfactory.spoolledger.R
 import io.appfactory.spoolledger.domain.BatchTierRow
 import io.appfactory.spoolledger.domain.FilamentMaterial
 import io.appfactory.spoolledger.domain.FilamentSpool
@@ -114,7 +116,7 @@ fun QuoteScreen(
         }
         if (state.recentQuotes.isNotEmpty()) {
             item(key = "saved_quotes_header") {
-                Text("Saved Quotes", style = MaterialTheme.typography.titleMedium)
+                Text(stringResource(R.string.quote_saved_quotes_header), style = MaterialTheme.typography.titleMedium)
             }
             items(state.recentQuotes.take(8), key = { "quote_${it.id}" }) { quote ->
                 SavedQuoteRowCard(
@@ -148,7 +150,10 @@ private fun QuoteSummaryCard(
                 verticalAlignment = Alignment.CenterVertically,
             ) {
                 Text(
-                    text = if (isCommercial) "QUOTED UNIT PRICE" else "TRUE BASE PRINT COST",
+                    text =
+                    stringResource(
+                        if (isCommercial) R.string.quote_title_commercial else R.string.quote_title_base,
+                    ),
                     style = MaterialTheme.typography.labelLarge,
                     color = MaterialTheme.colorScheme.onSurfaceVariant,
                     maxLines = 1,
@@ -156,7 +161,7 @@ private fun QuoteSummaryCard(
                     modifier = Modifier.weight(1f),
                 )
                 if (isCommercial) {
-                    ProBadge(label = "${b.effectiveMarginPercent}% MARGIN")
+                    ProBadge(label = stringResource(R.string.quote_margin_badge, b.effectiveMarginPercent.toString()))
                 }
             }
             Text(
@@ -166,13 +171,29 @@ private fun QuoteSummaryCard(
             )
             QuoteBreakdownBar(breakdown = b)
             QuoteBreakdownLegend(isCommercial = isCommercial)
-            KeyValueRow("Filament (${b.totalGrams.toInt()} g)", fmtUsd(b.materialCost))
-            KeyValueRow("Electricity (${b.electricityKwh} kWh)", fmtUsd(b.electricityCost))
-            KeyValueRow("Failure Buffer", fmtUsd(b.failureAllowanceCost))
+            KeyValueRow(
+                stringResource(R.string.quote_row_filament, b.totalGrams.toInt()),
+                fmtUsd(b.materialCost),
+            )
+            KeyValueRow(
+                stringResource(R.string.quote_row_electricity, b.electricityKwh.toString()),
+                fmtUsd(b.electricityCost),
+            )
+            KeyValueRow(stringResource(R.string.quote_row_failure_buffer), fmtUsd(b.failureAllowanceCost))
             if (isCommercial) {
-                KeyValueRow("Depreciation & Labor", fmtUsd(b.depreciationCost + b.laborCost))
-                KeyValueRow("Extras & Platform Fee", fmtUsd(b.extrasCost + b.platformFeeCost))
-                KeyValueRow("Net Profit / Unit", fmtUsd(b.netProfitPerUnit), highlightValue = true)
+                KeyValueRow(
+                    stringResource(R.string.quote_row_depreciation_labor),
+                    fmtUsd(b.depreciationCost + b.laborCost),
+                )
+                KeyValueRow(
+                    stringResource(R.string.quote_row_extras_fee),
+                    fmtUsd(b.extrasCost + b.platformFeeCost),
+                )
+                KeyValueRow(
+                    stringResource(R.string.quote_row_net_profit),
+                    fmtUsd(b.netProfitPerUnit),
+                    highlightValue = true,
+                )
             }
             QuoteActionButtons(
                 isPro = state.isPro,
@@ -202,13 +223,13 @@ private fun QuoteActionButtons(
                 onClick = onSaveQuote,
                 modifier = Modifier.weight(1f).testTag(TestTags.BTN_SAVE_QUOTE),
             ) {
-                Text("Save Quote", maxLines = 1, overflow = TextOverflow.Ellipsis)
+                Text(stringResource(R.string.quote_btn_save), maxLines = 1, overflow = TextOverflow.Ellipsis)
             }
             FilledTonalButton(
                 onClick = onLogPrintAndDeduct,
                 modifier = Modifier.weight(1f),
             ) {
-                Text("Log & Deduct", maxLines = 1, overflow = TextOverflow.Ellipsis)
+                Text(stringResource(R.string.quote_btn_log_deduct), maxLines = 1, overflow = TextOverflow.Ellipsis)
             }
         }
         if (isPro) {
@@ -222,7 +243,7 @@ private fun QuoteActionButtons(
                 ) {
                     Icon(Icons.Outlined.Share, contentDescription = null)
                     Spacer(Modifier.padding(horizontal = 3.dp))
-                    Text("Markdown", maxLines = 1, overflow = TextOverflow.Ellipsis)
+                    Text(stringResource(R.string.quote_btn_markdown), maxLines = 1, overflow = TextOverflow.Ellipsis)
                 }
                 OutlinedButton(
                     onClick = onExportPdf,
@@ -230,7 +251,7 @@ private fun QuoteActionButtons(
                 ) {
                     Icon(Icons.Outlined.PictureAsPdf, contentDescription = null)
                     Spacer(Modifier.padding(horizontal = 3.dp))
-                    Text("PDF Invoice", maxLines = 1, overflow = TextOverflow.Ellipsis)
+                    Text(stringResource(R.string.quote_btn_pdf_invoice), maxLines = 1, overflow = TextOverflow.Ellipsis)
                 }
             }
         }
@@ -250,11 +271,11 @@ private fun CoreQuoteInputsCard(
             modifier = Modifier.fillMaxWidth().padding(14.dp),
             verticalArrangement = Arrangement.spacedBy(10.dp),
         ) {
-            Text("Print Job & Filament", style = MaterialTheme.typography.titleMedium)
+            Text(stringResource(R.string.quote_core_inputs_title), style = MaterialTheme.typography.titleMedium)
             OutlinedTextField(
                 value = draft.jobName,
                 onValueChange = { v -> onUpdateDraft { it.copy(jobName = v) } },
-                label = { Text("Job Name") },
+                label = { Text(stringResource(R.string.quote_label_job_name)) },
                 singleLine = true,
                 modifier = Modifier.fillMaxWidth().testTag(TestTags.INPUT_QUOTE_JOB),
             )
@@ -270,13 +291,13 @@ private fun CoreQuoteInputsCard(
             Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                 NumberField(
                     value = draft.gramsUsedText,
-                    label = "Filament (g)",
+                    label = stringResource(R.string.quote_label_filament_g),
                     onChange = { v -> onUpdateDraft { it.copy(gramsUsedText = v) } },
                     modifier = Modifier.weight(1f).testTag(TestTags.INPUT_QUOTE_GRAMS),
                 )
                 NumberField(
                     value = draft.durationHoursText,
-                    label = "Print Time (h)",
+                    label = stringResource(R.string.quote_label_print_time_h),
                     onChange = { v -> onUpdateDraft { it.copy(durationHoursText = v) } },
                     modifier = Modifier.weight(1f).testTag(TestTags.INPUT_QUOTE_HOURS),
                 )
@@ -284,20 +305,20 @@ private fun CoreQuoteInputsCard(
             Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                 NumberField(
                     value = draft.printerWattsText,
-                    label = "Watts (W)",
+                    label = stringResource(R.string.quote_label_watts),
                     onChange = { v -> onUpdateDraft { it.copy(printerWattsText = v) } },
                     modifier = Modifier.weight(1f),
                 )
                 NumberField(
                     value = draft.kwhRateText,
-                    label = "$/kWh",
+                    label = stringResource(R.string.quote_label_kwh_rate),
                     onChange = { v -> onUpdateDraft { it.copy(kwhRateText = v) } },
                     modifier = Modifier.weight(1f),
                 )
             }
             NumberField(
                 value = draft.failureBufferText,
-                label = "Failure Buffer (%)",
+                label = stringResource(R.string.quote_label_failure_pct),
                 onChange = { v -> onUpdateDraft { it.copy(failureBufferText = v) } },
                 modifier = Modifier.fillMaxWidth(),
             )
@@ -314,6 +335,7 @@ private fun MultiSpoolSection(
     draft: QuoteDraft,
     onUpdateDraft: ((QuoteDraft) -> QuoteDraft) -> Unit,
 ) {
+    val accentDefault = stringResource(R.string.quote_multispool_accent_default)
     Column(verticalArrangement = Arrangement.spacedBy(6.dp)) {
         Row(
             modifier = Modifier.fillMaxWidth(),
@@ -326,13 +348,13 @@ private fun MultiSpoolSection(
                 verticalAlignment = Alignment.CenterVertically,
             ) {
                 Text(
-                    text = "Multi-Color Spools",
+                    text = stringResource(R.string.quote_multispool_title),
                     style = MaterialTheme.typography.titleSmall,
                     maxLines = 1,
                     overflow = TextOverflow.Ellipsis,
                     modifier = Modifier.weight(1f, fill = false),
                 )
-                ProBadge()
+                ProBadge(label = stringResource(R.string.badge_pro))
             }
             OutlinedButton(
                 onClick = {
@@ -340,7 +362,7 @@ private fun MultiSpoolSection(
                     val alloc =
                         SpoolAllocation(
                             spoolId = second?.id ?: 0L,
-                            spoolName = second?.let { "${it.brand} ${it.colorName}" } ?: "Accent Color",
+                            spoolName = second?.let { "${it.brand} ${it.colorName}" } ?: accentDefault,
                             material = second?.material ?: FilamentMaterial.PLA,
                             gramsUsed = 25.0,
                             costPerKg = second?.costPerKg ?: 29.99,
@@ -350,7 +372,7 @@ private fun MultiSpoolSection(
                 modifier = Modifier.testTag(TestTags.BTN_ADD_MULTISPOOL),
             ) {
                 Icon(Icons.Outlined.Add, contentDescription = null)
-                Text("Add Spool", maxLines = 1, overflow = TextOverflow.Ellipsis)
+                Text(stringResource(R.string.vault_btn_add_spool), maxLines = 1, overflow = TextOverflow.Ellipsis)
             }
         }
         draft.extraAllocations.forEachIndexed { idx, alloc ->
@@ -360,7 +382,12 @@ private fun MultiSpoolSection(
                 verticalAlignment = Alignment.CenterVertically,
             ) {
                 Text(
-                    text = "${alloc.spoolName} · ${alloc.gramsUsed.toInt()} g",
+                    text =
+                    stringResource(
+                        R.string.quote_multispool_item_format,
+                        alloc.spoolName,
+                        alloc.gramsUsed.toInt(),
+                    ),
                     style = MaterialTheme.typography.bodyMedium,
                     modifier = Modifier.weight(1f),
                     maxLines = 1,
@@ -373,7 +400,10 @@ private fun MultiSpoolSection(
                         }
                     },
                 ) {
-                    Icon(Icons.Outlined.DeleteOutline, contentDescription = "Remove extra spool")
+                    Icon(
+                        Icons.Outlined.DeleteOutline,
+                        contentDescription = stringResource(R.string.cd_remove_extra_spool),
+                    )
                 }
             }
         }
@@ -402,13 +432,13 @@ private fun CommercialQuoteCard(
                     verticalAlignment = Alignment.CenterVertically,
                 ) {
                     Text(
-                        text = "Commercial Quote Builder",
+                        text = stringResource(R.string.quote_commercial_title),
                         style = MaterialTheme.typography.titleMedium,
                         maxLines = 2,
                         overflow = TextOverflow.Ellipsis,
                         modifier = Modifier.weight(1f, fill = false),
                     )
-                    ProBadge()
+                    ProBadge(label = stringResource(R.string.badge_pro))
                 }
                 Switch(
                     checked = draft.commercialMode,
@@ -420,10 +450,19 @@ private fun CommercialQuoteCard(
                 CommercialFieldsGrid(draft = draft, onUpdateDraft = onUpdateDraft)
                 if (batchRows.isNotEmpty()) {
                     HorizontalDivider()
-                    Text("Batch Quantity Discount Matrix", style = MaterialTheme.typography.titleSmall)
+                    Text(
+                        stringResource(R.string.quote_batch_matrix_title),
+                        style = MaterialTheme.typography.titleSmall,
+                    )
                     batchRows.forEach { row ->
                         KeyValueRow(
-                            label = "${row.quantity}x (${row.discountPercent}% off) · ${fmtUsd(row.unitPrice)}/ea",
+                            label =
+                            stringResource(
+                                R.string.quote_batch_row_label,
+                                row.quantity,
+                                row.discountPercent,
+                                fmtUsd(row.unitPrice),
+                            ),
                             value = fmtUsd(row.totalPrice),
                         )
                     }
@@ -442,20 +481,20 @@ private fun CommercialFieldsGrid(
         OutlinedTextField(
             value = draft.customerName,
             onValueChange = { v -> onUpdateDraft { it.copy(customerName = v) } },
-            label = { Text("Customer / Company Name") },
+            label = { Text(stringResource(R.string.quote_label_customer)) },
             singleLine = true,
             modifier = Modifier.fillMaxWidth(),
         )
         Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
             NumberField(
                 value = draft.depreciationPerHourText,
-                label = "Machine $/hr",
+                label = stringResource(R.string.quote_label_machine_hr),
                 onChange = { v -> onUpdateDraft { it.copy(depreciationPerHourText = v) } },
                 modifier = Modifier.weight(1f),
             )
             NumberField(
                 value = draft.laborMinutesText,
-                label = "Labor (min)",
+                label = stringResource(R.string.quote_label_labor_min),
                 onChange = { v -> onUpdateDraft { it.copy(laborMinutesText = v) } },
                 modifier = Modifier.weight(1f),
             )
@@ -463,13 +502,13 @@ private fun CommercialFieldsGrid(
         Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
             NumberField(
                 value = draft.laborHourlyRateText,
-                label = "Labor $/hr",
+                label = stringResource(R.string.quote_label_labor_hr),
                 onChange = { v -> onUpdateDraft { it.copy(laborHourlyRateText = v) } },
                 modifier = Modifier.weight(1f),
             )
             NumberField(
                 value = draft.hardwareCostText,
-                label = "Inserts ($)",
+                label = stringResource(R.string.quote_label_inserts),
                 onChange = { v -> onUpdateDraft { it.copy(hardwareCostText = v) } },
                 modifier = Modifier.weight(1f),
             )
@@ -477,13 +516,13 @@ private fun CommercialFieldsGrid(
         Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
             NumberField(
                 value = draft.marketplaceFeeText,
-                label = "Fee (%)",
+                label = stringResource(R.string.quote_label_fee_pct),
                 onChange = { v -> onUpdateDraft { it.copy(marketplaceFeeText = v) } },
                 modifier = Modifier.weight(1f),
             )
             NumberField(
                 value = draft.profitMarginText,
-                label = "Margin (%)",
+                label = stringResource(R.string.quote_label_margin_pct),
                 onChange = { v -> onUpdateDraft { it.copy(profitMarginText = v) } },
                 modifier = Modifier.weight(1f),
             )
@@ -504,18 +543,16 @@ private fun CommercialProPromoCard(onOpenSubscription: () -> Unit) {
                 verticalAlignment = Alignment.CenterVertically,
             ) {
                 Text(
-                    text = "Commercial Quote & Batch Matrix",
+                    text = stringResource(R.string.quote_promo_title),
                     style = MaterialTheme.typography.titleMedium,
                     maxLines = 2,
                     overflow = TextOverflow.Ellipsis,
                     modifier = Modifier.weight(1f, fill = false),
                 )
-                ProBadge()
+                ProBadge(label = stringResource(R.string.badge_pro))
             }
             Text(
-                text =
-                "Add printer depreciation, post-processing labor, hardware inserts, " +
-                    "marketplace fees, multi-color spools, and branded PDF/Markdown quotes.",
+                text = stringResource(R.string.quote_promo_body),
                 style = MaterialTheme.typography.bodyMedium,
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
             )
@@ -523,7 +560,7 @@ private fun CommercialProPromoCard(onOpenSubscription: () -> Unit) {
                 onClick = onOpenSubscription,
                 modifier = Modifier.testTag(TestTags.BTN_UNLOCK_PRO_BANNER),
             ) {
-                Text("Explore Pro Workshop")
+                Text(stringResource(R.string.action_explore_pro))
             }
         }
     }
@@ -534,13 +571,13 @@ private fun CommercialProPromoCard(onOpenSubscription: () -> Unit) {
 private fun QuoteBreakdownLegend(isCommercial: Boolean) {
     val entries =
         buildList {
-            add("Filament" to ChartMaterial)
-            add("Power" to ChartElectricity)
-            add("Buffer" to ChartFailure)
+            add(stringResource(R.string.quote_legend_filament) to ChartMaterial)
+            add(stringResource(R.string.quote_legend_power) to ChartElectricity)
+            add(stringResource(R.string.quote_legend_buffer) to ChartFailure)
             if (isCommercial) {
-                add("Machine" to ChartDepreciation)
-                add("Labor/Fees" to ChartLabor)
-                add("Profit" to ChartProfit)
+                add(stringResource(R.string.quote_legend_machine) to ChartDepreciation)
+                add(stringResource(R.string.quote_legend_labor_fees) to ChartLabor)
+                add(stringResource(R.string.quote_legend_profit) to ChartProfit)
             }
         }
     FlowRow(
@@ -587,7 +624,12 @@ private fun SavedQuoteRowCard(
                     overflow = TextOverflow.Ellipsis,
                 )
                 Text(
-                    text = "${quote.materialSummary} · ${quote.totalGrams.toInt()} g · Tap to load",
+                    text =
+                    stringResource(
+                        R.string.quote_saved_row_subtitle,
+                        quote.materialSummary,
+                        quote.totalGrams.toInt(),
+                    ),
                     style = MaterialTheme.typography.bodySmall,
                     color = MaterialTheme.colorScheme.onSurfaceVariant,
                     maxLines = 1,
@@ -600,7 +642,10 @@ private fun SavedQuoteRowCard(
                 color = MaterialTheme.colorScheme.primary,
             )
             IconButton(onClick = onDelete) {
-                Icon(Icons.Outlined.DeleteOutline, contentDescription = "Delete quote ${quote.jobName}")
+                Icon(
+                    Icons.Outlined.DeleteOutline,
+                    contentDescription = stringResource(R.string.cd_delete_quote, quote.jobName),
+                )
             }
         }
     }

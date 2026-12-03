@@ -28,11 +28,13 @@ import androidx.compose.ui.ExperimentalComposeUiApi
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.testTag
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.semantics.testTagsAsResourceId
 import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.text.input.PasswordVisualTransformation
 import androidx.compose.ui.unit.dp
+import io.appfactory.spoolledger.R
 import io.appfactory.spoolledger.platform.AccountState
 import io.appfactory.spoolledger.platform.AuthProvider
 import io.appfactory.spoolledger.platform.DistributionInfo
@@ -48,13 +50,11 @@ fun LogoutConfirmDialog(
     AlertDialog(
         onDismissRequest = onDismiss,
         modifier = Modifier.semantics { testTagsAsResourceId = true },
-        title = { Text("Log Out of Cloud Account?", style = MaterialTheme.typography.titleLarge) },
+        title = { Text(stringResource(R.string.dialog_logout_title), style = MaterialTheme.typography.titleLarge) },
         text = {
             Column(modifier = Modifier.verticalScroll(rememberScrollState())) {
                 Text(
-                    text =
-                    "Your local on-device spool vault, print logs, and saved quotes stay safe on this device. " +
-                        "Cloud backup will pause until you sign back in.",
+                    text = stringResource(R.string.dialog_logout_body),
                     style = MaterialTheme.typography.bodyMedium,
                 )
             }
@@ -64,11 +64,11 @@ fun LogoutConfirmDialog(
                 onClick = onConfirmLogout,
                 modifier = Modifier.testTag(TestTags.BTN_CONFIRM_LOGOUT),
             ) {
-                Text("Log Out")
+                Text(stringResource(R.string.settings_btn_log_out))
             }
         },
         dismissButton = {
-            TextButton(onClick = onDismiss) { Text("Cancel") }
+            TextButton(onClick = onDismiss) { Text(stringResource(R.string.action_cancel)) }
         },
     )
 }
@@ -82,13 +82,11 @@ fun DeleteAccountStepOneDialog(
     AlertDialog(
         onDismissRequest = onDismiss,
         modifier = Modifier.semantics { testTagsAsResourceId = true },
-        title = { Text("Delete Cloud Account?", style = MaterialTheme.typography.titleLarge) },
+        title = { Text(stringResource(R.string.dialog_delete1_title), style = MaterialTheme.typography.titleLarge) },
         text = {
             Column(modifier = Modifier.verticalScroll(rememberScrollState())) {
                 Text(
-                    text =
-                    "This permanently removes your SpoolLedger cloud account and all synced cloud backups " +
-                        "and preferences. Local spools stored on your device stay unless you uninstall the app.",
+                    text = stringResource(R.string.dialog_delete1_body),
                     style = MaterialTheme.typography.bodyMedium,
                 )
             }
@@ -103,11 +101,11 @@ fun DeleteAccountStepOneDialog(
                 ),
                 modifier = Modifier.testTag(TestTags.BTN_DELETE_STEP1_CONFIRM),
             ) {
-                Text("Continue")
+                Text(stringResource(R.string.action_continue))
             }
         },
         dismissButton = {
-            TextButton(onClick = onDismiss) { Text("Keep Account") }
+            TextButton(onClick = onDismiss) { Text(stringResource(R.string.dialog_delete1_keep)) }
         },
     )
 }
@@ -119,21 +117,22 @@ fun DeleteAccountStepTwoDialog(
     onDismiss: () -> Unit,
     onPermanentDelete: () -> Unit,
 ) {
+    val accountLabel = accountEmail.ifBlank { stringResource(R.string.dialog_delete2_fallback_profile) }
     AlertDialog(
         onDismissRequest = onDismiss,
         modifier = Modifier.semantics { testTagsAsResourceId = true },
-        title = { Text("Confirm Permanent Deletion", style = MaterialTheme.typography.titleLarge) },
+        title = { Text(stringResource(R.string.dialog_delete2_title), style = MaterialTheme.typography.titleLarge) },
         text = {
             Column(
                 modifier = Modifier.verticalScroll(rememberScrollState()),
                 verticalArrangement = Arrangement.spacedBy(8.dp),
             ) {
                 Text(
-                    text = "Account: ${accountEmail.ifBlank { "Signed-in Bench Profile" }}",
+                    text = stringResource(R.string.dialog_delete2_account_label, accountLabel),
                     style = MaterialTheme.typography.labelLarge,
                 )
                 Text(
-                    text = "This action cannot be undone. Your cloud data and login credentials will be erased.",
+                    text = stringResource(R.string.dialog_delete2_warning),
                     style = MaterialTheme.typography.bodyMedium,
                     color = MaterialTheme.colorScheme.error,
                 )
@@ -149,11 +148,11 @@ fun DeleteAccountStepTwoDialog(
                 ),
                 modifier = Modifier.testTag(TestTags.BTN_DELETE_STEP2_CONFIRM),
             ) {
-                Text("Delete Account Forever")
+                Text(stringResource(R.string.dialog_delete2_btn_confirm))
             }
         },
         dismissButton = {
-            TextButton(onClick = onDismiss) { Text("Cancel") }
+            TextButton(onClick = onDismiss) { Text(stringResource(R.string.action_cancel)) }
         },
     )
 }
@@ -175,7 +174,7 @@ fun ReauthenticateForDeleteDialog(
     AlertDialog(
         onDismissRequest = onDismiss,
         modifier = Modifier.semantics { testTagsAsResourceId = true },
-        title = { Text("Verify Your Sign-In", style = MaterialTheme.typography.titleLarge) },
+        title = { Text(stringResource(R.string.dialog_reauth_title), style = MaterialTheme.typography.titleLarge) },
         text = {
             Column(
                 modifier = Modifier.verticalScroll(rememberScrollState()),
@@ -183,15 +182,15 @@ fun ReauthenticateForDeleteDialog(
             ) {
                 Text(
                     text =
-                    authFlow.reauthPromptMessage
-                        ?: "For your security, verify your sign-in before deleting your cloud account.",
+                    authFlow.reauthPromptMessage?.asString()
+                        ?: stringResource(R.string.dialog_reauth_default_msg),
                     style = MaterialTheme.typography.bodyMedium,
                 )
                 if (!isGoogleProvider) {
                     OutlinedTextField(
                         value = password,
                         onValueChange = { password = it },
-                        label = { Text("Current Password") },
+                        label = { Text(stringResource(R.string.dialog_reauth_label_password)) },
                         singleLine = true,
                         visualTransformation = PasswordVisualTransformation(),
                         keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Password),
@@ -205,7 +204,7 @@ fun ReauthenticateForDeleteDialog(
                         modifier = Modifier.fillMaxWidth(),
                     ) {
                         Text(
-                            text = err,
+                            text = err.asString(),
                             style = MaterialTheme.typography.bodySmall,
                             color = MaterialTheme.colorScheme.onErrorContainer,
                             modifier = Modifier.padding(8.dp),
@@ -229,12 +228,18 @@ fun ReauthenticateForDeleteDialog(
                 if (authFlow.isBusy) {
                     CircularProgressIndicator(modifier = Modifier.size(18.dp), strokeWidth = 2.dp)
                 } else {
-                    Text(if (isGoogleProvider) "Verify with Google" else "Verify & Delete")
+                    val btnRes =
+                        if (isGoogleProvider) {
+                            R.string.dialog_reauth_btn_google
+                        } else {
+                            R.string.dialog_reauth_btn_email
+                        }
+                    Text(stringResource(btnRes))
                 }
             }
         },
         dismissButton = {
-            TextButton(onClick = onDismiss) { Text("Cancel") }
+            TextButton(onClick = onDismiss) { Text(stringResource(R.string.action_cancel)) }
         },
     )
 }
@@ -246,22 +251,25 @@ fun ClearCacheConfirmDialog(
 ) {
     AlertDialog(
         onDismissRequest = onDismiss,
-        title = { Text("Clear Local Cache?", style = MaterialTheme.typography.titleLarge) },
+        title = {
+            Text(
+                stringResource(R.string.dialog_clear_cache_title),
+                style = MaterialTheme.typography.titleLarge,
+            )
+        },
         text = {
             Column(modifier = Modifier.verticalScroll(rememberScrollState())) {
                 Text(
-                    text =
-                    "Clears temporary exported quote PDFs and cached advisor responses. " +
-                        "Your spools and saved quotes stay untouched.",
+                    text = stringResource(R.string.dialog_clear_cache_body),
                     style = MaterialTheme.typography.bodyMedium,
                 )
             }
         },
         confirmButton = {
-            Button(onClick = onConfirm) { Text("Clear Cache") }
+            Button(onClick = onConfirm) { Text(stringResource(R.string.settings_btn_clear_cache)) }
         },
         dismissButton = {
-            TextButton(onClick = onDismiss) { Text("Cancel") }
+            TextButton(onClick = onDismiss) { Text(stringResource(R.string.action_cancel)) }
         },
     )
 }
@@ -269,45 +277,32 @@ fun ClearCacheConfirmDialog(
 @Composable
 fun PrivacyPolicyDialog(onDismiss: () -> Unit) {
     val body =
-        if (DistributionInfo.IS_FOSS) {
-            "SpoolLedger (FOSS Edition) operates 100% offline with zero network permissions, zero ads, and " +
-                "zero analytics or telemetry.\n\n" +
-                "All filament spools, print job deductions, drying cycles, and cost quotes are stored exclusively " +
-                "in your device's local database and preferences. You can export or delete your data anytime."
-        } else {
-            "SpoolLedger stores your spool vault, print logs, and cost quotes locally on your device first.\n\n" +
-                "Optional Account & Cloud Sync: If you choose to sign in with Google or Email/Password, " +
-                "SpoolLedger stores your encrypted vault snapshot and workshop preferences in a dedicated, " +
-                "isolated cloud workspace for SpoolLedger.\n\n" +
-                "Zero Ads & Zero Data Selling: SpoolLedger contains no ad SDKs and never sells your data. " +
-                "You can export JSON/CSV backups or permanently delete your cloud account and synced data " +
-                "anytime in Settings -> Account."
-        }
-    ScrollableDocumentDialog(title = "Privacy Policy", body = body, onDismiss = onDismiss)
+        stringResource(
+            if (DistributionInfo.IS_FOSS) R.string.legal_privacy_foss else R.string.legal_privacy_play,
+        )
+    ScrollableDocumentDialog(
+        title = stringResource(R.string.settings_btn_privacy_policy),
+        body = body,
+        onDismiss = onDismiss,
+    )
 }
 
 @Composable
 fun TermsOfServiceDialog(onDismiss: () -> Unit) {
-    val body =
-        "SpoolLedger is provided as a workshop utility for tracking 3D printing filament inventory, " +
-            "estimating print material and power costs, and logging drying cycles.\n\n" +
-            "Cost quotes and smart material suggestions are estimates — always verify nozzle/bed " +
-            "temperatures, spool weights, and customer pricing before commercial production.\n\n" +
-            "SpoolLedger is open-source software licensed under the MIT License. Optional Google Play " +
-            "subscriptions or upgrades are governed by Google Play's billing and refund terms."
-    ScrollableDocumentDialog(title = "Terms of Service", body = body, onDismiss = onDismiss)
+    ScrollableDocumentDialog(
+        title = stringResource(R.string.settings_btn_terms),
+        body = stringResource(R.string.legal_terms_body),
+        onDismiss = onDismiss,
+    )
 }
 
 @Composable
 fun OpenSourceLicensesDialog(onDismiss: () -> Unit) {
-    val body =
-        "SpoolLedger — MIT License\n\n" +
-            "Bundled Fonts (SIL Open Font License 1.1):\n" +
-            "• Space Grotesk\n• IBM Plex Sans\n• JetBrains Mono\n\n" +
-            "Libraries (Apache License 2.0):\n" +
-            "• Kotlin & kotlinx.coroutines & kotlinx.serialization\n" +
-            "• AndroidX Jetpack Compose, Material 3, Room, DataStore, Glance, Navigation"
-    ScrollableDocumentDialog(title = "Open-Source Licenses", body = body, onDismiss = onDismiss)
+    ScrollableDocumentDialog(
+        title = stringResource(R.string.settings_btn_licenses),
+        body = stringResource(R.string.legal_licenses_body),
+        onDismiss = onDismiss,
+    )
 }
 
 @Composable
@@ -325,7 +320,7 @@ private fun ScrollableDocumentDialog(
             }
         },
         confirmButton = {
-            TextButton(onClick = onDismiss) { Text("Close") }
+            TextButton(onClick = onDismiss) { Text(stringResource(R.string.action_close)) }
         },
     )
 }

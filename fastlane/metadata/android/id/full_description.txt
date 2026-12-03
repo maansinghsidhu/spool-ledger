@@ -1,0 +1,23 @@
+SpoolLedger adalah pelacak inventaris gulungan filamen 3D offline dan kalkulator harga cetak untuk maker FDM dan resin. Berhenti menebak biaya bahan dan pantau setiap gram PLA, PETG, ABS, TPU, dan ASA di bengkel Anda secara akurat.
+
+Baik untuk usaha print farm komersial maupun meja hobi, SpoolLedger memberi kendali penuh atas brankas gulungan, kutipan biaya cetak, dan pengurangan stok.
+
+FITUR GRATIS OFFLINE:
+- Brankas Gulungan Tanpa Batas: catat merek, jenis bahan, warna tepat, suhu nozzle/bed, dan berat tersisa.
+- Kalkulator Meter Kurangi Tara: konversi berat bersih (berat kotor dikurangi tara gulungan kosong) menjadi meter dan jam cetak tersisa.
+- Kalkulator Biaya & Listrik: hitung biaya bahan akurat berdasarkan berat cetak, tarif kWh, durasi, dan cadangan kegagalan.
+- Pengurangan Gram Otomatis: catat pekerjaan cetak selesai untuk langsung mengurangi gram dari gulungan aktif.
+- Ekspor & Impor JSON/CSV: cadangkan dan pulihkan seluruh inventaris dan riwayat cetak secara lokal.
+- Widget Layar Utama: pantau peringatan filamen menipis dan kutipan terakhir dari layar utama.
+
+FITUR BENGKEL PRO:
+- Pembuat Kutipan Komersial: sertakan penyusutan printer per jam, tenaga kerja pasca-cetak, sisipan baut, biaya marketplace, dan margin laba.
+- Alokasi Multi-Gulungan: kelola cetak multiwarna dengan rincian penggunaan per gulungan.
+- Matriks Harga Volume Batch: hitung harga bertingkat untuk pesanan grosir.
+- Log Kelembapan & Pengeringan: pantau bahan peka lembap (Nilon, PETG, TPU) dengan riwayat pengeringan.
+- Kutipan PDF & Markdown Bermerek: ekspor faktur dan penawaran profesional untuk pelanggan.
+- Penasihat AI Harga Cetak: rekomendasi margin cerdas dan saran penggantian material.
+
+PRIVASI & PLATFORM:
+- Versi Play: opsi masuk Google, Email, dan sinkronisasi cloud terisolasi.
+- Versi FOSS: privasi offline 100% tanpa izin internet, pelacak, GMS, atau Firebase.

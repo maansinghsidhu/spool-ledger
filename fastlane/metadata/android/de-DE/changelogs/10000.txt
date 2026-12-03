@@ -1,0 +1,7 @@
+Erste Veröffentlichung von SpoolLedger!
+- Vollständiges Offline-Spulenlager mit Restgewicht- und Meterrechner.
+- FDM- und Resin-3D-Druckkostenrechner inkl. Stromkosten und Ausschuss-Puffer.
+- Ein-Tipp-Bestandsabzug nach Druckabschluss.
+- Gewerblicher Pro-Kalkulator mit Mehrspulen-Zuweisung, Staffelpreisen und PDF-Rechnungen.
+- Glance-Widget und App-Verknüpfungen für schnelles Buchen.
+- 100% Open Source ohne Werbung oder Tracking in der FOSS-Variante.

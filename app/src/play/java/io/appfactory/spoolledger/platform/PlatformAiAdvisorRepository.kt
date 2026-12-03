@@ -5,6 +5,7 @@ import com.google.firebase.Firebase
 import com.google.firebase.FirebaseApp
 import com.google.firebase.ai.ai
 import com.google.firebase.ai.type.GenerativeBackend
+import io.appfactory.spoolledger.R
 import io.appfactory.spoolledger.domain.AiAdvisorRepository
 import io.appfactory.spoolledger.domain.AiAdvisorRequest
 import io.appfactory.spoolledger.domain.AiAdvisorResponse
@@ -25,16 +26,16 @@ class PlatformAiAdvisorRepository(
     override val engineDescription: String
         get() =
             if (isProvisioned) {
-                "Gemini 2.5 Flash Smart Advisor"
+                context.getString(R.string.advisor_engine_gemini)
             } else {
-                "On-Device Smart Filament Advisor"
+                context.getString(R.string.advisor_engine_on_device)
             }
 
     override suspend fun analyzeQuoteAndSpools(request: AiAdvisorRequest): Result<AiAdvisorResponse> {
         val baseline =
             OfflineFilamentAdvisorEngine.analyze(
                 request = request,
-                engineLabel = "On-Device Smart Advisor",
+                engineLabel = context.getString(R.string.advisor_label_on_device),
             )
         if (!isProvisioned) {
             return Result.success(baseline)

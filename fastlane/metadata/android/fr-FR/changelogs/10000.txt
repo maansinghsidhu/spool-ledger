@@ -1,0 +1,7 @@
+Version initiale de SpoolLedger !
+- Coffre hors ligne de bobines de filament et calculateur de poids restant.
+- Calculateur de devis 3D FDM et résine avec électricité et marge d'échec.
+- Déduction de stock en un toucher en fin d'impression.
+- Devis commercial Pro avec multi-bobines, tarifs par lots et factures PDF.
+- Widget Glance et raccourcis d'application pour une saisie rapide.
+- 100% open source sans pub ni pistage dans la version FOSS.

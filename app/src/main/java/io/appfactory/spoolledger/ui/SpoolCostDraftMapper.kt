@@ -1,5 +1,6 @@
 package io.appfactory.spoolledger.ui
 
+import io.appfactory.spoolledger.R
 import io.appfactory.spoolledger.data.AppPreferencesRepository
 import io.appfactory.spoolledger.data.SpoolRepository
 import io.appfactory.spoolledger.domain.AiAdvisorRepository
@@ -39,7 +40,7 @@ internal class SpoolAccountCoordinator(
             is SpoolAction.SignOut -> {
                 accountAuthRepository.signOut()
                 cloudSyncRepository.resetLocalSyncMetadata()
-                localState.update { it.copy(statusMessage = "Signed out — local spools remain safe on device") }
+                localState.update { it.copy(statusMessage = UiText.Resource(R.string.status_signed_out)) }
             }
             is SpoolAction.SyncNow -> syncNow(currentState)
             is SpoolAction.RequestDeleteAccount -> executeAccountDeletion()
@@ -58,7 +59,10 @@ internal class SpoolAccountCoordinator(
         block().fold(
             onSuccess = { account ->
                 localState.update {
-                    it.copy(authFlow = AuthUiState(), statusMessage = "Signed in as ${account.displayName}")
+                    it.copy(
+                        authFlow = AuthUiState(),
+                        statusMessage = UiText.Resource(R.string.status_signed_in_as, listOf(account.displayName)),
+                    )
                 }
                 if (accountAuthRepository.capabilities.isCloudSyncSupported) {
                     cloudSyncRepository.syncNow(account.uid)
@@ -70,7 +74,9 @@ internal class SpoolAccountCoordinator(
                         authFlow =
                         it.authFlow.copy(
                             isBusy = false,
-                            errorMessage = err.message ?: "Sign-in failed. Please try again.",
+                            errorMessage =
+                            err.message?.let { msg -> UiText.Dynamic(msg) }
+                                ?: UiText.Resource(R.string.err_sign_in_failed),
                             infoMessage = null,
                         ),
                     )
@@ -91,7 +97,7 @@ internal class SpoolAccountCoordinator(
                         it.authFlow.copy(
                             isBusy = false,
                             errorMessage = null,
-                            infoMessage = "Password reset email sent to ${email.trim()}.",
+                            infoMessage = UiText.Resource(R.string.info_reset_sent, listOf(email.trim())),
                         ),
                     )
                 }
@@ -102,7 +108,9 @@ internal class SpoolAccountCoordinator(
                         authFlow =
                         it.authFlow.copy(
                             isBusy = false,
-                            errorMessage = err.message ?: "Unable to send reset email.",
+                            errorMessage =
+                            err.message?.let { msg -> UiText.Dynamic(msg) }
+                                ?: UiText.Resource(R.string.err_reset_failed),
                             infoMessage = null,
                         ),
                     )
@@ -114,19 +122,28 @@ internal class SpoolAccountCoordinator(
     private suspend fun syncNow(currentState: SpoolLedgerUiState) {
         val signedIn = currentState.accountState as? AccountState.SignedIn
         if (signedIn == null) {
-            localState.update { it.copy(statusMessage = "Sign in first to sync your spool vault") }
+            localState.update { it.copy(statusMessage = UiText.Resource(R.string.status_sign_in_to_sync)) }
         } else {
             cloudSyncRepository.syncNow(signedIn.uid).fold(
                 onSuccess = { synced ->
                     localState.update {
                         it.copy(
                             statusMessage =
-                            "Synced ${synced.syncedSpoolsCount} spools & ${synced.syncedQuotesCount} quotes",
+                            UiText.Resource(
+                                R.string.status_synced_counts,
+                                listOf(synced.syncedSpoolsCount, synced.syncedQuotesCount),
+                            ),
                         )
                     }
                 },
                 onFailure = { err ->
-                    localState.update { it.copy(statusMessage = err.message ?: "Cloud sync failed") }
+                    localState.update {
+                        it.copy(
+                            statusMessage =
+                            err.message?.let { msg -> UiText.Dynamic(msg) }
+                                ?: UiText.Resource(R.string.err_cloud_sync_failed),
+                        )
+                    }
                 },
             )
         }
@@ -144,7 +161,7 @@ internal class SpoolAccountCoordinator(
                 localState.update {
                     it.copy(
                         authFlow = AuthUiState(),
-                        statusMessage = "Cloud account deleted. Local on-device spools preserved.",
+                        statusMessage = UiText.Resource(R.string.status_cloud_deleted),
                     )
                 }
             }
@@ -155,7 +172,7 @@ internal class SpoolAccountCoordinator(
                         it.authFlow.copy(
                             isBusy = false,
                             requiresReauthForDelete = true,
-                            reauthPromptMessage = result.message,
+                            reauthPromptMessage = UiText.Dynamic(result.message),
                             reauthErrorMessage = null,
                         ),
                     )
@@ -163,7 +180,10 @@ internal class SpoolAccountCoordinator(
             }
             is DeleteAccountResult.Failure -> {
                 localState.update {
-                    it.copy(authFlow = it.authFlow.copy(isBusy = false), statusMessage = result.message)
+                    it.copy(
+                        authFlow = it.authFlow.copy(isBusy = false),
+                        statusMessage = UiText.Dynamic(result.message),
+                    )
                 }
             }
         }
@@ -179,7 +199,9 @@ internal class SpoolAccountCoordinator(
                         authFlow =
                         it.authFlow.copy(
                             isBusy = false,
-                            reauthErrorMessage = err.message ?: "Verification failed. Please try again.",
+                            reauthErrorMessage =
+                            err.message?.let { msg -> UiText.Dynamic(msg) }
+                                ?: UiText.Resource(R.string.err_verification_failed),
                         ),
                     )
                 }
@@ -202,19 +224,24 @@ internal class SpoolDataActionExecutor(
         when (action) {
             is SpoolAction.SaveSpool -> {
                 spoolRepository.upsertSpool(action.spool)
-                postStatus("Saved ${action.spool.brand} ${action.spool.colorName}")
+                postStatus(
+                    UiText.Resource(
+                        R.string.status_saved_spool,
+                        listOf(action.spool.brand, action.spool.colorName),
+                    ),
+                )
             }
             is SpoolAction.DeleteSpool -> {
                 spoolRepository.deleteSpool(action.spoolId)
-                postStatus("Spool removed from vault")
+                postStatus(UiText.Resource(R.string.status_removed_spool))
             }
             is SpoolAction.DeleteSavedQuote -> {
                 spoolRepository.syncStore.deleteQuote(action.quoteId)
-                postStatus("Saved quote deleted")
+                postStatus(UiText.Resource(R.string.status_deleted_quote))
             }
             is SpoolAction.ApplyScaleWeight -> {
                 spoolRepository.updateSpoolRemainingGrams(action.spoolId, action.newRemainingGrams)
-                postStatus("Updated spool weight to ${action.newRemainingGrams.toInt()} g")
+                postStatus(UiText.Resource(R.string.status_updated_weight, listOf(action.newRemainingGrams.toInt())))
             }
             is SpoolAction.DeductPrintJob -> {
                 val ok =
@@ -225,7 +252,16 @@ internal class SpoolDataActionExecutor(
                         action.durationHours,
                         action.estimatedCost,
                     )
-                postStatus(if (ok) "Deducted ${action.gramsUsed.toInt()} g for ${action.jobName}" else "Select a spool")
+                postStatus(
+                    if (ok) {
+                        UiText.Resource(
+                            R.string.status_deducted_grams,
+                            listOf(action.gramsUsed.toInt(), action.jobName),
+                        )
+                    } else {
+                        UiText.Resource(R.string.status_select_spool)
+                    },
+                )
             }
             is SpoolAction.LogDrying -> handleLogDrying(action, currentState.isPro)
             is SpoolAction.SaveCurrentQuote -> saveQuote(currentState)
@@ -239,7 +275,7 @@ internal class SpoolDataActionExecutor(
         isPro: Boolean,
     ) {
         if (!isPro) {
-            postStatus("Upgrade or enable Pro to log drying cycles")
+            postStatus(UiText.Resource(R.string.status_pro_for_drying))
         } else {
             spoolRepository.logDryingSession(
                 action.spoolId,
@@ -248,7 +284,9 @@ internal class SpoolDataActionExecutor(
                 action.humidityPct,
                 action.notes,
             )
-            postStatus("Logged ${action.tempC}°C drying cycle (${action.humidityPct}% RH)")
+            postStatus(
+                UiText.Resource(R.string.status_logged_drying, listOf(action.tempC, action.humidityPct)),
+            )
         }
     }
 
@@ -259,9 +297,9 @@ internal class SpoolDataActionExecutor(
                 entitlementRepository.refreshEntitlements()
                 postStatus(
                     if (entitlementRepository.isBillingLive) {
-                        "Checked Google Play purchases"
+                        UiText.Resource(R.string.status_checked_play_purchases)
                     } else {
-                        "No prior Play Store purchases found on this build"
+                        UiText.Resource(R.string.status_no_play_purchases)
                     },
                 )
             }
@@ -283,7 +321,13 @@ internal class SpoolDataActionExecutor(
                 )
             }
         }
-        postStatus(if (tier == AppTier.PRO) "SpoolLedger Pro active" else "Switched to Free Bench")
+        postStatus(
+            if (tier == AppTier.PRO) {
+                UiText.Resource(R.string.status_pro_active)
+            } else {
+                UiText.Resource(R.string.status_free_bench)
+            },
+        )
     }
 
     private suspend fun handleWorkshopAndBackup(action: SpoolAction) {
@@ -297,7 +341,7 @@ internal class SpoolDataActionExecutor(
                             kwhRateText = action.kwhRate.toString(),
                             printerWattsText = action.watts.toInt().toString(),
                         ),
-                        statusMessage = "Workshop defaults updated",
+                        statusMessage = UiText.Resource(R.string.status_defaults_updated),
                     )
                 }
             }
@@ -307,14 +351,21 @@ internal class SpoolDataActionExecutor(
                 localState.update {
                     it.copy(
                         exportedBackupPayload = payload,
-                        statusMessage = if (action.asCsv) "CSV inventory ready" else "JSON backup ready",
+                        statusMessage =
+                        if (action.asCsv) {
+                            UiText.Resource(R.string.status_csv_ready)
+                        } else {
+                            UiText.Resource(R.string.status_json_ready)
+                        },
                     )
                 }
             }
             is SpoolAction.ImportBackup ->
                 spoolRepository.importSpoolsFromJson(action.rawJson).fold(
-                    onSuccess = { count -> postStatus("Imported $count spool(s) into vault") },
-                    onFailure = { postStatus("Invalid JSON backup format") },
+                    onSuccess = { count ->
+                        postStatus(UiText.Resource(R.string.status_imported_spools, listOf(count)))
+                    },
+                    onFailure = { postStatus(UiText.Resource(R.string.status_invalid_json)) },
                 )
             else -> Unit
         }
@@ -339,12 +390,17 @@ internal class SpoolDataActionExecutor(
                 createdAtEpochMs = System.currentTimeMillis(),
             ),
         )
-        postStatus("Saved quote for ${draft.jobName.ifBlank { "print job" }}")
+        postStatus(
+            UiText.Resource(
+                R.string.status_saved_quote,
+                listOf(draft.jobName.ifBlank { "print job" }),
+            ),
+        )
     }
 
     private suspend fun runAdvisor(state: SpoolLedgerUiState) {
         if (!state.isPro) {
-            postStatus("Enable Pro to run the AI Print Advisor")
+            postStatus(UiText.Resource(R.string.status_pro_for_advisor))
             return
         }
         val spool = resolvePrimarySpool(state.quoteDraft, state.spools)
@@ -372,7 +428,7 @@ internal class SpoolDataActionExecutor(
         )
     }
 
-    private fun postStatus(message: String) {
+    private fun postStatus(message: UiText) {
         localState.update { it.copy(statusMessage = message) }
     }
 }

@@ -1,0 +1,452 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">स्पूललेजर</string>
+    <string name="widget_description">कम फिलामेंट वाले स्पूल और अपना नवीनतम 3D प्रिंट लागत कोट ट्रैक करें।</string>
+    <string name="shortcut_deduct_short">ग्राम घटाएं</string>
+    <string name="shortcut_deduct_long">स्पूल से प्रिंट ग्राम घटाएं</string>
+    <string name="shortcut_quote_short">नया कोट</string>
+    <string name="shortcut_quote_long">नया 3D प्रिंट लागत कोट</string>
+    <string name="shortcut_add_spool_short">स्पूल जोड़ें</string>
+    <string name="shortcut_add_spool_long">वॉल्ट में फिलामेंट स्पूल जोड़ें</string>
+
+    <!-- Navigation & Common Actions -->
+    <string name="nav_vault">वॉल्ट</string>
+    <string name="nav_quote">कोट</string>
+    <string name="nav_dry_ai">ड्राई व AI</string>
+    <string name="nav_settings">सेटिंग्स</string>
+
+    <string name="badge_pro">PRO</string>
+    <string name="badge_pro_active">PRO सक्रिय</string>
+    <string name="badge_free">मुफ़्त</string>
+    <string name="badge_free_tier">मुफ़्त प्लान</string>
+
+    <string name="action_cancel">रद्द करें</string>
+    <string name="action_close">बंद करें</string>
+    <string name="action_delete">हटाएं</string>
+    <string name="action_back">वापस</string>
+    <string name="action_continue">जारी रखें</string>
+    <string name="action_import">आयात करें</string>
+    <string name="action_rate">रेट करें</string>
+    <string name="action_share">साझा करें</string>
+    <string name="action_feedback">प्रतिक्रिया</string>
+    <string name="action_expand">फैलाएं</string>
+    <string name="action_collapse">समेटें</string>
+    <string name="action_explore_pro">Pro कार्यशाला देखें</string>
+    <string name="cd_add_filament_spool">फिलामेंट स्पूल जोड़ें</string>
+
+    <!-- Language Picker -->
+    <string name="language_system_default">सिस्टम डिफ़ॉल्ट</string>
+    <string name="settings_language_title">भाषा</string>
+    <string name="settings_language_change">बदलें</string>
+    <string name="settings_language_dialog_title">भाषा चुनें</string>
+
+    <!-- Materials -->
+    <string name="material_pla">PLA</string>
+    <string name="material_petg">PETG</string>
+    <string name="material_abs">ABS</string>
+    <string name="material_tpu">TPU</string>
+    <string name="material_asa">ASA</string>
+    <string name="material_nylon">नायलॉन (PA)</string>
+    <string name="material_resin">रेज़िन</string>
+
+    <!-- Swatch Colors -->
+    <string name="swatch_prusa_orange">प्रुसा ऑरेंज</string>
+    <string name="swatch_machined_teal">मशीन्ड टील</string>
+    <string name="swatch_graphite">ग्रेफाइट</string>
+    <string name="swatch_calibration_violet">कैलिब्रेशन वायलेट</string>
+    <string name="swatch_signal_yellow">सिग्नल येलो</string>
+    <string name="swatch_cobalt_blue">कोबाल्ट ब्लू</string>
+    <string name="swatch_crimson_red">क्रिमसन रेड</string>
+    <string name="swatch_emerald_green">एमराल्ड ग्रीन</string>
+    <string name="swatch_jet_black">जेट ब्लैक</string>
+    <string name="swatch_chalk_white">चॉक व्हाइट</string>
+
+    <!-- Distribution Channels -->
+    <string name="dist_channel_foss">FOSS (F-Droid / GitHub)</string>
+    <string name="dist_channel_play">Google Play</string>
+
+    <!-- Canvas & Widget -->
+    <string name="cd_spool_gauge">स्पूल गेज: %1$d ग्राम शेष, %2$d%% भरा</string>
+    <string name="spool_gauge_grams">%1$dg</string>
+    <string name="spool_gauge_percent">%1$d%%</string>
+    <string name="cd_quote_breakdown_bar">कोट लागत विवरण पट्टी</string>
+    <string name="widget_summary_counts">%1$d स्पूल · %2$d कम</string>
+    <string name="widget_lowest_spool_header">सबसे कम स्पूल</string>
+    <string name="widget_last_quote_header">अंतिम कोट</string>
+    <string name="widget_empty_spool">पहला स्पूल जोड़ने के लिए टैप करें</string>
+    <string name="widget_empty_quote">अभी तक कोई कोट सहेजा नहीं गया</string>
+    <string name="widget_spool_grams_format">%1$s %2$s: %3$d g</string>
+    <string name="widget_quote_line_format">%1$s · $%2$.2f</string>
+
+    <!-- Vault Screen -->
+    <string name="vault_recent_deductions">हाल की प्रिंट कटौतियाँ</string>
+    <string name="vault_deducted_grams_format">-%1$d g</string>
+    <string name="vault_welcome_title">ऑफ़लाइन मेकर बेंच तैयार</string>
+    <string name="vault_welcome_body">शेष ग्राम और मीटर ट्रैक करें, खाली स्पूल वजन घटाकर तौलें, और बिना क्लाउड या विज्ञापन के सही FDM प्रिंट लागत निकालें।</string>
+    <string name="cd_dismiss_welcome">स्वागत कार्ड बंद करें</string>
+    <string name="vault_kpi_spools">स्पूल</string>
+    <string name="vault_kpi_on_rack">रैक पर</string>
+    <string name="vault_kpi_on_rack_value">%1$.2f kg</string>
+    <string name="vault_kpi_low" formatted="false">कम (&lt;200g)</string>
+    <string name="vault_filter_all">सभी</string>
+    <string name="cd_weigh_spool">तराजू पर स्पूल तौलें</string>
+    <string name="cd_edit_spool">%1$s संपादित करें</string>
+    <string name="vault_btn_deduct_print">प्रिंट घटाएं</string>
+    <string name="vault_btn_scale">तराजू</string>
+    <string name="vault_meters_left">%1$.0f m शेष</string>
+    <string name="vault_temps_format">%1$d°/%2$d°C</string>
+    <string name="vault_chip_low">कम</string>
+    <string name="vault_empty_title">इस फ़िल्टर से कोई स्पूल नहीं मिला</string>
+    <string name="vault_empty_body">ऑफ़लाइन ग्राम और मीटर ट्रैक करने के लिए PLA, PETG, ABS, TPU, या ASA स्पूल जोड़ें।</string>
+    <string name="vault_btn_add_spool">स्पूल जोड़ें</string>
+
+    <!-- Vault Dialogs -->
+    <string name="dialog_add_spool_title">फिलामेंट स्पूल जोड़ें</string>
+    <string name="dialog_edit_spool_title">स्पूल संपादित करें</string>
+    <string name="dialog_color_swatch_label">रंग नमूना (%1$s)</string>
+    <string name="dialog_btn_save_spool">स्पूल सहेजें</string>
+    <string name="dialog_label_brand">ब्रांड (जैसे Prusament, Polymaker)</string>
+    <string name="dialog_label_spool_name">स्पूल नाम / लाइन</string>
+    <string name="dialog_label_material">सामग्री</string>
+    <string name="dialog_label_remaining_g">शेष (g)</string>
+    <string name="dialog_label_net_spool_g">शुद्ध स्पूल (g)</string>
+    <string name="dialog_label_price_usd">कीमत ($)</string>
+    <string name="dialog_label_empty_tare_g">खाली टेयर (g)</string>
+    <string name="dialog_label_dia_mm">व्यास (mm)</string>
+    <string name="dialog_label_humidity_pct" formatted="false">नमी (%)</string>
+    <string name="dialog_default_brand">सामान्य</string>
+
+    <string name="dialog_deduct_title">प्रिंट दर्ज करें व घटाएं</string>
+    <string name="dialog_deduct_default_job">बेंच ब्रैकेट</string>
+    <string name="dialog_deduct_spool_left">%1$s %2$s (%3$d g शेष)</string>
+    <string name="dialog_deduct_label_job">प्रिंट कार्य नाम</string>
+    <string name="dialog_deduct_label_grams">प्रयुक्त ग्राम</string>
+    <string name="dialog_deduct_label_hours">घंटे</string>
+    <string name="dialog_deduct_after_print">प्रिंट के बाद</string>
+    <string name="dialog_deduct_after_grams_value">%1$d g</string>
+    <string name="dialog_deduct_filament_cost">फिलामेंट लागत</string>
+    <string name="dialog_deduct_fallback_job">प्रिंट कार्य</string>
+    <string name="dialog_deduct_btn_confirm">ग्राम घटाएं</string>
+
+    <string name="dialog_scale_title">तराजू वजन -&gt; मीटर</string>
+    <string name="dialog_scale_body">रसोई के तराजू पर %1$s %2$s तौलें और खाली स्पूल का टेयर वजन घटाएं।</string>
+    <string name="dialog_scale_label_gross">कुल तराजू वजन (g)</string>
+    <string name="dialog_scale_label_tare">खाली स्पूल टेयर (g)</string>
+    <string name="dialog_scale_net_filament">शुद्ध फिलामेंट</string>
+    <string name="dialog_scale_remaining_len">शेष लंबाई</string>
+    <string name="dialog_scale_remaining_m_value">%1$.1f m</string>
+    <string name="dialog_scale_btn_apply">स्पूल अपडेट करें</string>
+
+    <!-- Quote Screen -->
+    <string name="quote_saved_quotes_header">सहेजे गए कोट</string>
+    <string name="quote_title_commercial">उद्धृत इकाई मूल्य</string>
+    <string name="quote_title_base">वास्तविक मूल लागत</string>
+    <string name="quote_margin_badge">%1$s%% मार्जिन</string>
+    <string name="quote_row_filament">फिलामेंट (%1$d g)</string>
+    <string name="quote_row_electricity">बिजली (%1$s kWh)</string>
+    <string name="quote_row_failure_buffer">विफलता बफर</string>
+    <string name="quote_row_depreciation_labor">मूल्यह्रास व श्रम</string>
+    <string name="quote_row_extras_fee">अतिरिक्त व प्लेटफ़ॉर्म शुल्क</string>
+    <string name="quote_row_net_profit">शुद्ध लाभ / इकाई</string>
+    <string name="quote_btn_save">कोट सहेजें</string>
+    <string name="quote_btn_log_deduct">दर्ज कर घटाएं</string>
+    <string name="quote_btn_markdown">Markdown</string>
+    <string name="quote_btn_pdf_invoice">PDF चालान</string>
+    <string name="quote_core_inputs_title">प्रिंट कार्य व फिलामेंट</string>
+    <string name="quote_label_job_name">कार्य का नाम</string>
+    <string name="quote_label_filament_g">फिलामेंट (g)</string>
+    <string name="quote_label_print_time_h">प्रिंट समय (h)</string>
+    <string name="quote_label_watts">वाट (W)</string>
+    <string name="quote_label_kwh_rate">$/kWh</string>
+    <string name="quote_label_failure_pct" formatted="false">विफलता बफर (%)</string>
+    <string name="quote_multispool_title">बहु-रंग स्पूल</string>
+    <string name="quote_multispool_accent_default">एक्सेंट रंग</string>
+    <string name="quote_multispool_item_format">%1$s · %2$d g</string>
+    <string name="cd_remove_extra_spool">अतिरिक्त स्पूल हटाएं</string>
+    <string name="quote_commercial_title">व्यावसायिक कोट बिल्डर</string>
+    <string name="quote_batch_matrix_title">बैच मात्रा छूट मैट्रिक्स</string>
+    <string name="quote_batch_row_label">%1$dx (%2$d%% छूट) · %3$s/नग</string>
+    <string name="quote_label_customer">ग्राहक / कंपनी का नाम</string>
+    <string name="quote_label_machine_hr">मशीन $/घं</string>
+    <string name="quote_label_labor_min">श्रम (मिनट)</string>
+    <string name="quote_label_labor_hr">श्रम $/घं</string>
+    <string name="quote_label_inserts">इंसर्ट ($)</string>
+    <string name="quote_label_fee_pct" formatted="false">शुल्क (%)</string>
+    <string name="quote_label_margin_pct" formatted="false">मार्जिन (%)</string>
+    <string name="quote_promo_title">व्यावसायिक कोट व बैच मैट्रिक्स</string>
+    <string name="quote_promo_body">प्रिंटर मूल्यह्रास, पोस्ट-प्रोसेसिंग श्रम, हार्डवेयर इंसर्ट, मार्केटप्लेस शुल्क, मल्टी-स्पूल और ब्रांडेड PDF/Markdown कोट जोड़ें।</string>
+    <string name="quote_legend_filament">फिलामेंट</string>
+    <string name="quote_legend_power">बिजली</string>
+    <string name="quote_legend_buffer">बफर</string>
+    <string name="quote_legend_machine">मशीन</string>
+    <string name="quote_legend_labor_fees">श्रम/शुल्क</string>
+    <string name="quote_legend_profit">लाभ</string>
+    <string name="quote_saved_row_subtitle">%1$s · %2$d g · लोड करने के लिए टैप करें</string>
+    <string name="cd_delete_quote">कोट %1$s हटाएं</string>
+
+    <!-- Dry Lab & AI Screen -->
+    <string name="drylab_humidity_header">स्पूल नमी व सुखाने की निगरानी</string>
+    <string name="drylab_ai_title">AI प्रिंट-मूल्य व फिलामेंट सलाहकार</string>
+    <string name="drylab_engine_label">इंजन: %1$s</string>
+    <string name="drylab_ai_promo_body">आपके सक्रिय कोट मार्जिन की समीक्षा करता है, नमी-संवेदनशील स्पूल चिह्नित करता है और सुखाने का तापमान व सामग्री विकल्प सुझाता है।</string>
+    <string name="drylab_prompt_label">वैकल्पिक प्रश्न (जैसे बाहरी UV भाग?)</string>
+    <string name="drylab_btn_analyze">कोट व स्पूल का विश्लेषण करें</string>
+    <string name="drylab_result_drying">सुखाना: %1$s</string>
+    <string name="drylab_result_swap">सामग्री सुझाव: %1$s</string>
+    <string name="drylab_result_source">स्रोत: %1$s</string>
+    <string name="drylab_status_ok">सूखा ठीक</string>
+    <string name="drylab_status_watch">RH जांचें</string>
+    <string name="drylab_status_dry_now">अभी सुखाएं</string>
+    <string name="drylab_storage_line">भंडारण: %1$d%% RH (सुरक्षित &lt;= %2$d%%) · %3$s</string>
+    <string name="drylab_btn_log_dry">सुखाना दर्ज करें</string>
+    <string name="drylab_btn_pro">Pro</string>
+    <string name="drylab_reference_title">ऑफ़लाइन फिलामेंट सुखाने की तालिका</string>
+    <string name="drylab_reference_label">%1$s (अधिकतम %2$d%% RH)</string>
+    <string name="drylab_reference_value">%1$d°C · %2$dh</string>
+    <string name="drylab_dialog_title">सुखाने का चक्र दर्ज करें</string>
+    <string name="drylab_dialog_default_notes">फिलामेंट ड्रायर + ताज़ा सिलिका</string>
+    <string name="drylab_dialog_label_temp">तापमान (°C)</string>
+    <string name="drylab_dialog_label_humidity" formatted="false">सुखाने के बाद भंडारण नमी (%)</string>
+    <string name="drylab_dialog_label_notes">नोट्स</string>
+    <string name="drylab_dialog_btn_save">चक्र सहेजें</string>
+
+    <!-- Settings Screen -->
+    <string name="settings_foss_title" formatted="false">100% ऑफ़लाइन वॉल्ट</string>
+    <string name="settings_foss_subtitle">FOSS संस्करण · शून्य नेटवर्क अनुमतियाँ, शून्य ट्रैकर।</string>
+    <string name="settings_foss_body">सभी स्पूल, प्रिंट कटौतियाँ और कोट केवल आपके डिवाइस पर रहते हैं। कभी भी नीचे दिए JSON/CSV बैकअप का उपयोग करें।</string>
+    <string name="settings_account_title">खाता व क्लाउड सिंक</string>
+    <string name="settings_account_subtitle">वैकल्पिक क्लाउड बैकअप आपके फिलामेंट स्पूल, सहेजे गए कोट और कार्यशाला डिफ़ॉल्ट को डिवाइसों के बीच सिंक रखता है।</string>
+    <string name="settings_btn_sign_in">साइन इन / खाता बनाएं</string>
+    <string name="settings_btn_sync_now">अभी सिंक करें</string>
+    <string name="settings_btn_log_out">लॉग आउट</string>
+    <string name="settings_btn_delete_account">खाता हटाएं</string>
+    <string name="settings_sync_idle">सिंक के लिए तैयार</string>
+    <string name="settings_sync_syncing">वॉल्ट सिंक हो रहा है…</string>
+    <string name="settings_sync_just_now">अभी</string>
+    <string name="settings_sync_synced">%1$s पर सिंक · %2$d स्पूल</string>
+    <string name="settings_sync_failed">सिंक विफल</string>
+
+    <string name="settings_plan_title">सदस्यता व प्लान</string>
+    <string name="settings_plan_pro_body">Pro कार्यशाला सक्रिय — व्यावसायिक कोट, मल्टी-स्पूल आवंटन, सुखाने के लॉग, PDF चालान और AI सलाहकार सक्रिय।</string>
+    <string name="settings_plan_free_body">मुफ़्त बेंच सक्रिय — व्यावसायिक कोट, सुखाने के लॉग, PDF चालान और AI सलाहकार के लिए कभी भी अपग्रेड करें।</string>
+    <string name="settings_btn_view_plans">प्लान देखें व तुलना करें</string>
+
+    <string name="settings_prefs_title">ऐप प्राथमिकताएं</string>
+    <string name="theme_system">सिस्टम</string>
+    <string name="theme_light">लाइट</string>
+    <string name="theme_dark">डार्क</string>
+    <string name="settings_dynamic_color_title">Material You डायनामिक रंग</string>
+    <string name="settings_dynamic_color_subtitle">Extruder Industrial रंग बनाए रखने के लिए डिफ़ॉल्ट रूप से बंद</string>
+    <string name="settings_haptics_title">स्पर्श हैप्टिक्स</string>
+    <string name="settings_haptics_subtitle">स्पूल कटौती व गेज टैप पर हल्का कंपन</string>
+
+    <string name="settings_workshop_title">कार्यशाला व कोट ब्रांडिंग</string>
+    <string name="settings_workshop_studio_label">स्टूडियो का नाम (PDF कोट के लिए)</string>
+    <string name="settings_workshop_rate_label">दर ($/kWh)</string>
+    <string name="settings_workshop_watts_label">प्रिंटर (W)</string>
+    <string name="settings_workshop_btn_save">डिफ़ॉल्ट सहेजें</string>
+
+    <string name="settings_data_privacy_title">डेटा व गोपनीयता</string>
+    <string name="settings_data_privacy_body">आपकी इन्वेंटरी आपकी है। कभी भी ओपन JSON या CSV के रूप में अपना स्पूल वॉल्ट निर्यात या पुनर्स्थापित करें।</string>
+    <string name="settings_btn_export_json">JSON निर्यात</string>
+    <string name="settings_btn_export_csv">CSV निर्यात</string>
+    <string name="settings_btn_import_json">JSON आयात</string>
+    <string name="settings_btn_clear_cache">कैश साफ़ करें</string>
+    <string name="settings_btn_privacy_policy">गोपनीयता नीति</string>
+    <string name="settings_btn_terms">सेवा की शर्तें</string>
+
+    <string name="settings_about_title">परिचय व समुदाय</string>
+    <string name="settings_version_channel">v%1$s · %2$s</string>
+    <string name="settings_btn_licenses">ओपन-सोर्स लाइसेंस</string>
+
+    <string name="settings_dev_title">डेवलपर व प्रीव्यू विकल्प</string>
+    <string name="settings_dev_subtitle">स्थानीय रूप से मुफ़्त व Pro कार्यशाला मोड जांचें</string>
+    <string name="settings_dev_free">मुफ़्त बेंच</string>
+    <string name="settings_dev_pro">Pro प्रीव्यू</string>
+
+    <string name="dialog_import_title">JSON बैकअप चिपकाएं</string>
+    <string name="dialog_import_label">SpoolLedger बैकअप JSON</string>
+
+    <!-- Subscription Screen -->
+    <string name="sub_title">SpoolLedger प्लान</string>
+    <string name="cd_close_plans">प्लान बंद करें</string>
+    <string name="sub_plan_monthly_title">मासिक</string>
+    <string name="sub_plan_monthly_price">$3.99 / माह</string>
+    <string name="sub_plan_monthly_subtitle">लचीला मासिक प्लान</string>
+    <string name="sub_plan_yearly_title">वार्षिक</string>
+    <string name="sub_plan_yearly_price">$24.99 / वर्ष</string>
+    <string name="sub_plan_yearly_subtitle">वार्षिक बिल पर $2.08/माह</string>
+    <string name="sub_plan_yearly_badge" formatted="false">48% बचत</string>
+    <string name="sub_plan_lifetime_title">आजीवन</string>
+    <string name="sub_plan_lifetime_price">$49.99 एक बार</string>
+    <string name="sub_plan_lifetime_subtitle">एक बार भुगतान, हमेशा Pro</string>
+    <string name="sub_plan_lifetime_badge">सर्वोत्तम मूल्य</string>
+    <string name="sub_upgrade_dialog_title">Google Play बिलिंग जल्द आ रही है</string>
+    <string name="sub_upgrade_dialog_body">%1$s (%2$s) के लिए Play Store चेकआउट अभी इस रिलीज़ में जुड़ा नहीं है। आप प्रीव्यू मोड से अभी मुफ़्त में सभी Pro कार्यशाला सुविधाएं अनलॉक कर सकते हैं।</string>
+    <string name="sub_upgrade_btn_enable">Pro प्रीव्यू सक्षम करें</string>
+    <string name="sub_upgrade_btn_not_now">अभी नहीं</string>
+    <string name="sub_current_plan_label">वर्तमान प्लान</string>
+    <string name="sub_plan_pro_name">Pro कार्यशाला</string>
+    <string name="sub_plan_pro_desc">व्यावसायिक कोट बिल्डर, मल्टी-स्पूल आवंटन, सुखाने के लॉग, PDF चालान और AI सलाहकार अनलॉक हैं।</string>
+    <string name="sub_plan_free_desc">आपका मुख्य स्पूल वॉल्ट, टेयर कैलकुलेटर और मूल लागत कोटर हमेशा के लिए मुफ़्त हैं।</string>
+    <string name="sub_btn_switch_free">मुफ़्त बेंच पर वापस जाएं</string>
+    <string name="sub_btn_try_pro">Pro सुविधाएं मुफ़्त आज़माएं (प्रीव्यू)</string>
+    <string name="sub_choose_plan_title">Pro कार्यशाला प्लान चुनें</string>
+    <string name="sub_btn_pro_active">Pro कार्यशाला सक्रिय</string>
+    <string name="sub_btn_upgrade_with">%1$s से अपग्रेड करें</string>
+    <string name="sub_compare_title">मुफ़्त बेंच बनाम Pro कार्यशाला</string>
+    <string name="sub_compare_free_header">हमेशा मुफ़्त शामिल</string>
+    <string name="sub_free_f1">असीमित स्पूल वॉल्ट व सामग्री फ़िल्टर</string>
+    <string name="sub_free_f2">टेयर घटाकर ग्राम व मीटर कैलकुलेटर</string>
+    <string name="sub_free_f3">वास्तविक मूल लागत (फिलामेंट + kWh + विफलता बफर)</string>
+    <string name="sub_free_f4">एक-टैप प्रिंट कटौती व होम स्क्रीन विजेट</string>
+    <string name="sub_free_f5">JSON व CSV बैकअप निर्यात / पुनर्स्थापना</string>
+    <string name="sub_compare_pro_header">Pro कार्यशाला अपग्रेड</string>
+    <string name="sub_pro_f1">व्यावसायिक कोट बिल्डर (मूल्यह्रास, श्रम, शुल्क व मार्जिन)</string>
+    <string name="sub_pro_f2">बहु-रंग / मल्टी-स्पूल कार्य आवंटन</string>
+    <string name="sub_pro_f3">बैच मात्रा छूट मैट्रिक्स (1x–50x मूल्य)</string>
+    <string name="sub_pro_f4">स्पूल नमी निगरानी व सुखाने के लॉग</string>
+    <string name="sub_pro_f5">ब्रांडेड ग्राहक PDF चालान व Markdown कोट</string>
+    <string name="sub_pro_f6">AI प्रिंट-मूल्य व फिलामेंट सलाहकार</string>
+    <string name="sub_btn_restore">खरीदारी पुनर्स्थापित करें</string>
+    <string name="sub_btn_manage">प्लान प्रबंधित करें</string>
+
+    <!-- Auth Screen -->
+    <string name="auth_title">बेंच खाता</string>
+    <string name="auth_btn_continue_offline">खाते के बिना जारी रखें (ऑफ़लाइन)</string>
+    <string name="auth_hero_title_create">अपना बेंच खाता बनाएं</string>
+    <string name="auth_hero_title_signin">अपनी मेकर बेंच सिंक करें</string>
+    <string name="auth_hero_body">आपके स्पूल वॉल्ट, सहेजे गए कोट और कार्यशाला डिफ़ॉल्ट के लिए वैकल्पिक एन्क्रिप्टेड क्लाउड बैकअप।</string>
+    <string name="auth_hero_demo_note">इस बिल्ड पर स्थानीय डेमो साइन-इन मोड सक्रिय है।</string>
+    <string name="auth_btn_google">Google से जारी रखें</string>
+    <string name="auth_or_email">या ईमेल उपयोग करें</string>
+    <string name="auth_btn_create_submit">बेंच खाता बनाएं</string>
+    <string name="auth_btn_email_submit">ईमेल से साइन इन करें</string>
+    <string name="auth_btn_forgot">पासवर्ड भूल गए?</string>
+    <string name="auth_tab_sign_in">साइन इन</string>
+    <string name="auth_tab_create">खाता बनाएं</string>
+    <string name="auth_label_studio_name">मेकर / स्टूडियो नाम</string>
+    <string name="auth_label_email">ईमेल पता</string>
+    <string name="auth_label_password">पासवर्ड (कम से कम 6 अक्षर)</string>
+    <string name="cd_hide_password">पासवर्ड छिपाएं</string>
+    <string name="cd_show_password">पासवर्ड दिखाएं</string>
+    <string name="auth_reset_title">पासवर्ड रीसेट करें</string>
+    <string name="auth_reset_body">अपना खाता ईमेल दर्ज करें, हम पासवर्ड रीसेट लिंक भेजेंगे।</string>
+    <string name="auth_reset_btn_send">रीसेट लिंक भेजें</string>
+
+    <!-- Legal & Account Dialogs -->
+    <string name="dialog_logout_title">क्लाउड खाते से लॉग आउट करें?</string>
+    <string name="dialog_logout_body">आपका स्थानीय स्पूल वॉल्ट, प्रिंट लॉग और सहेजे गए कोट इस डिवाइस पर सुरक्षित रहते हैं। पुनः साइन इन करने तक क्लाउड बैकअप रुका रहेगा।</string>
+    <string name="dialog_delete1_title">क्लाउड खाता हटाएं?</string>
+    <string name="dialog_delete1_body">यह आपका SpoolLedger क्लाउड खाता और सभी सिंक किए गए बैकअप स्थायी रूप से हटा देता है। ऐप अनइंस्टॉल करने तक स्थानीय स्पूल डिवाइस पर बने रहते हैं।</string>
+    <string name="dialog_delete1_keep">खाता रखें</string>
+    <string name="dialog_delete2_title">स्थायी विलोपन की पुष्टि करें</string>
+    <string name="dialog_delete2_account_label">खाता: %1$s</string>
+    <string name="dialog_delete2_fallback_profile">साइन-इन प्रोफ़ाइल</string>
+    <string name="dialog_delete2_warning">यह क्रिया पूर्ववत नहीं की जा सकती। आपका क्लाउड डेटा और लॉगिन विवरण मिटा दिए जाएंगे।</string>
+    <string name="dialog_delete2_btn_confirm">खाता हमेशा के लिए हटाएं</string>
+    <string name="dialog_reauth_title">अपना साइन-इन सत्यापित करें</string>
+    <string name="dialog_reauth_default_msg">आपकी सुरक्षा के लिए, क्लाउड खाता हटाने से पहले साइन-इन सत्यापित करें।</string>
+    <string name="dialog_reauth_label_password">वर्तमान पासवर्ड</string>
+    <string name="dialog_reauth_btn_google">Google से सत्यापित करें</string>
+    <string name="dialog_reauth_btn_email">सत्यापित करें व हटाएं</string>
+    <string name="dialog_clear_cache_title">स्थानीय कैश साफ़ करें?</string>
+    <string name="dialog_clear_cache_body">अस्थायी निर्यात किए गए कोट PDF और कैश किए गए सलाहकार उत्तर हटाता है। आपके स्पूल और सहेजे गए कोट सुरक्षित रहते हैं।</string>
+
+    <string name="legal_privacy_foss" formatted="false">SpoolLedger (FOSS संस्करण) शून्य नेटवर्क अनुमतियों, शून्य विज्ञापन और शून्य एनालिटिक्स या टेलीमेट्री के साथ 100% ऑफ़लाइन काम करता है।\n\nसभी फिलामेंट स्पूल, प्रिंट कटौतियाँ, सुखाने के चक्र और कोट केवल आपके डिवाइस के स्थानीय डेटाबेस में सहेजे जाते हैं। आप कभी भी डेटा निर्यात या हटा सकते हैं।</string>
+    <string name="legal_privacy_play">SpoolLedger आपके स्पूल वॉल्ट, प्रिंट लॉग और कोट को पहले आपके डिवाइस पर स्थानीय रूप से सहेजता है।\n\nवैकल्पिक खाता व क्लाउड सिंक: यदि आप Google या ईमेल से साइन इन चुनते हैं, तो SpoolLedger आपका एन्क्रिप्टेड स्नैपशॉट अलग क्लाउड स्थान में सहेजता है।\n\nशून्य विज्ञापन व डेटा बिक्री नहीं: कोई विज्ञापन SDK नहीं। आप सेटिंग्स -&gt; खाता से कभी भी JSON/CSV निर्यात या क्लाउड खाता हटा सकते हैं।</string>
+    <string name="legal_terms_body">SpoolLedger 3D प्रिंटिंग फिलामेंट इन्वेंटरी ट्रैक करने, सामग्री व बिजली लागत का अनुमान लगाने और सुखाने के चक्र दर्ज करने हेतु कार्यशाला उपयोगिता के रूप में प्रदान किया गया है।\n\nलागत कोट और सामग्री सुझाव अनुमान हैं — व्यावसायिक उत्पादन से पहले हमेशा नोज़ल/बेड तापमान, स्पूल वजन और मूल्य सत्यापित करें।\n\nMIT लाइसेंस के तहत ओपन-सोर्स सॉफ़्टवेयर। वैकल्पिक Google Play सदस्यताएं Google Play की शर्तों के अधीन हैं।</string>
+    <string name="legal_licenses_body">SpoolLedger — MIT लाइसेंस\n\nबंडल फ़ॉन्ट (SIL Open Font License 1.1):\n• Space Grotesk\n• IBM Plex Sans\n• JetBrains Mono\n\nलाइब्रेरी (Apache License 2.0):\n• Kotlin &amp; kotlinx.coroutines &amp; kotlinx.serialization\n• AndroidX Jetpack Compose, Material 3, Room, DataStore, Glance, Navigation</string>
+
+    <!-- Status, Errors & Sharing -->
+    <string name="status_cleared_cache">कैश डेटा साफ़ किया गया</string>
+    <string name="status_loaded_quote">कोट \"%1$s\" लोड हुआ</string>
+    <string name="status_signed_out">साइन आउट — स्थानीय स्पूल डिवाइस पर सुरक्षित हैं</string>
+    <string name="status_signed_in_as">%1$s के रूप में साइन इन</string>
+    <string name="err_sign_in_failed">साइन-इन विफल। कृपया पुनः प्रयास करें।</string>
+    <string name="info_reset_sent">%1$s पर पासवर्ड रीसेट ईमेल भेजा गया।</string>
+    <string name="err_reset_failed">रीसेट ईमेल भेजने में असमर्थ।</string>
+    <string name="status_sign_in_to_sync">स्पूल वॉल्ट सिंक करने के लिए पहले साइन इन करें</string>
+    <string name="status_synced_counts">%1$d स्पूल और %2$d कोट सिंक हुए</string>
+    <string name="err_cloud_sync_failed">क्लाउड सिंक विफल</string>
+    <string name="status_cloud_deleted">क्लाउड खाता हटाया गया। स्थानीय स्पूल सुरक्षित हैं।</string>
+    <string name="err_verification_failed">सत्यापन विफल। कृपया पुनः प्रयास करें।</string>
+    <string name="status_saved_spool">%1$s %2$s सहेजा गया</string>
+    <string name="status_removed_spool">स्पूल वॉल्ट से हटाया गया</string>
+    <string name="status_deleted_quote">सहेजा गया कोट हटाया गया</string>
+    <string name="status_updated_weight">स्पूल वजन %1$d g पर अपडेट हुआ</string>
+    <string name="status_deducted_grams">%2$s के लिए %1$d g घटाया गया</string>
+    <string name="status_select_spool">एक स्पूल चुनें</string>
+    <string name="status_pro_for_drying">सुखाने का चक्र दर्ज करने हेतु Pro सक्षम करें</string>
+    <string name="status_logged_drying">%1$d°C सुखाने का चक्र दर्ज (%2$d%% RH)</string>
+    <string name="status_checked_play_purchases">Google Play खरीदारी जांची गई</string>
+    <string name="status_no_play_purchases">इस बिल्ड पर पिछली Play Store खरीदारी नहीं मिली</string>
+    <string name="status_pro_active">SpoolLedger Pro सक्रिय</string>
+    <string name="status_free_bench">मुफ़्त बेंच पर स्विच किया गया</string>
+    <string name="status_defaults_updated">कार्यशाला डिफ़ॉल्ट अपडेट किए गए</string>
+    <string name="status_csv_ready">CSV इन्वेंटरी तैयार</string>
+    <string name="status_json_ready">JSON बैकअप तैयार</string>
+    <string name="status_imported_spools">वॉल्ट में %1$d स्पूल आयात किए गए</string>
+    <string name="status_invalid_json">अमान्य JSON बैकअप प्रारूप</string>
+    <string name="status_saved_quote">%1$s के लिए कोट सहेजा गया</string>
+    <string name="status_fallback_print_job">प्रिंट कार्य</string>
+    <string name="status_pro_for_advisor">AI प्रिंट सलाहकार चलाने हेतु Pro सक्षम करें</string>
+    <string name="err_advisor_generic">सलाहकार त्रुटि</string>
+    <string name="quote_fallback_material_summary">कस्टम फिलामेंट</string>
+    <string name="quote_fallback_job_name">3D प्रिंट कोट</string>
+    <string name="advisor_fallback_job_name">वर्तमान प्रिंट कोट</string>
+
+    <string name="share_backup_subject">SpoolLedger इन्वेंटरी बैकअप</string>
+    <string name="share_quote_subject">%1$s कोट</string>
+    <string name="share_quote_pdf_chooser">कोट PDF साझा करें</string>
+    <string name="err_no_pdf_app">कोई PDF साझा करने वाला ऐप उपलब्ध नहीं</string>
+    <string name="msg_open_play_subscriptions">अपने ब्राउज़र में Google Play सदस्यताएं खोलें</string>
+    <string name="msg_thanks_supporting">SpoolLedger का समर्थन करने के लिए धन्यवाद!</string>
+    <string name="share_app_message">SpoolLedger देखें — ऑफ़लाइन 3D फिलामेंट स्पूल इन्वेंटरी व प्रिंट लागत कैलकुलेटर: https://github.com/maansinghsidhu/spool-ledger</string>
+    <string name="share_app_subject">SpoolLedger — 3D प्रिंट लागत व फिलामेंट ट्रैकर</string>
+    <string name="msg_feedback_github">GitHub Issues के ज़रिए प्रतिक्रिया भेजें</string>
+    <string name="err_no_sharing_app">इस डिवाइस पर कोई साझाकरण ऐप नहीं मिला</string>
+
+    <!-- Exported Markdown & PDF Quotes -->
+    <string name="export_md_title"># %1$s — 3D प्रिंट कोट</string>
+    <string name="export_md_job">- **कार्य**: %1$s</string>
+    <string name="export_md_customer">- **ग्राहक**: %1$s</string>
+    <string name="export_md_filament">- **फिलामेंट**: %1$s</string>
+    <string name="export_md_duration">- **अनुमानित प्रिंट समय**: %1$s घंटे</string>
+    <string name="export_md_cost_header">## लागत विवरण</string>
+    <string name="export_md_table_header">| मद | राशि |</string>
+    <string name="export_md_row_material">| सामग्री (%1$d g) | $%2$s |</string>
+    <string name="export_md_row_electricity">| बिजली (%1$s kWh) | $%2$s |</string>
+    <string name="export_md_row_failure">| विफलता बफर (%1$d%%) | $%2$s |</string>
+    <string name="export_md_row_depreciation">| मशीन मूल्यह्रास | $%1$s |</string>
+    <string name="export_md_row_labor">| पोस्ट-प्रोसेसिंग श्रम | $%1$s |</string>
+    <string name="export_md_row_extras">| हार्डवेयर व पैकेजिंग | $%1$s |</string>
+    <string name="export_md_row_fees">| प्लेटफ़ॉर्म / भुगतान शुल्क | $%1$s |</string>
+    <string name="export_md_row_quoted_price">| **उद्धृत इकाई मूल्य** | **$%1$s** |</string>
+    <string name="export_md_row_base_cost">| **वास्तविक मूल लागत** | **$%1$s** |</string>
+    <string name="export_md_batch_header">## बैच वॉल्यूम मूल्य</string>
+    <string name="export_md_batch_table_header">| मात्रा | छूट | इकाई मूल्य | कुल राशि |</string>
+    <string name="export_md_batch_row">| %1$d | %2$d%% | $%3$s | $%4$s |</string>
+    <string name="export_md_footer">_SpoolLedger द्वारा ऑफ़लाइन निर्मित_</string>
+
+    <string name="export_pdf_subtitle">3D प्रिंट उत्पादन कोट</string>
+    <string name="export_pdf_job">कार्य: %1$s</string>
+    <string name="export_pdf_customer">ग्राहक: %1$s</string>
+    <string name="export_pdf_summary">फिलामेंट: %1$d g  |  अवधि: %2$s घंटे</string>
+    <string name="export_pdf_batch_header">बैच मात्रा स्तर</string>
+    <string name="export_pdf_batch_row">%1$d इकाइयाँ (%2$d%% छूट): $%3$s/नग  -&gt;  $%4$s</string>
+    <string name="export_pdf_line_material">सामग्री लागत</string>
+    <string name="export_pdf_line_electricity">बिजली (%1$s kWh)</string>
+    <string name="export_pdf_line_failure">विफलता बफर</string>
+    <string name="export_pdf_line_depreciation">प्रिंटर मूल्यह्रास</string>
+    <string name="export_pdf_line_labor">पोस्ट-प्रोसेसिंग श्रम</string>
+    <string name="export_pdf_line_extras">हार्डवेयर व पैकेजिंग</string>
+    <string name="export_pdf_line_fees">मार्केटप्लेस शुल्क</string>
+    <string name="export_pdf_line_quoted">उद्धृत इकाई मूल्य</string>
+    <string name="export_pdf_line_base">कुल मूल लागत</string>
+
+    <!-- AI Advisor -->
+    <string name="advisor_engine_on_device">ऑन-डिवाइस स्मार्ट फिलामेंट सलाहकार</string>
+    <string name="advisor_engine_gemini">Gemini 2.5 Flash स्मार्ट सलाहकार</string>
+    <string name="advisor_label_on_device">ऑन-डिवाइस स्मार्ट सलाहकार</string>
+</resources>

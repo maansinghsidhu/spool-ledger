@@ -1,0 +1,23 @@
+SpoolLedger, FDM ve reçine üreticileri için en kapsamlı çevrimdışı 3B baskı filament envanter takipçisi ve baskı fiyat hesaplayıcısıdır. Malzeme maliyetlerini tahmin etmeyi bırakın; atölyenizdeki her gram PLA, PETG, ABS, TPU ve ASA'yı hassasiyetle takip edin.
+
+İster ticari bir baskı çiftliği ister hobi tezgahı yönetin, SpoolLedger makara kasanız, baskı maliyet teklifleriniz ve stok düşümleriniz üzerinde tam kontrol sağlar.
+
+ÜCRETSİZ ÇEVRİMDIŞI ÖZELLİKLER:
+- Sınırsız Makara Kasası: marka, malzeme türü, renk örneği, nozul/tabla sıcaklıkları ve kalan ağırlığı kaydedin.
+- Dara Düşen Metre Hesaplayıcı: net makara ağırlığını (brüt eksi boş makara darası) kalan metre ve baskı saatine çevirin.
+- Baskı Maliyeti & Elektrik Hesaplayıcı: gram tüketimi, kWh tarifesi, baskı süresi ve fire payına göre gerçek maliyeti hesaplayın.
+- Otomatik Gram Düşümü: tamamlanan baskıları kaydederek aktif makaradan harcanan gramı anında düşün.
+- JSON/CSV Dışa & İçe Aktarma: tüm envanterinizi ve baskı geçmişinizi yerel olarak yedekleyin.
+- Ana Ekran Widget'ı: azalan filament uyarılarını ve son teklifinizi ana ekrandan izleyin.
+
+PRO ATÖLYE ÖZELLİKLERİ:
+- Ticari Teklif Oluşturucu: yazıcı saatlik amortismanı, son işlem işçiliği, metal ek parçalar, pazaryeri komisyonları ve kâr marjını ekleyin.
+- Çoklu Makara Dağılımı: çok malzemeli baskıları ayrıntılı makara kullanımıyla yönetin.
+- Toplu Hacim Fiyat Matrisi: toplu özel siparişler için kademeli fiyatlar hesaplayın.
+- Nem & Kurutma Günlükleri: neme duyarlı malzemeleri (Naylon, PETG, TPU) kurutma geçmişiyle takip edin.
+- Markalı PDF & Markdown Teklifler: müşteriye hazır profesyonel teklif ve faturalar dışa aktarın.
+- YZ Baskı Fiyat Danışmanı: akıllı marj önerileri ve malzeme değişim tavsiyeleri alın.
+
+GİZLİLİK VE PLATFORM:
+- Play Sürümü: isteğe bağlı Google Girişi, E-posta ve izole bulut senkronizasyonu içerir.
+- FOSS Sürümü: internet izni, izleyici, GMS veya Firebase olmadan %100 çevrimdışı gizlilik.

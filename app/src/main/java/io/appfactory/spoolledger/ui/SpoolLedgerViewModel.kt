@@ -4,6 +4,7 @@ import androidx.lifecycle.ViewModel
 import androidx.lifecycle.ViewModelProvider
 import androidx.lifecycle.viewModelScope
 import io.appfactory.spoolledger.AppContainer
+import io.appfactory.spoolledger.R
 import io.appfactory.spoolledger.data.AppPreferences
 import io.appfactory.spoolledger.data.AppPreferencesRepository
 import io.appfactory.spoolledger.data.SpoolRepository
@@ -36,7 +37,7 @@ internal data class LocalUiState(
     val quoteDraft: QuoteDraft = QuoteDraft(),
     val advisor: AdvisorUiState = AdvisorUiState(),
     val authFlow: AuthUiState = AuthUiState(),
-    val statusMessage: String? = null,
+    val statusMessage: UiText? = null,
     val exportedBackupPayload: String? = null,
 )
 
@@ -176,7 +177,12 @@ class SpoolLedgerViewModel(
                     )
                 }
             is SpoolAction.ClearAdvisorCache ->
-                localState.update { it.copy(advisor = AdvisorUiState(), statusMessage = "Cleared cached data") }
+                localState.update {
+                    it.copy(
+                        advisor = AdvisorUiState(),
+                        statusMessage = UiText.Resource(R.string.status_cleared_cache),
+                    )
+                }
             is SpoolAction.PostStatus -> localState.update { it.copy(statusMessage = action.message) }
             is SpoolAction.LoadSavedQuote -> loadSavedQuote(action.quote)
             else -> dispatchAsyncAction(action)
@@ -200,7 +206,7 @@ class SpoolLedgerViewModel(
                     profitMarginText = quote.marginPercent.toInt().toString(),
                     commercialMode = quote.commercialMode && uiState.value.isPro,
                 ),
-                statusMessage = "Loaded quote \"${quote.jobName}\"",
+                statusMessage = UiText.Resource(R.string.status_loaded_quote, listOf(quote.jobName)),
             )
         }
     }

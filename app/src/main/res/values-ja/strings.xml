@@ -1,0 +1,452 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">スプールレジャー</string>
+    <string name="widget_description">残量の少ないフィラメントスプールと最新の3Dプリント見積もりを確認します。</string>
+    <string name="shortcut_deduct_short">使用量記録</string>
+    <string name="shortcut_deduct_long">スプールから印刷グラム数を差し引く</string>
+    <string name="shortcut_quote_short">新規見積もり</string>
+    <string name="shortcut_quote_long">新しい3Dプリント費用見積もり</string>
+    <string name="shortcut_add_spool_short">スプール追加</string>
+    <string name="shortcut_add_spool_long">保管庫にフィラメントスプールを追加</string>
+
+    <!-- Navigation & Common Actions -->
+    <string name="nav_vault">保管庫</string>
+    <string name="nav_quote">見積もり</string>
+    <string name="nav_dry_ai">乾燥 &amp; AI</string>
+    <string name="nav_settings">設定</string>
+
+    <string name="badge_pro">PRO</string>
+    <string name="badge_pro_active">PRO有効</string>
+    <string name="badge_free">無料</string>
+    <string name="badge_free_tier">無料プラン</string>
+
+    <string name="action_cancel">キャンセル</string>
+    <string name="action_close">閉じる</string>
+    <string name="action_delete">削除</string>
+    <string name="action_back">戻る</string>
+    <string name="action_continue">続行</string>
+    <string name="action_import">インポート</string>
+    <string name="action_rate">評価する</string>
+    <string name="action_share">共有</string>
+    <string name="action_feedback">フィードバック</string>
+    <string name="action_expand">展開</string>
+    <string name="action_collapse">折りたたむ</string>
+    <string name="action_explore_pro">Pro工房を見る</string>
+    <string name="cd_add_filament_spool">フィラメントスプールを追加</string>
+
+    <!-- Language Picker -->
+    <string name="language_system_default">システムデフォルト</string>
+    <string name="settings_language_title">言語</string>
+    <string name="settings_language_change">変更</string>
+    <string name="settings_language_dialog_title">言語を選択</string>
+
+    <!-- Materials -->
+    <string name="material_pla">PLA</string>
+    <string name="material_petg">PETG</string>
+    <string name="material_abs">ABS</string>
+    <string name="material_tpu">TPU</string>
+    <string name="material_asa">ASA</string>
+    <string name="material_nylon">ナイロン (PA)</string>
+    <string name="material_resin">レジン</string>
+
+    <!-- Swatch Colors -->
+    <string name="swatch_prusa_orange">Prusaオレンジ</string>
+    <string name="swatch_machined_teal">マシンドティール</string>
+    <string name="swatch_graphite">グラファイト</string>
+    <string name="swatch_calibration_violet">キャリブレーションバイオレット</string>
+    <string name="swatch_signal_yellow">シグナルイエロー</string>
+    <string name="swatch_cobalt_blue">コバルトブルー</string>
+    <string name="swatch_crimson_red">クリムゾンレッド</string>
+    <string name="swatch_emerald_green">エメラルドグリーン</string>
+    <string name="swatch_jet_black">ジェットブラック</string>
+    <string name="swatch_chalk_white">チョークホワイト</string>
+
+    <!-- Distribution Channels -->
+    <string name="dist_channel_foss">FOSS (F-Droid / GitHub)</string>
+    <string name="dist_channel_play">Google Play</string>
+
+    <!-- Canvas & Widget -->
+    <string name="cd_spool_gauge">スプール残量ゲージ: 残り %1$d グラム、%2$d%%</string>
+    <string name="spool_gauge_grams">%1$dg</string>
+    <string name="spool_gauge_percent">%1$d%%</string>
+    <string name="cd_quote_breakdown_bar">見積もり内訳バー</string>
+    <string name="widget_summary_counts">全 %1$d 本 · 残少 %2$d 本</string>
+    <string name="widget_lowest_spool_header">最小残量スプール</string>
+    <string name="widget_last_quote_header">最新の見積もり</string>
+    <string name="widget_empty_spool">タップして最初のスプールを追加</string>
+    <string name="widget_empty_quote">保存された見積もりはありません</string>
+    <string name="widget_spool_grams_format">%1$s %2$s: %3$d g</string>
+    <string name="widget_quote_line_format">%1$s · $%2$.2f</string>
+
+    <!-- Vault Screen -->
+    <string name="vault_recent_deductions">最近の印刷消費ログ</string>
+    <string name="vault_deducted_grams_format">-%1$d g</string>
+    <string name="vault_welcome_title">オフライン作業台が準備完了</string>
+    <string name="vault_welcome_body">残りのグラム数とメートル数を管理し、空ボビンの風袋を引いて計量し、クラウドや広告なしでFDM印刷の原価を計算できます。</string>
+    <string name="cd_dismiss_welcome">ウェルカムカードを閉じる</string>
+    <string name="vault_kpi_spools">スプール</string>
+    <string name="vault_kpi_on_rack">総残量</string>
+    <string name="vault_kpi_on_rack_value">%1$.2f kg</string>
+    <string name="vault_kpi_low" formatted="false">残少 (&lt;200g)</string>
+    <string name="vault_filter_all">すべて</string>
+    <string name="cd_weigh_spool">はかりでスプールを計量</string>
+    <string name="cd_edit_spool">%1$s を編集</string>
+    <string name="vault_btn_deduct_print">印刷分を引く</string>
+    <string name="vault_btn_scale">計量</string>
+    <string name="vault_meters_left">残り %1$.0f m</string>
+    <string name="vault_temps_format">%1$d°/%2$d°C</string>
+    <string name="vault_chip_low">残少</string>
+    <string name="vault_empty_title">該当するスプールがありません</string>
+    <string name="vault_empty_body">PLA、PETG、ABS、TPU、またはASAのスプールを追加して、残量(g/m)をオフラインで管理しましょう。</string>
+    <string name="vault_btn_add_spool">スプールを追加</string>
+
+    <!-- Vault Dialogs -->
+    <string name="dialog_add_spool_title">フィラメントスプールを追加</string>
+    <string name="dialog_edit_spool_title">スプールを編集</string>
+    <string name="dialog_color_swatch_label">カラー見本 (%1$s)</string>
+    <string name="dialog_btn_save_spool">スプールを保存</string>
+    <string name="dialog_label_brand">メーカー (例: Prusament, Polymaker)</string>
+    <string name="dialog_label_spool_name">スプール名 / シリーズ</string>
+    <string name="dialog_label_material">材質</string>
+    <string name="dialog_label_remaining_g">残量 (g)</string>
+    <string name="dialog_label_net_spool_g">正味量 (g)</string>
+    <string name="dialog_label_price_usd">価格 ($)</string>
+    <string name="dialog_label_empty_tare_g">空スプール重量 (g)</string>
+    <string name="dialog_label_dia_mm">径 (mm)</string>
+    <string name="dialog_label_humidity_pct" formatted="false">湿度 (%)</string>
+    <string name="dialog_default_brand">汎用</string>
+
+    <string name="dialog_deduct_title">印刷を記録して差し引く</string>
+    <string name="dialog_deduct_default_job">作業台ブラケット</string>
+    <string name="dialog_deduct_spool_left">%1$s %2$s (残り %3$d g)</string>
+    <string name="dialog_deduct_label_job">ジョブ名</string>
+    <string name="dialog_deduct_label_grams">使用グラム数</string>
+    <string name="dialog_deduct_label_hours">時間</string>
+    <string name="dialog_deduct_after_print">印刷後残量</string>
+    <string name="dialog_deduct_after_grams_value">%1$d g</string>
+    <string name="dialog_deduct_filament_cost">フィラメント原価</string>
+    <string name="dialog_deduct_fallback_job">印刷ジョブ</string>
+    <string name="dialog_deduct_btn_confirm">グラムを差し引く</string>
+
+    <string name="dialog_scale_title">はかり重量 -&gt; 残長(m)</string>
+    <string name="dialog_scale_body">%1$s %2$s をキッチンスケールで計量し、空スプール重量(風袋)を差し引きます。</string>
+    <string name="dialog_scale_label_gross">総重量 (g)</string>
+    <string name="dialog_scale_label_tare">空スプール重量 (g)</string>
+    <string name="dialog_scale_net_filament">正味フィラメント</string>
+    <string name="dialog_scale_remaining_len">推定残長</string>
+    <string name="dialog_scale_remaining_m_value">%1$.1f m</string>
+    <string name="dialog_scale_btn_apply">スプールを更新</string>
+
+    <!-- Quote Screen -->
+    <string name="quote_saved_quotes_header">保存済み見積もり</string>
+    <string name="quote_title_commercial">提示単価</string>
+    <string name="quote_title_base">実質基本原価</string>
+    <string name="quote_margin_badge">利益率 %1$s%%</string>
+    <string name="quote_row_filament">フィラメント (%1$d g)</string>
+    <string name="quote_row_electricity">電気代 (%1$s kWh)</string>
+    <string name="quote_row_failure_buffer">失敗予備費</string>
+    <string name="quote_row_depreciation_labor">減価償却・作業費</string>
+    <string name="quote_row_extras_fee">副資材・プラットフォーム手数料</string>
+    <string name="quote_row_net_profit">純利益 / 個</string>
+    <string name="quote_btn_save">見積もりを保存</string>
+    <string name="quote_btn_log_deduct">記録して消費</string>
+    <string name="quote_btn_markdown">Markdown</string>
+    <string name="quote_btn_pdf_invoice">PDF請求書</string>
+    <string name="quote_core_inputs_title">印刷ジョブとフィラメント</string>
+    <string name="quote_label_job_name">ジョブ名</string>
+    <string name="quote_label_filament_g">フィラメント (g)</string>
+    <string name="quote_label_print_time_h">印刷時間 (h)</string>
+    <string name="quote_label_watts">消費電力 (W)</string>
+    <string name="quote_label_kwh_rate">$/kWh</string>
+    <string name="quote_label_failure_pct" formatted="false">失敗予備率 (%)</string>
+    <string name="quote_multispool_title">マルチカラースプール</string>
+    <string name="quote_multispool_accent_default">アクセントカラー</string>
+    <string name="quote_multispool_item_format">%1$s · %2$d g</string>
+    <string name="cd_remove_extra_spool">追加スプールを削除</string>
+    <string name="quote_commercial_title">商用見積もりビルダー</string>
+    <string name="quote_batch_matrix_title">まとめ注文割引マトリクス</string>
+    <string name="quote_batch_row_label">%1$dx (%2$d%% 割引) · %3$s/個</string>
+    <string name="quote_label_customer">顧客 / 会社名</string>
+    <string name="quote_label_machine_hr">機材費 $/h</string>
+    <string name="quote_label_labor_min">作業時間 (分)</string>
+    <string name="quote_label_labor_hr">作業費 $/h</string>
+    <string name="quote_label_inserts">金具・インサート ($)</string>
+    <string name="quote_label_fee_pct" formatted="false">手数料 (%)</string>
+    <string name="quote_label_margin_pct" formatted="false">利益率 (%)</string>
+    <string name="quote_promo_title">商用見積もりとボリューム価格</string>
+    <string name="quote_promo_body">プリンターの減価償却、後加工の手間、インサート金具、販売手数料、マルチスプール、ロゴ入りPDF/Markdown見積書を追加できます。</string>
+    <string name="quote_legend_filament">材料</string>
+    <string name="quote_legend_power">電力</string>
+    <string name="quote_legend_buffer">予備</string>
+    <string name="quote_legend_machine">機材</string>
+    <string name="quote_legend_labor_fees">工賃/手数料</string>
+    <string name="quote_legend_profit">利益</string>
+    <string name="quote_saved_row_subtitle">%1$s · %2$d g · タップして読込</string>
+    <string name="cd_delete_quote">見積もり %1$s を削除</string>
+
+    <!-- Dry Lab & AI Screen -->
+    <string name="drylab_humidity_header">湿度監視と乾燥管理</string>
+    <string name="drylab_ai_title">AI 価格・フィラメントアドバイザー</string>
+    <string name="drylab_engine_label">エンジン: %1$s</string>
+    <string name="drylab_ai_promo_body">現在の見積もり利益率を診断し、吸湿しやすいスプールを警告、乾燥温度や代替材質を提案します。</string>
+    <string name="drylab_prompt_label">任意の質問 (例: 屋外UV耐性は?)</string>
+    <string name="drylab_btn_analyze">見積もりとスプールを分析</string>
+    <string name="drylab_result_drying">乾燥: %1$s</string>
+    <string name="drylab_result_swap">材質提案: %1$s</string>
+    <string name="drylab_result_source">参照: %1$s</string>
+    <string name="drylab_status_ok">乾燥OK</string>
+    <string name="drylab_status_watch">湿度注意</string>
+    <string name="drylab_status_dry_now">要乾燥</string>
+    <string name="drylab_storage_line">保管湿度: %1$d%% RH (推奨 &lt;= %2$d%%) · %3$s</string>
+    <string name="drylab_btn_log_dry">乾燥記録</string>
+    <string name="drylab_btn_pro">Pro</string>
+    <string name="drylab_reference_title">オフライン乾燥リファレンス</string>
+    <string name="drylab_reference_label">%1$s (上限 %2$d%% RH)</string>
+    <string name="drylab_reference_value">%1$d°C · %2$dh</string>
+    <string name="drylab_dialog_title">乾燥サイクルを記録</string>
+    <string name="drylab_dialog_default_notes">フィラメントドライヤー + 新しい乾燥剤</string>
+    <string name="drylab_dialog_label_temp">温度 (°C)</string>
+    <string name="drylab_dialog_label_humidity" formatted="false">乾燥後の保管湿度 (%)</string>
+    <string name="drylab_dialog_label_notes">メモ</string>
+    <string name="drylab_dialog_btn_save">サイクルを保存</string>
+
+    <!-- Settings Screen -->
+    <string name="settings_foss_title" formatted="false">100% オフライン保管庫</string>
+    <string name="settings_foss_subtitle">FOSS版 · 通信権限ゼロ、トラッカーゼロ。</string>
+    <string name="settings_foss_body">すべてのスプール、消費履歴、見積もりは端末内のみに保存されます。下のJSON/CSVバックアップをいつでも利用できます。</string>
+    <string name="settings_account_title">アカウントとクラウド同期</string>
+    <string name="settings_account_subtitle">任意のクラウドバックアップにより、スプール、見積もり、工房設定を端末間で同期できます。</string>
+    <string name="settings_btn_sign_in">ログイン / アカウント作成</string>
+    <string name="settings_btn_sync_now">今すぐ同期</string>
+    <string name="settings_btn_log_out">ログアウト</string>
+    <string name="settings_btn_delete_account">アカウント削除</string>
+    <string name="settings_sync_idle">同期の準備完了</string>
+    <string name="settings_sync_syncing">保管庫を同期中…</string>
+    <string name="settings_sync_just_now">たった今</string>
+    <string name="settings_sync_synced">%1$s に同期 · %2$d スプール</string>
+    <string name="settings_sync_failed">同期に失敗しました</string>
+
+    <string name="settings_plan_title">サブスクリプションとプラン</string>
+    <string name="settings_plan_pro_body">Pro工房が有効です — 商用見積もり、マルチスプール、乾燥ログ、PDF請求書、AIアドバイザーが利用できます。</string>
+    <string name="settings_plan_free_body">無料ベンチが有効です — 商用見積もり、乾燥ログ、PDF請求書、AIアドバイザーのためにいつでもアップグレードできます。</string>
+    <string name="settings_btn_view_plans">プランを比較する</string>
+
+    <string name="settings_prefs_title">アプリ設定</string>
+    <string name="theme_system">システム</string>
+    <string name="theme_light">ライト</string>
+    <string name="theme_dark">ダーク</string>
+    <string name="settings_dynamic_color_title">Material You ダイナミックカラー</string>
+    <string name="settings_dynamic_color_subtitle">Extruder Industrialカラーを保つため既定ではオフ</string>
+    <string name="settings_haptics_title">触覚フィードバック</string>
+    <string name="settings_haptics_subtitle">グラム差し引きやゲージ操作時に軽く振動</string>
+
+    <string name="settings_workshop_title">工房と見積書のブランド設定</string>
+    <string name="settings_workshop_studio_label">スタジオ名 (PDF見積書用)</string>
+    <string name="settings_workshop_rate_label">電気代 ($/kWh)</string>
+    <string name="settings_workshop_watts_label">プリンター (W)</string>
+    <string name="settings_workshop_btn_save">既定値を保存</string>
+
+    <string name="settings_data_privacy_title">データとプライバシー</string>
+    <string name="settings_data_privacy_body">在庫データはあなたのものです。オープンなJSONまたはCSV形式でいつでも書き出し・復元できます。</string>
+    <string name="settings_btn_export_json">JSON書出</string>
+    <string name="settings_btn_export_csv">CSV書出</string>
+    <string name="settings_btn_import_json">JSON読込</string>
+    <string name="settings_btn_clear_cache">キャッシュ削除</string>
+    <string name="settings_btn_privacy_policy">プライバシーポリシー</string>
+    <string name="settings_btn_terms">利用規約</string>
+
+    <string name="settings_about_title">アプリ情報とコミュニティ</string>
+    <string name="settings_version_channel">v%1$s · %2$s</string>
+    <string name="settings_btn_licenses">オープンソースライセンス</string>
+
+    <string name="settings_dev_title">開発者・プレビュー設定</string>
+    <string name="settings_dev_subtitle">無料モードとPro工房モードをローカルでテスト</string>
+    <string name="settings_dev_free">無料ベンチ</string>
+    <string name="settings_dev_pro">Proプレビュー</string>
+
+    <string name="dialog_import_title">JSONバックアップを貼り付け</string>
+    <string name="dialog_import_label">SpoolLedger バックアップJSON</string>
+
+    <!-- Subscription Screen -->
+    <string name="sub_title">SpoolLedger プラン</string>
+    <string name="cd_close_plans">プランを閉じる</string>
+    <string name="sub_plan_monthly_title">月額</string>
+    <string name="sub_plan_monthly_price">$3.99 / 月</string>
+    <string name="sub_plan_monthly_subtitle">月単位の柔軟なプラン</string>
+    <string name="sub_plan_yearly_title">年額</string>
+    <string name="sub_plan_yearly_price">$24.99 / 年</string>
+    <string name="sub_plan_yearly_subtitle">年払いで月額 $2.08</string>
+    <string name="sub_plan_yearly_badge" formatted="false">48%お得</string>
+    <string name="sub_plan_lifetime_title">買い切り</string>
+    <string name="sub_plan_lifetime_price">$49.99 一回</string>
+    <string name="sub_plan_lifetime_subtitle">一度の支払いで永久にPro</string>
+    <string name="sub_plan_lifetime_badge">最安値</string>
+    <string name="sub_upgrade_dialog_title">Google Play課金はまもなく対応</string>
+    <string name="sub_upgrade_dialog_body">%1$s (%2$s) のPlayストア決済はこのリリースではまだ接続されていません。プレビューモードでPro工房のすべての機能を今すぐ無料でお試しいただけます。</string>
+    <string name="sub_upgrade_btn_enable">Proプレビューを有効化</string>
+    <string name="sub_upgrade_btn_not_now">今はしない</string>
+    <string name="sub_current_plan_label">現在のプラン</string>
+    <string name="sub_plan_pro_name">Pro工房</string>
+    <string name="sub_plan_pro_desc">商用見積もりビルダー、マルチスプール、乾燥ログ、PDF請求書、AIアドバイザーが利用可能です。</string>
+    <string name="sub_plan_free_desc">基本のスプール保管庫、風袋計算、基本原価見積もりは永久に無料です。</string>
+    <string name="sub_btn_switch_free">無料ベンチに戻す</string>
+    <string name="sub_btn_try_pro">Pro機能を無料で試す (プレビュー)</string>
+    <string name="sub_choose_plan_title">Pro工房プランを選択</string>
+    <string name="sub_btn_pro_active">Pro工房 有効</string>
+    <string name="sub_btn_upgrade_with">%1$s でアップグレード</string>
+    <string name="sub_compare_title">無料ベンチ vs Pro工房</string>
+    <string name="sub_compare_free_header">永久無料の機能</string>
+    <string name="sub_free_f1">無制限のスプール保管庫と材質フィルター</string>
+    <string name="sub_free_f2">風袋差し引きグラム・メートル計算機</string>
+    <string name="sub_free_f3">実質基本原価 (フィラメント + 電気代 + 失敗予備)</string>
+    <string name="sub_free_f4">ワンタップ消費記録とホーム画面ウィジェット</string>
+    <string name="sub_free_f5">JSON &amp; CSV バックアップ書き出し・復元</string>
+    <string name="sub_compare_pro_header">Pro工房アップグレード</string>
+    <string name="sub_pro_f1">商用見積もり (減価償却・工賃・手数料・利益率)</string>
+    <string name="sub_pro_f2">マルチカラー / マルチスプール割り当て</string>
+    <string name="sub_pro_f3">数量別ボリューム割引マトリクス (1〜50個)</string>
+    <string name="sub_pro_f4">スプール湿度監視と乾燥サイクルログ</string>
+    <string name="sub_pro_f5">ロゴ入りPDF請求書とMarkdown見積書</string>
+    <string name="sub_pro_f6">AI 印刷価格・フィラメントアドバイザー</string>
+    <string name="sub_btn_restore">購入を復元</string>
+    <string name="sub_btn_manage">プランを管理</string>
+
+    <!-- Auth Screen -->
+    <string name="auth_title">作業台アカウント</string>
+    <string name="auth_btn_continue_offline">アカウントなしで続行 (オフライン)</string>
+    <string name="auth_hero_title_create">作業台アカウントを作成</string>
+    <string name="auth_hero_title_signin">作業台データを同期</string>
+    <string name="auth_hero_body">スプール保管庫、保存済み見積もり、工房設定のための任意・暗号化クラウドバックアップ。</string>
+    <string name="auth_hero_demo_note">このビルドではローカルデモログインが有効です。</string>
+    <string name="auth_btn_google">Googleで続行</string>
+    <string name="auth_or_email">またはメールを使用</string>
+    <string name="auth_btn_create_submit">作業台アカウントを作成</string>
+    <string name="auth_btn_email_submit">メールでログイン</string>
+    <string name="auth_btn_forgot">パスワードをお忘れですか?</string>
+    <string name="auth_tab_sign_in">ログイン</string>
+    <string name="auth_tab_create">アカウント作成</string>
+    <string name="auth_label_studio_name">メーカー / スタジオ名</string>
+    <string name="auth_label_email">メールアドレス</string>
+    <string name="auth_label_password">パスワード (6文字以上)</string>
+    <string name="cd_hide_password">パスワードを隠す</string>
+    <string name="cd_show_password">パスワードを表示</string>
+    <string name="auth_reset_title">パスワードをリセット</string>
+    <string name="auth_reset_body">登録メールアドレスを入力するとリセットリンクを送信します。</string>
+    <string name="auth_reset_btn_send">リンクを送信</string>
+
+    <!-- Legal & Account Dialogs -->
+    <string name="dialog_logout_title">クラウドからログアウトしますか?</string>
+    <string name="dialog_logout_body">端末内のスプール保管庫、印刷履歴、保存済み見積もりは安全に保持されます。再ログインするまでクラウド同期は一時停止します。</string>
+    <string name="dialog_delete1_title">クラウドアカウントを削除しますか?</string>
+    <string name="dialog_delete1_body">SpoolLedgerのクラウドアカウントと同期済みクラウドバックアップが完全に削除されます。アプリをアンインストールしない限り、端末内のローカルスプールは残ります。</string>
+    <string name="dialog_delete1_keep">アカウントを残す</string>
+    <string name="dialog_delete2_title">完全削除の確認</string>
+    <string name="dialog_delete2_account_label">アカウント: %1$s</string>
+    <string name="dialog_delete2_fallback_profile">ログイン中のプロフィール</string>
+    <string name="dialog_delete2_warning">この操作は取り消せません。クラウドデータとログイン情報が消去されます。</string>
+    <string name="dialog_delete2_btn_confirm">アカウントを完全削除</string>
+    <string name="dialog_reauth_title">再認証してください</string>
+    <string name="dialog_reauth_default_msg">セキュリティのため、クラウドアカウント削除前にログインを再確認してください。</string>
+    <string name="dialog_reauth_label_password">現在のパスワード</string>
+    <string name="dialog_reauth_btn_google">Googleで確認</string>
+    <string name="dialog_reauth_btn_email">確認して削除</string>
+    <string name="dialog_clear_cache_title">ローカルキャッシュを削除しますか?</string>
+    <string name="dialog_clear_cache_body">一時的な書き出しPDFとアドバイザーのキャッシュを消去します。スプールや保存済み見積もりには影響しません。</string>
+
+    <string name="legal_privacy_foss" formatted="false">SpoolLedger (FOSS版) はネットワーク権限ゼロ、広告ゼロ、解析やテレメトリなしで100%オフライン動作します。\n\nすべてのフィラメントスプール、印刷消費、乾燥記録、見積もりは端末のローカルデータベースのみに保存されます。いつでも書き出しや削除が可能です。</string>
+    <string name="legal_privacy_play">SpoolLedgerはスプール保管庫、印刷ログ、見積もりをまず端末内にローカル保存します。\n\n任意のアカウントとクラウド同期: Googleまたはメールでログインすると、暗号化されたスナップショットを専用のクラウド領域に保存します。\n\n広告ゼロ・データ販売なし: 広告SDKは含まれていません。設定 -&gt; アカウントからいつでもJSON/CSV書出やクラウドアカウントの完全削除が可能です。</string>
+    <string name="legal_terms_body">SpoolLedgerは3Dプリント用フィラメントの在庫管理、材料費・電気代の見積もり、乾燥サイクル記録のための工房ユーティリティです。\n\n見積金額や材質の提案は参考値です。商用生産前には必ずノズル/ベッド温度、スプール重量、販売価格をご確認ください。\n\nMITライセンスのオープンソースソフトウェアです。Google PlayのサブスクリプションはGoogle Play規約に準拠します。</string>
+    <string name="legal_licenses_body">SpoolLedger — MIT License\n\n同梱フォント (SIL Open Font License 1.1):\n• Space Grotesk\n• IBM Plex Sans\n• JetBrains Mono\n\nライブラリ (Apache License 2.0):\n• Kotlin &amp; kotlinx.coroutines &amp; kotlinx.serialization\n• AndroidX Jetpack Compose, Material 3, Room, DataStore, Glance, Navigation</string>
+
+    <!-- Status, Errors & Sharing -->
+    <string name="status_cleared_cache">キャッシュを削除しました</string>
+    <string name="status_loaded_quote">見積もり「%1$s」を読み込みました</string>
+    <string name="status_signed_out">ログアウトしました — ローカルスプールは安全です</string>
+    <string name="status_signed_in_as">%1$s としてログイン中</string>
+    <string name="err_sign_in_failed">ログインに失敗しました。再試行してください。</string>
+    <string name="info_reset_sent">%1$s にリセットメールを送信しました。</string>
+    <string name="err_reset_failed">リセットメールを送信できませんでした。</string>
+    <string name="status_sign_in_to_sync">同期するには先にログインしてください</string>
+    <string name="status_synced_counts">%1$d 件のスプールと %2$d 件の見積もりを同期しました</string>
+    <string name="err_cloud_sync_failed">クラウド同期に失敗しました</string>
+    <string name="status_cloud_deleted">クラウドアカウントを削除しました。ローカルデータは保持されます。</string>
+    <string name="err_verification_failed">認証に失敗しました。再試行してください。</string>
+    <string name="status_saved_spool">%1$s %2$s を保存しました</string>
+    <string name="status_removed_spool">スプールを保管庫から削除しました</string>
+    <string name="status_deleted_quote">保存済み見積もりを削除しました</string>
+    <string name="status_updated_weight">スプール重量を %1$d g に更新しました</string>
+    <string name="status_deducted_grams">%2$s で %1$d g を差し引きました</string>
+    <string name="status_select_spool">スプールを選択してください</string>
+    <string name="status_pro_for_drying">乾燥ログを記録するにはProを有効にしてください</string>
+    <string name="status_logged_drying">%1$d°C 乾燥サイクルを記録しました (%2$d%% RH)</string>
+    <string name="status_checked_play_purchases">Google Playの購入を確認しました</string>
+    <string name="status_no_play_purchases">このビルドでの過去の購入履歴はありません</string>
+    <string name="status_pro_active">SpoolLedger Pro が有効です</string>
+    <string name="status_free_bench">無料ベンチに切り替えました</string>
+    <string name="status_defaults_updated">工房の既定値を更新しました</string>
+    <string name="status_csv_ready">CSV在庫データの準備ができました</string>
+    <string name="status_json_ready">JSONバックアップの準備ができました</string>
+    <string name="status_imported_spools">%1$d 本のスプールを取り込みました</string>
+    <string name="status_invalid_json">JSONバックアップの形式が無効です</string>
+    <string name="status_saved_quote">%1$s の見積もりを保存しました</string>
+    <string name="status_fallback_print_job">印刷ジョブ</string>
+    <string name="status_pro_for_advisor">AIアドバイザーを使うにはProを有効にしてください</string>
+    <string name="err_advisor_generic">アドバイザーエラー</string>
+    <string name="quote_fallback_material_summary">カスタムフィラメント</string>
+    <string name="quote_fallback_job_name">3Dプリント見積もり</string>
+    <string name="advisor_fallback_job_name">現在の見積もり</string>
+
+    <string name="share_backup_subject">SpoolLedger 在庫バックアップ</string>
+    <string name="share_quote_subject">%1$s 見積もり</string>
+    <string name="share_quote_pdf_chooser">見積もりPDFを共有</string>
+    <string name="err_no_pdf_app">PDF共有アプリがありません</string>
+    <string name="msg_open_play_subscriptions">ブラウザでGoogle Playの定期購入を開いてください</string>
+    <string name="msg_thanks_supporting">SpoolLedgerへのご支援ありがとうございます！</string>
+    <string name="share_app_message">SpoolLedger をチェック — オフラインの3Dフィラメント在庫管理＆印刷コスト計算アプリ: https://github.com/maansinghsidhu/spool-ledger</string>
+    <string name="share_app_subject">SpoolLedger — 3Dプリント原価＆フィラメント管理</string>
+    <string name="msg_feedback_github">GitHub Issuesからフィードバックを送信</string>
+    <string name="err_no_sharing_app">共有アプリが見つかりませんでした</string>
+
+    <!-- Exported Markdown & PDF Quotes -->
+    <string name="export_md_title"># %1$s — 3Dプリント見積書</string>
+    <string name="export_md_job">- **案件**: %1$s</string>
+    <string name="export_md_customer">- **お客様**: %1$s</string>
+    <string name="export_md_filament">- **フィラメント**: %1$s</string>
+    <string name="export_md_duration">- **予想印刷時間**: %1$s 時間</string>
+    <string name="export_md_cost_header">## 費用内訳</string>
+    <string name="export_md_table_header">| 項目 | 金額 |</string>
+    <string name="export_md_row_material">| 材料費 (%1$d g) | $%2$s |</string>
+    <string name="export_md_row_electricity">| 電気代 (%1$s kWh) | $%2$s |</string>
+    <string name="export_md_row_failure">| 失敗予備 (%1$d%%) | $%2$s |</string>
+    <string name="export_md_row_depreciation">| 機材減価償却 | $%1$s |</string>
+    <string name="export_md_row_labor">| 後加工・作業費 | $%1$s |</string>
+    <string name="export_md_row_extras">| 金具・梱包費 | $%1$s |</string>
+    <string name="export_md_row_fees">| プラットフォーム手数料 | $%1$s |</string>
+    <string name="export_md_row_quoted_price">| **提示単価** | **$%1$s** |</string>
+    <string name="export_md_row_base_cost">| **実質基本原価** | **$%1$s** |</string>
+    <string name="export_md_batch_header">## 数量別ボリューム価格</string>
+    <string name="export_md_batch_table_header">| 数量 | 割引 | 単価 | 合計 |</string>
+    <string name="export_md_batch_row">| %1$d | %2$d%% | $%3$s | $%4$s |</string>
+    <string name="export_md_footer">_SpoolLedger でオフライン生成_</string>
+
+    <string name="export_pdf_subtitle">3Dプリント制作見積書</string>
+    <string name="export_pdf_job">案件: %1$s</string>
+    <string name="export_pdf_customer">顧客: %1$s</string>
+    <string name="export_pdf_summary">フィラメント: %1$d g  |  時間: %2$s 時間</string>
+    <string name="export_pdf_batch_header">ボリューム価格帯</string>
+    <string name="export_pdf_batch_row">%1$d 個 (%2$d%% 割引): $%3$s/個  -&gt;  $%4$s</string>
+    <string name="export_pdf_line_material">材料費</string>
+    <string name="export_pdf_line_electricity">電気代 (%1$s kWh)</string>
+    <string name="export_pdf_line_failure">失敗予備費</string>
+    <string name="export_pdf_line_depreciation">プリンター減価償却</string>
+    <string name="export_pdf_line_labor">後加工・作業費</string>
+    <string name="export_pdf_line_extras">金具・梱包費</string>
+    <string name="export_pdf_line_fees">販売手数料</string>
+    <string name="export_pdf_line_quoted">提示単価</string>
+    <string name="export_pdf_line_base">基本原価合計</string>
+
+    <!-- AI Advisor -->
+    <string name="advisor_engine_on_device">端末内スマートフィラメント助言</string>
+    <string name="advisor_engine_gemini">Gemini 2.5 Flash スマート助言</string>
+    <string name="advisor_label_on_device">端末内スマート助言</string>
+</resources>

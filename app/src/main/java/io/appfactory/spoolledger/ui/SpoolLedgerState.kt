@@ -47,11 +47,11 @@ data class AdvisorUiState(
 
 data class AuthUiState(
     val isBusy: Boolean = false,
-    val errorMessage: String? = null,
-    val infoMessage: String? = null,
+    val errorMessage: UiText? = null,
+    val infoMessage: UiText? = null,
     val requiresReauthForDelete: Boolean = false,
-    val reauthPromptMessage: String? = null,
-    val reauthErrorMessage: String? = null,
+    val reauthPromptMessage: UiText? = null,
+    val reauthErrorMessage: UiText? = null,
 )
 
 data class SpoolLedgerUiState(
@@ -79,7 +79,7 @@ data class SpoolLedgerUiState(
         PrintCostEngine.calculate(PrintCostInput(allocations = emptyList(), printDurationHours = 0.0)),
     val advisor: AdvisorUiState = AdvisorUiState(),
     val advisorEngineDescription: String = "",
-    val statusMessage: String? = null,
+    val statusMessage: UiText? = null,
     val exportedBackupPayload: String? = null,
 ) {
     val isPro: Boolean get() = tier == AppTier.PRO
@@ -225,7 +225,7 @@ sealed interface SpoolAction {
     data object ClearAuthMessages : SpoolAction
 
     data class PostStatus(
-        val message: String,
+        val message: UiText,
     ) : SpoolAction
 
     data object ClearStatus : SpoolAction

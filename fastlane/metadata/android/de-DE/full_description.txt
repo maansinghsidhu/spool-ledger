@@ -1,0 +1,23 @@
+SpoolLedger ist der ultimative Offline-Filamentspulen-Tracker und 3D-Druckkostenrechner für FDM- und Resin-Maker. Schluss mit geschätzten Materialkosten: Verfolge jedes Gramm PLA, PETG, ABS, TPU und ASA präzise in deiner Werkstatt.
+
+Ob gewerbliche Druckfarm oder Hobby-Werkbank – SpoolLedger gibt dir volle Kontrolle über dein Filamentlager, Druckangebote und Bestandsabzüge.
+
+KOSTENLOSE OFFLINE-FUNKTIONEN:
+- Unbegrenztes Spulenlager: Verwalte Marke, Materialtyp, Farbton, Düsen-/Betttemperaturen und Restgewicht.
+- Tara-Meter-Rechner: Wandle Nettogewicht (Brutto minus Leerspulen-Tara) in exakte Restmeter und Druckstunden um.
+- Druckkosten- & Stromrechner: Berechne Materialkosten inklusive kWh-Tarif, Druckdauer und Ausschuss-Puffer.
+- Automatischer Gramm-Abzug: Buche abgeschlossene Drucke, um verbrauchte Gramm direkt abzuziehen.
+- JSON/CSV-Export & -Import: Sichere und restauriere Inventar und Druckhistorie lokal.
+- Startbildschirm-Widget: Behalte knappe Spulen und dein letztes Angebot direkt im Blick.
+
+PRO-WERKSTATT-FUNKTIONEN:
+- Gewerbliche Angebotskalkulation: Inklusive Maschinenabschreibung pro Stunde, Nachbearbeitung, Metall-Inserts, Marktplatzgebühren und Gewinnmarge.
+- Mehrspulen-Zuweisungen: Verwalte Mehrfarb- und Multimaterialdrucke mit exakter Aufteilung.
+- Staffelpreis-Matrix: Berechne Mengenrabatte für größere Kundenaufträge.
+- Feuchte- & Trocknungsprotokolle: Überwache feuchteempfindliche Filamente (Nylon, PETG, TPU) mit Trocknungshistorie.
+- Gebrandete PDF- & Markdown-Angebote: Exportiere professionelle Kundenangebote und Rechnungen.
+- KI-Druckpreis-Berater: Intelligente Hinweise zu Margen, Trocknung und Materialalternativen.
+
+DATENSCHUTZ & ARCHITEKTUR:
+- Play-Version: Optionaler Google-Login, E-Mail-Konto und isolierter Cloud-Sync.
+- FOSS-Version: 100% offline ohne Internetberechtigung, ohne Tracker, GMS oder Firebase.

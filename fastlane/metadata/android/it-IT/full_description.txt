@@ -1,0 +1,23 @@
+SpoolLedger è il tracker offline definitivo per l'inventario di filamenti 3D e il calcolatore prezzi di stampa per maker FDM e resina. Smetti di andare a occhio e controlla con precisione ogni grammo di PLA, PETG, ABS, TPU e ASA nel tuo laboratorio.
+
+Che tu gestisca una print farm commerciale o un banco hobbistico, SpoolLedger ti offre pieno controllo su bobine, preventivi e consumi.
+
+FUNZIONI GRATUITE OFFLINE:
+- Archivio bobine illimitato: registra marca, materiale, campione colore, temperature ugello/piatto e peso residuo.
+- Calcolatore metri da bilancia: converti il peso netto (lordo meno tara bobina vuota) in metri e ore rimanenti.
+- Calcolatore costi ed elettricità: calcola il costo reale con peso di stampa, tariffa kWh, durata e margine scarti.
+- Scalatura automatica dei grammi: registra le stampe completate per scalare subito i grammi dalle bobine attive.
+- Esportazione e importazione JSON/CSV: salva e ripristina localmente inventario e cronologia.
+- Widget Home: monitora le bobine quasi esaurite e il tuo ultimo preventivo salvato.
+
+FUNZIONI OFFICINA PRO:
+- Preventivi commerciali: includi ammortamento orario stampante, manodopera, inserti, commissioni e margine di profitto.
+- Allocazioni multi-bobina: gestisci stampe multimateriale con dettaglio per ogni bobina.
+- Listino sconti per quantità: calcola prezzi a scaglioni per ordini in serie.
+- Registri umidità ed essiccazione: monitora materiali igroscopici (Nylon, PETG, TPU) con cronologia essiccazioni.
+- Preventivi PDF e Markdown: esporta documenti professionali pronti per i clienti.
+- Consulente IA prezzi e filamenti: consigli intelligenti su margini e materiali alternativi.
+
+PRIVACY E PIATTAFORMA:
+- Versione Play: accesso facoltativo Google/e-mail e sincronizzazione cloud isolata.
+- Versione FOSS: privacy 100% offline senza permessi di rete, tracker, GMS o Firebase.

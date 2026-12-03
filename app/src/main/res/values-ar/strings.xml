@@ -1,0 +1,452 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">سبول ليدجر</string>
+    <string name="widget_description">تتبّع بكرات الفيلامنت المنخفضة وآخر عرض سعر للطباعة ثلاثية الأبعاد.</string>
+    <string name="shortcut_deduct_short">خصم غرام</string>
+    <string name="shortcut_deduct_long">خصم غرامات الطباعة من البكرة</string>
+    <string name="shortcut_quote_short">عرض جديد</string>
+    <string name="shortcut_quote_long">عرض سعر طباعة ثلاثية الأبعاد جديد</string>
+    <string name="shortcut_add_spool_short">إضافة بكرة</string>
+    <string name="shortcut_add_spool_long">إضافة بكرة فيلامنت إلى المخزن</string>
+
+    <!-- Navigation & Common Actions -->
+    <string name="nav_vault">المخزن</string>
+    <string name="nav_quote">التسعير</string>
+    <string name="nav_dry_ai">التجفيف والذكاء</string>
+    <string name="nav_settings">الإعدادات</string>
+
+    <string name="badge_pro">PRO</string>
+    <string name="badge_pro_active">PRO مفعّل</string>
+    <string name="badge_free">مجاني</string>
+    <string name="badge_free_tier">الخطة المجانية</string>
+
+    <string name="action_cancel">إلغاء</string>
+    <string name="action_close">إغلاق</string>
+    <string name="action_delete">حذف</string>
+    <string name="action_back">رجوع</string>
+    <string name="action_continue">متابعة</string>
+    <string name="action_import">استيراد</string>
+    <string name="action_rate">تقييم</string>
+    <string name="action_share">مشاركة</string>
+    <string name="action_feedback">ملاحظات</string>
+    <string name="action_expand">توسيع</string>
+    <string name="action_collapse">طيّ</string>
+    <string name="action_explore_pro">استكشاف الورشة الاحترافية</string>
+    <string name="cd_add_filament_spool">إضافة بكرة فيلامنت</string>
+
+    <!-- Language Picker -->
+    <string name="language_system_default">لغة النظام</string>
+    <string name="settings_language_title">اللغة</string>
+    <string name="settings_language_change">تغيير</string>
+    <string name="settings_language_dialog_title">اختر اللغة</string>
+
+    <!-- Materials -->
+    <string name="material_pla">PLA</string>
+    <string name="material_petg">PETG</string>
+    <string name="material_abs">ABS</string>
+    <string name="material_tpu">TPU</string>
+    <string name="material_asa">ASA</string>
+    <string name="material_nylon">نايلون (PA)</string>
+    <string name="material_resin">راتنج</string>
+
+    <!-- Swatch Colors -->
+    <string name="swatch_prusa_orange">برتقالي بروسا</string>
+    <string name="swatch_machined_teal">أزرق مخضر</string>
+    <string name="swatch_graphite">جرافيت</string>
+    <string name="swatch_calibration_violet">بنفسجي المعايرة</string>
+    <string name="swatch_signal_yellow">أصفر إشارة</string>
+    <string name="swatch_cobalt_blue">أزرق كوبالت</string>
+    <string name="swatch_crimson_red">أحمر قرمزي</string>
+    <string name="swatch_emerald_green">أخضر زمردي</string>
+    <string name="swatch_jet_black">أسود فاحم</string>
+    <string name="swatch_chalk_white">أبيض طباشيري</string>
+
+    <!-- Distribution Channels -->
+    <string name="dist_channel_foss">FOSS (F-Droid / GitHub)</string>
+    <string name="dist_channel_play">Google Play</string>
+
+    <!-- Canvas & Widget -->
+    <string name="cd_spool_gauge">مؤشر البكرة: المتبقي %1$d غرام، %2$d%% ممتلئة</string>
+    <string name="spool_gauge_grams">%1$dغ</string>
+    <string name="spool_gauge_percent">%1$d%%</string>
+    <string name="cd_quote_breakdown_bar">شريط تفصيل تكلفة العرض</string>
+    <string name="widget_summary_counts">%1$d بكرات · %2$d منخفضة</string>
+    <string name="widget_lowest_spool_header">أقل بكرة</string>
+    <string name="widget_last_quote_header">آخر عرض سعر</string>
+    <string name="widget_empty_spool">انقر لإضافة أول بكرة</string>
+    <string name="widget_empty_quote">لا توجد عروض محفوظة بعد</string>
+    <string name="widget_spool_grams_format">%1$s %2$s: %3$d غ</string>
+    <string name="widget_quote_line_format">%1$s · $%2$.2f</string>
+
+    <!-- Vault Screen -->
+    <string name="vault_recent_deductions">أحدث خصومات الطباعة</string>
+    <string name="vault_deducted_grams_format">-%1$d غ</string>
+    <string name="vault_welcome_title">منصة الصانع دون إنترنت جاهزة</string>
+    <string name="vault_welcome_body">تتبّع الغرامات والأمتار المتبقية، زنِ البكرات بعد خصم وزن البكرة الفارغة، واحسب تكلفة طباعة FDM الحقيقية بلا سحابة أو إعلانات.</string>
+    <string name="cd_dismiss_welcome">إغلاق بطاقة الترحيب</string>
+    <string name="vault_kpi_spools">البكرات</string>
+    <string name="vault_kpi_on_rack">على الرف</string>
+    <string name="vault_kpi_on_rack_value">%1$.2f كغ</string>
+    <string name="vault_kpi_low" formatted="false">منخفض (&lt;200غ)</string>
+    <string name="vault_filter_all">الكل</string>
+    <string name="cd_weigh_spool">وزن البكرة على الميزان</string>
+    <string name="cd_edit_spool">تعديل %1$s</string>
+    <string name="vault_btn_deduct_print">خصم طباعة</string>
+    <string name="vault_btn_scale">ميزان</string>
+    <string name="vault_meters_left">متبقي %1$.0f م</string>
+    <string name="vault_temps_format">%1$d°/%2$d°م</string>
+    <string name="vault_chip_low">منخفض</string>
+    <string name="vault_empty_title">لا توجد بكرات مطابقة</string>
+    <string name="vault_empty_body">أضف بكرة PLA أو PETG أو ABS أو TPU أو ASA لتتبّع الغرامات والأمتار دون اتصال.</string>
+    <string name="vault_btn_add_spool">إضافة بكرة</string>
+
+    <!-- Vault Dialogs -->
+    <string name="dialog_add_spool_title">إضافة بكرة فيلامنت</string>
+    <string name="dialog_edit_spool_title">تعديل البكرة</string>
+    <string name="dialog_color_swatch_label">عينة اللون (%1$s)</string>
+    <string name="dialog_btn_save_spool">حفظ البكرة</string>
+    <string name="dialog_label_brand">العلامة التجارية (مثل Prusament، Polymaker)</string>
+    <string name="dialog_label_spool_name">اسم البكرة / السلسلة</string>
+    <string name="dialog_label_material">المادة</string>
+    <string name="dialog_label_remaining_g">المتبقي (غ)</string>
+    <string name="dialog_label_net_spool_g">الوزن الصافي (غ)</string>
+    <string name="dialog_label_price_usd">السعر ($)</string>
+    <string name="dialog_label_empty_tare_g">وزن الفارغة (غ)</string>
+    <string name="dialog_label_dia_mm">القطر (مم)</string>
+    <string name="dialog_label_humidity_pct" formatted="false">الرطوبة (%)</string>
+    <string name="dialog_default_brand">عام</string>
+
+    <string name="dialog_deduct_title">تسجيل طباعة وخصم</string>
+    <string name="dialog_deduct_default_job">حامل منضدة</string>
+    <string name="dialog_deduct_spool_left">%1$s %2$s (متبقي %3$d غ)</string>
+    <string name="dialog_deduct_label_job">اسم مهمة الطباعة</string>
+    <string name="dialog_deduct_label_grams">الغرامات المستخدمة</string>
+    <string name="dialog_deduct_label_hours">الساعات</string>
+    <string name="dialog_deduct_after_print">بعد الطباعة</string>
+    <string name="dialog_deduct_after_grams_value">%1$d غ</string>
+    <string name="dialog_deduct_filament_cost">تكلفة الفيلامنت</string>
+    <string name="dialog_deduct_fallback_job">مهمة طباعة</string>
+    <string name="dialog_deduct_btn_confirm">خصم الغرامات</string>
+
+    <string name="dialog_scale_title">وزن الميزان -&gt; أمتار</string>
+    <string name="dialog_scale_body">زن %1$s %2$s على ميزان مطبخ واطرح وزن البكرة الفارغة.</string>
+    <string name="dialog_scale_label_gross">الوزن الإجمالي بالميزان (غ)</string>
+    <string name="dialog_scale_label_tare">وزن البكرة الفارغة (غ)</string>
+    <string name="dialog_scale_net_filament">الفيلامنت الصافي</string>
+    <string name="dialog_scale_remaining_len">الطول المتبقي</string>
+    <string name="dialog_scale_remaining_m_value">%1$.1f م</string>
+    <string name="dialog_scale_btn_apply">تحديث البكرة</string>
+
+    <!-- Quote Screen -->
+    <string name="quote_saved_quotes_header">العروض المحفوظة</string>
+    <string name="quote_title_commercial">سعر الوحدة المعروض</string>
+    <string name="quote_title_base">التكلفة الأساسية الحقيقية</string>
+    <string name="quote_margin_badge">هامش %1$s%%</string>
+    <string name="quote_row_filament">الفيلامنت (%1$d غ)</string>
+    <string name="quote_row_electricity">الكهرباء (%1$s kWh)</string>
+    <string name="quote_row_failure_buffer">احتياطي الفشل</string>
+    <string name="quote_row_depreciation_labor">الاستهلاك والعمالة</string>
+    <string name="quote_row_extras_fee">الإضافات ورسوم المنصة</string>
+    <string name="quote_row_net_profit">صافي الربح / وحدة</string>
+    <string name="quote_btn_save">حفظ العرض</string>
+    <string name="quote_btn_log_deduct">تسجيل وخصم</string>
+    <string name="quote_btn_markdown">Markdown</string>
+    <string name="quote_btn_pdf_invoice">فاتورة PDF</string>
+    <string name="quote_core_inputs_title">مهمة الطباعة والفيلامنت</string>
+    <string name="quote_label_job_name">اسم المهمة</string>
+    <string name="quote_label_filament_g">الفيلامنت (غ)</string>
+    <string name="quote_label_print_time_h">مدة الطباعة (س)</string>
+    <string name="quote_label_watts">الواط (W)</string>
+    <string name="quote_label_kwh_rate">$/kWh</string>
+    <string name="quote_label_failure_pct" formatted="false">احتياطي الفشل (%)</string>
+    <string name="quote_multispool_title">بكرات متعددة الألوان</string>
+    <string name="quote_multispool_accent_default">لون إضافي</string>
+    <string name="quote_multispool_item_format">%1$s · %2$d غ</string>
+    <string name="cd_remove_extra_spool">إزالة البكرة الإضافية</string>
+    <string name="quote_commercial_title">منشئ العروض التجارية</string>
+    <string name="quote_batch_matrix_title">مصفوفة خصم الكميات</string>
+    <string name="quote_batch_row_label">%1$dx (خصم %2$d%%) · %3$s/قطعة</string>
+    <string name="quote_label_customer">اسم العميل / الشركة</string>
+    <string name="quote_label_machine_hr">الآلة $/س</string>
+    <string name="quote_label_labor_min">العمل (دقيقة)</string>
+    <string name="quote_label_labor_hr">العمالة $/س</string>
+    <string name="quote_label_inserts">الملحقات ($)</string>
+    <string name="quote_label_fee_pct" formatted="false">الرسوم (%)</string>
+    <string name="quote_label_margin_pct" formatted="false">الهامش (%)</string>
+    <string name="quote_promo_title">العروض التجارية ومصفوفة الكميات</string>
+    <string name="quote_promo_body">أضف استهلاك الطابعة، عمالة التشطيب، القطع المعدنية، رسوم المتاجر، البكرات المتعددة، وفواتير PDF/Markdown.</string>
+    <string name="quote_legend_filament">فيلامنت</string>
+    <string name="quote_legend_power">كهرباء</string>
+    <string name="quote_legend_buffer">احتياطي</string>
+    <string name="quote_legend_machine">آلة</string>
+    <string name="quote_legend_labor_fees">عمل/رسوم</string>
+    <string name="quote_legend_profit">ربح</string>
+    <string name="quote_saved_row_subtitle">%1$s · %2$d غ · انقر للتحميل</string>
+    <string name="cd_delete_quote">حذف عرض %1$s</string>
+
+    <!-- Dry Lab & AI Screen -->
+    <string name="drylab_humidity_header">مراقبة رطوبة البكرات والتجفيف</string>
+    <string name="drylab_ai_title">مستشار التسعير والفيلامنت بالذكاء الاصطناعي</string>
+    <string name="drylab_engine_label">المحرك: %1$s</string>
+    <string name="drylab_ai_promo_body">يراجع هوامش العرض الحالي، ينبّه إلى البكرات الحساسة للرطوبة، ويقترح حرارة التجفيف وبدائل المواد.</string>
+    <string name="drylab_prompt_label">سؤال اختياري (مثل: قطعة خارجية مقاومة للشمس؟)</string>
+    <string name="drylab_btn_analyze">تحليل العرض والبكرات</string>
+    <string name="drylab_result_drying">التجفيف: %1$s</string>
+    <string name="drylab_result_swap">اقتراح البديل: %1$s</string>
+    <string name="drylab_result_source">المصدر: %1$s</string>
+    <string name="drylab_status_ok">جاف جيد</string>
+    <string name="drylab_status_watch">راقب الرطوبة</string>
+    <string name="drylab_status_dry_now">جفف الآن</string>
+    <string name="drylab_storage_line">التخزين: %1$d%% RH (الآمن &lt;= %2$d%%) · %3$s</string>
+    <string name="drylab_btn_log_dry">تسجيل تجفيف</string>
+    <string name="drylab_btn_pro">Pro</string>
+    <string name="drylab_reference_title">مرجع تجفيف الفيلامنت دون اتصال</string>
+    <string name="drylab_reference_label">%1$s (أقصى %2$d%% RH)</string>
+    <string name="drylab_reference_value">%1$d°م · %2$dس</string>
+    <string name="drylab_dialog_title">تسجيل دورة تجفيف</string>
+    <string name="drylab_dialog_default_notes">مجفف فيلامنت + سيليكا جديدة</string>
+    <string name="drylab_dialog_label_temp">الحرارة (°م)</string>
+    <string name="drylab_dialog_label_humidity" formatted="false">رطوبة التخزين بعد التجفيف (%)</string>
+    <string name="drylab_dialog_label_notes">ملاحظات</string>
+    <string name="drylab_dialog_btn_save">حفظ الدورة</string>
+
+    <!-- Settings Screen -->
+    <string name="settings_foss_title" formatted="false">مخزن محلي 100%</string>
+    <string name="settings_foss_subtitle">نسخة FOSS · بدون أذونات شبكة، بدون متتبعات.</string>
+    <string name="settings_foss_body">تبقى جميع البكرات وخصومات الطباعة والعروض على جهازك فقط. استخدم النسخ الاحتياطي JSON/CSV أدناه في أي وقت.</string>
+    <string name="settings_account_title">الحساب والمزامنة السحابية</string>
+    <string name="settings_account_subtitle">النسخ السحابي الاختياري يحافظ على مزامنة بكراتك وعروضك المحفوظة وإعدادات الورشة بين أجهزتك.</string>
+    <string name="settings_btn_sign_in">تسجيل الدخول / إنشاء حساب</string>
+    <string name="settings_btn_sync_now">مزامنة الآن</string>
+    <string name="settings_btn_log_out">تسجيل الخروج</string>
+    <string name="settings_btn_delete_account">حذف الحساب</string>
+    <string name="settings_sync_idle">جاهز للمزامنة</string>
+    <string name="settings_sync_syncing">جارٍ مزامنة المخزن…</string>
+    <string name="settings_sync_just_now">الآن</string>
+    <string name="settings_sync_synced">تمت المزامنة %1$s · %2$d بكرات</string>
+    <string name="settings_sync_failed">فشلت المزامنة</string>
+
+    <string name="settings_plan_title">الاشتراك والخطة</string>
+    <string name="settings_plan_pro_body">الورشة الاحترافية مفعّلة — العروض التجارية وتعدد البكرات وسجلات التجفيف وفواتير PDF والمستشار الذكي متاحة.</string>
+    <string name="settings_plan_free_body">المنصة المجانية مفعّلة — يمكنك الترقية في أي وقت للعروض التجارية وسجلات التجفيف وPDF والمستشار الذكي.</string>
+    <string name="settings_btn_view_plans">عرض الخطط والمقارنة</string>
+
+    <string name="settings_prefs_title">تفضيلات التطبيق</string>
+    <string name="theme_system">النظام</string>
+    <string name="theme_light">فاتح</string>
+    <string name="theme_dark">داكن</string>
+    <string name="settings_dynamic_color_title">ألوان Material You الديناميكية</string>
+    <string name="settings_dynamic_color_subtitle">معطّلة افتراضياً للحفاظ على ألوان Extruder Industrial</string>
+    <string name="settings_haptics_title">الاهتزاز اللمسي</string>
+    <string name="settings_haptics_subtitle">اهتزاز لطيف عند خصم البكرة ولمس المؤشرات</string>
+
+    <string name="settings_workshop_title">الورشة وهوية العروض</string>
+    <string name="settings_workshop_studio_label">اسم الاستوديو (لعروض PDF)</string>
+    <string name="settings_workshop_rate_label">التعرفة ($/kWh)</string>
+    <string name="settings_workshop_watts_label">الطابعة (W)</string>
+    <string name="settings_workshop_btn_save">حفظ الافتراضيات</string>
+
+    <string name="settings_data_privacy_title">البيانات والخصوصية</string>
+    <string name="settings_data_privacy_body">مخزونك ملكك وحدك. صدّر مخزن البكرات أو استعده بصيغة JSON أو CSV مفتوحة في أي وقت.</string>
+    <string name="settings_btn_export_json">تصدير JSON</string>
+    <string name="settings_btn_export_csv">تصدير CSV</string>
+    <string name="settings_btn_import_json">استيراد JSON</string>
+    <string name="settings_btn_clear_cache">مسح الذاكرة المؤقتة</string>
+    <string name="settings_btn_privacy_policy">سياسة الخصوصية</string>
+    <string name="settings_btn_terms">شروط الخدمة</string>
+
+    <string name="settings_about_title">حول التطبيق والمجتمع</string>
+    <string name="settings_version_channel">v%1$s · %2$s</string>
+    <string name="settings_btn_licenses">تراخيص المصدر المفتوح</string>
+
+    <string name="settings_dev_title">خيارات المطور والمعاينة</string>
+    <string name="settings_dev_subtitle">اختبر الوضع المجاني ووضع الورشة الاحترافية محلياً</string>
+    <string name="settings_dev_free">المنصة المجانية</string>
+    <string name="settings_dev_pro">معاينة Pro</string>
+
+    <string name="dialog_import_title">لصق نسخة JSON</string>
+    <string name="dialog_import_label">ملف JSON الاحتياطي لسبول ليدجر</string>
+
+    <!-- Subscription Screen -->
+    <string name="sub_title">خطط سبول ليدجر</string>
+    <string name="cd_close_plans">إغلاق الخطط</string>
+    <string name="sub_plan_monthly_title">شهري</string>
+    <string name="sub_plan_monthly_price">$3.99 / شهر</string>
+    <string name="sub_plan_monthly_subtitle">اشتراك شهري مرن</string>
+    <string name="sub_plan_yearly_title">سنوي</string>
+    <string name="sub_plan_yearly_price">$24.99 / سنة</string>
+    <string name="sub_plan_yearly_subtitle">$2.08/شهر تُدفع سنوياً</string>
+    <string name="sub_plan_yearly_badge" formatted="false">وفّر 48%</string>
+    <string name="sub_plan_lifetime_title">مدى الحياة</string>
+    <string name="sub_plan_lifetime_price">$49.99 مرة واحدة</string>
+    <string name="sub_plan_lifetime_subtitle">ادفع مرة واحتفظ بـ Pro للأبد</string>
+    <string name="sub_plan_lifetime_badge">أفضل قيمة</string>
+    <string name="sub_upgrade_dialog_title">فوترة Google Play قريباً</string>
+    <string name="sub_upgrade_dialog_body">الدفع عبر متجر Play لخطة %1$s (%2$s) غير متصل بعد في هذا الإصدار. يمكنك فتح جميع ميزات الورشة الاحترافية مجاناً الآن عبر وضع المعاينة.</string>
+    <string name="sub_upgrade_btn_enable">تفعيل معاينة Pro</string>
+    <string name="sub_upgrade_btn_not_now">ليس الآن</string>
+    <string name="sub_current_plan_label">الخطة الحالية</string>
+    <string name="sub_plan_pro_name">الورشة الاحترافية</string>
+    <string name="sub_plan_pro_desc">منشئ العروض التجارية وتعدد البكرات وسجلات التجفيف وفواتير PDF والمستشار الذكي مفعّلة.</string>
+    <string name="sub_plan_free_desc">مخزن البكرات وحاسبة الوزن الصافي وحاسبة التكلفة الأساسية مجانية للأبد.</string>
+    <string name="sub_btn_switch_free">العودة إلى المنصة المجانية</string>
+    <string name="sub_btn_try_pro">جرّب ميزات Pro مجاناً (معاينة)</string>
+    <string name="sub_choose_plan_title">اختر خطة الورشة الاحترافية</string>
+    <string name="sub_btn_pro_active">الورشة الاحترافية مفعّلة</string>
+    <string name="sub_btn_upgrade_with">الترقية مع %1$s</string>
+    <string name="sub_compare_title">المنصة المجانية مقابل الورشة الاحترافية</string>
+    <string name="sub_compare_free_header">مشمولة مجاناً للأبد</string>
+    <string name="sub_free_f1">مخزن بكرات غير محدود وفلاتر المواد</string>
+    <string name="sub_free_f2">حاسبة الغرامات والأمتار بعد خصم الفارغة</string>
+    <string name="sub_free_f3">التكلفة الأساسية الحقيقية (فيلامنت + كهرباء + احتياطي الفشل)</string>
+    <string name="sub_free_f4">خصم بلمسة واحدة وودجت الشاشة الرئيسية</string>
+    <string name="sub_free_f5">تصدير واستعادة النسخ الاحتياطي JSON وCSV</string>
+    <string name="sub_compare_pro_header">ترقيات الورشة الاحترافية</string>
+    <string name="sub_pro_f1">منشئ العروض التجارية (الاستهلاك، العمالة، الرسوم والهامش)</string>
+    <string name="sub_pro_f2">توزيع مهام متعدد الألوان / البكرات</string>
+    <string name="sub_pro_f3">مصفوفة خصم الكميات (1x–50x)</string>
+    <string name="sub_pro_f4">مراقبة رطوبة البكرات وسجلات التجفيف</string>
+    <string name="sub_pro_f5">فواتير PDF مخصصة وعروض Markdown</string>
+    <string name="sub_pro_f6">مستشار التسعير والفيلامنت بالذكاء الاصطناعي</string>
+    <string name="sub_btn_restore">استعادة المشتريات</string>
+    <string name="sub_btn_manage">إدارة الخطة</string>
+
+    <!-- Auth Screen -->
+    <string name="auth_title">حساب الورشة</string>
+    <string name="auth_btn_continue_offline">المتابعة بدون حساب (دون اتصال)</string>
+    <string name="auth_hero_title_create">أنشئ حساب ورشتك</string>
+    <string name="auth_hero_title_signin">زامن منصة الصانع الخاصة بك</string>
+    <string name="auth_hero_body">نسخ احتياطي سحابي مشفر اختياري لمخزن البكرات والعروض المحفوظة وإعدادات الورشة.</string>
+    <string name="auth_hero_demo_note">وضع تسجيل الدخول التجريبي المحلي نشط في هذا الإصدار.</string>
+    <string name="auth_btn_google">المتابعة باستخدام Google</string>
+    <string name="auth_or_email">أو استخدم البريد الإلكتروني</string>
+    <string name="auth_btn_create_submit">إنشاء حساب الورشة</string>
+    <string name="auth_btn_email_submit">تسجيل الدخول بالبريد</string>
+    <string name="auth_btn_forgot">هل نسيت كلمة المرور؟</string>
+    <string name="auth_tab_sign_in">تسجيل الدخول</string>
+    <string name="auth_tab_create">إنشاء حساب</string>
+    <string name="auth_label_studio_name">اسم الصانع / الاستوديو</string>
+    <string name="auth_label_email">البريد الإلكتروني</string>
+    <string name="auth_label_password">كلمة المرور (6 أحرف على الأقل)</string>
+    <string name="cd_hide_password">إخفاء كلمة المرور</string>
+    <string name="cd_show_password">إظهار كلمة المرور</string>
+    <string name="auth_reset_title">إعادة تعيين كلمة المرور</string>
+    <string name="auth_reset_body">أدخل بريد حسابك وسنرسل إليك رابط إعادة تعيين كلمة المرور.</string>
+    <string name="auth_reset_btn_send">إرسال الرابط</string>
+
+    <!-- Legal & Account Dialogs -->
+    <string name="dialog_logout_title">تسجيل الخروج من الحساب السحابي؟</string>
+    <string name="dialog_logout_body">يبقى مخزن البكرات المحلي وسجلات الطباعة والعروض المحفوظة بأمان على هذا الجهاز. سيتوقف النسخ السحابي حتى تعود لتسجيل الدخول.</string>
+    <string name="dialog_delete1_title">حذف الحساب السحابي؟</string>
+    <string name="dialog_delete1_body">سيؤدي هذا إلى حذف حسابك السحابي في سبول ليدجر وجميع النسخ السحابية المتزامنة نهائياً. تبقى البكرات المحلية على جهازك ما لم تحذف التطبيق.</string>
+    <string name="dialog_delete1_keep">الاحتفاظ بالحساب</string>
+    <string name="dialog_delete2_title">تأكيد الحذف الدائم</string>
+    <string name="dialog_delete2_account_label">الحساب: %1$s</string>
+    <string name="dialog_delete2_fallback_profile">الملف الشخصي المسجل</string>
+    <string name="dialog_delete2_warning">لا يمكن التراجع عن هذا الإجراء. سيتم مسح بياناتك السحابية وبيانات الدخول.</string>
+    <string name="dialog_delete2_btn_confirm">حذف الحساب نهائياً</string>
+    <string name="dialog_reauth_title">تحقق من تسجيل الدخول</string>
+    <string name="dialog_reauth_default_msg">لأمانك، تحقّق من تسجيل دخولك قبل حذف حسابك السحابي.</string>
+    <string name="dialog_reauth_label_password">كلمة المرور الحالية</string>
+    <string name="dialog_reauth_btn_google">التحقق عبر Google</string>
+    <string name="dialog_reauth_btn_email">تحقق واحذف</string>
+    <string name="dialog_clear_cache_title">مسح الذاكرة المؤقتة؟</string>
+    <string name="dialog_clear_cache_body">يمسح ملفات PDF المؤقتة للعروض المصدرة وذاكرة المستشار. تبقى البكرات والعروض المحفوظة كما هي.</string>
+
+    <string name="legal_privacy_foss" formatted="false">يعمل سبول ليدجر (نسخة FOSS) دون اتصال بالإنترنت بنسبة 100%، بدون أذونات شبكة، وبدون إعلانات أو تحليلات أو تتبع.\n\nتُحفظ جميع بكرات الفيلامنت وخصومات الطباعة ودورات التجفيف وعروض الأسعار حصرياً في قاعدة البيانات المحلية لجهازك. يمكنك تصدير بياناتك أو حذفها في أي وقت.</string>
+    <string name="legal_privacy_play">يحفظ سبول ليدجر مخزن البكرات وسجلات الطباعة وعروض الأسعار محلياً على جهازك أولاً.\n\nالحساب والمزامنة السحابية الاختيارية: إذا اخترت تسجيل الدخول عبر Google أو البريد، يحفظ التطبيق نسختك المشفرة في مساحة سحابية معزولة.\n\nبدون إعلانات وبدون بيع للبيانات: لا يحتوي التطبيق على أي حزم إعلانية. يمكنك تصدير JSON/CSV أو حذف حسابك السحابي من الإعدادات -&gt; الحساب.</string>
+    <string name="legal_terms_body">يُقدّم سبول ليدجر كأداة ورشة لتتبّع مخزون الفيلامنت ثلاثي الأبعاد وتقدير تكاليف المواد والطاقة وتسجيل دورات التجفيف.\n\nالعروض واقتراحات المواد تقديرية — تحقق دائماً من درجات حرارة الفوهة والسرير وأوزان البكرات والأسعار قبل الإنتاج التجاري.\n\nبرنامج مفتوح المصدر بموجب رخصة MIT. تخضع اشتراكات Google Play الاختيارية لشروط Google Play.</string>
+    <string name="legal_licenses_body">SpoolLedger — رخصة MIT\n\nالخطوط المضمنة (SIL Open Font License 1.1):\n• Space Grotesk\n• IBM Plex Sans\n• JetBrains Mono\n\nالمكتبات (رخصة Apache 2.0):\n• Kotlin &amp; kotlinx.coroutines &amp; kotlinx.serialization\n• AndroidX Jetpack Compose, Material 3, Room, DataStore, Glance, Navigation</string>
+
+    <!-- Status, Errors & Sharing -->
+    <string name="status_cleared_cache">تم مسح الذاكرة المؤقتة</string>
+    <string name="status_loaded_quote">تم تحميل عرض \"%1$s\"</string>
+    <string name="status_signed_out">تم الخروج — البكرات المحلية آمنة على الجهاز</string>
+    <string name="status_signed_in_as">تم الدخول باسم %1$s</string>
+    <string name="err_sign_in_failed">فشل تسجيل الدخول. حاول مرة أخرى.</string>
+    <string name="info_reset_sent">تم إرسال بريد إعادة تعيين كلمة المرور إلى %1$s.</string>
+    <string name="err_reset_failed">تعذر إرسال بريد إعادة التعيين.</string>
+    <string name="status_sign_in_to_sync">سجّل الدخول أولاً لمزامنة مخزن البكرات</string>
+    <string name="status_synced_counts">تمت مزامنة %1$d بكرات و%2$d عروض</string>
+    <string name="err_cloud_sync_failed">فشلت المزامنة السحابية</string>
+    <string name="status_cloud_deleted">تم حذف الحساب السحابي. حُفظت البكرات المحلية.</string>
+    <string name="err_verification_failed">فشل التحقق. حاول مرة أخرى.</string>
+    <string name="status_saved_spool">تم حفظ %1$s %2$s</string>
+    <string name="status_removed_spool">تمت إزالة البكرة من المخزن</string>
+    <string name="status_deleted_quote">تم حذف العرض المحفوظ</string>
+    <string name="status_updated_weight">تم تحديث وزن البكرة إلى %1$d غ</string>
+    <string name="status_deducted_grams">تم خصم %1$d غ لمهمة %2$s</string>
+    <string name="status_select_spool">اختر بكرة</string>
+    <string name="status_pro_for_drying">فعّل Pro لتسجيل دورات التجفيف</string>
+    <string name="status_logged_drying">تم تسجيل دورة تجفيف %1$d°م (%2$d%% RH)</string>
+    <string name="status_checked_play_purchases">تم فحص مشتريات Google Play</string>
+    <string name="status_no_play_purchases">لم يُعثر على مشتريات سابقة في هذا الإصدار</string>
+    <string name="status_pro_active">سبول ليدجر Pro مفعّل</string>
+    <string name="status_free_bench">تم التبديل إلى المنصة المجانية</string>
+    <string name="status_defaults_updated">تم تحديث افتراضيات الورشة</string>
+    <string name="status_csv_ready">مخزون CSV جاهز</string>
+    <string name="status_json_ready">نسخة JSON جاهزة</string>
+    <string name="status_imported_spools">تم استيراد %1$d بكرة إلى المخزن</string>
+    <string name="status_invalid_json">تنسيق نسخة JSON غير صالح</string>
+    <string name="status_saved_quote">تم حفظ عرض السعر لـ %1$s</string>
+    <string name="status_fallback_print_job">مهمة طباعة</string>
+    <string name="status_pro_for_advisor">فعّل Pro لتشغيل المستشار الذكي</string>
+    <string name="err_advisor_generic">خطأ في المستشار</string>
+    <string name="quote_fallback_material_summary">فيلامنت مخصص</string>
+    <string name="quote_fallback_job_name">عرض طباعة ثلاثية الأبعاد</string>
+    <string name="advisor_fallback_job_name">العرض الحالي</string>
+
+    <string name="share_backup_subject">نسخة مخزون سبول ليدجر</string>
+    <string name="share_quote_subject">عرض %1$s</string>
+    <string name="share_quote_pdf_chooser">مشاركة عرض PDF</string>
+    <string name="err_no_pdf_app">لا يوجد تطبيق لمشاركة PDF</string>
+    <string name="msg_open_play_subscriptions">افتح اشتراكات Google Play في المتصفح</string>
+    <string name="msg_thanks_supporting">شكراً لدعمك سبول ليدجر!</string>
+    <string name="share_app_message">تعرّف على سبول ليدجر — مدير مخزون الفيلامنت وحاسبة تكاليف الطباعة ثلاثية الأبعاد دون اتصال: https://github.com/maansinghsidhu/spool-ledger</string>
+    <string name="share_app_subject">سبول ليدجر — تتبّع الفيلامنت وتكاليف الطباعة 3D</string>
+    <string name="msg_feedback_github">أرسل ملاحظاتك عبر GitHub Issues</string>
+    <string name="err_no_sharing_app">لم يُعثر على تطبيق مشاركة على هذا الجهاز</string>
+
+    <!-- Exported Markdown & PDF Quotes -->
+    <string name="export_md_title"># %1$s — عرض سعر طباعة 3D</string>
+    <string name="export_md_job">- **المهمة**: %1$s</string>
+    <string name="export_md_customer">- **العميل**: %1$s</string>
+    <string name="export_md_filament">- **الفيلامنت**: %1$s</string>
+    <string name="export_md_duration">- **المدة المقدرة**: %1$s س</string>
+    <string name="export_md_cost_header">## تفصيل التكلفة</string>
+    <string name="export_md_table_header">| البند | المبلغ |</string>
+    <string name="export_md_row_material">| المواد (%1$d غ) | $%2$s |</string>
+    <string name="export_md_row_electricity">| الكهرباء (%1$s kWh) | $%2$s |</string>
+    <string name="export_md_row_failure">| احتياطي الفشل (%1$d%%) | $%2$s |</string>
+    <string name="export_md_row_depreciation">| استهلاك الآلة | $%1$s |</string>
+    <string name="export_md_row_labor">| عمالة ما بعد الطباعة | $%1$s |</string>
+    <string name="export_md_row_extras">| الملحقات والتغليف | $%1$s |</string>
+    <string name="export_md_row_fees">| رسوم المنصة / الدفع | $%1$s |</string>
+    <string name="export_md_row_quoted_price">| **سعر الوحدة المعروض** | **$%1$s** |</string>
+    <string name="export_md_row_base_cost">| **التكلفة الأساسية الحقيقية** | **$%1$s** |</string>
+    <string name="export_md_batch_header">## تسعير الكميات</string>
+    <string name="export_md_batch_table_header">| الكمية | الخصم | سعر الوحدة | الإجمالي |</string>
+    <string name="export_md_batch_row">| %1$d | %2$d%% | $%3$s | $%4$s |</string>
+    <string name="export_md_footer">_تم الإنشاء دون اتصال عبر سبول ليدجر_</string>
+
+    <string name="export_pdf_subtitle">عرض سعر إنتاج طباعة 3D</string>
+    <string name="export_pdf_job">المهمة: %1$s</string>
+    <string name="export_pdf_customer">العميل: %1$s</string>
+    <string name="export_pdf_summary">الفيلامنت: %1$d غ  |  المدة: %2$s س</string>
+    <string name="export_pdf_batch_header">شرائح الكميات</string>
+    <string name="export_pdf_batch_row">%1$d وحدة (خصم %2$d%%): $%3$s/قطعة  -&gt;  $%4$s</string>
+    <string name="export_pdf_line_material">تكلفة المواد</string>
+    <string name="export_pdf_line_electricity">الكهرباء (%1$s kWh)</string>
+    <string name="export_pdf_line_failure">احتياطي الفشل</string>
+    <string name="export_pdf_line_depreciation">استهلاك الطابعة</string>
+    <string name="export_pdf_line_labor">عمالة ما بعد الطباعة</string>
+    <string name="export_pdf_line_extras">الملحقات والتغليف</string>
+    <string name="export_pdf_line_fees">رسوم المنصة</string>
+    <string name="export_pdf_line_quoted">سعر الوحدة المعروض</string>
+    <string name="export_pdf_line_base">إجمالي التكلفة الأساسية</string>
+
+    <!-- AI Advisor -->
+    <string name="advisor_engine_on_device">مستشار الفيلامنت الذكي على الجهاز</string>
+    <string name="advisor_engine_gemini">مستشار Gemini 2.5 Flash الذكي</string>
+    <string name="advisor_label_on_device">مستشار ذكي على الجهاز</string>
+</resources>

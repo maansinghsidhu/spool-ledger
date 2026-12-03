@@ -1,0 +1,7 @@
+¡Lanzamiento inicial de SpoolLedger!
+- Almacén offline de bobinas de filamento y calculadora de peso restante.
+- Calculadora de presupuestos FDM y resina con electricidad y margen de fallos.
+- Descuento de inventario con un toque al finalizar la impresión.
+- Presupuestos Pro con múltiples bobinas, precios por lote y facturas PDF.
+- Widget Glance y accesos directos para registro rápido.
+- 100% código abierto sin anuncios ni rastreo en la versión FOSS.

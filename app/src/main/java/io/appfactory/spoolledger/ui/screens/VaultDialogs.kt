@@ -33,18 +33,21 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.testTag
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.selected
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.semantics.testTagsAsResourceId
 import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.unit.dp
+import io.appfactory.spoolledger.R
 import io.appfactory.spoolledger.domain.FilamentMaterial
 import io.appfactory.spoolledger.domain.FilamentPhysicsEngine
 import io.appfactory.spoolledger.domain.FilamentSpool
 import io.appfactory.spoolledger.ui.components.MetricChip
 import io.appfactory.spoolledger.ui.components.TestTags
 import io.appfactory.spoolledger.ui.theme.SpoolSwatchPresets
+import io.appfactory.spoolledger.ui.theme.swatchLabelRes
 import java.util.Locale
 
 @OptIn(ExperimentalComposeUiApi::class)
@@ -58,13 +61,18 @@ fun AddEditSpoolDialog(
     var form by rememberSaveable(stateSaver = SpoolFormSaver) {
         mutableStateOf(initialFormValues(initialSpool))
     }
+    val defaultBrand = stringResource(R.string.dialog_default_brand)
+    val swatchDisplayName = stringResource(swatchLabelRes(form.colorName))
 
     AlertDialog(
         onDismissRequest = onDismiss,
         modifier = Modifier.semantics { testTagsAsResourceId = true },
         title = {
             Text(
-                text = if (initialSpool == null) "Add Filament Spool" else "Edit Spool",
+                text =
+                stringResource(
+                    if (initialSpool == null) R.string.dialog_add_spool_title else R.string.dialog_edit_spool_title,
+                ),
                 style = MaterialTheme.typography.titleLarge,
             )
         },
@@ -81,7 +89,10 @@ fun AddEditSpoolDialog(
                     onNameChange = { form = form.copy(name = it) },
                     onMaterialSelect = { form = form.copy(material = it) },
                 )
-                Text("Color Swatch (${form.colorName})", style = MaterialTheme.typography.labelLarge)
+                Text(
+                    stringResource(R.string.dialog_color_swatch_label, swatchDisplayName),
+                    style = MaterialTheme.typography.labelLarge,
+                )
                 SwatchColorRow(
                     selectedHex = form.colorHex,
                     onSelect = { presetHex, presetName ->
@@ -96,20 +107,20 @@ fun AddEditSpoolDialog(
         },
         confirmButton = {
             Button(
-                onClick = { onSave(buildSpoolFromForm(initialSpool, form)) },
+                onClick = { onSave(buildSpoolFromForm(initialSpool, form, defaultBrand)) },
                 modifier = Modifier.testTag(TestTags.BTN_SAVE_SPOOL),
             ) {
-                Text("Save Spool")
+                Text(stringResource(R.string.dialog_btn_save_spool))
             }
         },
         dismissButton = {
             Row {
                 if (initialSpool != null && onDelete != null) {
                     TextButton(onClick = { onDelete(initialSpool.id) }) {
-                        Text("Delete", color = MaterialTheme.colorScheme.error)
+                        Text(stringResource(R.string.action_delete), color = MaterialTheme.colorScheme.error)
                     }
                 }
-                TextButton(onClick = onDismiss) { Text("Cancel") }
+                TextButton(onClick = onDismiss) { Text(stringResource(R.string.action_cancel)) }
             }
         },
     )
@@ -189,12 +200,13 @@ private fun safeDouble(
 private fun buildSpoolFromForm(
     initialSpool: FilamentSpool?,
     form: SpoolFormValues,
+    defaultBrand: String,
 ): FilamentSpool {
     val safeInitial = safeDouble(form.initialGrams, 1000.0).coerceIn(50.0, 50_000.0)
     val safeRem = safeDouble(form.remainingGrams, safeInitial).coerceIn(0.0, 50_000.0)
     return FilamentSpool(
         id = initialSpool?.id ?: 0L,
-        brand = form.brand.trim().ifEmpty { "Generic" },
+        brand = form.brand.trim().ifEmpty { defaultBrand },
         name = form.name.trim().ifEmpty { "${form.material.displayName} ${form.colorName}" },
         material = form.material,
         colorName = form.colorName,
@@ -224,24 +236,24 @@ private fun SpoolIdentityFields(
     OutlinedTextField(
         value = brand,
         onValueChange = onBrandChange,
-        label = { Text("Brand (e.g. Prusament, Polymaker)") },
+        label = { Text(stringResource(R.string.dialog_label_brand)) },
         singleLine = true,
         modifier = Modifier.fillMaxWidth().testTag(TestTags.INPUT_SPOOL_BRAND),
     )
     OutlinedTextField(
         value = name,
         onValueChange = onNameChange,
-        label = { Text("Spool Name / Line") },
+        label = { Text(stringResource(R.string.dialog_label_spool_name)) },
         singleLine = true,
         modifier = Modifier.fillMaxWidth().testTag(TestTags.INPUT_SPOOL_NAME),
     )
-    Text("Material", style = MaterialTheme.typography.labelLarge)
+    Text(stringResource(R.string.dialog_label_material), style = MaterialTheme.typography.labelLarge)
     FlowRow(horizontalArrangement = Arrangement.spacedBy(6.dp)) {
         FilamentMaterial.entries.forEach { mat ->
             FilterChip(
                 selected = material == mat,
                 onClick = { onMaterialSelect(mat) },
-                label = { Text(mat.displayName) },
+                label = { Text(stringResource(mat.displayNameRes)) },
             )
         }
     }
@@ -259,12 +271,13 @@ private fun SwatchColorRow(
     ) {
         SpoolSwatchPresets.forEach { preset ->
             val isSelected = selectedHex == preset.hex
+            val presetLabel = stringResource(preset.labelRes)
             Box(
                 modifier =
                 Modifier
                     .size(48.dp)
                     .semantics {
-                        contentDescription = preset.name
+                        contentDescription = presetLabel
                         selected = isSelected
                     }
                     .clickable { onSelect(preset.hex, preset.name) },
@@ -302,7 +315,7 @@ private fun SpoolMetricsInputs(
             OutlinedTextField(
                 value = form.remainingGrams,
                 onValueChange = { onFormChange(form.copy(remainingGrams = it)) },
-                label = { Text("Remaining (g)") },
+                label = { Text(stringResource(R.string.dialog_label_remaining_g)) },
                 singleLine = true,
                 keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Number),
                 modifier = Modifier.weight(1f).testTag(TestTags.INPUT_SPOOL_GRAMS),
@@ -310,7 +323,7 @@ private fun SpoolMetricsInputs(
             OutlinedTextField(
                 value = form.initialGrams,
                 onValueChange = { onFormChange(form.copy(initialGrams = it)) },
-                label = { Text("Net Spool (g)") },
+                label = { Text(stringResource(R.string.dialog_label_net_spool_g)) },
                 singleLine = true,
                 keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Number),
                 modifier = Modifier.weight(1f),
@@ -320,7 +333,7 @@ private fun SpoolMetricsInputs(
             OutlinedTextField(
                 value = form.price,
                 onValueChange = { onFormChange(form.copy(price = it)) },
-                label = { Text("Price ($)") },
+                label = { Text(stringResource(R.string.dialog_label_price_usd)) },
                 singleLine = true,
                 keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Decimal),
                 modifier = Modifier.weight(1f).testTag(TestTags.INPUT_SPOOL_PRICE),
@@ -328,7 +341,7 @@ private fun SpoolMetricsInputs(
             OutlinedTextField(
                 value = form.tareGrams,
                 onValueChange = { onFormChange(form.copy(tareGrams = it)) },
-                label = { Text("Empty Tare (g)") },
+                label = { Text(stringResource(R.string.dialog_label_empty_tare_g)) },
                 singleLine = true,
                 keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Number),
                 modifier = Modifier.weight(1f),
@@ -338,7 +351,7 @@ private fun SpoolMetricsInputs(
             OutlinedTextField(
                 value = form.diameterMm,
                 onValueChange = { onFormChange(form.copy(diameterMm = it)) },
-                label = { Text("Dia (mm)") },
+                label = { Text(stringResource(R.string.dialog_label_dia_mm)) },
                 singleLine = true,
                 keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Decimal),
                 modifier = Modifier.weight(1f),
@@ -346,7 +359,7 @@ private fun SpoolMetricsInputs(
             OutlinedTextField(
                 value = form.humidity,
                 onValueChange = { onFormChange(form.copy(humidity = it)) },
-                label = { Text("Humidity (%)") },
+                label = { Text(stringResource(R.string.dialog_label_humidity_pct)) },
                 singleLine = true,
                 keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Number),
                 modifier = Modifier.weight(1f),
@@ -362,7 +375,9 @@ fun DeductPrintDialog(
     onDismiss: () -> Unit,
     onConfirm: (jobName: String, gramsUsed: Double, durationHours: Double, estimatedCost: Double) -> Unit,
 ) {
-    var jobName by rememberSaveable { mutableStateOf("Bench Bracket") }
+    val defaultJobName = stringResource(R.string.dialog_deduct_default_job)
+    val fallbackJobName = stringResource(R.string.dialog_deduct_fallback_job)
+    var jobName by rememberSaveable { mutableStateOf(defaultJobName) }
     var gramsText by rememberSaveable { mutableStateOf("45") }
     var hoursText by rememberSaveable { mutableStateOf("2.0") }
 
@@ -373,21 +388,27 @@ fun DeductPrintDialog(
     AlertDialog(
         onDismissRequest = onDismiss,
         modifier = Modifier.semantics { testTagsAsResourceId = true },
-        title = { Text("Log Print & Deduct", style = MaterialTheme.typography.titleLarge) },
+        title = { Text(stringResource(R.string.dialog_deduct_title), style = MaterialTheme.typography.titleLarge) },
         text = {
             Column(
                 modifier = Modifier.verticalScroll(rememberScrollState()),
                 verticalArrangement = Arrangement.spacedBy(10.dp),
             ) {
                 Text(
-                    text = "${spool.brand} ${spool.colorName} (${spool.remainingGrams.toInt()} g left)",
+                    text =
+                    stringResource(
+                        R.string.dialog_deduct_spool_left,
+                        spool.brand,
+                        spool.colorName,
+                        spool.remainingGrams.toInt(),
+                    ),
                     style = MaterialTheme.typography.bodyMedium,
                     color = MaterialTheme.colorScheme.onSurfaceVariant,
                 )
                 OutlinedTextField(
                     value = jobName,
                     onValueChange = { jobName = it },
-                    label = { Text("Print Job Name") },
+                    label = { Text(stringResource(R.string.dialog_deduct_label_job)) },
                     singleLine = true,
                     modifier = Modifier.fillMaxWidth().testTag(TestTags.INPUT_DEDUCT_JOB),
                 )
@@ -395,7 +416,7 @@ fun DeductPrintDialog(
                     OutlinedTextField(
                         value = gramsText,
                         onValueChange = { gramsText = it },
-                        label = { Text("Grams Used") },
+                        label = { Text(stringResource(R.string.dialog_deduct_label_grams)) },
                         singleLine = true,
                         keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Number),
                         modifier = Modifier.weight(1f).testTag(TestTags.INPUT_DEDUCT_GRAMS),
@@ -403,33 +424,45 @@ fun DeductPrintDialog(
                     OutlinedTextField(
                         value = hoursText,
                         onValueChange = { hoursText = it },
-                        label = { Text("Hours") },
+                        label = { Text(stringResource(R.string.dialog_deduct_label_hours)) },
                         singleLine = true,
                         keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Decimal),
                         modifier = Modifier.weight(1f),
                     )
                 }
-                Row(modifier = Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                    MetricChip(label = "AFTER PRINT", value = "${afterGrams.toInt()} g", modifier = Modifier.weight(1f))
-                    MetricChip(
-                        label = "FILAMENT COST",
-                        value = String.format(Locale.US, "$%.2f", estMaterialCost),
-                        modifier = Modifier.weight(1f),
-                    )
-                }
+                DeductMetricsPreviewRow(afterGrams = afterGrams, estMaterialCost = estMaterialCost)
             }
         },
         confirmButton = {
             Button(
                 onClick = {
                     val hrs = safeDouble(hoursText, 0.0)
-                    onConfirm(jobName.trim().ifEmpty { "Print Job" }, grams, hrs, estMaterialCost)
+                    onConfirm(jobName.trim().ifEmpty { fallbackJobName }, grams, hrs, estMaterialCost)
                 },
                 modifier = Modifier.testTag(TestTags.BTN_CONFIRM_DEDUCT),
-            ) { Text("Deduct Grams") }
+            ) { Text(stringResource(R.string.dialog_deduct_btn_confirm)) }
         },
-        dismissButton = { TextButton(onClick = onDismiss) { Text("Cancel") } },
+        dismissButton = { TextButton(onClick = onDismiss) { Text(stringResource(R.string.action_cancel)) } },
     )
+}
+
+@Composable
+private fun DeductMetricsPreviewRow(
+    afterGrams: Double,
+    estMaterialCost: Double,
+) {
+    Row(modifier = Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+        MetricChip(
+            label = stringResource(R.string.dialog_deduct_after_print),
+            value = stringResource(R.string.dialog_deduct_after_grams_value, afterGrams.toInt()),
+            modifier = Modifier.weight(1f),
+        )
+        MetricChip(
+            label = stringResource(R.string.dialog_deduct_filament_cost),
+            value = String.format(Locale.US, "$%.2f", estMaterialCost),
+            modifier = Modifier.weight(1f),
+        )
+    }
 }
 
 @Composable
@@ -450,21 +483,21 @@ fun ScaleWeightDialog(
 
     AlertDialog(
         onDismissRequest = onDismiss,
-        title = { Text("Scale Weight -> Meters", style = MaterialTheme.typography.titleLarge) },
+        title = { Text(stringResource(R.string.dialog_scale_title), style = MaterialTheme.typography.titleLarge) },
         text = {
             Column(
                 modifier = Modifier.verticalScroll(rememberScrollState()),
                 verticalArrangement = Arrangement.spacedBy(10.dp),
             ) {
                 Text(
-                    text = "Weigh ${spool.brand} ${spool.colorName} on a kitchen scale and subtract empty spool tare.",
+                    text = stringResource(R.string.dialog_scale_body, spool.brand, spool.colorName),
                     style = MaterialTheme.typography.bodyMedium,
                     color = MaterialTheme.colorScheme.onSurfaceVariant,
                 )
                 OutlinedTextField(
                     value = grossText,
                     onValueChange = { grossText = it },
-                    label = { Text("Gross Scale Weight (g)") },
+                    label = { Text(stringResource(R.string.dialog_scale_label_gross)) },
                     singleLine = true,
                     keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Number),
                     modifier = Modifier.fillMaxWidth(),
@@ -472,7 +505,7 @@ fun ScaleWeightDialog(
                 OutlinedTextField(
                     value = tareText,
                     onValueChange = { tareText = it },
-                    label = { Text("Empty Spool Tare (g)") },
+                    label = { Text(stringResource(R.string.dialog_scale_label_tare)) },
                     singleLine = true,
                     keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Number),
                     modifier = Modifier.fillMaxWidth(),
@@ -482,13 +515,13 @@ fun ScaleWeightDialog(
                     horizontalArrangement = Arrangement.spacedBy(8.dp),
                 ) {
                     MetricChip(
-                        label = "NET FILAMENT",
-                        value = "${netGrams.toInt()} g",
+                        label = stringResource(R.string.dialog_scale_net_filament),
+                        value = stringResource(R.string.dialog_deduct_after_grams_value, netGrams.toInt()),
                         modifier = Modifier.weight(1f),
                     )
                     MetricChip(
-                        label = "REMAINING LEN",
-                        value = String.format(Locale.US, "%.1f m", meters),
+                        label = stringResource(R.string.dialog_scale_remaining_len),
+                        value = stringResource(R.string.dialog_scale_remaining_m_value, meters),
                         modifier = Modifier.weight(1f),
                     )
                 }
@@ -496,11 +529,11 @@ fun ScaleWeightDialog(
         },
         confirmButton = {
             Button(onClick = { onApply(netGrams) }) {
-                Text("Update Spool")
+                Text(stringResource(R.string.dialog_scale_btn_apply))
             }
         },
         dismissButton = {
-            TextButton(onClick = onDismiss) { Text("Cancel") }
+            TextButton(onClick = onDismiss) { Text(stringResource(R.string.action_cancel)) }
         },
     )
 }

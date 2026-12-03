@@ -28,14 +28,16 @@ import androidx.glance.text.Text
 import androidx.glance.text.TextStyle
 import androidx.glance.unit.ColorProvider
 import io.appfactory.spoolledger.MainActivity
+import io.appfactory.spoolledger.R
 import io.appfactory.spoolledger.data.SpoolLedgerDatabase
 import io.appfactory.spoolledger.domain.FilamentPhysicsEngine
-import java.util.Locale
 
 private data class WidgetSummary(
-    val totalSpools: Int,
-    val lowSpoolCount: Int,
+    val title: String,
+    val countsLine: String,
+    val lowestHeader: String,
     val lowestSpoolLine: String,
+    val lastQuoteHeader: String,
     val lastQuoteLine: String,
 )
 
@@ -44,7 +46,7 @@ class SpoolLedgerGlanceWidget : GlanceAppWidget() {
         context: Context,
         id: GlanceId,
     ) {
-        val summary = loadSummary(context)
+        val summary = loadSummary(AppLocaleManager.wrapContext(context))
         provideContent {
             GlanceTheme {
                 WidgetContent(summary)
@@ -59,22 +61,28 @@ class SpoolLedgerGlanceWidget : GlanceAppWidget() {
         val lowest = spools.firstOrNull()
         val lowestLine =
             if (lowest != null) {
-                "${lowest.brand} ${lowest.colorName}: ${lowest.remainingGrams.toInt()} g"
+                context.getString(
+                    R.string.widget_spool_grams_format,
+                    lowest.brand,
+                    lowest.colorName,
+                    lowest.remainingGrams.toInt(),
+                )
             } else {
-                "Tap to add your first spool"
+                context.getString(R.string.widget_empty_spool)
             }
         val latestQuote = db.savedQuoteDao().getLatest()
         val quoteLine =
             if (latestQuote != null) {
-                val price = String.format(Locale.US, "$%.2f", latestQuote.suggestedPrice)
-                "${latestQuote.jobName} · $price"
+                context.getString(R.string.widget_quote_line_format, latestQuote.jobName, latestQuote.suggestedPrice)
             } else {
-                "No saved quotes yet"
+                context.getString(R.string.widget_empty_quote)
             }
         return WidgetSummary(
-            totalSpools = spools.size,
-            lowSpoolCount = lowSpools.size,
+            title = context.getString(R.string.app_name),
+            countsLine = context.getString(R.string.widget_summary_counts, spools.size, lowSpools.size),
+            lowestHeader = context.getString(R.string.widget_lowest_spool_header),
             lowestSpoolLine = lowestLine,
+            lastQuoteHeader = context.getString(R.string.widget_last_quote_header),
             lastQuoteLine = quoteLine,
         )
     }
@@ -96,7 +104,7 @@ class SpoolLedgerGlanceWidget : GlanceAppWidget() {
                 verticalAlignment = Alignment.CenterVertically,
             ) {
                 Text(
-                    text = "SpoolLedger",
+                    text = summary.title,
                     style =
                     TextStyle(
                         color = ColorProvider(Color(0xFFFB923C)),
@@ -106,7 +114,7 @@ class SpoolLedgerGlanceWidget : GlanceAppWidget() {
                 )
                 Spacer(modifier = GlanceModifier.defaultWeight())
                 Text(
-                    text = "${summary.totalSpools} spools · ${summary.lowSpoolCount} low",
+                    text = summary.countsLine,
                     style =
                     TextStyle(
                         color = ColorProvider(Color(0xFFA6AFBD)),
@@ -116,7 +124,7 @@ class SpoolLedgerGlanceWidget : GlanceAppWidget() {
             }
             Spacer(modifier = GlanceModifier.height(8.dp))
             Text(
-                text = "LOWEST SPOOL",
+                text = summary.lowestHeader,
                 style =
                 TextStyle(
                     color = ColorProvider(Color(0xFFA78BFA)),
@@ -131,7 +139,7 @@ class SpoolLedgerGlanceWidget : GlanceAppWidget() {
             )
             Spacer(modifier = GlanceModifier.height(8.dp))
             Text(
-                text = "LAST QUOTE",
+                text = summary.lastQuoteHeader,
                 style =
                 TextStyle(
                     color = ColorProvider(Color(0xFF34D399)),

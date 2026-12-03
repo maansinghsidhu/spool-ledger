@@ -1,0 +1,452 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">SpoolLedger</string>
+    <string name="widget_description">Acompanhe carretéis com pouco filamento e seu último orçamento 3D.</string>
+    <string name="shortcut_deduct_short">Descontar g</string>
+    <string name="shortcut_deduct_long">Descontar gramas da impressão do carretel</string>
+    <string name="shortcut_quote_short">Novo orçamento</string>
+    <string name="shortcut_quote_long">Novo orçamento de impressão 3D</string>
+    <string name="shortcut_add_spool_short">Novo carretel</string>
+    <string name="shortcut_add_spool_long">Adicionar carretel de filamento</string>
+
+    <!-- Navigation & Common Actions -->
+    <string name="nav_vault">Estoque</string>
+    <string name="nav_quote">Orçamento</string>
+    <string name="nav_dry_ai">Secagem &amp; IA</string>
+    <string name="nav_settings">Ajustes</string>
+
+    <string name="badge_pro">PRO</string>
+    <string name="badge_pro_active">PRO ATIVO</string>
+    <string name="badge_free">GRÁTIS</string>
+    <string name="badge_free_tier">PLANO GRÁTIS</string>
+
+    <string name="action_cancel">Cancelar</string>
+    <string name="action_close">Fechar</string>
+    <string name="action_delete">Excluir</string>
+    <string name="action_back">Voltar</string>
+    <string name="action_continue">Continuar</string>
+    <string name="action_import">Importar</string>
+    <string name="action_rate">Avaliar</string>
+    <string name="action_share">Compartilhar</string>
+    <string name="action_feedback">Feedback</string>
+    <string name="action_expand">Expandir</string>
+    <string name="action_collapse">Recolher</string>
+    <string name="action_explore_pro">Conhecer Oficina Pro</string>
+    <string name="cd_add_filament_spool">Adicionar carretel de filamento</string>
+
+    <!-- Language Picker -->
+    <string name="language_system_default">Padrão do sistema</string>
+    <string name="settings_language_title">Idioma</string>
+    <string name="settings_language_change">Alterar</string>
+    <string name="settings_language_dialog_title">Escolher idioma</string>
+
+    <!-- Materials -->
+    <string name="material_pla">PLA</string>
+    <string name="material_petg">PETG</string>
+    <string name="material_abs">ABS</string>
+    <string name="material_tpu">TPU</string>
+    <string name="material_asa">ASA</string>
+    <string name="material_nylon">Náilon (PA)</string>
+    <string name="material_resin">Resina</string>
+
+    <!-- Swatch Colors -->
+    <string name="swatch_prusa_orange">Laranja Prusa</string>
+    <string name="swatch_machined_teal">Verde-azulado usinado</string>
+    <string name="swatch_graphite">Grafite</string>
+    <string name="swatch_calibration_violet">Violeta calibração</string>
+    <string name="swatch_signal_yellow">Amarelo sinal</string>
+    <string name="swatch_cobalt_blue">Azul cobalto</string>
+    <string name="swatch_crimson_red">Vermelho carmesim</string>
+    <string name="swatch_emerald_green">Verde esmeralda</string>
+    <string name="swatch_jet_black">Preto intenso</string>
+    <string name="swatch_chalk_white">Branco giz</string>
+
+    <!-- Distribution Channels -->
+    <string name="dist_channel_foss">FOSS (F-Droid / GitHub)</string>
+    <string name="dist_channel_play">Google Play</string>
+
+    <!-- Canvas & Widget -->
+    <string name="cd_spool_gauge">Medidor do carretel: %1$d gramas restantes, %2$d%% cheio</string>
+    <string name="spool_gauge_grams">%1$dg</string>
+    <string name="spool_gauge_percent">%1$d%%</string>
+    <string name="cd_quote_breakdown_bar">Barra de divisão de custos</string>
+    <string name="widget_summary_counts">%1$d carretéis · %2$d baixos</string>
+    <string name="widget_lowest_spool_header">MENOR CARRETEL</string>
+    <string name="widget_last_quote_header">ÚLTIMO ORÇAMENTO</string>
+    <string name="widget_empty_spool">Toque para adicionar seu primeiro carretel</string>
+    <string name="widget_empty_quote">Nenhum orçamento salvo</string>
+    <string name="widget_spool_grams_format">%1$s %2$s: %3$d g</string>
+    <string name="widget_quote_line_format">%1$s · $%2$.2f</string>
+
+    <!-- Vault Screen -->
+    <string name="vault_recent_deductions">Deduções de impressão recentes</string>
+    <string name="vault_deducted_grams_format">-%1$d g</string>
+    <string name="vault_welcome_title">Bancada Maker offline pronta</string>
+    <string name="vault_welcome_body">Acompanhe gramas e metros restantes, pese carretéis descontando a tara e calcule custos reais de impressão FDM sem nuvem ou anúncios.</string>
+    <string name="cd_dismiss_welcome">Dispensar cartão inicial</string>
+    <string name="vault_kpi_spools">CARRETÉIS</string>
+    <string name="vault_kpi_on_rack">NA PRATELEIRA</string>
+    <string name="vault_kpi_on_rack_value">%1$.2f kg</string>
+    <string name="vault_kpi_low" formatted="false">BAIXO (&lt;200g)</string>
+    <string name="vault_filter_all">Todos</string>
+    <string name="cd_weigh_spool">Pesar carretel na balança</string>
+    <string name="cd_edit_spool">Editar %1$s</string>
+    <string name="vault_btn_deduct_print">Descontar</string>
+    <string name="vault_btn_scale">Balança</string>
+    <string name="vault_meters_left">Restam %1$.0f m</string>
+    <string name="vault_temps_format">%1$d°/%2$d°C</string>
+    <string name="vault_chip_low">BAIXO</string>
+    <string name="vault_empty_title">Nenhum carretel neste filtro</string>
+    <string name="vault_empty_body">Adicione um carretel PLA, PETG, ABS, TPU ou ASA para controlar gramas e metros offline.</string>
+    <string name="vault_btn_add_spool">Adicionar carretel</string>
+
+    <!-- Vault Dialogs -->
+    <string name="dialog_add_spool_title">Adicionar carretel de filamento</string>
+    <string name="dialog_edit_spool_title">Editar carretel</string>
+    <string name="dialog_color_swatch_label">Amostra de cor (%1$s)</string>
+    <string name="dialog_btn_save_spool">Salvar carretel</string>
+    <string name="dialog_label_brand">Marca (ex.: Prusament, Polymaker)</string>
+    <string name="dialog_label_spool_name">Nome / Linha do carretel</string>
+    <string name="dialog_label_material">Material</string>
+    <string name="dialog_label_remaining_g">Restante (g)</string>
+    <string name="dialog_label_net_spool_g">Peso líquido (g)</string>
+    <string name="dialog_label_price_usd">Preço ($)</string>
+    <string name="dialog_label_empty_tare_g">Tara vazia (g)</string>
+    <string name="dialog_label_dia_mm">Diâm. (mm)</string>
+    <string name="dialog_label_humidity_pct" formatted="false">Umidade (%)</string>
+    <string name="dialog_default_brand">Genérico</string>
+
+    <string name="dialog_deduct_title">Registrar e descontar</string>
+    <string name="dialog_deduct_default_job">Suporte de bancada</string>
+    <string name="dialog_deduct_spool_left">%1$s %2$s (%3$d g restantes)</string>
+    <string name="dialog_deduct_label_job">Nome do trabalho</string>
+    <string name="dialog_deduct_label_grams">Gramas usadas</string>
+    <string name="dialog_deduct_label_hours">Horas</string>
+    <string name="dialog_deduct_after_print">APÓS IMPRIMIR</string>
+    <string name="dialog_deduct_after_grams_value">%1$d g</string>
+    <string name="dialog_deduct_filament_cost">CUSTO FILAMENTO</string>
+    <string name="dialog_deduct_fallback_job">Trabalho 3D</string>
+    <string name="dialog_deduct_btn_confirm">Descontar gramas</string>
+
+    <string name="dialog_scale_title">Peso na balança -&gt; Metros</string>
+    <string name="dialog_scale_body">Pese %1$s %2$s em uma balança de cozinha e subtraia a tara do carretel vazio.</string>
+    <string name="dialog_scale_label_gross">Peso bruto na balança (g)</string>
+    <string name="dialog_scale_label_tare">Tara do carretel vazio (g)</string>
+    <string name="dialog_scale_net_filament">FILAMENTO LÍQUIDO</string>
+    <string name="dialog_scale_remaining_len">COMPR. RESTANTE</string>
+    <string name="dialog_scale_remaining_m_value">%1$.1f m</string>
+    <string name="dialog_scale_btn_apply">Atualizar carretel</string>
+
+    <!-- Quote Screen -->
+    <string name="quote_saved_quotes_header">Orçamentos salvos</string>
+    <string name="quote_title_commercial">PREÇO UNITÁRIO ORÇADO</string>
+    <string name="quote_title_base">CUSTO BASE REAL</string>
+    <string name="quote_margin_badge">%1$s%% MARGEM</string>
+    <string name="quote_row_filament">Filamento (%1$d g)</string>
+    <string name="quote_row_electricity">Energia (%1$s kWh)</string>
+    <string name="quote_row_failure_buffer">Margem de falha</string>
+    <string name="quote_row_depreciation_labor">Depreciação e mão de obra</string>
+    <string name="quote_row_extras_fee">Extras e taxa plataforma</string>
+    <string name="quote_row_net_profit">Lucro líquido / unid.</string>
+    <string name="quote_btn_save">Salvar orçamento</string>
+    <string name="quote_btn_log_deduct">Registrar e deduzir</string>
+    <string name="quote_btn_markdown">Markdown</string>
+    <string name="quote_btn_pdf_invoice">Fatura PDF</string>
+    <string name="quote_core_inputs_title">Trabalho e filamento</string>
+    <string name="quote_label_job_name">Nome do trabalho</string>
+    <string name="quote_label_filament_g">Filamento (g)</string>
+    <string name="quote_label_print_time_h">Tempo (h)</string>
+    <string name="quote_label_watts">Watts (W)</string>
+    <string name="quote_label_kwh_rate">$/kWh</string>
+    <string name="quote_label_failure_pct" formatted="false">Margem de falha (%)</string>
+    <string name="quote_multispool_title">Carretéis multicolor</string>
+    <string name="quote_multispool_accent_default">Cor de destaque</string>
+    <string name="quote_multispool_item_format">%1$s · %2$d g</string>
+    <string name="cd_remove_extra_spool">Remover carretel extra</string>
+    <string name="quote_commercial_title">Orçamento comercial</string>
+    <string name="quote_batch_matrix_title">Tabela de desconto por lote</string>
+    <string name="quote_batch_row_label">%1$dx (%2$d%% desc.) · %3$s/un</string>
+    <string name="quote_label_customer">Cliente / Empresa</string>
+    <string name="quote_label_machine_hr">Máquina $/h</string>
+    <string name="quote_label_labor_min">Trabalho (min)</string>
+    <string name="quote_label_labor_hr">Mão de obra $/h</string>
+    <string name="quote_label_inserts">Insertos ($)</string>
+    <string name="quote_label_fee_pct" formatted="false">Taxa (%)</string>
+    <string name="quote_label_margin_pct" formatted="false">Margem (%)</string>
+    <string name="quote_promo_title">Orçamento comercial e lotes</string>
+    <string name="quote_promo_body">Adicione depreciação da impressora, mão de obra de acabamento, insertos, taxas de plataforma, múltiplos carretéis e PDF/Markdown com sua marca.</string>
+    <string name="quote_legend_filament">Filamento</string>
+    <string name="quote_legend_power">Energia</string>
+    <string name="quote_legend_buffer">Reserva</string>
+    <string name="quote_legend_machine">Máquina</string>
+    <string name="quote_legend_labor_fees">Obra/Taxas</string>
+    <string name="quote_legend_profit">Lucro</string>
+    <string name="quote_saved_row_subtitle">%1$s · %2$d g · Toque para carregar</string>
+    <string name="cd_delete_quote">Excluir orçamento %1$s</string>
+
+    <!-- Dry Lab & AI Screen -->
+    <string name="drylab_humidity_header">Monitor de umidade e secagem</string>
+    <string name="drylab_ai_title">Consultor IA de preços e filamento</string>
+    <string name="drylab_engine_label">Motor: %1$s</string>
+    <string name="drylab_ai_promo_body">Analisa margens do orçamento atual, alerta carretéis sensíveis à umidade e sugere temperaturas de secagem e trocas de material.</string>
+    <string name="drylab_prompt_label">Pergunta opcional (ex.: peça externa UV?)</string>
+    <string name="drylab_btn_analyze">Analisar orçamento e carretéis</string>
+    <string name="drylab_result_drying">Secagem: %1$s</string>
+    <string name="drylab_result_swap">Sugestão de troca: %1$s</string>
+    <string name="drylab_result_source">Fonte: %1$s</string>
+    <string name="drylab_status_ok">SECO OK</string>
+    <string name="drylab_status_watch">VER UR</string>
+    <string name="drylab_status_dry_now">SECAR JÁ</string>
+    <string name="drylab_storage_line">Armazenagem: %1$d%% UR (Seguro &lt;= %2$d%%) · %3$s</string>
+    <string name="drylab_btn_log_dry">Secar</string>
+    <string name="drylab_btn_pro">Pro</string>
+    <string name="drylab_reference_title">Tabela offline de secagem</string>
+    <string name="drylab_reference_label">%1$s (máx. %2$d%% UR)</string>
+    <string name="drylab_reference_value">%1$d°C · %2$dh</string>
+    <string name="drylab_dialog_title">Registrar ciclo de secagem</string>
+    <string name="drylab_dialog_default_notes">Secadora de filamento + sílica nova</string>
+    <string name="drylab_dialog_label_temp">Temp. (°C)</string>
+    <string name="drylab_dialog_label_humidity" formatted="false">Umidade após secagem (%)</string>
+    <string name="drylab_dialog_label_notes">Notas</string>
+    <string name="drylab_dialog_btn_save">Salvar ciclo</string>
+
+    <!-- Settings Screen -->
+    <string name="settings_foss_title" formatted="false">Cofre 100% offline</string>
+    <string name="settings_foss_subtitle">Edição FOSS · Sem permissão de rede, sem rastreadores.</string>
+    <string name="settings_foss_body">Todos os carretéis, deduções e orçamentos ficam apenas no seu aparelho. Use o backup JSON/CSV abaixo quando quiser.</string>
+    <string name="settings_account_title">Conta e sincronização na nuvem</string>
+    <string name="settings_account_subtitle">O backup opcional na nuvem mantém carretéis, orçamentos salvos e padrões da oficina sincronizados entre dispositivos.</string>
+    <string name="settings_btn_sign_in">Entrar / Criar conta</string>
+    <string name="settings_btn_sync_now">Sincronizar</string>
+    <string name="settings_btn_log_out">Sair</string>
+    <string name="settings_btn_delete_account">Excluir conta</string>
+    <string name="settings_sync_idle">Pronto para sincronizar</string>
+    <string name="settings_sync_syncing">Sincronizando seu estoque…</string>
+    <string name="settings_sync_just_now">agora mesmo</string>
+    <string name="settings_sync_synced">Sincronizado às %1$s · %2$d carretéis</string>
+    <string name="settings_sync_failed">Falha na sincronização</string>
+
+    <string name="settings_plan_title">Assinatura e plano</string>
+    <string name="settings_plan_pro_body">Oficina Pro ativa — Orçamentos comerciais, múltiplos carretéis, registros de secagem, faturas PDF e consultor IA liberados.</string>
+    <string name="settings_plan_free_body">Bancada Grátis ativa — faça upgrade quando quiser para orçamentos comerciais, secagem, PDF e consultor IA.</string>
+    <string name="settings_btn_view_plans">Ver planos e comparar</string>
+
+    <string name="settings_prefs_title">Preferências do app</string>
+    <string name="theme_system">Sistema</string>
+    <string name="theme_light">Claro</string>
+    <string name="theme_dark">Escuro</string>
+    <string name="settings_dynamic_color_title">Cores dinâmicas Material You</string>
+    <string name="settings_dynamic_color_subtitle">Desativado por padrão para manter as cores Extruder Industrial</string>
+    <string name="settings_haptics_title">Resposta tátil</string>
+    <string name="settings_haptics_subtitle">Vibração sutil ao deduzir carretel ou tocar no medidor</string>
+
+    <string name="settings_workshop_title">Oficina e marca nos orçamentos</string>
+    <string name="settings_workshop_studio_label">Nome do estúdio (para PDFs)</string>
+    <string name="settings_workshop_rate_label">Tarifa ($/kWh)</string>
+    <string name="settings_workshop_watts_label">Impressora (W)</string>
+    <string name="settings_workshop_btn_save">Salvar padrões</string>
+
+    <string name="settings_data_privacy_title">Dados e privacidade</string>
+    <string name="settings_data_privacy_body">Seu estoque é seu. Exporte ou restaure seu cofre de carretéis em JSON ou CSV aberto a qualquer momento.</string>
+    <string name="settings_btn_export_json">Exportar JSON</string>
+    <string name="settings_btn_export_csv">Exportar CSV</string>
+    <string name="settings_btn_import_json">Importar JSON</string>
+    <string name="settings_btn_clear_cache">Limpar cache</string>
+    <string name="settings_btn_privacy_policy">Política de privacidade</string>
+    <string name="settings_btn_terms">Termos de serviço</string>
+
+    <string name="settings_about_title">Sobre e comunidade</string>
+    <string name="settings_version_channel">v%1$s · %2$s</string>
+    <string name="settings_btn_licenses">Licenças de código aberto</string>
+
+    <string name="settings_dev_title">Opções de desenvolvedor e prévia</string>
+    <string name="settings_dev_subtitle">Teste os modos Grátis e Oficina Pro localmente</string>
+    <string name="settings_dev_free">Bancada Grátis</string>
+    <string name="settings_dev_pro">Prévia Pro</string>
+
+    <string name="dialog_import_title">Colar backup JSON</string>
+    <string name="dialog_import_label">JSON de backup SpoolLedger</string>
+
+    <!-- Subscription Screen -->
+    <string name="sub_title">Planos SpoolLedger</string>
+    <string name="cd_close_plans">Fechar planos</string>
+    <string name="sub_plan_monthly_title">Mensal</string>
+    <string name="sub_plan_monthly_price">$3.99 / mês</string>
+    <string name="sub_plan_monthly_subtitle">Flexível mês a mês</string>
+    <string name="sub_plan_yearly_title">Anual</string>
+    <string name="sub_plan_yearly_price">$24.99 / ano</string>
+    <string name="sub_plan_yearly_subtitle">$2.08/mês cobrado por ano</string>
+    <string name="sub_plan_yearly_badge" formatted="false">ECONOMIZE 48%</string>
+    <string name="sub_plan_lifetime_title">Vitalício</string>
+    <string name="sub_plan_lifetime_price">$49.99 único</string>
+    <string name="sub_plan_lifetime_subtitle">Pague uma vez, Pro para sempre</string>
+    <string name="sub_plan_lifetime_badge">MELHOR VALOR</string>
+    <string name="sub_upgrade_dialog_title">Cobrança do Google Play em breve</string>
+    <string name="sub_upgrade_dialog_body">O checkout na Play Store para %1$s (%2$s) ainda não está conectado nesta versão. Você já pode testar todos os recursos da Oficina Pro gratuitamente usando o Modo Prévia.</string>
+    <string name="sub_upgrade_btn_enable">Ativar prévia Pro</string>
+    <string name="sub_upgrade_btn_not_now">Agora não</string>
+    <string name="sub_current_plan_label">Plano atual</string>
+    <string name="sub_plan_pro_name">Oficina Pro</string>
+    <string name="sub_plan_pro_desc">Orçamento comercial, múltiplos carretéis, registros de secagem, faturas PDF e consultor IA liberados.</string>
+    <string name="sub_plan_free_desc">Seu estoque de carretéis, calculadora com tara e custo base são grátis para sempre.</string>
+    <string name="sub_btn_switch_free">Voltar para Bancada Grátis</string>
+    <string name="sub_btn_try_pro">Testar recursos Pro grátis</string>
+    <string name="sub_choose_plan_title">Escolha o plano Oficina Pro</string>
+    <string name="sub_btn_pro_active">Oficina Pro ativa</string>
+    <string name="sub_btn_upgrade_with">Assinar %1$s</string>
+    <string name="sub_compare_title">Bancada Grátis vs Oficina Pro</string>
+    <string name="sub_compare_free_header">Incluído grátis para sempre</string>
+    <string name="sub_free_f1">Estoque ilimitado de carretéis e filtros</string>
+    <string name="sub_free_f2">Calculadora de gramas e metros descontando tara</string>
+    <string name="sub_free_f3">Custo base real (filamento + kWh + reserva de falha)</string>
+    <string name="sub_free_f4">Dedução em um toque e widget na tela inicial</string>
+    <string name="sub_free_f5">Exportação e restauração em JSON e CSV</string>
+    <string name="sub_compare_pro_header">Recursos da Oficina Pro</string>
+    <string name="sub_pro_f1">Orçamento comercial (depreciação, mão de obra, taxas e margem)</string>
+    <string name="sub_pro_f2">Alocações multicolor / múltiplos carretéis</string>
+    <string name="sub_pro_f3">Tabela de desconto por lote (1x–50x)</string>
+    <string name="sub_pro_f4">Monitor de umidade e registros de secagem</string>
+    <string name="sub_pro_f5">Faturas PDF com marca e orçamentos Markdown</string>
+    <string name="sub_pro_f6">Consultor IA de preços e filamento</string>
+    <string name="sub_btn_restore">Restaurar compras</string>
+    <string name="sub_btn_manage">Gerenciar plano</string>
+
+    <!-- Auth Screen -->
+    <string name="auth_title">Conta da bancada</string>
+    <string name="auth_btn_continue_offline">Continuar sem conta (modo offline)</string>
+    <string name="auth_hero_title_create">Crie sua conta da bancada</string>
+    <string name="auth_hero_title_signin">Sincronize sua bancada Maker</string>
+    <string name="auth_hero_body">Backup criptografado opcional na nuvem para seu estoque de carretéis, orçamentos salvos e padrões da oficina.</string>
+    <string name="auth_hero_demo_note">Modo de demonstração local ativo nesta versão.</string>
+    <string name="auth_btn_google">Continuar com Google</string>
+    <string name="auth_or_email">OU USE E-MAIL</string>
+    <string name="auth_btn_create_submit">Criar conta da bancada</string>
+    <string name="auth_btn_email_submit">Entrar com e-mail</string>
+    <string name="auth_btn_forgot">Esqueceu a senha?</string>
+    <string name="auth_tab_sign_in">Entrar</string>
+    <string name="auth_tab_create">Criar conta</string>
+    <string name="auth_label_studio_name">Nome do Maker / Estúdio</string>
+    <string name="auth_label_email">Endereço de e-mail</string>
+    <string name="auth_label_password">Senha (mín. 6 caracteres)</string>
+    <string name="cd_hide_password">Ocultar senha</string>
+    <string name="cd_show_password">Mostrar senha</string>
+    <string name="auth_reset_title">Redefinir senha</string>
+    <string name="auth_reset_body">Informe o e-mail da sua conta e enviaremos um link de redefinição.</string>
+    <string name="auth_reset_btn_send">Enviar link</string>
+
+    <!-- Legal & Account Dialogs -->
+    <string name="dialog_logout_title">Sair da conta na nuvem?</string>
+    <string name="dialog_logout_body">Seu estoque local, registros de impressão e orçamentos salvos continuam seguros neste aparelho. O backup na nuvem ficará pausado até você entrar novamente.</string>
+    <string name="dialog_delete1_title">Excluir conta na nuvem?</string>
+    <string name="dialog_delete1_body">Isso remove permanentemente sua conta na nuvem do SpoolLedger e todos os backups sincronizados. Os carretéis locais permanecem no aparelho até você desinstalar o app.</string>
+    <string name="dialog_delete1_keep">Manter conta</string>
+    <string name="dialog_delete2_title">Confirmar exclusão permanente</string>
+    <string name="dialog_delete2_account_label">Conta: %1$s</string>
+    <string name="dialog_delete2_fallback_profile">Perfil conectado</string>
+    <string name="dialog_delete2_warning">Esta ação não pode ser desfeita. Seus dados na nuvem e credenciais serão apagados.</string>
+    <string name="dialog_delete2_btn_confirm">Excluir conta para sempre</string>
+    <string name="dialog_reauth_title">Confirme seu login</string>
+    <string name="dialog_reauth_default_msg">Para sua segurança, confirme seu login antes de excluir sua conta na nuvem.</string>
+    <string name="dialog_reauth_label_password">Senha atual</string>
+    <string name="dialog_reauth_btn_google">Confirmar com Google</string>
+    <string name="dialog_reauth_btn_email">Confirmar e excluir</string>
+    <string name="dialog_clear_cache_title">Limpar cache local?</string>
+    <string name="dialog_clear_cache_body">Remove PDFs temporários de orçamentos exportados e respostas em cache do consultor. Seus carretéis e orçamentos salvos permanecem intactos.</string>
+
+    <string name="legal_privacy_foss" formatted="false">O SpoolLedger (Edição FOSS) opera 100% offline, sem permissões de rede, sem anúncios e sem análises ou telemetria.\n\nTodos os carretéis, deduções de impressão, ciclos de secagem e orçamentos ficam exclusivamente no banco de dados local do seu aparelho. Você pode exportar ou apagar seus dados quando quiser.</string>
+    <string name="legal_privacy_play">O SpoolLedger armazena seu estoque de carretéis, registros e orçamentos localmente no seu aparelho primeiro.\n\nConta e sincronização opcional: se você optar por entrar com Google ou e-mail/senha, o SpoolLedger armazena seu instantâneo criptografado em um espaço isolado na nuvem.\n\nZero anúncios e zero venda de dados: o SpoolLedger não inclui SDKs de anúncios e nunca vende seus dados. Você pode exportar backups JSON/CSV ou excluir sua conta em Ajustes -&gt; Conta.</string>
+    <string name="legal_terms_body">O SpoolLedger é fornecido como utilitário de oficina para controlar estoque de filamento 3D, estimar custos de material e energia e registrar secagens.\n\nOrçamentos e sugestões de material são estimativas — sempre verifique temperaturas de bico/mesa, pesos e preços antes da produção comercial.\n\nO SpoolLedger é software de código aberto sob a Licença MIT. Assinaturas opcionais no Google Play seguem os termos de cobrança do Google Play.</string>
+    <string name="legal_licenses_body">SpoolLedger — Licença MIT\n\nFontes incluídas (SIL Open Font License 1.1):\n• Space Grotesk\n• IBM Plex Sans\n• JetBrains Mono\n\nBibliotecas (Licença Apache 2.0):\n• Kotlin &amp; kotlinx.coroutines &amp; kotlinx.serialization\n• AndroidX Jetpack Compose, Material 3, Room, DataStore, Glance, Navigation</string>
+
+    <!-- Status, Errors & Sharing -->
+    <string name="status_cleared_cache">Cache limpo</string>
+    <string name="status_loaded_quote">Orçamento \"%1$s\" carregado</string>
+    <string name="status_signed_out">Desconectado — carretéis locais seguem seguros</string>
+    <string name="status_signed_in_as">Conectado como %1$s</string>
+    <string name="err_sign_in_failed">Falha no login. Tente novamente.</string>
+    <string name="info_reset_sent">E-mail de redefinição enviado para %1$s.</string>
+    <string name="err_reset_failed">Não foi possível enviar o e-mail.</string>
+    <string name="status_sign_in_to_sync">Entre primeiro para sincronizar seu estoque</string>
+    <string name="status_synced_counts">Sincronizados %1$d carretéis e %2$d orçamentos</string>
+    <string name="err_cloud_sync_failed">Falha na sincronização na nuvem</string>
+    <string name="status_cloud_deleted">Conta na nuvem excluída. Carretéis locais preservados.</string>
+    <string name="err_verification_failed">Falha na verificação. Tente novamente.</string>
+    <string name="status_saved_spool">Salvo %1$s %2$s</string>
+    <string name="status_removed_spool">Carretel removido do estoque</string>
+    <string name="status_deleted_quote">Orçamento salvo excluído</string>
+    <string name="status_updated_weight">Peso atualizado para %1$d g</string>
+    <string name="status_deducted_grams">Descontados %1$d g para %2$s</string>
+    <string name="status_select_spool">Selecione um carretel</string>
+    <string name="status_pro_for_drying">Ative ou assine o Pro para registrar secagens</string>
+    <string name="status_logged_drying">Secagem a %1$d°C registrada (%2$d%% UR)</string>
+    <string name="status_checked_play_purchases">Compras do Google Play verificadas</string>
+    <string name="status_no_play_purchases">Nenhuma compra anterior encontrada nesta versão</string>
+    <string name="status_pro_active">SpoolLedger Pro ativo</string>
+    <string name="status_free_bench">Alternado para Bancada Grátis</string>
+    <string name="status_defaults_updated">Padrões da oficina atualizados</string>
+    <string name="status_csv_ready">Inventário CSV pronto</string>
+    <string name="status_json_ready">Backup JSON pronto</string>
+    <string name="status_imported_spools">Importado(s) %1$d carretel(éis) ao estoque</string>
+    <string name="status_invalid_json">Formato JSON de backup inválido</string>
+    <string name="status_saved_quote">Orçamento salvo para %1$s</string>
+    <string name="status_fallback_print_job">impressão</string>
+    <string name="status_pro_for_advisor">Ative o Pro para usar o Consultor IA</string>
+    <string name="err_advisor_generic">Erro no consultor</string>
+    <string name="quote_fallback_material_summary">Filamento personalizado</string>
+    <string name="quote_fallback_job_name">Orçamento 3D</string>
+    <string name="advisor_fallback_job_name">Orçamento atual</string>
+
+    <string name="share_backup_subject">Backup de estoque SpoolLedger</string>
+    <string name="share_quote_subject">Orçamento %1$s</string>
+    <string name="share_quote_pdf_chooser">Compartilhar orçamento em PDF</string>
+    <string name="err_no_pdf_app">Nenhum app para compartilhar PDF</string>
+    <string name="msg_open_play_subscriptions">Abra Assinaturas do Google Play no navegador</string>
+    <string name="msg_thanks_supporting">Obrigado por apoiar o SpoolLedger!</string>
+    <string name="share_app_message">Conheça o SpoolLedger — estoque de filamento 3D e calculadora de custos offline: https://github.com/maansinghsidhu/spool-ledger</string>
+    <string name="share_app_subject">SpoolLedger — Custos e estoque 3D</string>
+    <string name="msg_feedback_github">Envie feedback via GitHub Issues</string>
+    <string name="err_no_sharing_app">Nenhum app de compartilhamento encontrado</string>
+
+    <!-- Exported Markdown & PDF Quotes -->
+    <string name="export_md_title"># %1$s — Orçamento de impressão 3D</string>
+    <string name="export_md_job">- **Trabalho**: %1$s</string>
+    <string name="export_md_customer">- **Cliente**: %1$s</string>
+    <string name="export_md_filament">- **Filamento**: %1$s</string>
+    <string name="export_md_duration">- **Tempo estimado**: %1$s h</string>
+    <string name="export_md_cost_header">## Detalhamento de custos</string>
+    <string name="export_md_table_header">| Item | Valor |</string>
+    <string name="export_md_row_material">| Material (%1$d g) | $%2$s |</string>
+    <string name="export_md_row_electricity">| Energia (%1$s kWh) | $%2$s |</string>
+    <string name="export_md_row_failure">| Margem de falha (%1$d%%) | $%2$s |</string>
+    <string name="export_md_row_depreciation">| Depreciação da máquina | $%1$s |</string>
+    <string name="export_md_row_labor">| Mão de obra de acabamento | $%1$s |</string>
+    <string name="export_md_row_extras">| Ferragens e embalagem | $%1$s |</string>
+    <string name="export_md_row_fees">| Taxas de plataforma | $%1$s |</string>
+    <string name="export_md_row_quoted_price">| **Preço unitário orçado** | **$%1$s** |</string>
+    <string name="export_md_row_base_cost">| **Custo base real** | **$%1$s** |</string>
+    <string name="export_md_batch_header">## Preços por volume</string>
+    <string name="export_md_batch_table_header">| Qtd | Desc. | Preço un. | Total lote |</string>
+    <string name="export_md_batch_row">| %1$d | %2$d%% | $%3$s | $%4$s |</string>
+    <string name="export_md_footer">_Gerado offline com SpoolLedger_</string>
+
+    <string name="export_pdf_subtitle">ORÇAMENTO DE PRODUÇÃO 3D</string>
+    <string name="export_pdf_job">Trabalho: %1$s</string>
+    <string name="export_pdf_customer">Cliente: %1$s</string>
+    <string name="export_pdf_summary">Filamento: %1$d g  |  Duração: %2$s h</string>
+    <string name="export_pdf_batch_header">FAIXAS DE VOLUME</string>
+    <string name="export_pdf_batch_row">%1$d unids (%2$d%% desc.): $%3$s/un  -&gt;  $%4$s</string>
+    <string name="export_pdf_line_material">Custo de material</string>
+    <string name="export_pdf_line_electricity">Energia (%1$s kWh)</string>
+    <string name="export_pdf_line_failure">Margem de falha</string>
+    <string name="export_pdf_line_depreciation">Depreciação da impressora</string>
+    <string name="export_pdf_line_labor">Mão de obra</string>
+    <string name="export_pdf_line_extras">Ferragens e embalagem</string>
+    <string name="export_pdf_line_fees">Taxas de venda</string>
+    <string name="export_pdf_line_quoted">PREÇO UNITÁRIO ORÇADO</string>
+    <string name="export_pdf_line_base">CUSTO BASE TOTAL</string>
+
+    <!-- AI Advisor -->
+    <string name="advisor_engine_on_device">Consultor inteligente de filamento local</string>
+    <string name="advisor_engine_gemini">Consultor inteligente Gemini 2.5 Flash</string>
+    <string name="advisor_label_on_device">Consultor inteligente local</string>
+</resources>

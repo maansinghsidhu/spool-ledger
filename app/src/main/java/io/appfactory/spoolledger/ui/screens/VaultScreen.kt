@@ -36,8 +36,10 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.hapticfeedback.HapticFeedbackType
 import androidx.compose.ui.platform.LocalHapticFeedback
 import androidx.compose.ui.platform.testTag
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
+import io.appfactory.spoolledger.R
 import io.appfactory.spoolledger.domain.FilamentMaterial
 import io.appfactory.spoolledger.domain.FilamentSpool
 import io.appfactory.spoolledger.ui.SpoolLedgerUiState
@@ -45,7 +47,6 @@ import io.appfactory.spoolledger.ui.components.IndustrialCard
 import io.appfactory.spoolledger.ui.components.MetricChip
 import io.appfactory.spoolledger.ui.components.SpoolRingGaugeCanvas
 import io.appfactory.spoolledger.ui.components.TestTags
-import java.util.Locale
 
 @Composable
 fun VaultScreen(
@@ -114,7 +115,7 @@ fun VaultScreen(
         if (state.recentPrintJobs.isNotEmpty()) {
             item(key = "recent_jobs_header") {
                 Text(
-                    text = "Recent Print Deductions",
+                    text = stringResource(R.string.vault_recent_deductions),
                     style = MaterialTheme.typography.titleMedium,
                     modifier = Modifier.padding(top = 6.dp),
                 )
@@ -157,7 +158,7 @@ private fun RecentPrintJobRow(
                 )
             }
             Text(
-                text = "-${gramsUsed.toInt()} g",
+                text = stringResource(R.string.vault_deducted_grams_format, gramsUsed.toInt()),
                 style = MaterialTheme.typography.labelLarge,
                 color = MaterialTheme.colorScheme.primary,
             )
@@ -174,16 +175,14 @@ private fun WelcomeBenchCard(onDismiss: () -> Unit) {
         ) {
             Column(modifier = Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(4.dp)) {
                 Text(
-                    text = "Offline Maker Bench Ready",
+                    text = stringResource(R.string.vault_welcome_title),
                     style = MaterialTheme.typography.titleMedium,
                     color = MaterialTheme.colorScheme.primary,
                     maxLines = 1,
                     overflow = TextOverflow.Ellipsis,
                 )
                 Text(
-                    text =
-                    "Track remaining grams & meters, weigh spools minus tare, " +
-                        "and quote true FDM print costs with zero cloud or ads.",
+                    text = stringResource(R.string.vault_welcome_body),
                     style = MaterialTheme.typography.bodyMedium,
                     color = MaterialTheme.colorScheme.onSurfaceVariant,
                 )
@@ -192,7 +191,7 @@ private fun WelcomeBenchCard(onDismiss: () -> Unit) {
                 onClick = onDismiss,
                 modifier = Modifier.testTag(TestTags.BTN_DISMISS_ONBOARDING),
             ) {
-                Icon(Icons.Outlined.Close, contentDescription = "Dismiss welcome card")
+                Icon(Icons.Outlined.Close, contentDescription = stringResource(R.string.cd_dismiss_welcome))
             }
         }
     }
@@ -205,17 +204,17 @@ private fun BenchKpiRow(state: SpoolLedgerUiState) {
         horizontalArrangement = Arrangement.spacedBy(8.dp),
     ) {
         MetricChip(
-            label = "SPOOLS",
+            label = stringResource(R.string.vault_kpi_spools),
             value = "${state.spools.size}",
             modifier = Modifier.weight(1f),
         )
         MetricChip(
-            label = "ON RACK",
-            value = String.format(Locale.US, "%.2f kg", state.totalRemainingKg),
+            label = stringResource(R.string.vault_kpi_on_rack),
+            value = stringResource(R.string.vault_kpi_on_rack_value, state.totalRemainingKg),
             modifier = Modifier.weight(1f),
         )
         MetricChip(
-            label = "LOW (<200g)",
+            label = stringResource(R.string.vault_kpi_low),
             value = "${state.lowSpoolCount}",
             accentColor =
             if (state.lowSpoolCount > 0) {
@@ -238,14 +237,14 @@ private fun MaterialFilterBar(
             FilterChip(
                 selected = selected == null,
                 onClick = { onSelect(null) },
-                label = { Text("All") },
+                label = { Text(stringResource(R.string.vault_filter_all)) },
             )
         }
         items(FilamentMaterial.entries, key = { it.name }) { mat ->
             FilterChip(
                 selected = selected == mat,
                 onClick = { onSelect(if (selected == mat) null else mat) },
-                label = { Text(mat.displayName) },
+                label = { Text(stringResource(mat.displayNameRes)) },
             )
         }
     }
@@ -260,6 +259,9 @@ private fun SpoolVaultCard(
     onScale: () -> Unit,
     onEdit: () -> Unit,
 ) {
+    val weighLabel = stringResource(R.string.cd_weigh_spool)
+    val editLabel = stringResource(R.string.cd_edit_spool, spool.name)
+    val materialLabel = stringResource(spool.material.displayNameRes)
     IndustrialCard {
         Column(
             modifier = Modifier.fillMaxWidth().padding(14.dp),
@@ -275,7 +277,7 @@ private fun SpoolVaultCard(
                     remainingGrams = spool.remainingGrams,
                     spoolColorHex = spool.colorHex,
                     size = 92.dp,
-                    modifier = Modifier.clickable(onClickLabel = "Weigh spool on scale") { onScale() },
+                    modifier = Modifier.clickable(onClickLabel = weighLabel) { onScale() },
                 )
                 Column(
                     modifier = Modifier.weight(1f),
@@ -287,7 +289,7 @@ private fun SpoolVaultCard(
                         verticalAlignment = Alignment.CenterVertically,
                     ) {
                         Text(
-                            text = "${spool.brand} · ${spool.material.displayName}",
+                            text = "${spool.brand} · $materialLabel",
                             style = MaterialTheme.typography.labelLarge,
                             color = MaterialTheme.colorScheme.primary,
                             maxLines = 1,
@@ -295,7 +297,7 @@ private fun SpoolVaultCard(
                             modifier = Modifier.weight(1f),
                         )
                         IconButton(onClick = onEdit) {
-                            Icon(Icons.Outlined.Edit, contentDescription = "Edit ${spool.name}")
+                            Icon(Icons.Outlined.Edit, contentDescription = editLabel)
                         }
                     }
                     Text(
@@ -313,28 +315,41 @@ private fun SpoolVaultCard(
                 }
             }
 
-            Row(
-                modifier = Modifier.fillMaxWidth(),
-                horizontalArrangement = Arrangement.spacedBy(8.dp),
-            ) {
-                FilledTonalButton(
-                    onClick = onDeduct,
-                    modifier =
-                    Modifier
-                        .weight(1f)
-                        .then(if (isFirstCard) Modifier.testTag(TestTags.BTN_DEDUCT_FIRST) else Modifier),
-                ) {
-                    Text("Deduct Print", maxLines = 1, overflow = TextOverflow.Ellipsis)
-                }
-                OutlinedButton(
-                    onClick = onScale,
-                    modifier = Modifier.weight(1f),
-                ) {
-                    Icon(Icons.Outlined.Scale, contentDescription = null)
-                    Spacer(Modifier.padding(horizontal = 3.dp))
-                    Text("Scale", maxLines = 1, overflow = TextOverflow.Ellipsis)
-                }
-            }
+            SpoolCardActionsRow(isFirstCard = isFirstCard, onDeduct = onDeduct, onScale = onScale)
+        }
+    }
+}
+
+@Composable
+private fun SpoolCardActionsRow(
+    isFirstCard: Boolean,
+    onDeduct: () -> Unit,
+    onScale: () -> Unit,
+) {
+    Row(
+        modifier = Modifier.fillMaxWidth(),
+        horizontalArrangement = Arrangement.spacedBy(8.dp),
+    ) {
+        FilledTonalButton(
+            onClick = onDeduct,
+            modifier =
+            Modifier
+                .weight(1f)
+                .then(if (isFirstCard) Modifier.testTag(TestTags.BTN_DEDUCT_FIRST) else Modifier),
+        ) {
+            Text(
+                stringResource(R.string.vault_btn_deduct_print),
+                maxLines = 1,
+                overflow = TextOverflow.Ellipsis,
+            )
+        }
+        OutlinedButton(
+            onClick = onScale,
+            modifier = Modifier.weight(1f),
+        ) {
+            Icon(Icons.Outlined.Scale, contentDescription = null)
+            Spacer(Modifier.padding(horizontal = 3.dp))
+            Text(stringResource(R.string.vault_btn_scale), maxLines = 1, overflow = TextOverflow.Ellipsis)
         }
     }
 }
@@ -351,18 +366,29 @@ private fun SpoolMetaChips(
         horizontalArrangement = Arrangement.spacedBy(6.dp),
         verticalArrangement = Arrangement.spacedBy(4.dp),
     ) {
-        val metersLabel = String.format(Locale.US, "%.0f m left", spool.remainingMeters)
+        val metersLabel = stringResource(R.string.vault_meters_left, spool.remainingMeters)
         AssistChip(onClick = onScale, label = { Text(metersLabel, maxLines = 1) })
         if (spool.nozzleTempC > 0) {
             AssistChip(
                 onClick = onEdit,
-                label = { Text("${spool.nozzleTempC}°/${spool.bedTempC}°C", maxLines = 1) },
+                label = {
+                    Text(
+                        stringResource(R.string.vault_temps_format, spool.nozzleTempC, spool.bedTempC),
+                        maxLines = 1,
+                    )
+                },
             )
         }
         if (spool.isLow) {
             AssistChip(
                 onClick = onDeduct,
-                label = { Text("LOW", color = MaterialTheme.colorScheme.error, maxLines = 1) },
+                label = {
+                    Text(
+                        stringResource(R.string.vault_chip_low),
+                        color = MaterialTheme.colorScheme.error,
+                        maxLines = 1,
+                    )
+                },
             )
         }
     }
@@ -376,9 +402,9 @@ private fun EmptyVaultCard(onAddSpoolClick: () -> Unit) {
             horizontalAlignment = Alignment.CenterHorizontally,
             verticalArrangement = Arrangement.spacedBy(8.dp),
         ) {
-            Text("No spools match this filter", style = MaterialTheme.typography.titleMedium)
+            Text(stringResource(R.string.vault_empty_title), style = MaterialTheme.typography.titleMedium)
             Text(
-                text = "Add a PLA, PETG, ABS, TPU, or ASA spool to track remaining grams and meters offline.",
+                text = stringResource(R.string.vault_empty_body),
                 style = MaterialTheme.typography.bodyMedium,
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
             )
@@ -386,7 +412,7 @@ private fun EmptyVaultCard(onAddSpoolClick: () -> Unit) {
             Button(onClick = onAddSpoolClick) {
                 Icon(Icons.Outlined.Add, contentDescription = null)
                 Spacer(Modifier.padding(horizontal = 4.dp))
-                Text("Add Spool")
+                Text(stringResource(R.string.vault_btn_add_spool))
             }
         }
     }

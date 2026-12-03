@@ -1,0 +1,23 @@
+O SpoolLedger é o rastreador offline definitivo de estoque de filamentos 3D e calculadora de preços de impressão para makers FDM e resina. Pare de chutar os custos de material e controle com precisão cada grama de PLA, PETG, ABS, TPU e ASA na sua oficina.
+
+Seja em uma fazenda de impressão comercial ou na bancada de hobby, o SpoolLedger dá controle total sobre seu estoque de carretéis, orçamentos de impressão e deduções.
+
+RECURSOS GRATUITOS OFFLINE:
+- Estoque ilimitado de carretéis: acompanhe marca, material, cor exata, temperaturas de bico/mesa e peso restante.
+- Calculadora de metros descontando tara: converta peso líquido na balança (bruto menos tara do carretel vazio) em metros e horas restantes.
+- Calculadora de custo e energia: calcule o custo real de material com peso da peça, tarifa kWh, duração e reserva para falhas.
+- Dedução automática de gramas: registre impressões concluídas para descontar instantaneamente os gramas do carretel ativo.
+- Exportação e importação JSON/CSV: faça backup e restaure seu estoque e histórico localmente.
+- Widget na tela inicial: monitore avisos de filamento baixo e seu último orçamento salvo.
+
+RECURSOS DA OFICINA PRO:
+- Orçamento comercial: inclua depreciação por hora da impressora, mão de obra, insertos, taxas de marketplace e margem de lucro.
+- Alocação de múltiplos carretéis: gerencie impressões multimateriais com detalhamento por carretel.
+- Tabela de preços por volume: calcule faixas de desconto para pedidos em lote.
+- Registros de umidade e secagem: monitore materiais sensíveis à umidade (Náilon, PETG, TPU) com histórico de secagem.
+- Faturas PDF e orçamentos Markdown: exporte orçamentos profissionais prontos para clientes.
+- Consultor IA de preços e filamento: recomendações inteligentes de margem e troca de material.
+
+PRIVACIDADE E PLATAFORMA:
+- Versão Play: inclui login opcional com Google, e-mail e sincronização isolada na nuvem.
+- Versão FOSS: privacidade 100% offline sem rastreadores, sem permissão de internet, GMS ou Firebase.

@@ -1,0 +1,7 @@
+Rilis perdana SpoolLedger!
+- Brankas gulungan filamen offline lengkap & kalkulator sisa berat.
+- Kalkulator kutipan biaya cetak 3D FDM & resin dengan listrik & cadangan gagal.
+- Pengurangan stok sekali ketuk saat cetak selesai.
+- Pembuat kutipan komersial Pro dengan multi-gulungan, harga batch, dan faktur PDF.
+- Widget Glance dan pintasan aplikasi untuk pencatatan cepat.
+- 100% open-source tanpa iklan atau pelacakan pada versi FOSS.

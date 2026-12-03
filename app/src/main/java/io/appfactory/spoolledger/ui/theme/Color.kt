@@ -1,6 +1,8 @@
 package io.appfactory.spoolledger.ui.theme
 
+import androidx.annotation.StringRes
 import androidx.compose.ui.graphics.Color
+import io.appfactory.spoolledger.R
 
 // Extruder Industrial — Light (Matte Prototyping Bench)
 val LightBackground = Color(0xFFF5F6F8)
@@ -69,7 +71,26 @@ val ChartProfit = Color(0xFF10B981)
 data class SwatchPreset(
     val name: String,
     val hex: Long,
-)
+) {
+    @get:StringRes
+    val labelRes: Int
+        get() = swatchLabelRes(name)
+}
+
+@StringRes
+fun swatchLabelRes(name: String): Int =
+    when (name) {
+        "Prusa Orange" -> R.string.swatch_prusa_orange
+        "Machined Teal" -> R.string.swatch_machined_teal
+        "Graphite" -> R.string.swatch_graphite
+        "Calibration Violet" -> R.string.swatch_calibration_violet
+        "Signal Yellow" -> R.string.swatch_signal_yellow
+        "Cobalt Blue" -> R.string.swatch_cobalt_blue
+        "Crimson Red" -> R.string.swatch_crimson_red
+        "Emerald Green" -> R.string.swatch_emerald_green
+        "Jet Black" -> R.string.swatch_jet_black
+        else -> R.string.swatch_chalk_white
+    }
 
 val SpoolSwatchPresets: List<SwatchPreset> =
     listOf(

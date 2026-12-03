@@ -1,5 +1,6 @@
 package io.appfactory.spoolledger.ui.screens
 
+import androidx.annotation.StringRes
 import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
@@ -46,12 +47,16 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.geometry.CornerRadius
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.geometry.Size
+import androidx.compose.ui.platform.LocalLayoutDirection
 import androidx.compose.ui.platform.testTag
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.clearAndSetSemantics
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.semantics.testTagsAsResourceId
 import androidx.compose.ui.text.style.TextOverflow
+import androidx.compose.ui.unit.LayoutDirection
 import androidx.compose.ui.unit.dp
+import io.appfactory.spoolledger.R
 import io.appfactory.spoolledger.platform.AppTier
 import io.appfactory.spoolledger.ui.SpoolLedgerUiState
 import io.appfactory.spoolledger.ui.components.IndustrialCard
@@ -59,15 +64,47 @@ import io.appfactory.spoolledger.ui.components.ProBadge
 import io.appfactory.spoolledger.ui.components.TestTags
 import io.appfactory.spoolledger.ui.theme.SpoolMonoMedium
 
-private enum class BillingPlanOption(
-    val title: String,
-    val price: String,
-    val subtitle: String,
-    val badge: String?,
-) {
-    MONTHLY("Monthly", "$3.99 / mo", "Flexible month-to-month", null),
-    YEARLY("Yearly", "$24.99 / yr", "$2.08/mo billed annually", "SAVE 48%"),
-    LIFETIME("Lifetime", "$49.99 once", "Pay once, keep Pro forever", "BEST VALUE"),
+private enum class BillingPlanOption {
+    MONTHLY,
+    YEARLY,
+    LIFETIME,
+    ;
+
+    @get:StringRes
+    val titleRes: Int
+        get() =
+            when (this) {
+                MONTHLY -> R.string.sub_plan_monthly_title
+                YEARLY -> R.string.sub_plan_yearly_title
+                LIFETIME -> R.string.sub_plan_lifetime_title
+            }
+
+    @get:StringRes
+    val priceRes: Int
+        get() =
+            when (this) {
+                MONTHLY -> R.string.sub_plan_monthly_price
+                YEARLY -> R.string.sub_plan_yearly_price
+                LIFETIME -> R.string.sub_plan_lifetime_price
+            }
+
+    @get:StringRes
+    val subtitleRes: Int
+        get() =
+            when (this) {
+                MONTHLY -> R.string.sub_plan_monthly_subtitle
+                YEARLY -> R.string.sub_plan_yearly_subtitle
+                LIFETIME -> R.string.sub_plan_lifetime_subtitle
+            }
+
+    @get:StringRes
+    val badgeRes: Int?
+        get() =
+            when (this) {
+                MONTHLY -> null
+                YEARLY -> R.string.sub_plan_yearly_badge
+                LIFETIME -> R.string.sub_plan_lifetime_badge
+            }
 }
 
 @OptIn(ExperimentalMaterial3Api::class, ExperimentalComposeUiApi::class)
@@ -89,10 +126,13 @@ fun SubscriptionScreen(
         modifier = modifier.semantics { testTagsAsResourceId = true },
         topBar = {
             CenterAlignedTopAppBar(
-                title = { Text("SpoolLedger Plans", maxLines = 1, overflow = TextOverflow.Ellipsis) },
+                title = { Text(stringResource(R.string.sub_title), maxLines = 1, overflow = TextOverflow.Ellipsis) },
                 navigationIcon = {
                     IconButton(onClick = onClose, modifier = Modifier.testTag(TestTags.BTN_CLOSE_SUBSCRIPTION)) {
-                        Icon(Icons.AutoMirrored.Outlined.ArrowBack, contentDescription = "Close plans")
+                        Icon(
+                            Icons.AutoMirrored.Outlined.ArrowBack,
+                            contentDescription = stringResource(R.string.cd_close_plans),
+                        )
                     }
                 },
             )
@@ -146,22 +186,30 @@ private fun UpgradeComingSoonDialog(
     onDismiss: () -> Unit,
     onEnablePreview: () -> Unit,
 ) {
+    val planTitle = stringResource(selectedPlan.titleRes)
+    val planPrice = stringResource(selectedPlan.priceRes)
     AlertDialog(
         onDismissRequest = onDismiss,
-        title = { Text("Google Play Billing Launching Soon", style = MaterialTheme.typography.titleLarge) },
+        title = {
+            Text(
+                stringResource(R.string.sub_upgrade_dialog_title),
+                style = MaterialTheme.typography.titleLarge,
+            )
+        },
         text = {
             Column(modifier = Modifier.verticalScroll(rememberScrollState())) {
                 Text(
-                    text =
-                    "In-app Play Store checkout for ${selectedPlan.title} (${selectedPlan.price}) is not " +
-                        "connected in this release yet. You can unlock every Pro Workshop feature right now " +
-                        "for free using Preview Mode.",
+                    text = stringResource(R.string.sub_upgrade_dialog_body, planTitle, planPrice),
                     style = MaterialTheme.typography.bodyMedium,
                 )
             }
         },
-        confirmButton = { Button(onClick = onEnablePreview) { Text("Enable Pro Preview") } },
-        dismissButton = { TextButton(onClick = onDismiss) { Text("Not Now") } },
+        confirmButton = {
+            Button(onClick = onEnablePreview) { Text(stringResource(R.string.sub_upgrade_btn_enable)) }
+        },
+        dismissButton = {
+            TextButton(onClick = onDismiss) { Text(stringResource(R.string.sub_upgrade_btn_not_now)) }
+        },
     )
 }
 
@@ -188,30 +236,32 @@ private fun CurrentPlanStatusCard(
                     ProExtruderGaugeVisual(modifier = Modifier.size(44.dp))
                     Column(modifier = Modifier.weight(1f)) {
                         Text(
-                            text = "Current Plan",
+                            text = stringResource(R.string.sub_current_plan_label),
                             style = MaterialTheme.typography.labelMedium,
                             maxLines = 1,
                             overflow = TextOverflow.Ellipsis,
                         )
                         Text(
-                            text = if (isPro) "Pro Workshop" else "Free Bench",
+                            text =
+                            stringResource(
+                                if (isPro) R.string.sub_plan_pro_name else R.string.settings_dev_free,
+                            ),
                             style = MaterialTheme.typography.titleLarge,
                             maxLines = 1,
                             overflow = TextOverflow.Ellipsis,
                         )
                     }
                 }
-                ProBadge(label = if (isPro) "PRO ACTIVE" else "FREE TIER")
+                ProBadge(
+                    label = stringResource(if (isPro) R.string.badge_pro_active else R.string.badge_free_tier),
+                )
             }
 
             Text(
                 text =
-                if (isPro) {
-                    "Commercial Quote Builder, Multi-Spool allocations, Drying Logs, PDF Invoices, " +
-                        "and AI Advisor unlocked."
-                } else {
-                    "Your core Spool Vault, Scale-Minus-Tare calculator, and Base Cost Quoter are free forever."
-                },
+                stringResource(
+                    if (isPro) R.string.sub_plan_pro_desc else R.string.sub_plan_free_desc,
+                ),
                 style = MaterialTheme.typography.bodyMedium,
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
             )
@@ -221,7 +271,10 @@ private fun CurrentPlanStatusCard(
                 modifier = Modifier.fillMaxWidth().testTag(TestTags.BTN_SUBSCRIPTION_TRY_PREVIEW),
             ) {
                 Text(
-                    text = if (isPro) "Switch Back to Free Bench" else "Try Pro Features Free (Preview)",
+                    text =
+                    stringResource(
+                        if (isPro) R.string.sub_btn_switch_free else R.string.sub_btn_try_pro,
+                    ),
                     maxLines = 1,
                     overflow = TextOverflow.Ellipsis,
                 )
@@ -237,12 +290,13 @@ private fun PlanTierSelectorCard(
     onSelectPlan: (BillingPlanOption) -> Unit,
     onUpgradeClick: () -> Unit,
 ) {
+    val selectedTitle = stringResource(selectedPlan.titleRes)
     IndustrialCard {
         Column(
             modifier = Modifier.fillMaxWidth().padding(16.dp),
             verticalArrangement = Arrangement.spacedBy(10.dp),
         ) {
-            Text("Choose Pro Workshop Plan", style = MaterialTheme.typography.titleMedium)
+            Text(stringResource(R.string.sub_choose_plan_title), style = MaterialTheme.typography.titleMedium)
             BillingPlanOption.entries.forEach { option ->
                 PlanOptionRow(
                     option = option,
@@ -258,7 +312,12 @@ private fun PlanTierSelectorCard(
                 Icon(Icons.Outlined.WorkspacePremium, contentDescription = null)
                 Spacer(Modifier.size(6.dp))
                 Text(
-                    text = if (isPro) "Pro Workshop Active" else "Upgrade with ${selectedPlan.title}",
+                    text =
+                    if (isPro) {
+                        stringResource(R.string.sub_btn_pro_active)
+                    } else {
+                        stringResource(R.string.sub_btn_upgrade_with, selectedTitle)
+                    },
                     maxLines = 1,
                     overflow = TextOverflow.Ellipsis,
                 )
@@ -300,22 +359,22 @@ private fun PlanOptionRow(
                     verticalAlignment = Alignment.CenterVertically,
                 ) {
                     Text(
-                        text = option.title,
+                        text = stringResource(option.titleRes),
                         style = MaterialTheme.typography.titleSmall,
                         maxLines = 1,
                         overflow = TextOverflow.Ellipsis,
                         modifier = Modifier.weight(1f, fill = false),
                     )
-                    option.badge?.let { badge -> ProBadge(label = badge) }
+                    option.badgeRes?.let { badgeRes -> ProBadge(label = stringResource(badgeRes)) }
                 }
                 Text(
-                    text = option.subtitle,
+                    text = stringResource(option.subtitleRes),
                     style = MaterialTheme.typography.bodySmall,
                     color = MaterialTheme.colorScheme.onSurfaceVariant,
                 )
             }
             Text(
-                text = option.price,
+                text = stringResource(option.priceRes),
                 style = SpoolMonoMedium,
                 color = MaterialTheme.colorScheme.primary,
                 maxLines = 1,
@@ -331,34 +390,34 @@ private fun FreeVsProComparisonCard() {
             modifier = Modifier.fillMaxWidth().padding(16.dp),
             verticalArrangement = Arrangement.spacedBy(8.dp),
         ) {
-            Text("Free Bench vs Pro Workshop", style = MaterialTheme.typography.titleMedium)
+            Text(stringResource(R.string.sub_compare_title), style = MaterialTheme.typography.titleMedium)
             Text(
-                text = "Included Free Forever",
+                text = stringResource(R.string.sub_compare_free_header),
                 style = MaterialTheme.typography.labelLarge,
                 color = MaterialTheme.colorScheme.tertiary,
             )
             listOf(
-                "Unlimited Spool Vault & Material Filters",
-                "Scale-Minus-Tare Grams & Meters Calculator",
-                "True Base Print Cost (Filament + kWh + Failure Buffer)",
-                "One-Tap Print Deduction & Home Screen Widget",
-                "JSON & CSV Backup Export / Restore",
-            ).forEach { FeatureBulletRow(text = it, isProFeature = false) }
+                R.string.sub_free_f1,
+                R.string.sub_free_f2,
+                R.string.sub_free_f3,
+                R.string.sub_free_f4,
+                R.string.sub_free_f5,
+            ).forEach { FeatureBulletRow(text = stringResource(it), isProFeature = false) }
 
             HorizontalDivider(modifier = Modifier.padding(vertical = 4.dp))
             Text(
-                text = "Pro Workshop Upgrades",
+                text = stringResource(R.string.sub_compare_pro_header),
                 style = MaterialTheme.typography.labelLarge,
                 color = MaterialTheme.colorScheme.secondary,
             )
             listOf(
-                "Commercial Quote Builder (Depreciation, Labor, Fees & Margin)",
-                "Multi-Color / Multi-Spool Job Allocations",
-                "Batch Volume Discount Matrix (1x–50x Pricing)",
-                "Spool Humidity Watch & Drying Cycle Logs",
-                "Branded Customer PDF Invoices & Markdown Quotes",
-                "AI Print-Pricing & Filament Advisor",
-            ).forEach { FeatureBulletRow(text = it, isProFeature = true) }
+                R.string.sub_pro_f1,
+                R.string.sub_pro_f2,
+                R.string.sub_pro_f3,
+                R.string.sub_pro_f4,
+                R.string.sub_pro_f5,
+                R.string.sub_pro_f6,
+            ).forEach { FeatureBulletRow(text = stringResource(it), isProFeature = true) }
         }
     }
 }
@@ -405,21 +464,21 @@ private fun SubscriptionLinksCard(
                     onClick = onRestorePurchases,
                     modifier = Modifier.weight(1f).testTag(TestTags.BTN_RESTORE_PURCHASES),
                 ) {
-                    Text("Restore Purchases", maxLines = 1, overflow = TextOverflow.Ellipsis)
+                    Text(stringResource(R.string.sub_btn_restore), maxLines = 1, overflow = TextOverflow.Ellipsis)
                 }
                 OutlinedButton(
                     onClick = onManageSubscription,
                     modifier = Modifier.weight(1f).testTag(TestTags.BTN_MANAGE_SUBSCRIPTION),
                 ) {
-                    Text("Manage Plan", maxLines = 1, overflow = TextOverflow.Ellipsis)
+                    Text(stringResource(R.string.sub_btn_manage), maxLines = 1, overflow = TextOverflow.Ellipsis)
                 }
             }
             FlowRow(
                 modifier = Modifier.fillMaxWidth(),
                 horizontalArrangement = Arrangement.Center,
             ) {
-                TextButton(onClick = onOpenTerms) { Text("Terms of Service") }
-                TextButton(onClick = onOpenPrivacyPolicy) { Text("Privacy Policy") }
+                TextButton(onClick = onOpenTerms) { Text(stringResource(R.string.settings_btn_terms)) }
+                TextButton(onClick = onOpenPrivacyPolicy) { Text(stringResource(R.string.settings_btn_privacy_policy)) }
             }
         }
     }
@@ -431,6 +490,7 @@ private fun ProExtruderGaugeVisual(modifier: Modifier = Modifier) {
     val violet = MaterialTheme.colorScheme.secondary
     val emerald = MaterialTheme.colorScheme.tertiary
     val track = MaterialTheme.colorScheme.surfaceContainerHigh
+    val isRtl = LocalLayoutDirection.current == LayoutDirection.Rtl
 
     Canvas(modifier = modifier.clearAndSetSemantics {}) {
         val barH = size.height * 0.22f
@@ -439,6 +499,8 @@ private fun ProExtruderGaugeVisual(modifier: Modifier = Modifier) {
         val fills = listOf(0.92f, 0.76f, 0.62f)
         colors.forEachIndexed { idx, color ->
             val y = idx * (barH + gap) + 2.dp.toPx()
+            val fillW = size.width * fills[idx]
+            val fillX = if (isRtl) size.width - fillW else 0f
             drawRoundRect(
                 color = track,
                 topLeft = Offset(0f, y),
@@ -447,8 +509,8 @@ private fun ProExtruderGaugeVisual(modifier: Modifier = Modifier) {
             )
             drawRoundRect(
                 color = color,
-                topLeft = Offset(0f, y),
-                size = Size(size.width * fills[idx], barH),
+                topLeft = Offset(fillX, y),
+                size = Size(fillW, barH),
                 cornerRadius = CornerRadius(4.dp.toPx(), 4.dp.toPx()),
             )
         }

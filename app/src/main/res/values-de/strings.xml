@@ -1,0 +1,452 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">SpoolLedger</string>
+    <string name="widget_description">Behalte knappe Filamentspulen und dein letztes 3D-Druck-Angebot im Blick.</string>
+    <string name="shortcut_deduct_short">Gramm abziehen</string>
+    <string name="shortcut_deduct_long">Druckgramm von Spule abziehen</string>
+    <string name="shortcut_quote_short">Neues Angebot</string>
+    <string name="shortcut_quote_long">Neues 3D-Druck-Kostenangebot</string>
+    <string name="shortcut_add_spool_short">Spule neu</string>
+    <string name="shortcut_add_spool_long">Filamentspule ins Lager aufnehmen</string>
+
+    <!-- Navigation & Common Actions -->
+    <string name="nav_vault">Lager</string>
+    <string name="nav_quote">Kalkulation</string>
+    <string name="nav_dry_ai">Trocknen &amp; KI</string>
+    <string name="nav_settings">Einstellungen</string>
+
+    <string name="badge_pro">PRO</string>
+    <string name="badge_pro_active">PRO AKTIV</string>
+    <string name="badge_free">GRATIS</string>
+    <string name="badge_free_tier">BASIS-TARIF</string>
+
+    <string name="action_cancel">Abbrechen</string>
+    <string name="action_close">Schließen</string>
+    <string name="action_delete">Löschen</string>
+    <string name="action_back">Zurück</string>
+    <string name="action_continue">Weiter</string>
+    <string name="action_import">Importieren</string>
+    <string name="action_rate">Bewerten</string>
+    <string name="action_share">Teilen</string>
+    <string name="action_feedback">Feedback</string>
+    <string name="action_expand">Ausklappen</string>
+    <string name="action_collapse">Einklappen</string>
+    <string name="action_explore_pro">Pro-Werkstatt entdecken</string>
+    <string name="cd_add_filament_spool">Filamentspule hinzufügen</string>
+
+    <!-- Language Picker -->
+    <string name="language_system_default">Systemstandard</string>
+    <string name="settings_language_title">Sprache</string>
+    <string name="settings_language_change">Ändern</string>
+    <string name="settings_language_dialog_title">Sprache wählen</string>
+
+    <!-- Materials -->
+    <string name="material_pla">PLA</string>
+    <string name="material_petg">PETG</string>
+    <string name="material_abs">ABS</string>
+    <string name="material_tpu">TPU</string>
+    <string name="material_asa">ASA</string>
+    <string name="material_nylon">Nylon (PA)</string>
+    <string name="material_resin">Resin</string>
+
+    <!-- Swatch Colors -->
+    <string name="swatch_prusa_orange">Prusa Orange</string>
+    <string name="swatch_machined_teal">Technik-Türkis</string>
+    <string name="swatch_graphite">Graphit</string>
+    <string name="swatch_calibration_violet">Kalibrier-Violett</string>
+    <string name="swatch_signal_yellow">Signalgelb</string>
+    <string name="swatch_cobalt_blue">Kobaltblau</string>
+    <string name="swatch_crimson_red">Karmesinrot</string>
+    <string name="swatch_emerald_green">Smaragdgrün</string>
+    <string name="swatch_jet_black">Tiefschwarz</string>
+    <string name="swatch_chalk_white">Kreideweiß</string>
+
+    <!-- Distribution Channels -->
+    <string name="dist_channel_foss">FOSS (F-Droid / GitHub)</string>
+    <string name="dist_channel_play">Google Play</string>
+
+    <!-- Canvas & Widget -->
+    <string name="cd_spool_gauge">Spulenanzeige: %1$d Gramm übrig, %2$d%% voll</string>
+    <string name="spool_gauge_grams">%1$dg</string>
+    <string name="spool_gauge_percent">%1$d%%</string>
+    <string name="cd_quote_breakdown_bar">Kostenaufschlüsselungs-Balken</string>
+    <string name="widget_summary_counts">%1$d Spulen · %2$d niedrig</string>
+    <string name="widget_lowest_spool_header">NIEDRIGSTE SPULE</string>
+    <string name="widget_last_quote_header">LETZTES ANGEBOT</string>
+    <string name="widget_empty_spool">Tippen für erste Spule</string>
+    <string name="widget_empty_quote">Noch keine Angebote</string>
+    <string name="widget_spool_grams_format">%1$s %2$s: %3$d g</string>
+    <string name="widget_quote_line_format">%1$s · $%2$.2f</string>
+
+    <!-- Vault Screen -->
+    <string name="vault_recent_deductions">Letzte Druckabzüge</string>
+    <string name="vault_deducted_grams_format">-%1$d g</string>
+    <string name="vault_welcome_title">Offline-Werkbank bereit</string>
+    <string name="vault_welcome_body">Verfolge Restgramm und -meter, wiege Spulen abzüglich Tara und kalkuliere echte FDM-Druckkosten ohne Cloud oder Werbung.</string>
+    <string name="cd_dismiss_welcome">Willkommenskarte schließen</string>
+    <string name="vault_kpi_spools">SPULEN</string>
+    <string name="vault_kpi_on_rack">IM REGAL</string>
+    <string name="vault_kpi_on_rack_value">%1$.2f kg</string>
+    <string name="vault_kpi_low" formatted="false">NIEDRIG (&lt;200g)</string>
+    <string name="vault_filter_all">Alle</string>
+    <string name="cd_weigh_spool">Spule auf Waage wiegen</string>
+    <string name="cd_edit_spool">%1$s bearbeiten</string>
+    <string name="vault_btn_deduct_print">Abziehen</string>
+    <string name="vault_btn_scale">Waage</string>
+    <string name="vault_meters_left">noch %1$.0f m</string>
+    <string name="vault_temps_format">%1$d°/%2$d°C</string>
+    <string name="vault_chip_low">KNAPP</string>
+    <string name="vault_empty_title">Keine passenden Spulen</string>
+    <string name="vault_empty_body">Füge eine PLA-, PETG-, ABS-, TPU- oder ASA-Spule hinzu, um Gramm und Meter offline zu verfolgen.</string>
+    <string name="vault_btn_add_spool">Spule hinzufügen</string>
+
+    <!-- Vault Dialogs -->
+    <string name="dialog_add_spool_title">Filamentspule hinzufügen</string>
+    <string name="dialog_edit_spool_title">Spule bearbeiten</string>
+    <string name="dialog_color_swatch_label">Farbmuster (%1$s)</string>
+    <string name="dialog_btn_save_spool">Spule speichern</string>
+    <string name="dialog_label_brand">Marke (z. B. Prusament, Polymaker)</string>
+    <string name="dialog_label_spool_name">Spulenname / Serie</string>
+    <string name="dialog_label_material">Material</string>
+    <string name="dialog_label_remaining_g">Rest (g)</string>
+    <string name="dialog_label_net_spool_g">Netto-Spule (g)</string>
+    <string name="dialog_label_price_usd">Preis ($)</string>
+    <string name="dialog_label_empty_tare_g">Leergewicht (g)</string>
+    <string name="dialog_label_dia_mm">Durchm. (mm)</string>
+    <string name="dialog_label_humidity_pct" formatted="false">Feuchte (%)</string>
+    <string name="dialog_default_brand">Generisch</string>
+
+    <string name="dialog_deduct_title">Druck buchen &amp; abziehen</string>
+    <string name="dialog_deduct_default_job">Werkbank-Halter</string>
+    <string name="dialog_deduct_spool_left">%1$s %2$s (%3$d g übrig)</string>
+    <string name="dialog_deduct_label_job">Auftragsname</string>
+    <string name="dialog_deduct_label_grams">Verbrauchte Gramm</string>
+    <string name="dialog_deduct_label_hours">Stunden</string>
+    <string name="dialog_deduct_after_print">NACH DRUCK</string>
+    <string name="dialog_deduct_after_grams_value">%1$d g</string>
+    <string name="dialog_deduct_filament_cost">FILAMENTKOSTEN</string>
+    <string name="dialog_deduct_fallback_job">Druckauftrag</string>
+    <string name="dialog_deduct_btn_confirm">Gramm abziehen</string>
+
+    <string name="dialog_scale_title">Waage -&gt; Meter</string>
+    <string name="dialog_scale_body">Wiege %1$s %2$s auf einer Küchenwaage und ziehe die Tara der leeren Spule ab.</string>
+    <string name="dialog_scale_label_gross">Bruttogewicht Waage (g)</string>
+    <string name="dialog_scale_label_tare">Leerspulen-Tara (g)</string>
+    <string name="dialog_scale_net_filament">NETTO-FILAMENT</string>
+    <string name="dialog_scale_remaining_len">RESTLÄNGE</string>
+    <string name="dialog_scale_remaining_m_value">%1$.1f m</string>
+    <string name="dialog_scale_btn_apply">Spule aktualisieren</string>
+
+    <!-- Quote Screen -->
+    <string name="quote_saved_quotes_header">Gespeicherte Angebote</string>
+    <string name="quote_title_commercial">ANGEBOTSPREIS PRO STÜCK</string>
+    <string name="quote_title_base">ECHTE SELBSTKOSTEN</string>
+    <string name="quote_margin_badge">%1$s%% MARGE</string>
+    <string name="quote_row_filament">Filament (%1$d g)</string>
+    <string name="quote_row_electricity">Strom (%1$s kWh)</string>
+    <string name="quote_row_failure_buffer">Ausschuss-Puffer</string>
+    <string name="quote_row_depreciation_labor">Abschreibung &amp; Arbeit</string>
+    <string name="quote_row_extras_fee">Extras &amp; Plattformgebühr</string>
+    <string name="quote_row_net_profit">Reingewinn / Stück</string>
+    <string name="quote_btn_save">Speichern</string>
+    <string name="quote_btn_log_deduct">Buchen &amp; abziehen</string>
+    <string name="quote_btn_markdown">Markdown</string>
+    <string name="quote_btn_pdf_invoice">PDF-Rechnung</string>
+    <string name="quote_core_inputs_title">Auftrag &amp; Filament</string>
+    <string name="quote_label_job_name">Auftragsname</string>
+    <string name="quote_label_filament_g">Filament (g)</string>
+    <string name="quote_label_print_time_h">Druckzeit (h)</string>
+    <string name="quote_label_watts">Watt (W)</string>
+    <string name="quote_label_kwh_rate">$/kWh</string>
+    <string name="quote_label_failure_pct" formatted="false">Ausschuss-Puffer (%)</string>
+    <string name="quote_multispool_title">Mehrfarb-Spulen</string>
+    <string name="quote_multispool_accent_default">Akzentfarbe</string>
+    <string name="quote_multispool_item_format">%1$s · %2$d g</string>
+    <string name="cd_remove_extra_spool">Zusatzspule entfernen</string>
+    <string name="quote_commercial_title">Gewerbliche Angebotskalkulation</string>
+    <string name="quote_batch_matrix_title">Staffelpreis-Matrix</string>
+    <string name="quote_batch_row_label">%1$dx (%2$d%% Rabatt) · %3$s/Stk.</string>
+    <string name="quote_label_customer">Kunde / Firma</string>
+    <string name="quote_label_machine_hr">Maschine $/h</string>
+    <string name="quote_label_labor_min">Arbeit (Min.)</string>
+    <string name="quote_label_labor_hr">Arbeit $/h</string>
+    <string name="quote_label_inserts">Inserts ($)</string>
+    <string name="quote_label_fee_pct" formatted="false">Gebühr (%)</string>
+    <string name="quote_label_margin_pct" formatted="false">Marge (%)</string>
+    <string name="quote_promo_title">Gewerbliche Kalkulation &amp; Staffelpreise</string>
+    <string name="quote_promo_body">Ergänze Druckerabschreibung, Nachbearbeitung, Metall-Inserts, Marktplatzgebühren, Mehrfarb-Spulen sowie PDF- &amp; Markdown-Angebote.</string>
+    <string name="quote_legend_filament">Filament</string>
+    <string name="quote_legend_power">Strom</string>
+    <string name="quote_legend_buffer">Puffer</string>
+    <string name="quote_legend_machine">Maschine</string>
+    <string name="quote_legend_labor_fees">Arbeit/Geb.</string>
+    <string name="quote_legend_profit">Gewinn</string>
+    <string name="quote_saved_row_subtitle">%1$s · %2$d g · Tippen zum Laden</string>
+    <string name="cd_delete_quote">Angebot %1$s löschen</string>
+
+    <!-- Dry Lab & AI Screen -->
+    <string name="drylab_humidity_header">Spulenfeuchte &amp; Trocknung</string>
+    <string name="drylab_ai_title">KI-Preis- &amp; Filamentberater</string>
+    <string name="drylab_engine_label">Engine: %1$s</string>
+    <string name="drylab_ai_promo_body">Prüft Margen deiner aktiven Kalkulation, warnt vor feuchteempfindlichen Spulen und empfiehlt Trocknungszeiten &amp; Materialwechsel.</string>
+    <string name="drylab_prompt_label">Optionale Frage (z. B. UV-Außenteil?)</string>
+    <string name="drylab_btn_analyze">Angebot &amp; Spulen prüfen</string>
+    <string name="drylab_result_drying">Trocknung: %1$s</string>
+    <string name="drylab_result_swap">Material-Tipp: %1$s</string>
+    <string name="drylab_result_source">Quelle: %1$s</string>
+    <string name="drylab_status_ok">TROCKEN OK</string>
+    <string name="drylab_status_watch">RF PRÜFEN</string>
+    <string name="drylab_status_dry_now">JETZT TROCKNEN</string>
+    <string name="drylab_storage_line">Lager: %1$d%% RF (Sicher &lt;= %2$d%%) · %3$s</string>
+    <string name="drylab_btn_log_dry">Trocknen</string>
+    <string name="drylab_btn_pro">Pro</string>
+    <string name="drylab_reference_title">Offline-Trocknungstabelle</string>
+    <string name="drylab_reference_label">%1$s (max. %2$d%% RF)</string>
+    <string name="drylab_reference_value">%1$d°C · %2$dh</string>
+    <string name="drylab_dialog_title">Trocknungszyklus erfassen</string>
+    <string name="drylab_dialog_default_notes">Filamenttrockner + frisches Silika</string>
+    <string name="drylab_dialog_label_temp">Temp. (°C)</string>
+    <string name="drylab_dialog_label_humidity" formatted="false">Lagerfeuchte danach (%)</string>
+    <string name="drylab_dialog_label_notes">Notizen</string>
+    <string name="drylab_dialog_btn_save">Zyklus speichern</string>
+
+    <!-- Settings Screen -->
+    <string name="settings_foss_title" formatted="false">100% Offline-Tresor</string>
+    <string name="settings_foss_subtitle">FOSS-Edition · Keine Netzwerkberechtigung, keine Tracker.</string>
+    <string name="settings_foss_body">Alle Spulen, Druckabzüge und Angebote bleiben strikt auf deinem Gerät. Nutze jederzeit das JSON/CSV-Backup unten.</string>
+    <string name="settings_account_title">Konto &amp; Cloud-Sync</string>
+    <string name="settings_account_subtitle">Optionales Cloud-Backup hält deine Filamentspulen, Angebote und Werkstattvorgaben geräteübergreifend synchron.</string>
+    <string name="settings_btn_sign_in">Anmelden / Konto erstellen</string>
+    <string name="settings_btn_sync_now">Jetzt syncen</string>
+    <string name="settings_btn_log_out">Abmelden</string>
+    <string name="settings_btn_delete_account">Konto löschen</string>
+    <string name="settings_sync_idle">Bereit für Sync</string>
+    <string name="settings_sync_syncing">Synchronisiere Lager…</string>
+    <string name="settings_sync_just_now">gerade eben</string>
+    <string name="settings_sync_synced">Synchron um %1$s · %2$d Spulen</string>
+    <string name="settings_sync_failed">Sync fehlgeschlagen</string>
+
+    <string name="settings_plan_title">Abo &amp; Tarif</string>
+    <string name="settings_plan_pro_body">Pro-Werkstatt aktiv — Gewerbliche Angebote, Mehrfarb-Spulen, Trocknungsprotokolle, PDF-Rechnungen und KI-Berater aktiv.</string>
+    <string name="settings_plan_free_body">Gratis-Werkbank aktiv — jederzeit upgraden für gewerbliche Kalkulation, Trocknungslogs, PDF und KI-Berater.</string>
+    <string name="settings_btn_view_plans">Tarife ansehen &amp; vergleichen</string>
+
+    <string name="settings_prefs_title">App-Einstellungen</string>
+    <string name="theme_system">System</string>
+    <string name="theme_light">Hell</string>
+    <string name="theme_dark">Dunkel</string>
+    <string name="settings_dynamic_color_title">Material You Dynamische Farben</string>
+    <string name="settings_dynamic_color_subtitle">Standardmäßig aus für Extruder-Industrial-Farben</string>
+    <string name="settings_haptics_title">Haptisches Feedback</string>
+    <string name="settings_haptics_subtitle">Dezente Vibration beim Abziehen &amp; Tippen auf Anzeigen</string>
+
+    <string name="settings_workshop_title">Werkstatt &amp; Angebots-Branding</string>
+    <string name="settings_workshop_studio_label">Studioname (für PDF-Angebote)</string>
+    <string name="settings_workshop_rate_label">Strompreis ($/kWh)</string>
+    <string name="settings_workshop_watts_label">Drucker (W)</string>
+    <string name="settings_workshop_btn_save">Vorgaben speichern</string>
+
+    <string name="settings_data_privacy_title">Daten &amp; Datenschutz</string>
+    <string name="settings_data_privacy_body">Dein Bestand gehört dir. Exportiere oder sichere dein Spulenlager jederzeit als offenes JSON oder CSV.</string>
+    <string name="settings_btn_export_json">JSON exportieren</string>
+    <string name="settings_btn_export_csv">CSV exportieren</string>
+    <string name="settings_btn_import_json">JSON importieren</string>
+    <string name="settings_btn_clear_cache">Cache leeren</string>
+    <string name="settings_btn_privacy_policy">Datenschutz</string>
+    <string name="settings_btn_terms">Nutzungsbedingungen</string>
+
+    <string name="settings_about_title">Über &amp; Community</string>
+    <string name="settings_version_channel">v%1$s · %2$s</string>
+    <string name="settings_btn_licenses">Open-Source-Lizenzen</string>
+
+    <string name="settings_dev_title">Entwickler- &amp; Vorschauoptionen</string>
+    <string name="settings_dev_subtitle">Gratis- und Pro-Werkstatt-Modus lokal testen</string>
+    <string name="settings_dev_free">Gratis-Werkbank</string>
+    <string name="settings_dev_pro">Pro-Vorschau</string>
+
+    <string name="dialog_import_title">JSON-Backup einfügen</string>
+    <string name="dialog_import_label">SpoolLedger Backup-JSON</string>
+
+    <!-- Subscription Screen -->
+    <string name="sub_title">SpoolLedger-Tarife</string>
+    <string name="cd_close_plans">Tarife schließen</string>
+    <string name="sub_plan_monthly_title">Monatlich</string>
+    <string name="sub_plan_monthly_price">$3.99 / Mon.</string>
+    <string name="sub_plan_monthly_subtitle">Monatlich flexibel</string>
+    <string name="sub_plan_yearly_title">Jährlich</string>
+    <string name="sub_plan_yearly_price">$24.99 / Jahr</string>
+    <string name="sub_plan_yearly_subtitle">$2.08/Monat bei Jahreszahlung</string>
+    <string name="sub_plan_yearly_badge" formatted="false">48% SPAREN</string>
+    <string name="sub_plan_lifetime_title">Einmalig</string>
+    <string name="sub_plan_lifetime_price">$49.99 einmalig</string>
+    <string name="sub_plan_lifetime_subtitle">Einmal zahlen, Pro für immer</string>
+    <string name="sub_plan_lifetime_badge">BESTER WERT</string>
+    <string name="sub_upgrade_dialog_title">Google Play Billing folgt in Kürze</string>
+    <string name="sub_upgrade_dialog_body">Der Play-Store-Checkout für %1$s (%2$s) ist in dieser Version noch nicht verbunden. Du kannst alle Pro-Werkstatt-Funktionen jetzt kostenlos im Vorschaumodus freischalten.</string>
+    <string name="sub_upgrade_btn_enable">Pro-Vorschau aktivieren</string>
+    <string name="sub_upgrade_btn_not_now">Später</string>
+    <string name="sub_current_plan_label">Aktueller Tarif</string>
+    <string name="sub_plan_pro_name">Pro-Werkstatt</string>
+    <string name="sub_plan_pro_desc">Gewerbliche Kalkulation, Mehrfarb-Spulen, Trocknungslogs, PDF-Rechnungen und KI-Berater freigeschaltet.</string>
+    <string name="sub_plan_free_desc">Dein Spulenlager, die Tara-Waage und der Selbstkostenrechner bleiben für immer gratis.</string>
+    <string name="sub_btn_switch_free">Zurück zur Gratis-Werkbank</string>
+    <string name="sub_btn_try_pro">Pro-Funktionen gratis testen</string>
+    <string name="sub_choose_plan_title">Pro-Werkstatt-Tarif wählen</string>
+    <string name="sub_btn_pro_active">Pro-Werkstatt aktiv</string>
+    <string name="sub_btn_upgrade_with">Upgrade mit %1$s</string>
+    <string name="sub_compare_title">Gratis-Werkbank vs Pro-Werkstatt</string>
+    <string name="sub_compare_free_header">Für immer kostenlos enthalten</string>
+    <string name="sub_free_f1">Unbegrenztes Spulenlager &amp; Materialfilter</string>
+    <string name="sub_free_f2">Tara-Rechner für Restgramm &amp; Meter</string>
+    <string name="sub_free_f3">Echte Selbstkosten (Filament + kWh + Ausschuss)</string>
+    <string name="sub_free_f4">Ein-Tipp-Druckabzug &amp; Startbildschirm-Widget</string>
+    <string name="sub_free_f5">JSON- &amp; CSV-Export / Wiederherstellung</string>
+    <string name="sub_compare_pro_header">Pro-Werkstatt-Erweiterungen</string>
+    <string name="sub_pro_f1">Gewerbliche Kalkulation (Abschreibung, Arbeit, Gebühren &amp; Marge)</string>
+    <string name="sub_pro_f2">Mehrfarb- / Mehrspulen-Zuweisungen</string>
+    <string name="sub_pro_f3">Staffelpreis-Matrix (1x–50x Mengenrabatt)</string>
+    <string name="sub_pro_f4">Spulenfeuchte-Wächter &amp; Trocknungsprotokolle</string>
+    <string name="sub_pro_f5">Gebrandete PDF-Rechnungen &amp; Markdown-Angebote</string>
+    <string name="sub_pro_f6">KI-Preis- &amp; Filamentberater</string>
+    <string name="sub_btn_restore">Käufe wiederherstellen</string>
+    <string name="sub_btn_manage">Abo verwalten</string>
+
+    <!-- Auth Screen -->
+    <string name="auth_title">Werkbank-Konto</string>
+    <string name="auth_btn_continue_offline">Ohne Konto fortfahren (Offline)</string>
+    <string name="auth_hero_title_create">Werkbank-Konto erstellen</string>
+    <string name="auth_hero_title_signin">Werkbank synchronisieren</string>
+    <string name="auth_hero_body">Optionales verschlüsseltes Cloud-Backup für dein Spulenlager, Angebote und Werkstattvorgaben.</string>
+    <string name="auth_hero_demo_note">Lokaler Demo-Anmeldemodus in diesem Build aktiv.</string>
+    <string name="auth_btn_google">Mit Google fortfahren</string>
+    <string name="auth_or_email">ODER PER E-MAIL</string>
+    <string name="auth_btn_create_submit">Werkbank-Konto erstellen</string>
+    <string name="auth_btn_email_submit">Mit E-Mail anmelden</string>
+    <string name="auth_btn_forgot">Passwort vergessen?</string>
+    <string name="auth_tab_sign_in">Anmelden</string>
+    <string name="auth_tab_create">Konto erstellen</string>
+    <string name="auth_label_studio_name">Maker- / Studioname</string>
+    <string name="auth_label_email">E-Mail-Adresse</string>
+    <string name="auth_label_password">Passwort (min. 6 Zeichen)</string>
+    <string name="cd_hide_password">Passwort verbergen</string>
+    <string name="cd_show_password">Passwort anzeigen</string>
+    <string name="auth_reset_title">Passwort zurücksetzen</string>
+    <string name="auth_reset_body">Gib deine Konto-E-Mail ein, um einen Link zum Zurücksetzen zu erhalten.</string>
+    <string name="auth_reset_btn_send">Link senden</string>
+
+    <!-- Legal & Account Dialogs -->
+    <string name="dialog_logout_title">Vom Cloud-Konto abmelden?</string>
+    <string name="dialog_logout_body">Dein lokales Spulenlager, Druckprotokolle und gespeicherte Angebote bleiben sicher auf diesem Gerät. Cloud-Backup pausiert bis zur erneuten Anmeldung.</string>
+    <string name="dialog_delete1_title">Cloud-Konto löschen?</string>
+    <string name="dialog_delete1_body">Dadurch werden dein SpoolLedger-Cloud-Konto sowie alle Cloud-Backups dauerhaft gelöscht. Lokale Spulen bleiben bis zur Deinstallation auf deinem Gerät.</string>
+    <string name="dialog_delete1_keep">Konto behalten</string>
+    <string name="dialog_delete2_title">Dauerhafte Löschung bestätigen</string>
+    <string name="dialog_delete2_account_label">Konto: %1$s</string>
+    <string name="dialog_delete2_fallback_profile">Angemeldetes Profil</string>
+    <string name="dialog_delete2_warning">Diese Aktion kann nicht rückgängig gemacht werden. Deine Cloud-Daten und Zugangsdaten werden gelöscht.</string>
+    <string name="dialog_delete2_btn_confirm">Konto endgültig löschen</string>
+    <string name="dialog_reauth_title">Anmeldung bestätigen</string>
+    <string name="dialog_reauth_default_msg">Bestätige zu deiner Sicherheit deine Anmeldung, bevor du dein Cloud-Konto löschst.</string>
+    <string name="dialog_reauth_label_password">Aktuelles Passwort</string>
+    <string name="dialog_reauth_btn_google">Mit Google bestätigen</string>
+    <string name="dialog_reauth_btn_email">Bestätigen &amp; löschen</string>
+    <string name="dialog_clear_cache_title">Lokalen Cache leeren?</string>
+    <string name="dialog_clear_cache_body">Löscht temporäre exportierte Angebots-PDFs und zwischengespeicherte Berater-Antworten. Deine Spulen und Angebote bleiben unberührt.</string>
+
+    <string name="legal_privacy_foss" formatted="false">SpoolLedger (FOSS-Edition) arbeitet zu 100% offline – ohne Netzwerkberechtigungen, ohne Werbung und ohne Analysen oder Telemetrie.\n\nAlle Filamentspulen, Druckabzüge, Trocknungszyklen und Kalkulationen bleiben ausschließlich in der lokalen Datenbank deines Geräts. Du kannst deine Daten jederzeit exportieren oder löschen.</string>
+    <string name="legal_privacy_play">SpoolLedger speichert dein Spulenlager, Drucklogs und Angebote zuerst lokal auf deinem Gerät.\n\nOptionales Konto &amp; Cloud-Sync: Wenn du dich mit Google oder E-Mail anmeldest, speichert SpoolLedger dein verschlüsseltes Backup in einem isolierten Cloud-Bereich.\n\nKeine Werbung &amp; kein Datenverkauf: SpoolLedger enthält keine Werbe-SDKs. Exportiere JSON/CSV oder lösche dein Cloud-Konto jederzeit unter Einstellungen -&gt; Konto.</string>
+    <string name="legal_terms_body">SpoolLedger ist ein Werkstatt-Tool zur Verwaltung von 3D-Druck-Filament, Kalkulation von Material- und Stromkosten sowie Dokumentation von Trocknungszyklen.\n\nAngebote und Materialhinweise sind Schätzwerte – prüfe vor gewerblicher Produktion stets Düsen-/Betttemperaturen, Spulengewicht und Preise.\n\nSpoolLedger ist Open-Source-Software unter MIT-Lizenz. Optionale Google-Play-Abos unterliegen den Google-Play-Bedingungen.</string>
+    <string name="legal_licenses_body">SpoolLedger — MIT-Lizenz\n\nGebündelte Schriften (SIL Open Font License 1.1):\n• Space Grotesk\n• IBM Plex Sans\n• JetBrains Mono\n\nBibliotheken (Apache-Lizenz 2.0):\n• Kotlin &amp; kotlinx.coroutines &amp; kotlinx.serialization\n• AndroidX Jetpack Compose, Material 3, Room, DataStore, Glance, Navigation</string>
+
+    <!-- Status, Errors & Sharing -->
+    <string name="status_cleared_cache">Cache geleert</string>
+    <string name="status_loaded_quote">Angebot \"%1$s\" geladen</string>
+    <string name="status_signed_out">Abgemeldet — lokale Spulen bleiben sicher</string>
+    <string name="status_signed_in_as">Angemeldet als %1$s</string>
+    <string name="err_sign_in_failed">Anmeldung fehlgeschlagen. Bitte erneut versuchen.</string>
+    <string name="info_reset_sent">Passwort-Reset-E-Mail an %1$s gesendet.</string>
+    <string name="err_reset_failed">E-Mail konnte nicht gesendet werden.</string>
+    <string name="status_sign_in_to_sync">Zum Synchronisieren zuerst anmelden</string>
+    <string name="status_synced_counts">%1$d Spulen &amp; %2$d Angebote synchronisiert</string>
+    <string name="err_cloud_sync_failed">Cloud-Sync fehlgeschlagen</string>
+    <string name="status_cloud_deleted">Cloud-Konto gelöscht. Lokale Spulen erhalten.</string>
+    <string name="err_verification_failed">Bestätigung fehlgeschlagen. Bitte erneut versuchen.</string>
+    <string name="status_saved_spool">%1$s %2$s gespeichert</string>
+    <string name="status_removed_spool">Spule aus Lager entfernt</string>
+    <string name="status_deleted_quote">Gespeichertes Angebot gelöscht</string>
+    <string name="status_updated_weight">Spulengewicht auf %1$d g aktualisiert</string>
+    <string name="status_deducted_grams">%1$d g für %2$s abgezogen</string>
+    <string name="status_select_spool">Spule auswählen</string>
+    <string name="status_pro_for_drying">Pro aktivieren, um Trocknungen zu loggen</string>
+    <string name="status_logged_drying">%1$d°C Trocknungszyklus erfasst (%2$d%% RF)</string>
+    <string name="status_checked_play_purchases">Google-Play-Käufe geprüft</string>
+    <string name="status_no_play_purchases">Keine früheren Play-Store-Käufe gefunden</string>
+    <string name="status_pro_active">SpoolLedger Pro aktiv</string>
+    <string name="status_free_bench">Zur Gratis-Werkbank gewechselt</string>
+    <string name="status_defaults_updated">Werkstattvorgaben aktualisiert</string>
+    <string name="status_csv_ready">CSV-Inventar bereit</string>
+    <string name="status_json_ready">JSON-Backup bereit</string>
+    <string name="status_imported_spools">%1$d Spule(n) ins Lager importiert</string>
+    <string name="status_invalid_json">Ungültiges JSON-Backup-Format</string>
+    <string name="status_saved_quote">Angebot für %1$s gespeichert</string>
+    <string name="status_fallback_print_job">Druckauftrag</string>
+    <string name="status_pro_for_advisor">Pro aktivieren für KI-Druckberater</string>
+    <string name="err_advisor_generic">Berater-Fehler</string>
+    <string name="quote_fallback_material_summary">Eigenes Filament</string>
+    <string name="quote_fallback_job_name">3D-Druck-Angebot</string>
+    <string name="advisor_fallback_job_name">Aktuelles Angebot</string>
+
+    <string name="share_backup_subject">SpoolLedger Bestands-Backup</string>
+    <string name="share_quote_subject">%1$s Angebot</string>
+    <string name="share_quote_pdf_chooser">Angebots-PDF teilen</string>
+    <string name="err_no_pdf_app">Keine PDF-Teilen-App verfügbar</string>
+    <string name="msg_open_play_subscriptions">Google-Play-Abos im Browser öffnen</string>
+    <string name="msg_thanks_supporting">Danke für deine Unterstützung von SpoolLedger!</string>
+    <string name="share_app_message">Entdecke SpoolLedger — Offline-Filamentspulen-Lager &amp; 3D-Druckkostenrechner: https://github.com/maansinghsidhu/spool-ledger</string>
+    <string name="share_app_subject">SpoolLedger — 3D-Druckkosten &amp; Filament</string>
+    <string name="msg_feedback_github">Feedback über GitHub Issues senden</string>
+    <string name="err_no_sharing_app">Keine Teilen-App auf diesem Gerät gefunden</string>
+
+    <!-- Exported Markdown & PDF Quotes -->
+    <string name="export_md_title"># %1$s — 3D-Druck-Angebot</string>
+    <string name="export_md_job">- **Auftrag**: %1$s</string>
+    <string name="export_md_customer">- **Kunde**: %1$s</string>
+    <string name="export_md_filament">- **Filament**: %1$s</string>
+    <string name="export_md_duration">- **Geschätzte Druckzeit**: %1$s Std.</string>
+    <string name="export_md_cost_header">## Kostenaufschlüsselung</string>
+    <string name="export_md_table_header">| Position | Betrag |</string>
+    <string name="export_md_row_material">| Material (%1$d g) | $%2$s |</string>
+    <string name="export_md_row_electricity">| Strom (%1$s kWh) | $%2$s |</string>
+    <string name="export_md_row_failure">| Ausschuss-Puffer (%1$d%%) | $%2$s |</string>
+    <string name="export_md_row_depreciation">| Maschinenabschreibung | $%1$s |</string>
+    <string name="export_md_row_labor">| Nachbearbeitung | $%1$s |</string>
+    <string name="export_md_row_extras">| Kleinteile &amp; Verpackung | $%1$s |</string>
+    <string name="export_md_row_fees">| Plattformgebühren | $%1$s |</string>
+    <string name="export_md_row_quoted_price">| **Angebotspreis pro Stück** | **$%1$s** |</string>
+    <string name="export_md_row_base_cost">| **Echte Selbstkosten** | **$%1$s** |</string>
+    <string name="export_md_batch_header">## Staffelpreise</string>
+    <string name="export_md_batch_table_header">| Menge | Rabatt | Stückpreis | Gesamt |</string>
+    <string name="export_md_batch_row">| %1$d | %2$d%% | $%3$s | $%4$s |</string>
+    <string name="export_md_footer">_Offline erstellt mit SpoolLedger_</string>
+
+    <string name="export_pdf_subtitle">3D-DRUCK-PRODUKTIONSANGEBOT</string>
+    <string name="export_pdf_job">Auftrag: %1$s</string>
+    <string name="export_pdf_customer">Kunde: %1$s</string>
+    <string name="export_pdf_summary">Filament: %1$d g  |  Dauer: %2$s Std.</string>
+    <string name="export_pdf_batch_header">STAFFELPREISE</string>
+    <string name="export_pdf_batch_row">%1$d Stk. (%2$d%% Rabatt): $%3$s/Stk.  -&gt;  $%4$s</string>
+    <string name="export_pdf_line_material">Materialkosten</string>
+    <string name="export_pdf_line_electricity">Strom (%1$s kWh)</string>
+    <string name="export_pdf_line_failure">Ausschuss-Puffer</string>
+    <string name="export_pdf_line_depreciation">Druckerabschreibung</string>
+    <string name="export_pdf_line_labor">Nachbearbeitung</string>
+    <string name="export_pdf_line_extras">Kleinteile &amp; Verpackung</string>
+    <string name="export_pdf_line_fees">Marktplatzgebühren</string>
+    <string name="export_pdf_line_quoted">ANGEBOTSPREIS PRO STÜCK</string>
+    <string name="export_pdf_line_base">GESAMTE SELBSTKOSTEN</string>
+
+    <!-- AI Advisor -->
+    <string name="advisor_engine_on_device">Lokaler smarter Filament-Berater</string>
+    <string name="advisor_engine_gemini">Gemini 2.5 Flash Berater</string>
+    <string name="advisor_label_on_device">Lokaler smarter Berater</string>
+</resources>

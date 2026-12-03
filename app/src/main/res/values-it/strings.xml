@@ -1,0 +1,452 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">SpoolLedger</string>
+    <string name="widget_description">Monitora le bobine quasi esaurite e il tuo ultimo preventivo di stampa 3D.</string>
+    <string name="shortcut_deduct_short">Scala g</string>
+    <string name="shortcut_deduct_long">Scala grammi di stampa dalla bobina</string>
+    <string name="shortcut_quote_short">Nuovo preventivo</string>
+    <string name="shortcut_quote_long">Nuovo preventivo di stampa 3D</string>
+    <string name="shortcut_add_spool_short">Aggiungi bobina</string>
+    <string name="shortcut_add_spool_long">Aggiungi bobina di filamento</string>
+
+    <!-- Navigation & Common Actions -->
+    <string name="nav_vault">Archivio</string>
+    <string name="nav_quote">Preventivo</string>
+    <string name="nav_dry_ai">Essicca &amp; IA</string>
+    <string name="nav_settings">Impostazioni</string>
+
+    <string name="badge_pro">PRO</string>
+    <string name="badge_pro_active">PRO ATTIVO</string>
+    <string name="badge_free">GRATIS</string>
+    <string name="badge_free_tier">PIANO GRATIS</string>
+
+    <string name="action_cancel">Annulla</string>
+    <string name="action_close">Chiudi</string>
+    <string name="action_delete">Elimina</string>
+    <string name="action_back">Indietro</string>
+    <string name="action_continue">Continua</string>
+    <string name="action_import">Importa</string>
+    <string name="action_rate">Valuta</string>
+    <string name="action_share">Condividi</string>
+    <string name="action_feedback">Feedback</string>
+    <string name="action_expand">Espandi</string>
+    <string name="action_collapse">Comprimi</string>
+    <string name="action_explore_pro">Scopri Officina Pro</string>
+    <string name="cd_add_filament_spool">Aggiungi bobina di filamento</string>
+
+    <!-- Language Picker -->
+    <string name="language_system_default">Predefinito di sistema</string>
+    <string name="settings_language_title">Lingua</string>
+    <string name="settings_language_change">Cambia</string>
+    <string name="settings_language_dialog_title">Scegli lingua</string>
+
+    <!-- Materials -->
+    <string name="material_pla">PLA</string>
+    <string name="material_petg">PETG</string>
+    <string name="material_abs">ABS</string>
+    <string name="material_tpu">TPU</string>
+    <string name="material_asa">ASA</string>
+    <string name="material_nylon">Nylon (PA)</string>
+    <string name="material_resin">Resina</string>
+
+    <!-- Swatch Colors -->
+    <string name="swatch_prusa_orange">Arancione Prusa</string>
+    <string name="swatch_machined_teal">Ottanio tecnico</string>
+    <string name="swatch_graphite">Grafite</string>
+    <string name="swatch_calibration_violet">Viola calibrazione</string>
+    <string name="swatch_signal_yellow">Giallo segnale</string>
+    <string name="swatch_cobalt_blue">Blu cobalto</string>
+    <string name="swatch_crimson_red">Rosso cremisi</string>
+    <string name="swatch_emerald_green">Verde smeraldo</string>
+    <string name="swatch_jet_black">Nero intenso</string>
+    <string name="swatch_chalk_white">Bianco gesso</string>
+
+    <!-- Distribution Channels -->
+    <string name="dist_channel_foss">FOSS (F-Droid / GitHub)</string>
+    <string name="dist_channel_play">Google Play</string>
+
+    <!-- Canvas & Widget -->
+    <string name="cd_spool_gauge">Indicatore bobina: %1$d grammi rimanenti, %2$d%% piena</string>
+    <string name="spool_gauge_grams">%1$dg</string>
+    <string name="spool_gauge_percent">%1$d%%</string>
+    <string name="cd_quote_breakdown_bar">Barra ripartizione costi</string>
+    <string name="widget_summary_counts">%1$d bobine · %2$d basse</string>
+    <string name="widget_lowest_spool_header">BOBINA PIÙ BASSA</string>
+    <string name="widget_last_quote_header">ULTIMO PREVENTIVO</string>
+    <string name="widget_empty_spool">Tocca per aggiungere una bobina</string>
+    <string name="widget_empty_quote">Nessun preventivo salvato</string>
+    <string name="widget_spool_grams_format">%1$s %2$s: %3$d g</string>
+    <string name="widget_quote_line_format">%1$s · $%2$.2f</string>
+
+    <!-- Vault Screen -->
+    <string name="vault_recent_deductions">Consumi stampa recenti</string>
+    <string name="vault_deducted_grams_format">-%1$d g</string>
+    <string name="vault_welcome_title">Banco Maker offline pronto</string>
+    <string name="vault_welcome_body">Monitora grammi e metri residui, pesa le bobine al netto della tara e calcola i costi reali FDM senza cloud né pubblicità.</string>
+    <string name="cd_dismiss_welcome">Chiudi scheda iniziale</string>
+    <string name="vault_kpi_spools">BOBINE</string>
+    <string name="vault_kpi_on_rack">A SCAFFALE</string>
+    <string name="vault_kpi_on_rack_value">%1$.2f kg</string>
+    <string name="vault_kpi_low" formatted="false">BASSE (&lt;200g)</string>
+    <string name="vault_filter_all">Tutte</string>
+    <string name="cd_weigh_spool">Pesa bobina su bilancia</string>
+    <string name="cd_edit_spool">Modifica %1$s</string>
+    <string name="vault_btn_deduct_print">Scala stampa</string>
+    <string name="vault_btn_scale">Bilancia</string>
+    <string name="vault_meters_left">%1$.0f m residui</string>
+    <string name="vault_temps_format">%1$d°/%2$d°C</string>
+    <string name="vault_chip_low">BASSA</string>
+    <string name="vault_empty_title">Nessuna bobina trovata</string>
+    <string name="vault_empty_body">Aggiungi una bobina PLA, PETG, ABS, TPU o ASA per monitorare grammi e metri offline.</string>
+    <string name="vault_btn_add_spool">Aggiungi bobina</string>
+
+    <!-- Vault Dialogs -->
+    <string name="dialog_add_spool_title">Aggiungi bobina</string>
+    <string name="dialog_edit_spool_title">Modifica bobina</string>
+    <string name="dialog_color_swatch_label">Colore (%1$s)</string>
+    <string name="dialog_btn_save_spool">Salva bobina</string>
+    <string name="dialog_label_brand">Marca (es. Prusament, Polymaker)</string>
+    <string name="dialog_label_spool_name">Nome / Linea bobina</string>
+    <string name="dialog_label_material">Materiale</string>
+    <string name="dialog_label_remaining_g">Rimanente (g)</string>
+    <string name="dialog_label_net_spool_g">Peso netto (g)</string>
+    <string name="dialog_label_price_usd">Prezzo ($)</string>
+    <string name="dialog_label_empty_tare_g">Tara vuota (g)</string>
+    <string name="dialog_label_dia_mm">Diam. (mm)</string>
+    <string name="dialog_label_humidity_pct" formatted="false">Umidità (%)</string>
+    <string name="dialog_default_brand">Generico</string>
+
+    <string name="dialog_deduct_title">Registra stampa e scala</string>
+    <string name="dialog_deduct_default_job">Staffa da banco</string>
+    <string name="dialog_deduct_spool_left">%1$s %2$s (%3$d g residui)</string>
+    <string name="dialog_deduct_label_job">Nome lavoro</string>
+    <string name="dialog_deduct_label_grams">Grammi usati</string>
+    <string name="dialog_deduct_label_hours">Ore</string>
+    <string name="dialog_deduct_after_print">DOPO STAMPA</string>
+    <string name="dialog_deduct_after_grams_value">%1$d g</string>
+    <string name="dialog_deduct_filament_cost">COSTO FILAMENTO</string>
+    <string name="dialog_deduct_fallback_job">Lavoro di stampa</string>
+    <string name="dialog_deduct_btn_confirm">Scala grammi</string>
+
+    <string name="dialog_scale_title">Peso bilancia -&gt; Metri</string>
+    <string name="dialog_scale_body">Pesa %1$s %2$s su una bilancia da cucina e sottrai la tara della bobina vuota.</string>
+    <string name="dialog_scale_label_gross">Peso lordo su bilancia (g)</string>
+    <string name="dialog_scale_label_tare">Tara bobina vuota (g)</string>
+    <string name="dialog_scale_net_filament">FILAMENTO NETTO</string>
+    <string name="dialog_scale_remaining_len">LUNGH. RESIDUA</string>
+    <string name="dialog_scale_remaining_m_value">%1$.1f m</string>
+    <string name="dialog_scale_btn_apply">Aggiorna bobina</string>
+
+    <!-- Quote Screen -->
+    <string name="quote_saved_quotes_header">Preventivi salvati</string>
+    <string name="quote_title_commercial">PREZZO UNITARIO PREVENTIVO</string>
+    <string name="quote_title_base">COSTO BASE REALE</string>
+    <string name="quote_margin_badge">%1$s%% MARGINE</string>
+    <string name="quote_row_filament">Filamento (%1$d g)</string>
+    <string name="quote_row_electricity">Elettricità (%1$s kWh)</string>
+    <string name="quote_row_failure_buffer">Margine scarti</string>
+    <string name="quote_row_depreciation_labor">Ammortamento e manodopera</string>
+    <string name="quote_row_extras_fee">Extra e commissioni</string>
+    <string name="quote_row_net_profit">Utile netto / unità</string>
+    <string name="quote_btn_save">Salva</string>
+    <string name="quote_btn_log_deduct">Registra e scala</string>
+    <string name="quote_btn_markdown">Markdown</string>
+    <string name="quote_btn_pdf_invoice">Fattura PDF</string>
+    <string name="quote_core_inputs_title">Stampa e filamento</string>
+    <string name="quote_label_job_name">Nome lavoro</string>
+    <string name="quote_label_filament_g">Filamento (g)</string>
+    <string name="quote_label_print_time_h">Durata (h)</string>
+    <string name="quote_label_watts">Watt (W)</string>
+    <string name="quote_label_kwh_rate">$/kWh</string>
+    <string name="quote_label_failure_pct" formatted="false">Margine scarti (%)</string>
+    <string name="quote_multispool_title">Bobine multicolore</string>
+    <string name="quote_multispool_accent_default">Colore secondario</string>
+    <string name="quote_multispool_item_format">%1$s · %2$d g</string>
+    <string name="cd_remove_extra_spool">Rimuovi bobina extra</string>
+    <string name="quote_commercial_title">Preventivo commerciale</string>
+    <string name="quote_batch_matrix_title">Listino sconti per lotto</string>
+    <string name="quote_batch_row_label">%1$dx (-%2$d%%) · %3$s/pz</string>
+    <string name="quote_label_customer">Cliente / Azienda</string>
+    <string name="quote_label_machine_hr">Macchina $/h</string>
+    <string name="quote_label_labor_min">Lavoro (min)</string>
+    <string name="quote_label_labor_hr">Manodopera $/h</string>
+    <string name="quote_label_inserts">Inserti ($)</string>
+    <string name="quote_label_fee_pct" formatted="false">Commissione (%)</string>
+    <string name="quote_label_margin_pct" formatted="false">Margine (%)</string>
+    <string name="quote_promo_title">Preventivi commerciali e lotti</string>
+    <string name="quote_promo_body">Includi ammortamento stampante, post-produzione, inserti, commissioni marketplace, multi-bobina ed esportazione PDF/Markdown.</string>
+    <string name="quote_legend_filament">Filamento</string>
+    <string name="quote_legend_power">Energia</string>
+    <string name="quote_legend_buffer">Scarti</string>
+    <string name="quote_legend_machine">Macchina</string>
+    <string name="quote_legend_labor_fees">Lavoro/Comm.</string>
+    <string name="quote_legend_profit">Utile</string>
+    <string name="quote_saved_row_subtitle">%1$s · %2$d g · Tocca per caricare</string>
+    <string name="cd_delete_quote">Elimina preventivo %1$s</string>
+
+    <!-- Dry Lab & AI Screen -->
+    <string name="drylab_humidity_header">Controllo umidità ed essiccazione</string>
+    <string name="drylab_ai_title">Consulente IA prezzi e filamento</string>
+    <string name="drylab_engine_label">Motore: %1$s</string>
+    <string name="drylab_ai_promo_body">Analizza i margini del preventivo attivo, segnala bobine sensibili all\'umidità e suggerisce essiccazioni e materiali alternativi.</string>
+    <string name="drylab_prompt_label">Domanda facoltativa (es. uso esterno UV?)</string>
+    <string name="drylab_btn_analyze">Analizza preventivo e bobine</string>
+    <string name="drylab_result_drying">Essiccazione: %1$s</string>
+    <string name="drylab_result_swap">Cambio materiale: %1$s</string>
+    <string name="drylab_result_source">Fonte: %1$s</string>
+    <string name="drylab_status_ok">ASCIUTTO OK</string>
+    <string name="drylab_status_watch">CONTROLLA UR</string>
+    <string name="drylab_status_dry_now">ESSICCA ORA</string>
+    <string name="drylab_storage_line">Archivio: %1$d%% UR (Sicuro &lt;= %2$d%%) · %3$s</string>
+    <string name="drylab_btn_log_dry">Essicca</string>
+    <string name="drylab_btn_pro">Pro</string>
+    <string name="drylab_reference_title">Tabella offline essiccazione</string>
+    <string name="drylab_reference_label">%1$s (max %2$d%% UR)</string>
+    <string name="drylab_reference_value">%1$d°C · %2$dh</string>
+    <string name="drylab_dialog_title">Registra ciclo essiccazione</string>
+    <string name="drylab_dialog_default_notes">Essiccatore filamento + silice fresca</string>
+    <string name="drylab_dialog_label_temp">Temp. (°C)</string>
+    <string name="drylab_dialog_label_humidity" formatted="false">Umidità post-essiccazione (%)</string>
+    <string name="drylab_dialog_label_notes">Note</string>
+    <string name="drylab_dialog_btn_save">Salva ciclo</string>
+
+    <!-- Settings Screen -->
+    <string name="settings_foss_title" formatted="false">Archivio 100% offline</string>
+    <string name="settings_foss_subtitle">Edizione FOSS · Zero permessi di rete, zero tracciamento.</string>
+    <string name="settings_foss_body">Tutte le bobine, i consumi e i preventivi restano sul tuo dispositivo. Usa i backup JSON/CSV qui sotto in qualsiasi momento.</string>
+    <string name="settings_account_title">Account e sincronizzazione cloud</string>
+    <string name="settings_account_subtitle">Il backup cloud opzionale mantiene sincronizzate bobine, preventivi salvati e impostazioni tra i dispositivi.</string>
+    <string name="settings_btn_sign_in">Accedi / Crea account</string>
+    <string name="settings_btn_sync_now">Sincronizza</string>
+    <string name="settings_btn_log_out">Esci</string>
+    <string name="settings_btn_delete_account">Elimina account</string>
+    <string name="settings_sync_idle">Pronto per sincronizzare</string>
+    <string name="settings_sync_syncing">Sincronizzazione in corso…</string>
+    <string name="settings_sync_just_now">adesso</string>
+    <string name="settings_sync_synced">Sincronizzato alle %1$s · %2$d bobine</string>
+    <string name="settings_sync_failed">Sincronizzazione fallita</string>
+
+    <string name="settings_plan_title">Abbonamento e piano</string>
+    <string name="settings_plan_pro_body">Officina Pro attiva — Preventivi commerciali, multi-bobina, registri essiccazione, fatture PDF e consulente IA attivi.</string>
+    <string name="settings_plan_free_body">Banco Gratis attivo — passa a Pro quando vuoi per preventivi commerciali, essiccazione, PDF e consulente IA.</string>
+    <string name="settings_btn_view_plans">Vedi piani e confronta</string>
+
+    <string name="settings_prefs_title">Preferenze app</string>
+    <string name="theme_system">Sistema</string>
+    <string name="theme_light">Chiaro</string>
+    <string name="theme_dark">Scuro</string>
+    <string name="settings_dynamic_color_title">Colori dinamici Material You</string>
+    <string name="settings_dynamic_color_subtitle">Disattivato per mantenere la palette Extruder Industrial</string>
+    <string name="settings_haptics_title">Feedback aptico</string>
+    <string name="settings_haptics_subtitle">Leggera vibrazione su consumi e tocchi</string>
+
+    <string name="settings_workshop_title">Officina e intestazione preventivi</string>
+    <string name="settings_workshop_studio_label">Nome studio (per preventivi PDF)</string>
+    <string name="settings_workshop_rate_label">Tariffa ($/kWh)</string>
+    <string name="settings_workshop_watts_label">Stampante (W)</string>
+    <string name="settings_workshop_btn_save">Salva predefiniti</string>
+
+    <string name="settings_data_privacy_title">Dati e privacy</string>
+    <string name="settings_data_privacy_body">Il tuo inventario è tuo. Esporta o ripristina le bobine in JSON o CSV aperto in ogni momento.</string>
+    <string name="settings_btn_export_json">Esporta JSON</string>
+    <string name="settings_btn_export_csv">Esporta CSV</string>
+    <string name="settings_btn_import_json">Importa JSON</string>
+    <string name="settings_btn_clear_cache">Svuota cache</string>
+    <string name="settings_btn_privacy_policy">Privacy Policy</string>
+    <string name="settings_btn_terms">Termini di servizio</string>
+
+    <string name="settings_about_title">Info e community</string>
+    <string name="settings_version_channel">v%1$s · %2$s</string>
+    <string name="settings_btn_licenses">Licenze open source</string>
+
+    <string name="settings_dev_title">Opzioni sviluppatore e anteprima</string>
+    <string name="settings_dev_subtitle">Prova localmente i piani Gratis e Officina Pro</string>
+    <string name="settings_dev_free">Banco Gratis</string>
+    <string name="settings_dev_pro">Anteprima Pro</string>
+
+    <string name="dialog_import_title">Incolla backup JSON</string>
+    <string name="dialog_import_label">JSON di backup SpoolLedger</string>
+
+    <!-- Subscription Screen -->
+    <string name="sub_title">Piani SpoolLedger</string>
+    <string name="cd_close_plans">Chiudi piani</string>
+    <string name="sub_plan_monthly_title">Mensile</string>
+    <string name="sub_plan_monthly_price">$3.99 / mese</string>
+    <string name="sub_plan_monthly_subtitle">Flessibile mese per mese</string>
+    <string name="sub_plan_yearly_title">Annuale</string>
+    <string name="sub_plan_yearly_price">$24.99 / anno</string>
+    <string name="sub_plan_yearly_subtitle">$2.08/mese con fatturazione annuale</string>
+    <string name="sub_plan_yearly_badge" formatted="false">RISPARMIA 48%</string>
+    <string name="sub_plan_lifetime_title">A vita</string>
+    <string name="sub_plan_lifetime_price">$49.99 una tantum</string>
+    <string name="sub_plan_lifetime_subtitle">Paghi una volta, Pro per sempre</string>
+    <string name="sub_plan_lifetime_badge">MIGLIOR VALORE</string>
+    <string name="sub_upgrade_dialog_title">Fatturazione Google Play in arrivo</string>
+    <string name="sub_upgrade_dialog_body">Il pagamento Play Store per %1$s (%2$s) non è ancora collegato in questa versione. Puoi sbloccare subito gratis tutte le funzioni Officina Pro in Modalità Anteprima.</string>
+    <string name="sub_upgrade_btn_enable">Attiva anteprima Pro</string>
+    <string name="sub_upgrade_btn_not_now">Non ora</string>
+    <string name="sub_current_plan_label">Piano attuale</string>
+    <string name="sub_plan_pro_name">Officina Pro</string>
+    <string name="sub_plan_pro_desc">Preventivi commerciali, multi-bobina, registri essiccazione, fatture PDF e consulente IA sbloccati.</string>
+    <string name="sub_plan_free_desc">Archivio bobine, calcolo tara e costo base restano gratis per sempre.</string>
+    <string name="sub_btn_switch_free">Torna al Banco Gratis</string>
+    <string name="sub_btn_try_pro">Prova funzioni Pro gratis</string>
+    <string name="sub_choose_plan_title">Scegli il piano Officina Pro</string>
+    <string name="sub_btn_pro_active">Officina Pro attiva</string>
+    <string name="sub_btn_upgrade_with">Passa a %1$s</string>
+    <string name="sub_compare_title">Banco Gratis vs Officina Pro</string>
+    <string name="sub_compare_free_header">Incluso gratis per sempre</string>
+    <string name="sub_free_f1">Archivio bobine illimitato e filtri materiale</string>
+    <string name="sub_free_f2">Calcolatore grammi e metri al netto della tara</string>
+    <string name="sub_free_f3">Costo base reale (filamento + kWh + margine scarti)</string>
+    <string name="sub_free_f4">Scalatura rapida e widget schermata Home</string>
+    <string name="sub_free_f5">Esportazione / ripristino JSON e CSV</string>
+    <string name="sub_compare_pro_header">Funzioni Officina Pro</string>
+    <string name="sub_pro_f1">Preventivo commerciale (ammortamento, lavoro, tariffe e margine)</string>
+    <string name="sub_pro_f2">Allocazioni multicolore / multi-bobina</string>
+    <string name="sub_pro_f3">Listino sconti per quantità (1x–50x)</string>
+    <string name="sub_pro_f4">Controllo umidità bobine e registri essiccazione</string>
+    <string name="sub_pro_f5">Fatture PDF personalizzate e preventivi Markdown</string>
+    <string name="sub_pro_f6">Consulente IA prezzi e filamenti</string>
+    <string name="sub_btn_restore">Ripristina acquisti</string>
+    <string name="sub_btn_manage">Gestisci piano</string>
+
+    <!-- Auth Screen -->
+    <string name="auth_title">Account Banco</string>
+    <string name="auth_btn_continue_offline">Continua senza account (offline)</string>
+    <string name="auth_hero_title_create">Crea il tuo account Banco</string>
+    <string name="auth_hero_title_signin">Sincronizza il tuo Banco Maker</string>
+    <string name="auth_hero_body">Backup cloud cifrato facoltativo per archivio bobine, preventivi salvati e impostazioni.</string>
+    <string name="auth_hero_demo_note">Modalità accesso demo locale attiva su questa build.</string>
+    <string name="auth_btn_google">Continua con Google</string>
+    <string name="auth_or_email">OPPURE USA E-MAIL</string>
+    <string name="auth_btn_create_submit">Crea account Banco</string>
+    <string name="auth_btn_email_submit">Accedi con e-mail</string>
+    <string name="auth_btn_forgot">Password dimenticata?</string>
+    <string name="auth_tab_sign_in">Accedi</string>
+    <string name="auth_tab_create">Crea account</string>
+    <string name="auth_label_studio_name">Nome Maker / Studio</string>
+    <string name="auth_label_email">Indirizzo e-mail</string>
+    <string name="auth_label_password">Password (min. 6 caratteri)</string>
+    <string name="cd_hide_password">Nascondi password</string>
+    <string name="cd_show_password">Mostra password</string>
+    <string name="auth_reset_title">Reimposta password</string>
+    <string name="auth_reset_body">Inserisci l\'e-mail del tuo account e ti invieremo un link per reimpostare la password.</string>
+    <string name="auth_reset_btn_send">Invia link</string>
+
+    <!-- Legal & Account Dialogs -->
+    <string name="dialog_logout_title">Uscire dall\'account cloud?</string>
+    <string name="dialog_logout_body">Il tuo archivio locale, i registri di stampa e i preventivi salvati restano al sicuro sul dispositivo. Il backup cloud sarà sospeso fino al prossimo accesso.</string>
+    <string name="dialog_delete1_title">Eliminare account cloud?</string>
+    <string name="dialog_delete1_body">Questa azione rimuove definitivamente il tuo account cloud SpoolLedger e tutti i backup sincronizzati. Le bobine locali restano sul dispositivo finché non disinstalli l\'app.</string>
+    <string name="dialog_delete1_keep">Mantieni account</string>
+    <string name="dialog_delete2_title">Conferma eliminazione permanente</string>
+    <string name="dialog_delete2_account_label">Account: %1$s</string>
+    <string name="dialog_delete2_fallback_profile">Profilo connesso</string>
+    <string name="dialog_delete2_warning">Questa azione è irreversibile. I dati cloud e le credenziali verranno cancellati.</string>
+    <string name="dialog_delete2_btn_confirm">Elimina account per sempre</string>
+    <string name="dialog_reauth_title">Verifica l\'accesso</string>
+    <string name="dialog_reauth_default_msg">Per sicurezza, verifica l\'accesso prima di eliminare il tuo account cloud.</string>
+    <string name="dialog_reauth_label_password">Password attuale</string>
+    <string name="dialog_reauth_btn_google">Verifica con Google</string>
+    <string name="dialog_reauth_btn_email">Verifica ed elimina</string>
+    <string name="dialog_clear_cache_title">Svuotare la cache locale?</string>
+    <string name="dialog_clear_cache_body">Rimuove i PDF temporanei esportati e le risposte in cache del consulente. Bobine e preventivi salvati restano intatti.</string>
+
+    <string name="legal_privacy_foss" formatted="false">SpoolLedger (Edizione FOSS) funziona al 100% offline, senza permessi di rete, senza pubblicità e senza analisi o telemetria.\n\nTutte le bobine, i consumi, le essiccazioni e i preventivi restano esclusivamente nel database locale del dispositivo. Puoi esportare o eliminare i dati quando vuoi.</string>
+    <string name="legal_privacy_play">SpoolLedger salva prima localmente archivio bobine, log e preventivi sul dispositivo.\n\nAccount e sincronizzazione facoltativi: accedendo con Google o e-mail, SpoolLedger salva un backup cifrato in uno spazio cloud isolato.\n\nZero pubblicità e zero vendita dati: nessun SDK pubblicitario. Esporta JSON/CSV o elimina l\'account cloud in Impostazioni -&gt; Account.</string>
+    <string name="legal_terms_body">SpoolLedger è un\'utility da laboratorio per tracciare filamenti 3D, stimare costi di materiale/energia e registrare cicli di essiccazione.\n\nPreventivi e suggerimenti sono stime: verifica sempre temperature ugello/piatto, peso e prezzi prima della produzione commerciale.\n\nSoftware open source con licenza MIT. Gli abbonamenti Google Play seguono i termini di Google Play.</string>
+    <string name="legal_licenses_body">SpoolLedger — Licenza MIT\n\nFont inclusi (SIL Open Font License 1.1):\n• Space Grotesk\n• IBM Plex Sans\n• JetBrains Mono\n\nLibrerie (Licenza Apache 2.0):\n• Kotlin &amp; kotlinx.coroutines &amp; kotlinx.serialization\n• AndroidX Jetpack Compose, Material 3, Room, DataStore, Glance, Navigation</string>
+
+    <!-- Status, Errors & Sharing -->
+    <string name="status_cleared_cache">Cache svuotata</string>
+    <string name="status_loaded_quote">Preventivo \"%1$s\" caricato</string>
+    <string name="status_signed_out">Disconnesso — le bobine locali restano al sicuro</string>
+    <string name="status_signed_in_as">Accesso effettuato come %1$s</string>
+    <string name="err_sign_in_failed">Accesso non riuscito. Riprova.</string>
+    <string name="info_reset_sent">E-mail di reimpostazione inviata a %1$s.</string>
+    <string name="err_reset_failed">Impossibile inviare l\'e-mail.</string>
+    <string name="status_sign_in_to_sync">Accedi prima per sincronizzare</string>
+    <string name="status_synced_counts">Sincronizzate %1$d bobine e %2$d preventivi</string>
+    <string name="err_cloud_sync_failed">Sincronizzazione cloud non riuscita</string>
+    <string name="status_cloud_deleted">Account cloud eliminato. Bobine locali conservate.</string>
+    <string name="err_verification_failed">Verifica non riuscita. Riprova.</string>
+    <string name="status_saved_spool">Salvato %1$s %2$s</string>
+    <string name="status_removed_spool">Bobina rimossa dall\'archivio</string>
+    <string name="status_deleted_quote">Preventivo salvato eliminato</string>
+    <string name="status_updated_weight">Peso aggiornato a %1$d g</string>
+    <string name="status_deducted_grams">Scalati %1$d g per %2$s</string>
+    <string name="status_select_spool">Seleziona una bobina</string>
+    <string name="status_pro_for_drying">Attiva Pro per registrare l\'essiccazione</string>
+    <string name="status_logged_drying">Ciclo %1$d°C registrato (%2$d%% UR)</string>
+    <string name="status_checked_play_purchases">Acquisti Google Play verificati</string>
+    <string name="status_no_play_purchases">Nessun acquisto precedente trovato in questa build</string>
+    <string name="status_pro_active">SpoolLedger Pro attivo</string>
+    <string name="status_free_bench">Passato a Banco Gratis</string>
+    <string name="status_defaults_updated">Predefiniti officina aggiornati</string>
+    <string name="status_csv_ready">Inventario CSV pronto</string>
+    <string name="status_json_ready">Backup JSON pronto</string>
+    <string name="status_imported_spools">Importate %1$d bobina/e nell\'archivio</string>
+    <string name="status_invalid_json">Formato JSON di backup non valido</string>
+    <string name="status_saved_quote">Preventivo salvato per %1$s</string>
+    <string name="status_fallback_print_job">lavoro di stampa</string>
+    <string name="status_pro_for_advisor">Attiva Pro per il consulente IA</string>
+    <string name="err_advisor_generic">Errore consulente</string>
+    <string name="quote_fallback_material_summary">Filamento personalizzato</string>
+    <string name="quote_fallback_job_name">Preventivo stampa 3D</string>
+    <string name="advisor_fallback_job_name">Preventivo corrente</string>
+
+    <string name="share_backup_subject">Backup inventario SpoolLedger</string>
+    <string name="share_quote_subject">Preventivo %1$s</string>
+    <string name="share_quote_pdf_chooser">Condividi preventivo PDF</string>
+    <string name="err_no_pdf_app">Nessuna app per condividere PDF</string>
+    <string name="msg_open_play_subscriptions">Apri Abbonamenti Google Play nel browser</string>
+    <string name="msg_thanks_supporting">Grazie per il supporto a SpoolLedger!</string>
+    <string name="share_app_message">Scopri SpoolLedger — inventario filamenti 3D e calcolatore costi offline: https://github.com/maansinghsidhu/spool-ledger</string>
+    <string name="share_app_subject">SpoolLedger — Costi stampa 3D e bobine</string>
+    <string name="msg_feedback_github">Invia feedback tramite GitHub Issues</string>
+    <string name="err_no_sharing_app">Nessuna app di condivisione trovata</string>
+
+    <!-- Exported Markdown & PDF Quotes -->
+    <string name="export_md_title"># %1$s — Preventivo stampa 3D</string>
+    <string name="export_md_job">- **Lavoro**: %1$s</string>
+    <string name="export_md_customer">- **Cliente**: %1$s</string>
+    <string name="export_md_filament">- **Filamento**: %1$s</string>
+    <string name="export_md_duration">- **Durata stimata**: %1$s h</string>
+    <string name="export_md_cost_header">## Dettaglio costi</string>
+    <string name="export_md_table_header">| Voce | Importo |</string>
+    <string name="export_md_row_material">| Materiale (%1$d g) | $%2$s |</string>
+    <string name="export_md_row_electricity">| Elettricità (%1$s kWh) | $%2$s |</string>
+    <string name="export_md_row_failure">| Margine scarti (%1$d%%) | $%2$s |</string>
+    <string name="export_md_row_depreciation">| Ammortamento macchina | $%1$s |</string>
+    <string name="export_md_row_labor">| Manodopera post-stampa | $%1$s |</string>
+    <string name="export_md_row_extras">| Ferramenta e imballo | $%1$s |</string>
+    <string name="export_md_row_fees">| Commissioni piattaforma | $%1$s |</string>
+    <string name="export_md_row_quoted_price">| **Prezzo unitario quotato** | **$%1$s** |</string>
+    <string name="export_md_row_base_cost">| **Costo base reale** | **$%1$s** |</string>
+    <string name="export_md_batch_header">## Prezzi per quantità</string>
+    <string name="export_md_batch_table_header">| Qtà | Sconto | Prezzo un. | Totale lotto |</string>
+    <string name="export_md_batch_row">| %1$d | %2$d%% | $%3$s | $%4$s |</string>
+    <string name="export_md_footer">_Generato offline con SpoolLedger_</string>
+
+    <string name="export_pdf_subtitle">PREVENTIVO PRODUZIONE STAMPA 3D</string>
+    <string name="export_pdf_job">Lavoro: %1$s</string>
+    <string name="export_pdf_customer">Cliente: %1$s</string>
+    <string name="export_pdf_summary">Filamento: %1$d g  |  Durata: %2$s h</string>
+    <string name="export_pdf_batch_header">FASCE QUANTITÀ</string>
+    <string name="export_pdf_batch_row">%1$d pz (-%2$d%%): $%3$s/pz  -&gt;  $%4$s</string>
+    <string name="export_pdf_line_material">Costo materiale</string>
+    <string name="export_pdf_line_electricity">Elettricità (%1$s kWh)</string>
+    <string name="export_pdf_line_failure">Margine scarti</string>
+    <string name="export_pdf_line_depreciation">Ammortamento stampante</string>
+    <string name="export_pdf_line_labor">Manodopera</string>
+    <string name="export_pdf_line_extras">Ferramenta e imballo</string>
+    <string name="export_pdf_line_fees">Commissioni di vendita</string>
+    <string name="export_pdf_line_quoted">PREZZO UNITARIO QUOTATO</string>
+    <string name="export_pdf_line_base">COSTO BASE TOTALE</string>
+
+    <!-- AI Advisor -->
+    <string name="advisor_engine_on_device">Consulente intelligente filamento locale</string>
+    <string name="advisor_engine_gemini">Consulente intelligente Gemini 2.5 Flash</string>
+    <string name="advisor_label_on_device">Consulente intelligente locale</string>
+</resources>

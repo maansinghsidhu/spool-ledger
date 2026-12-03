@@ -1,5 +1,8 @@
 package io.appfactory.spoolledger.domain
 
+import androidx.annotation.StringRes
+import io.appfactory.spoolledger.R
+
 data class DryingProfile(
     val dryingTempC: Int,
     val dryingHours: Int,
@@ -71,6 +74,19 @@ enum class FilamentMaterial(
     val dryingHours: Int get() = drying.dryingHours
     val moistureSensitive: Boolean get() = drying.moistureSensitive
     val maxSafeHumidityPct: Int get() = drying.maxSafeHumidityPct
+
+    @get:StringRes
+    val displayNameRes: Int
+        get() =
+            when (this) {
+                PLA -> R.string.material_pla
+                PETG -> R.string.material_petg
+                ABS -> R.string.material_abs
+                TPU -> R.string.material_tpu
+                ASA -> R.string.material_asa
+                NYLON -> R.string.material_nylon
+                RESIN -> R.string.material_resin
+            }
 
     companion object {
         fun fromNameOrDefault(raw: String): FilamentMaterial =

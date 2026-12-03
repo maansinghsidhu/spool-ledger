@@ -1,5 +1,9 @@
 # SpoolLedger
 
+> **Offline-first 3D printing filament spool vault, meter physics calculator & print cost quoter — zero ads, zero mandatory sign-up.**
+
+> **Languages:** English | [Español](docs/i18n/README.es.md) | [Português (Brasil)](docs/i18n/README.pt-BR.md) | [Français](docs/i18n/README.fr.md) | [Deutsch](docs/i18n/README.de.md) | [Italiano](docs/i18n/README.it.md) | [日本語](docs/i18n/README.ja.md) | [한국어](docs/i18n/README.ko.md) | [简体中文](docs/i18n/README.zh-CN.md) | [हिन्दी](docs/i18n/README.hi.md) | [Bahasa Indonesia](docs/i18n/README.id.md) | [Türkçe](docs/i18n/README.tr.md) | [العربية](docs/i18n/README.ar.md)
+
 [![F-Droid](https://img.shields.io/badge/F-Droid-blue.svg)](https://f-droid.org)
 [![IzzyOnDroid](https://img.shields.io/badge/IzzyOnDroid-Repo-orange.svg)](https://apt.izzysoft.de/)
 [![Google Play](https://img.shields.io/badge/Google%20Play-Store-green.svg)](https://play.google.com/store/apps/details?id=io.appfactory.spoolledger)

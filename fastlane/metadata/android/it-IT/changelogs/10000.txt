@@ -1,0 +1,7 @@
+Prima uscita di SpoolLedger!
+- Archivio bobine offline completo e calcolatore peso residuo.
+- Calcolatore preventivi 3D FDM e resina con elettricità e margine scarti.
+- Scalatura rapida dell'inventario al termine della stampa.
+- Preventivo commerciale Pro con multi-bobina, listini per lotto e fatture PDF.
+- Widget Glance e scorciatoie per registrazione veloce.
+- 100% open source senza pubblicità né tracciamento nella versione FOSS.

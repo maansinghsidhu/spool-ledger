@@ -1,0 +1,452 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">线轴账本</string>
+    <string name="widget_description">追踪低余量耗材线轴与最新 3D 打印成本报价。</string>
+    <string name="shortcut_deduct_short">扣减克重</string>
+    <string name="shortcut_deduct_long">从线轴扣减打印克重</string>
+    <string name="shortcut_quote_short">新建报价</string>
+    <string name="shortcut_quote_long">新建 3D 打印成本报价</string>
+    <string name="shortcut_add_spool_short">添加线轴</string>
+    <string name="shortcut_add_spool_long">向料库添加耗材线轴</string>
+
+    <!-- Navigation & Common Actions -->
+    <string name="nav_vault">料库</string>
+    <string name="nav_quote">报价</string>
+    <string name="nav_dry_ai">烘干与AI</string>
+    <string name="nav_settings">设置</string>
+
+    <string name="badge_pro">PRO</string>
+    <string name="badge_pro_active">PRO 已激活</string>
+    <string name="badge_free">免费</string>
+    <string name="badge_free_tier">免费版</string>
+
+    <string name="action_cancel">取消</string>
+    <string name="action_close">关闭</string>
+    <string name="action_delete">删除</string>
+    <string name="action_back">返回</string>
+    <string name="action_continue">继续</string>
+    <string name="action_import">导入</string>
+    <string name="action_rate">评分</string>
+    <string name="action_share">分享</string>
+    <string name="action_feedback">反馈</string>
+    <string name="action_expand">展开</string>
+    <string name="action_collapse">收起</string>
+    <string name="action_explore_pro">探索 Pro 工坊</string>
+    <string name="cd_add_filament_spool">添加耗材线轴</string>
+
+    <!-- Language Picker -->
+    <string name="language_system_default">跟随系统</string>
+    <string name="settings_language_title">语言</string>
+    <string name="settings_language_change">更改</string>
+    <string name="settings_language_dialog_title">选择语言</string>
+
+    <!-- Materials -->
+    <string name="material_pla">PLA</string>
+    <string name="material_petg">PETG</string>
+    <string name="material_abs">ABS</string>
+    <string name="material_tpu">TPU</string>
+    <string name="material_asa">ASA</string>
+    <string name="material_nylon">尼龙 (PA)</string>
+    <string name="material_resin">光敏树脂</string>
+
+    <!-- Swatch Colors -->
+    <string name="swatch_prusa_orange">Prusa 橙</string>
+    <string name="swatch_machined_teal">机加工青</string>
+    <string name="swatch_graphite">石墨灰</string>
+    <string name="swatch_calibration_violet">校准紫</string>
+    <string name="swatch_signal_yellow">信号黄</string>
+    <string name="swatch_cobalt_blue">钴蓝</string>
+    <string name="swatch_crimson_red">深红</string>
+    <string name="swatch_emerald_green">祖母绿</string>
+    <string name="swatch_jet_black">乌黑</string>
+    <string name="swatch_chalk_white">粉笔白</string>
+
+    <!-- Distribution Channels -->
+    <string name="dist_channel_foss">FOSS (F-Droid / GitHub)</string>
+    <string name="dist_channel_play">Google Play</string>
+
+    <!-- Canvas & Widget -->
+    <string name="cd_spool_gauge">线轴余量表：剩余 %1$d 克，余量 %2$d%%</string>
+    <string name="spool_gauge_grams">%1$dg</string>
+    <string name="spool_gauge_percent">%1$d%%</string>
+    <string name="cd_quote_breakdown_bar">报价成本构成条</string>
+    <string name="widget_summary_counts">%1$d 卷耗材 · %2$d 卷偏低</string>
+    <string name="widget_lowest_spool_header">最低余量线轴</string>
+    <string name="widget_last_quote_header">最近报价</string>
+    <string name="widget_empty_spool">点击添加首卷线轴</string>
+    <string name="widget_empty_quote">暂无已保存报价</string>
+    <string name="widget_spool_grams_format">%1$s %2$s: %3$d g</string>
+    <string name="widget_quote_line_format">%1$s · $%2$.2f</string>
+
+    <!-- Vault Screen -->
+    <string name="vault_recent_deductions">近期打印扣减</string>
+    <string name="vault_deducted_grams_format">-%1$d g</string>
+    <string name="vault_welcome_title">离线创客工作台已就绪</string>
+    <string name="vault_welcome_body">追踪剩余克重与米数，称重扣除空轴皮重，并在无云端、无广告环境下精准核算 FDM 打印成本。</string>
+    <string name="cd_dismiss_welcome">关闭欢迎卡片</string>
+    <string name="vault_kpi_spools">线轴数</string>
+    <string name="vault_kpi_on_rack">在架总量</string>
+    <string name="vault_kpi_on_rack_value">%1$.2f kg</string>
+    <string name="vault_kpi_low" formatted="false">偏低 (&lt;200g)</string>
+    <string name="vault_filter_all">全部</string>
+    <string name="cd_weigh_spool">在电子秤上称重</string>
+    <string name="cd_edit_spool">编辑 %1$s</string>
+    <string name="vault_btn_deduct_print">扣减打印</string>
+    <string name="vault_btn_scale">称重</string>
+    <string name="vault_meters_left">剩 %1$.0f m</string>
+    <string name="vault_temps_format">%1$d°/%2$d°C</string>
+    <string name="vault_chip_low">偏低</string>
+    <string name="vault_empty_title">没有符合筛选的线轴</string>
+    <string name="vault_empty_body">添加一卷 PLA、PETG、ABS、TPU 或 ASA 耗材，离线记录剩余克重与米数。</string>
+    <string name="vault_btn_add_spool">添加线轴</string>
+
+    <!-- Vault Dialogs -->
+    <string name="dialog_add_spool_title">添加耗材线轴</string>
+    <string name="dialog_edit_spool_title">编辑线轴</string>
+    <string name="dialog_color_swatch_label">色板 (%1$s)</string>
+    <string name="dialog_btn_save_spool">保存线轴</string>
+    <string name="dialog_label_brand">品牌 (如 Prusament, Polymaker)</string>
+    <string name="dialog_label_spool_name">线轴名称 / 系列</string>
+    <string name="dialog_label_material">材质</string>
+    <string name="dialog_label_remaining_g">剩余 (g)</string>
+    <string name="dialog_label_net_spool_g">净重 (g)</string>
+    <string name="dialog_label_price_usd">价格 ($)</string>
+    <string name="dialog_label_empty_tare_g">空轴皮重 (g)</string>
+    <string name="dialog_label_dia_mm">线径 (mm)</string>
+    <string name="dialog_label_humidity_pct" formatted="false">湿度 (%)</string>
+    <string name="dialog_default_brand">通用</string>
+
+    <string name="dialog_deduct_title">记录打印并扣减</string>
+    <string name="dialog_deduct_default_job">工作台支架</string>
+    <string name="dialog_deduct_spool_left">%1$s %2$s (剩 %3$d g)</string>
+    <string name="dialog_deduct_label_job">打印任务名称</string>
+    <string name="dialog_deduct_label_grams">消耗克重</string>
+    <string name="dialog_deduct_label_hours">时长 (小时)</string>
+    <string name="dialog_deduct_after_print">打印后余量</string>
+    <string name="dialog_deduct_after_grams_value">%1$d g</string>
+    <string name="dialog_deduct_filament_cost">耗材成本</string>
+    <string name="dialog_deduct_fallback_job">打印任务</string>
+    <string name="dialog_deduct_btn_confirm">扣减克重</string>
+
+    <string name="dialog_scale_title">秤重 -&gt; 剩余米数</string>
+    <string name="dialog_scale_body">用厨房秤称量 %1$s %2$s 并减去空料盘皮重。</string>
+    <string name="dialog_scale_label_gross">电子秤毛重 (g)</string>
+    <string name="dialog_scale_label_tare">空料盘皮重 (g)</string>
+    <string name="dialog_scale_net_filament">净耗材重</string>
+    <string name="dialog_scale_remaining_len">剩余长度</string>
+    <string name="dialog_scale_remaining_m_value">%1$.1f m</string>
+    <string name="dialog_scale_btn_apply">更新线轴</string>
+
+    <!-- Quote Screen -->
+    <string name="quote_saved_quotes_header">已保存报价</string>
+    <string name="quote_title_commercial">报价单价</string>
+    <string name="quote_title_base">真实基础成本</string>
+    <string name="quote_margin_badge">利润率 %1$s%%</string>
+    <string name="quote_row_filament">耗材 (%1$d g)</string>
+    <string name="quote_row_electricity">电费 (%1$s kWh)</string>
+    <string name="quote_row_failure_buffer">失败容错预留</string>
+    <string name="quote_row_depreciation_labor">设备折旧与人工</string>
+    <string name="quote_row_extras_fee">辅料与平台费</string>
+    <string name="quote_row_net_profit">单件净利润</string>
+    <string name="quote_btn_save">保存报价</string>
+    <string name="quote_btn_log_deduct">记录并扣减</string>
+    <string name="quote_btn_markdown">Markdown</string>
+    <string name="quote_btn_pdf_invoice">PDF 报价单</string>
+    <string name="quote_core_inputs_title">打印任务与耗材</string>
+    <string name="quote_label_job_name">任务名称</string>
+    <string name="quote_label_filament_g">耗材 (g)</string>
+    <string name="quote_label_print_time_h">耗时 (h)</string>
+    <string name="quote_label_watts">功率 (W)</string>
+    <string name="quote_label_kwh_rate">$/kWh</string>
+    <string name="quote_label_failure_pct" formatted="false">失败容错 (%)</string>
+    <string name="quote_multispool_title">多色线轴分配</string>
+    <string name="quote_multispool_accent_default">点缀色</string>
+    <string name="quote_multispool_item_format">%1$s · %2$d g</string>
+    <string name="cd_remove_extra_spool">移除额外线轴</string>
+    <string name="quote_commercial_title">商业报价生成器</string>
+    <string name="quote_batch_matrix_title">批量阶梯折扣矩阵</string>
+    <string name="quote_batch_row_label">%1$dx (优惠 %2$d%%) · %3$s/件</string>
+    <string name="quote_label_customer">客户 / 公司名称</string>
+    <string name="quote_label_machine_hr">机器 $/h</string>
+    <string name="quote_label_labor_min">人工 (分)</string>
+    <string name="quote_label_labor_hr">人工 $/h</string>
+    <string name="quote_label_inserts">五金嵌件 ($)</string>
+    <string name="quote_label_fee_pct" formatted="false">平台费 (%)</string>
+    <string name="quote_label_margin_pct" formatted="false">利润率 (%)</string>
+    <string name="quote_promo_title">商业报价与批量折扣</string>
+    <string name="quote_promo_body">纳入打印机折旧、后处理人工、五金嵌件、平台佣金、多色耗材及定制品牌 PDF/Markdown 报价单。</string>
+    <string name="quote_legend_filament">耗材</string>
+    <string name="quote_legend_power">电费</string>
+    <string name="quote_legend_buffer">容错</string>
+    <string name="quote_legend_machine">设备</string>
+    <string name="quote_legend_labor_fees">人工/费</string>
+    <string name="quote_legend_profit">利润</string>
+    <string name="quote_saved_row_subtitle">%1$s · %2$d g · 点击加载</string>
+    <string name="cd_delete_quote">删除报价 %1$s</string>
+
+    <!-- Dry Lab & AI Screen -->
+    <string name="drylab_humidity_header">线轴湿度与烘干监测</string>
+    <string name="drylab_ai_title">AI 打印定价与耗材顾问</string>
+    <string name="drylab_engine_label">引擎：%1$s</string>
+    <string name="drylab_ai_promo_body">评估当前报价利润率、标出易受潮耗材，并给出烘干温度与材料替换建议。</string>
+    <string name="drylab_prompt_label">可选提问（如：户外抗UV零件？）</string>
+    <string name="drylab_btn_analyze">分析报价与线轴</string>
+    <string name="drylab_result_drying">烘干：%1$s</string>
+    <string name="drylab_result_swap">材料建议：%1$s</string>
+    <string name="drylab_result_source">来源：%1$s</string>
+    <string name="drylab_status_ok">干燥正常</string>
+    <string name="drylab_status_watch">关注湿度</string>
+    <string name="drylab_status_dry_now">立即烘干</string>
+    <string name="drylab_storage_line">存储：%1$d%% RH (安全 &lt;= %2$d%%) · %3$s</string>
+    <string name="drylab_btn_log_dry">记录烘干</string>
+    <string name="drylab_btn_pro">Pro</string>
+    <string name="drylab_reference_title">离线耗材烘干参考表</string>
+    <string name="drylab_reference_label">%1$s (最高 %2$d%% RH)</string>
+    <string name="drylab_reference_value">%1$d°C · %2$dh</string>
+    <string name="drylab_dialog_title">记录烘干周期</string>
+    <string name="drylab_dialog_default_notes">烘干箱 + 新鲜硅胶干燥剂</string>
+    <string name="drylab_dialog_label_temp">温度 (°C)</string>
+    <string name="drylab_dialog_label_humidity" formatted="false">烘干后存储湿度 (%)</string>
+    <string name="drylab_dialog_label_notes">备注</string>
+    <string name="drylab_dialog_btn_save">保存周期</string>
+
+    <!-- Settings Screen -->
+    <string name="settings_foss_title" formatted="false">100% 离线料库</string>
+    <string name="settings_foss_subtitle">FOSS 版 · 零网络权限，零追踪器。</string>
+    <string name="settings_foss_body">所有线轴、打印扣减与报价仅存储在本地设备。可随时使用下方 JSON/CSV 备份。</string>
+    <string name="settings_account_title">账号与云同步</string>
+    <string name="settings_account_subtitle">可选云备份可在多设备间同步您的耗材线轴、已保存报价和工坊默认值。</string>
+    <string name="settings_btn_sign_in">登录 / 创建账号</string>
+    <string name="settings_btn_sync_now">立即同步</string>
+    <string name="settings_btn_log_out">退出登录</string>
+    <string name="settings_btn_delete_account">删除账号</string>
+    <string name="settings_sync_idle">准备就绪</string>
+    <string name="settings_sync_syncing">正在同步料库…</string>
+    <string name="settings_sync_just_now">刚刚</string>
+    <string name="settings_sync_synced">已于 %1$s 同步 · %2$d 卷线轴</string>
+    <string name="settings_sync_failed">同步失败</string>
+
+    <string name="settings_plan_title">订阅与方案</string>
+    <string name="settings_plan_pro_body">Pro 工坊已激活 — 商业报价、多线轴分配、烘干日志、PDF 报价单和 AI 顾问均已启用。</string>
+    <string name="settings_plan_free_body">免费工作台已激活 — 随时升级解锁商业报价、烘干日志、PDF 报价单和 AI 顾问。</string>
+    <string name="settings_btn_view_plans">查看方案与功能对比</string>
+
+    <string name="settings_prefs_title">应用偏好</string>
+    <string name="theme_system">跟随系统</string>
+    <string name="theme_light">浅色</string>
+    <string name="theme_dark">深色</string>
+    <string name="settings_dynamic_color_title">Material You 动态配色</string>
+    <string name="settings_dynamic_color_subtitle">默认关闭以保留 Extruder Industrial 工业配色</string>
+    <string name="settings_haptics_title">触感震动</string>
+    <string name="settings_haptics_subtitle">扣减耗材或点击仪表时的轻微震动反馈</string>
+
+    <string name="settings_workshop_title">工坊与报价单品牌</string>
+    <string name="settings_workshop_studio_label">工作室名称（用于 PDF 报价单）</string>
+    <string name="settings_workshop_rate_label">电价 ($/kWh)</string>
+    <string name="settings_workshop_watts_label">打印机功率 (W)</string>
+    <string name="settings_workshop_btn_save">保存默认值</string>
+
+    <string name="settings_data_privacy_title">数据与隐私</string>
+    <string name="settings_data_privacy_body">您的库存归您所有。随时将线轴库导出或恢复为开放的 JSON 或 CSV 格式。</string>
+    <string name="settings_btn_export_json">导出 JSON</string>
+    <string name="settings_btn_export_csv">导出 CSV</string>
+    <string name="settings_btn_import_json">导入 JSON</string>
+    <string name="settings_btn_clear_cache">清除缓存</string>
+    <string name="settings_btn_privacy_policy">隐私政策</string>
+    <string name="settings_btn_terms">服务条款</string>
+
+    <string name="settings_about_title">关于与社区</string>
+    <string name="settings_version_channel">v%1$s · %2$s</string>
+    <string name="settings_btn_licenses">开源许可</string>
+
+    <string name="settings_dev_title">开发者与预览选项</string>
+    <string name="settings_dev_subtitle">在本地测试免费版与 Pro 工坊模式</string>
+    <string name="settings_dev_free">免费工作台</string>
+    <string name="settings_dev_pro">Pro 预览</string>
+
+    <string name="dialog_import_title">粘贴 JSON 备份</string>
+    <string name="dialog_import_label">线轴账本备份 JSON</string>
+
+    <!-- Subscription Screen -->
+    <string name="sub_title">线轴账本方案</string>
+    <string name="cd_close_plans">关闭方案</string>
+    <string name="sub_plan_monthly_title">月付</string>
+    <string name="sub_plan_monthly_price">$3.99 / 月</string>
+    <string name="sub_plan_monthly_subtitle">按月灵活订阅</string>
+    <string name="sub_plan_yearly_title">年付</string>
+    <string name="sub_plan_yearly_price">$24.99 / 年</string>
+    <string name="sub_plan_yearly_subtitle">按年计费折合 $2.08/月</string>
+    <string name="sub_plan_yearly_badge" formatted="false">省 48%</string>
+    <string name="sub_plan_lifetime_title">终身版</string>
+    <string name="sub_plan_lifetime_price">$49.99 买断</string>
+    <string name="sub_plan_lifetime_subtitle">一次付费，永久享用 Pro</string>
+    <string name="sub_plan_lifetime_badge">超值之选</string>
+    <string name="sub_upgrade_dialog_title">Google Play 计费即将上线</string>
+    <string name="sub_upgrade_dialog_body">本版本暂未接入 %1$s (%2$s) 的 Play 商店支付。您可立即使用预览模式免费解锁全部 Pro 工坊功能。</string>
+    <string name="sub_upgrade_btn_enable">启用 Pro 预览</string>
+    <string name="sub_upgrade_btn_not_now">暂不</string>
+    <string name="sub_current_plan_label">当前方案</string>
+    <string name="sub_plan_pro_name">Pro 工坊</string>
+    <string name="sub_plan_pro_desc">商业报价生成器、多线轴分配、烘干日志、PDF 报价单和 AI 顾问已解锁。</string>
+    <string name="sub_plan_free_desc">核心线轴料库、去皮称重计算器和基础成本核算永久免费。</string>
+    <string name="sub_btn_switch_free">切回免费工作台</string>
+    <string name="sub_btn_try_pro">免费试用 Pro 功能（预览）</string>
+    <string name="sub_choose_plan_title">选择 Pro 工坊方案</string>
+    <string name="sub_btn_pro_active">Pro 工坊已激活</string>
+    <string name="sub_btn_upgrade_with">升级 %1$s</string>
+    <string name="sub_compare_title">免费工作台 vs Pro 工坊</string>
+    <string name="sub_compare_free_header">永久免费包含</string>
+    <string name="sub_free_f1">无限线轴料库与材质筛选</string>
+    <string name="sub_free_f2">去皮称重克重与米数计算器</string>
+    <string name="sub_free_f3">真实基础成本（耗材 + 电费 + 失败容错）</string>
+    <string name="sub_free_f4">一键扣减耗材与桌面微件</string>
+    <string name="sub_free_f5">JSON 与 CSV 备份导出 / 恢复</string>
+    <string name="sub_compare_pro_header">Pro 工坊升级特性</string>
+    <string name="sub_pro_f1">商业报价生成器（折旧、人工、平台费与利润率）</string>
+    <string name="sub_pro_f2">多色 / 多线轴任务分配</string>
+    <string name="sub_pro_f3">批量阶梯折扣矩阵（1x–50x 定价）</string>
+    <string name="sub_pro_f4">线轴湿度监测与烘干周期日志</string>
+    <string name="sub_pro_f5">品牌客户 PDF 报价单与 Markdown 导出</string>
+    <string name="sub_pro_f6">AI 打印定价与耗材顾问</string>
+    <string name="sub_btn_restore">恢复购买</string>
+    <string name="sub_btn_manage">管理方案</string>
+
+    <!-- Auth Screen -->
+    <string name="auth_title">工作台账号</string>
+    <string name="auth_btn_continue_offline">不登录继续（离线模式）</string>
+    <string name="auth_hero_title_create">创建工作台账号</string>
+    <string name="auth_hero_title_signin">同步您的创客工作台</string>
+    <string name="auth_hero_body">为您的线轴库、已保存报价和工坊默认值提供可选的加密云备份。</string>
+    <string name="auth_hero_demo_note">当前构建启用了本地演示登录模式。</string>
+    <string name="auth_btn_google">使用 Google 继续</string>
+    <string name="auth_or_email">或使用邮箱</string>
+    <string name="auth_btn_create_submit">创建工作台账号</string>
+    <string name="auth_btn_email_submit">邮箱登录</string>
+    <string name="auth_btn_forgot">忘记密码？</string>
+    <string name="auth_tab_sign_in">登录</string>
+    <string name="auth_tab_create">创建账号</string>
+    <string name="auth_label_studio_name">创客 / 工作室名称</string>
+    <string name="auth_label_email">邮箱地址</string>
+    <string name="auth_label_password">密码（至少 6 位）</string>
+    <string name="cd_hide_password">隐藏密码</string>
+    <string name="cd_show_password">显示密码</string>
+    <string name="auth_reset_title">重置密码</string>
+    <string name="auth_reset_body">输入您的账号邮箱，我们将发送密码重置链接。</string>
+    <string name="auth_reset_btn_send">发送重置链接</string>
+
+    <!-- Legal & Account Dialogs -->
+    <string name="dialog_logout_title">退出云端账号？</string>
+    <string name="dialog_logout_body">设备上的本地线轴库、打印日志和已保存报价依然安全。重新登录前云备份将暂停。</string>
+    <string name="dialog_delete1_title">删除云端账号？</string>
+    <string name="dialog_delete1_body">这将永久删除您的线轴账本云端账号及所有云备份和偏好。除非卸载应用，否则设备上的本地线轴仍会保留。</string>
+    <string name="dialog_delete1_keep">保留账号</string>
+    <string name="dialog_delete2_title">确认永久删除</string>
+    <string name="dialog_delete2_account_label">账号：%1$s</string>
+    <string name="dialog_delete2_fallback_profile">已登录工作台资料</string>
+    <string name="dialog_delete2_warning">此操作不可撤销。您的云端数据与登录凭据将被清除。</string>
+    <string name="dialog_delete2_btn_confirm">永久删除账号</string>
+    <string name="dialog_reauth_title">验证您的登录</string>
+    <string name="dialog_reauth_default_msg">为保障安全，请在删除云端账号前验证您的登录状态。</string>
+    <string name="dialog_reauth_label_password">当前密码</string>
+    <string name="dialog_reauth_btn_google">使用 Google 验证</string>
+    <string name="dialog_reauth_btn_email">验证并删除</string>
+    <string name="dialog_clear_cache_title">清除本地缓存？</string>
+    <string name="dialog_clear_cache_body">清除临时导出的报价单 PDF 与顾问缓存。您的线轴与已保存报价不受影响。</string>
+
+    <string name="legal_privacy_foss" formatted="false">线轴账本（FOSS 版）100% 离线运行，无网络权限，无广告，无分析或遥测。\n\n所有耗材线轴、打印扣减、烘干周期和成本报价仅保存在您设备的本地数据库中。您可随时导出或删除数据。</string>
+    <string name="legal_privacy_play">线轴账本首先将您的线轴库、打印日志和报价保存在本地设备。\n\n可选账号与云同步：若您选择通过 Google 或邮箱登录，线轴账本会将加密快照存储在隔离的云端空间中。\n\n零广告与零数据出售：本应用不含广告 SDK。您可随时在 设置 -&gt; 账号 中导出 JSON/CSV 备份或永久删除云端账号。</string>
+    <string name="legal_terms_body">线轴账本作为工坊辅助工具提供，用于追踪 3D 打印耗材库存、估算材料与电力成本及记录烘干周期。\n\n报价与材料建议仅供参考 — 商业生产前请务必核实喷嘴/热床温度、线轴克重和客户定价。\n\n本软件基于 MIT 协议开源。可选的 Google Play 订阅受 Google Play 计费条款约束。</string>
+    <string name="legal_licenses_body">线轴账本 — MIT 许可证\n\n内嵌字体 (SIL Open Font License 1.1)：\n• Space Grotesk\n• IBM Plex Sans\n• JetBrains Mono\n\n开源库 (Apache License 2.0)：\n• Kotlin &amp; kotlinx.coroutines &amp; kotlinx.serialization\n• AndroidX Jetpack Compose, Material 3, Room, DataStore, Glance, Navigation</string>
+
+    <!-- Status, Errors & Sharing -->
+    <string name="status_cleared_cache">已清除缓存数据</string>
+    <string name="status_loaded_quote">已加载报价“%1$s”</string>
+    <string name="status_signed_out">已退出 — 本地线轴在设备上依然安全</string>
+    <string name="status_signed_in_as">已登录为 %1$s</string>
+    <string name="err_sign_in_failed">登录失败，请重试。</string>
+    <string name="info_reset_sent">密码重置邮件已发送至 %1$s。</string>
+    <string name="err_reset_failed">无法发送重置邮件。</string>
+    <string name="status_sign_in_to_sync">请先登录再同步料库</string>
+    <string name="status_synced_counts">已同步 %1$d 卷线轴和 %2$d 份报价</string>
+    <string name="err_cloud_sync_failed">云同步失败</string>
+    <string name="status_cloud_deleted">云端账号已删除，本地线轴已保留。</string>
+    <string name="err_verification_failed">验证失败，请重试。</string>
+    <string name="status_saved_spool">已保存 %1$s %2$s</string>
+    <string name="status_removed_spool">已从料库移除线轴</string>
+    <string name="status_deleted_quote">已删除保存的报价</string>
+    <string name="status_updated_weight">线轴重量已更新为 %1$d g</string>
+    <string name="status_deducted_grams">已为 %2$s 扣减 %1$d g</string>
+    <string name="status_select_spool">请选择线轴</string>
+    <string name="status_pro_for_drying">启用或升级 Pro 以记录烘干周期</string>
+    <string name="status_logged_drying">已记录 %1$d°C 烘干周期 (%2$d%% RH)</string>
+    <string name="status_checked_play_purchases">已检查 Google Play 购买记录</string>
+    <string name="status_no_play_purchases">此构建未发现历史 Play 商店购买记录</string>
+    <string name="status_pro_active">线轴账本 Pro 已激活</string>
+    <string name="status_free_bench">已切换至免费工作台</string>
+    <string name="status_defaults_updated">工坊默认值已更新</string>
+    <string name="status_csv_ready">CSV 库存已就绪</string>
+    <string name="status_json_ready">JSON 备份已就绪</string>
+    <string name="status_imported_spools">已向料库导入 %1$d 卷线轴</string>
+    <string name="status_invalid_json">JSON 备份格式无效</string>
+    <string name="status_saved_quote">已保存 %1$s 的报价</string>
+    <string name="status_fallback_print_job">打印任务</string>
+    <string name="status_pro_for_advisor">启用 Pro 以运行 AI 打印顾问</string>
+    <string name="err_advisor_generic">顾问错误</string>
+    <string name="quote_fallback_material_summary">自定义耗材</string>
+    <string name="quote_fallback_job_name">3D 打印报价</string>
+    <string name="advisor_fallback_job_name">当前报价</string>
+
+    <string name="share_backup_subject">线轴账本库存备份</string>
+    <string name="share_quote_subject">%1$s 报价单</string>
+    <string name="share_quote_pdf_chooser">分享 PDF 报价单</string>
+    <string name="err_no_pdf_app">没有可用的 PDF 分享应用</string>
+    <string name="msg_open_play_subscriptions">请在浏览器中打开 Google Play 订阅</string>
+    <string name="msg_thanks_supporting">感谢支持线轴账本！</string>
+    <string name="share_app_message">推荐 线轴账本 (SpoolLedger) — 离线 3D 耗材库存与打印成本报价工具：https://github.com/maansinghsidhu/spool-ledger</string>
+    <string name="share_app_subject">线轴账本 — 3D 打印成本与耗材管理</string>
+    <string name="msg_feedback_github">通过 GitHub Issues 提交反馈</string>
+    <string name="err_no_sharing_app">设备上未找到分享应用</string>
+
+    <!-- Exported Markdown & PDF Quotes -->
+    <string name="export_md_title"># %1$s — 3D 打印报价单</string>
+    <string name="export_md_job">- **项目**：%1$s</string>
+    <string name="export_md_customer">- **客户**：%1$s</string>
+    <string name="export_md_filament">- **耗材**：%1$s</string>
+    <string name="export_md_duration">- **预计打印时间**：%1$s 小时</string>
+    <string name="export_md_cost_header">## 成本明细</string>
+    <string name="export_md_table_header">| 项目 | 金额 |</string>
+    <string name="export_md_row_material">| 材料 (%1$d g) | $%2$s |</string>
+    <string name="export_md_row_electricity">| 电费 (%1$s kWh) | $%2$s |</string>
+    <string name="export_md_row_failure">| 失败容错 (%1$d%%) | $%2$s |</string>
+    <string name="export_md_row_depreciation">| 设备折旧 | $%1$s |</string>
+    <string name="export_md_row_labor">| 后处理人工 | $%1$s |</string>
+    <string name="export_md_row_extras">| 五金与包装 | $%1$s |</string>
+    <string name="export_md_row_fees">| 平台 / 支付手续费 | $%1$s |</string>
+    <string name="export_md_row_quoted_price">| **报价单价** | **$%1$s** |</string>
+    <string name="export_md_row_base_cost">| **真实基础成本** | **$%1$s** |</string>
+    <string name="export_md_batch_header">## 批量阶梯价格</string>
+    <string name="export_md_batch_table_header">| 数量 | 折扣 | 单价 | 批量总价 |</string>
+    <string name="export_md_batch_row">| %1$d | %2$d%% | $%3$s | $%4$s |</string>
+    <string name="export_md_footer">_由 线轴账本 离线生成_</string>
+
+    <string name="export_pdf_subtitle">3D 打印生产报价单</string>
+    <string name="export_pdf_job">项目：%1$s</string>
+    <string name="export_pdf_customer">客户：%1$s</string>
+    <string name="export_pdf_summary">耗材：%1$d g  |  时长：%2$s 小时</string>
+    <string name="export_pdf_batch_header">批量阶梯价格</string>
+    <string name="export_pdf_batch_row">%1$d 件 (%2$d%% 折扣)：$%3$s/件  -&gt;  $%4$s</string>
+    <string name="export_pdf_line_material">材料成本</string>
+    <string name="export_pdf_line_electricity">电费 (%1$s kWh)</string>
+    <string name="export_pdf_line_failure">失败容错</string>
+    <string name="export_pdf_line_depreciation">打印机折旧</string>
+    <string name="export_pdf_line_labor">后处理人工</string>
+    <string name="export_pdf_line_extras">五金与包装</string>
+    <string name="export_pdf_line_fees">平台手续费</string>
+    <string name="export_pdf_line_quoted">报价单价</string>
+    <string name="export_pdf_line_base">总基础成本</string>
+
+    <!-- AI Advisor -->
+    <string name="advisor_engine_on_device">本地智能耗材顾问</string>
+    <string name="advisor_engine_gemini">Gemini 2.5 Flash 智能顾问</string>
+    <string name="advisor_label_on_device">本地智能顾问</string>
+</resources>
