@@ -9,10 +9,12 @@ import io.appfactory.spoolledger.domain.AiAdvisorRepository
 import io.appfactory.spoolledger.platform.AccountAuthRepository
 import io.appfactory.spoolledger.platform.CloudSyncRepository
 import io.appfactory.spoolledger.platform.EntitlementRepository
+import io.appfactory.spoolledger.platform.InAppReviewHelper
 import io.appfactory.spoolledger.platform.LocalPreviewEntitlementRepository
 import io.appfactory.spoolledger.platform.PlatformAccountAuthRepository
 import io.appfactory.spoolledger.platform.PlatformAiAdvisorRepository
 import io.appfactory.spoolledger.platform.PlatformCloudSyncRepository
+import io.appfactory.spoolledger.platform.PlatformInAppReviewHelper
 
 private val Context.appPrefsDataStore by preferencesDataStore(name = "spool_ledger_prefs")
 
@@ -34,4 +36,5 @@ class AppContainer(
             entitlementRepository = entitlementRepository,
         )
     val aiAdvisorRepository: AiAdvisorRepository = PlatformAiAdvisorRepository(appContext)
+    val inAppReviewHelper: InAppReviewHelper = PlatformInAppReviewHelper()
 }

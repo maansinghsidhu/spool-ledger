@@ -1,9 +1,12 @@
 # SpoolLedger
 
+![SpoolLedger Feature Graphic](fastlane/metadata/android/en-US/images/featureGraphic.png)
+
 > **Offline-first 3D printing filament spool vault, meter physics calculator & print cost quoter — zero ads, zero mandatory sign-up.**
 
 > **Languages:** English | [Español](docs/i18n/README.es.md) | [Português (Brasil)](docs/i18n/README.pt-BR.md) | [Français](docs/i18n/README.fr.md) | [Deutsch](docs/i18n/README.de.md) | [Italiano](docs/i18n/README.it.md) | [日本語](docs/i18n/README.ja.md) | [한국어](docs/i18n/README.ko.md) | [简体中文](docs/i18n/README.zh-CN.md) | [हिन्दी](docs/i18n/README.hi.md) | [Bahasa Indonesia](docs/i18n/README.id.md) | [Türkçe](docs/i18n/README.tr.md) | [العربية](docs/i18n/README.ar.md)
 
+[![Website](https://img.shields.io/badge/Website-Northfield%20Software-teal.svg)](https://maansinghsidhu.github.io/northfield-software-ltd/apps/spool-ledger.html)
 [![F-Droid](https://img.shields.io/badge/F-Droid-blue.svg)](https://f-droid.org)
 [![IzzyOnDroid](https://img.shields.io/badge/IzzyOnDroid-Repo-orange.svg)](https://apt.izzysoft.de/)
 [![Google Play](https://img.shields.io/badge/Google%20Play-Store-green.svg)](https://play.google.com/store/apps/details?id=io.appfactory.spoolledger)
@@ -11,6 +14,9 @@
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
 
 **SpoolLedger** (`io.appfactory.spoolledger`) is an offline-first Android application designed for 3D printing hobbyists, makers, and print farms. It provides precise filament spool inventory tracking, automatic gram-to-meter physics calculations, and a comprehensive FDM/resin print cost quoter.
+
+- **Official App Page & Privacy Policy:** [SpoolLedger on Northfield Software](https://maansinghsidhu.github.io/northfield-software-ltd/apps/spool-ledger.html)
+- **Direct FOSS APK Downloads:** [GitHub Releases](https://github.com/maansinghsidhu/spool-ledger/releases)
 
 ---
 

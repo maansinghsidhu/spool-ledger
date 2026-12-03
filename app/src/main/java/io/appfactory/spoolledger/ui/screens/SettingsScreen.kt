@@ -742,6 +742,7 @@ private fun DeveloperPreviewSection(
     tier: AppTier,
     onSetTier: (AppTier) -> Unit,
 ) {
+    if (!BuildConfig.DEBUG && BuildConfig.FLAVOR != "foss") return
     var expanded by rememberSaveable { mutableStateOf(false) }
     IndustrialCard {
         Column(
