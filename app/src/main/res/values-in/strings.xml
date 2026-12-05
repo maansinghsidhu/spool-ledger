@@ -253,6 +253,8 @@
     <string name="settings_btn_import_json">Impor JSON</string>
     <string name="settings_btn_clear_cache">Bersihkan Cache</string>
     <string name="settings_btn_privacy_policy">Kebijakan Privasi</string>
+    <string name="settings_btn_privacy_policy_web">Kebijakan Privasi Online</string>
+    <string name="settings_btn_delete_account_web">Penghapusan Akun Web</string>
     <string name="settings_btn_terms">Ketentuan Layanan</string>
 
     <string name="settings_about_title">Tentang &amp; Komunitas</string>
@@ -354,7 +356,7 @@
     <string name="dialog_clear_cache_body">Menghapus PDF kutipan sementara yang diekspor dan cache penasihat. Gulungan dan kutipan tersimpan Anda tetap utuh.</string>
 
     <string name="legal_privacy_foss" formatted="false">SpoolLedger (Edisi FOSS) bekerja 100% offline tanpa izin jaringan, tanpa iklan, dan tanpa analitik atau telemetri.\n\nSemua gulungan filamen, pengurangan cetak, siklus pengeringan, dan kutipan biaya disimpan eksklusif di basis data lokal perangkat. Anda dapat mengekspor atau menghapus data kapan saja.</string>
-    <string name="legal_privacy_play">SpoolLedger menyimpan brankas gulungan, log cetak, dan kutipan secara lokal di perangkat Anda terlebih dahulu.\n\nAkun &amp; Sinkronisasi Cloud Opsional: Jika memilih masuk dengan Google atau Email, SpoolLedger menyimpan cadangan terenkripsi Anda di ruang cloud terisolasi.\n\nBebas Iklan &amp; Tanpa Jual Data: Tidak ada SDK iklan. Ekspor cadangan JSON/CSV atau hapus akun cloud kapan saja di Setelan -&gt; Akun.</string>
+    <string name="legal_privacy_play">SpoolLedger menyimpan brankas gulungan, log cetak, dan kutipan secara lokal di perangkat Anda terlebih dahulu.\n\nAkun &amp; Sinkronisasi Cloud Opsional: Jika memilih masuk dengan Google atau Email, SpoolLedger menyimpan cadangan terenkripsi Anda di ruang cloud terisolasi.\n\nPenasihat Cetak AI: Saat Anda menjalankan Penasihat Cetak AI pada versi Play, ringkasan kutipan cetak (nama pekerjaan, material, metrik biaya, dan pertanyaan opsional) dikirim ke Google Gemini melalui Firebase AI Logic (otomatis kembali ke perangkat saat offline).\n\nBebas Iklan &amp; Tanpa Jual Data: Tidak ada SDK iklan. Ekspor cadangan JSON/CSV atau hapus akun cloud kapan saja di Setelan -&gt; Akun.</string>
     <string name="legal_terms_body">SpoolLedger disediakan sebagai utilitas bengkel untuk melacak inventaris filamen 3D, memperkirakan biaya bahan &amp; listrik, serta mencatat siklus pengeringan.\n\nKutipan dan saran material bersifat perkiraan — selalu periksa suhu nozzle/bed, berat gulungan, dan harga sebelum produksi komersial.\n\nPerangkat lunak sumber terbuka berlisensi MIT. Langganan Google Play opsional tunduk pada ketentuan Google Play.</string>
     <string name="legal_licenses_body">SpoolLedger — Lisensi MIT\n\nFont Bundel (SIL Open Font License 1.1):\n• Space Grotesk\n• IBM Plex Sans\n• JetBrains Mono\n\nPustaka (Lisensi Apache 2.0):\n• Kotlin &amp; kotlinx.coroutines &amp; kotlinx.serialization\n• AndroidX Jetpack Compose, Material 3, Room, DataStore, Glance, Navigation</string>
 
@@ -377,6 +379,8 @@
     <string name="status_updated_weight">Berat gulungan diperbarui ke %1$d g</string>
     <string name="status_deducted_grams">%1$d g dikurangi untuk %2$s</string>
     <string name="status_select_spool">Pilih gulungan</string>
+    <string name="status_add_spool_first">Tambahkan gulungan di Brankas terlebih dahulu sebelum mengurangi</string>
+    <string name="status_action_failed">Tidak dapat menyelesaikan tindakan saat ini</string>
     <string name="status_pro_for_drying">Aktifkan Pro untuk mencatat pengeringan</string>
     <string name="status_logged_drying">Siklus %1$d°C dicatat (%2$d%% RH)</string>
     <string name="status_checked_play_purchases">Pembelian Google Play diperiksa</string>
@@ -406,6 +410,7 @@
     <string name="share_app_subject">SpoolLedger — Biaya &amp; Filamen 3D</string>
     <string name="msg_feedback_github">Kirim masukan melalui GitHub Issues</string>
     <string name="err_no_sharing_app">Tidak ditemukan aplikasi berbagi di perangkat ini</string>
+    <string name="err_no_browser_app">Tidak ditemukan aplikasi peramban untuk membuka tautan</string>
 
     <!-- Exported Markdown & PDF Quotes -->
     <string name="export_md_title"># %1$s — Kutipan Cetak 3D</string>

@@ -1,7 +1,9 @@
 package io.appfactory.spoolledger
 
 import android.app.Activity
+import android.app.Application
 import android.content.Context
+import android.content.Intent
 import androidx.compose.ui.test.assertIsDisplayed
 import androidx.compose.ui.test.hasScrollAction
 import androidx.compose.ui.test.hasTestTag
@@ -54,6 +56,7 @@ import org.junit.Test
 import org.junit.rules.TemporaryFolder
 import org.junit.runner.RunWith
 import org.robolectric.RobolectricTestRunner
+import org.robolectric.Shadows
 import org.robolectric.annotation.Config
 import org.robolectric.shadows.ShadowLooper
 import java.io.File
@@ -227,6 +230,52 @@ class AuthSyncAndSubscriptionTest {
             viewModel.uiState.value.tier == AppTier.PRO
         }
         assertEquals(AppTier.PRO, viewModel.uiState.value.tier)
+    }
+
+    @Test
+    fun settingsScreen_privacyPolicyAndDeleteAccountHubLinksLaunchExpectedIntents() {
+        val app = ApplicationProvider.getApplicationContext<Application>()
+        val shadowApp = Shadows.shadowOf(app)
+        shadowApp.clearNextStartedActivities()
+
+        val viewModel = createViewModel()
+        composeRule.setContent {
+            SpoolLedgerTheme {
+                AppRoot(viewModel = viewModel)
+            }
+        }
+
+        viewModel.onAction(SpoolAction.SignInWithGoogle(null))
+        composeRule.waitUntil(timeoutMillis = 5_000L) {
+            ShadowLooper.idleMainLooper()
+            viewModel.uiState.value.accountState is AccountState.SignedIn
+        }
+
+        composeRule.onNodeWithTag(TestTags.NAV_SETTINGS).performClick()
+        composeRule.waitForIdle()
+
+        composeRule.onNode(hasScrollAction()).performScrollToNode(hasTestTag(TestTags.BTN_PRIVACY_POLICY))
+        composeRule.onNodeWithTag(TestTags.BTN_PRIVACY_POLICY).performClick()
+        composeRule.onNodeWithTag(TestTags.BTN_PRIVACY_POLICY_WEB).performClick()
+
+        val privacyIntent = shadowApp.nextStartedActivity
+        assertEquals(Intent.ACTION_VIEW, privacyIntent?.action)
+        assertEquals(
+            "https://maansinghsidhu.github.io/northfield-software-ltd/privacy-policy.html#spool-ledger",
+            privacyIntent?.dataString,
+        )
+        composeRule.onNodeWithText("Close").performClick()
+
+        composeRule.onNode(hasScrollAction()).performScrollToNode(hasTestTag(TestTags.BTN_DELETE_ACCOUNT))
+        composeRule.onNodeWithTag(TestTags.BTN_DELETE_ACCOUNT).performClick()
+        composeRule.onNodeWithTag(TestTags.BTN_DELETE_ACCOUNT_WEB).performClick()
+
+        val deleteIntent = shadowApp.nextStartedActivity
+        assertEquals(Intent.ACTION_VIEW, deleteIntent?.action)
+        assertEquals(
+            "https://maansinghsidhu.github.io/northfield-software-ltd/delete-account.html#spool-ledger",
+            deleteIntent?.dataString,
+        )
     }
 
     private class StatefulFakeAuthRepository : AccountAuthRepository {

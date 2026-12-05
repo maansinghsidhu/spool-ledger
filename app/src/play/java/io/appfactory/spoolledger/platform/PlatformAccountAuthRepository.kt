@@ -11,6 +11,7 @@ import com.google.firebase.auth.FirebaseAuthRecentLoginRequiredException
 import com.google.firebase.auth.FirebaseUser
 import com.google.firebase.auth.GoogleAuthProvider
 import com.google.firebase.auth.UserProfileChangeRequest
+import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
@@ -61,11 +62,17 @@ class PlatformAccountAuthRepository(
     override suspend fun signInWithGoogle(activity: Activity?): Result<AccountState.SignedIn> {
         val webClientId = PlayFirebaseEnv.resolveWebClientId(context)
         val resolvedActivity = activity ?: PlayFirebaseEnv.unwrapActivity(context)
-        return if (!isFirebaseConfigured || webClientId.isBlank() || resolvedActivity == null) {
+        return if (!isFirebaseConfigured) {
             previewSignedIn(
                 uid = "preview-google-maker",
                 displayName = "Maker Bench (Preview)",
                 email = "maker.preview@spoolledger.app",
+            )
+        } else if (webClientId.isBlank() || resolvedActivity == null) {
+            Result.failure(
+                IllegalStateException(
+                    "Google Sign-In is unavailable right now. Try Email Sign-In or continue offline.",
+                ),
             )
         } else {
             runCatching {
@@ -86,6 +93,7 @@ class PlatformAccountAuthRepository(
                 _accountState.value = signedIn
                 signedIn
             }.recoverCatching { err ->
+                if (err is CancellationException) throw err
                 throw IllegalStateException(PlayAuthErrorMapper.map(err), err)
             }
         }
@@ -116,6 +124,7 @@ class PlatformAccountAuthRepository(
                 _accountState.value = signedIn
                 signedIn
             }.recoverCatching { err ->
+                if (err is CancellationException) throw err
                 throw IllegalStateException(PlayAuthErrorMapper.map(err), err)
             }
         }
@@ -151,6 +160,7 @@ class PlatformAccountAuthRepository(
                 _accountState.value = signedIn
                 signedIn
             }.recoverCatching { err ->
+                if (err is CancellationException) throw err
                 throw IllegalStateException(PlayAuthErrorMapper.map(err), err)
             }
         }
@@ -167,6 +177,7 @@ class PlatformAccountAuthRepository(
                 PlayFirebaseEnv.awaitTask(PlayFirebaseEnv.tenantAuth().sendPasswordResetEmail(cleanEmail))
                 Unit
             }.recoverCatching { err ->
+                if (err is CancellationException) throw err
                 throw IllegalStateException(PlayAuthErrorMapper.map(err), err)
             }
         }
@@ -194,6 +205,7 @@ class PlatformAccountAuthRepository(
                 lastReauthenticatedAtMs = System.currentTimeMillis()
                 Unit
             }.recoverCatching { err ->
+                if (err is CancellationException) throw err
                 throw IllegalStateException(PlayAuthErrorMapper.map(err), err)
             }
         }
@@ -220,6 +232,7 @@ class PlatformAccountAuthRepository(
                     lastReauthenticatedAtMs = System.currentTimeMillis()
                     Unit
                 }.recoverCatching { err ->
+                    if (err is CancellationException) throw err
                     throw IllegalStateException(PlayAuthErrorMapper.map(err), err)
                 }
         }
@@ -272,6 +285,7 @@ class PlatformAccountAuthRepository(
                     _accountState.value = AccountState.SignedOut
                     DeleteAccountResult.Success
                 }.getOrElse { err ->
+                    if (err is CancellationException) throw err
                     if (err is FirebaseAuthRecentLoginRequiredException) {
                         DeleteAccountResult.RequiresRecentLogin(PlayAuthErrorMapper.map(err))
                     } else {

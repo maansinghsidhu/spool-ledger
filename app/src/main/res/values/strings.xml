@@ -253,6 +253,8 @@
     <string name="settings_btn_import_json">Import JSON</string>
     <string name="settings_btn_clear_cache">Clear Cache</string>
     <string name="settings_btn_privacy_policy">Privacy Policy</string>
+    <string name="settings_btn_privacy_policy_web">Online Privacy Policy</string>
+    <string name="settings_btn_delete_account_web">Web Account Deletion</string>
     <string name="settings_btn_terms">Terms of Service</string>
 
     <string name="settings_about_title">About &amp; Community</string>
@@ -354,7 +356,7 @@
     <string name="dialog_clear_cache_body">Clears temporary exported quote PDFs and cached advisor responses. Your spools and saved quotes stay untouched.</string>
 
     <string name="legal_privacy_foss" formatted="false">SpoolLedger (FOSS Edition) operates 100% offline with zero network permissions, zero ads, and zero analytics or telemetry.\n\nAll filament spools, print job deductions, drying cycles, and cost quotes are stored exclusively in your device\'s local database and preferences. You can export or delete your data anytime.</string>
-    <string name="legal_privacy_play">SpoolLedger stores your spool vault, print logs, and cost quotes locally on your device first.\n\nOptional Account &amp; Cloud Sync: If you choose to sign in with Google or Email/Password, SpoolLedger stores your encrypted vault snapshot and workshop preferences in a dedicated, isolated cloud workspace for SpoolLedger.\n\nZero Ads &amp; Zero Data Selling: SpoolLedger contains no ad SDKs and never sells your data. You can export JSON/CSV backups or permanently delete your cloud account and synced data anytime in Settings -&gt; Account.</string>
+    <string name="legal_privacy_play">SpoolLedger stores your spool vault, print logs, and cost quotes locally on your device first.\n\nOptional Account &amp; Cloud Sync: If you choose to sign in with Google or Email/Password, SpoolLedger stores your encrypted vault snapshot and workshop preferences in a dedicated, isolated cloud workspace for SpoolLedger.\n\nAI Print Advisor: When you tap Analyze Quote &amp; Spools in the Play build, a concise print quote summary (job name, material, cost metrics, and optional maker prompt) is sent to Google Gemini via Firebase AI Logic (falling back to on-device heuristics when offline).\n\nZero Ads &amp; Zero Data Selling: SpoolLedger contains no ad SDKs and never sells your data. You can export JSON/CSV backups or permanently delete your cloud account and synced data anytime in Settings -&gt; Account.</string>
     <string name="legal_terms_body">SpoolLedger is provided as a workshop utility for tracking 3D printing filament inventory, estimating print material and power costs, and logging drying cycles.\n\nCost quotes and smart material suggestions are estimates — always verify nozzle/bed temperatures, spool weights, and customer pricing before commercial production.\n\nSpoolLedger is open-source software licensed under the MIT License. Optional Google Play subscriptions or upgrades are governed by Google Play\'s billing and refund terms.</string>
     <string name="legal_licenses_body">SpoolLedger — MIT License\n\nBundled Fonts (SIL Open Font License 1.1):\n• Space Grotesk\n• IBM Plex Sans\n• JetBrains Mono\n\nLibraries (Apache License 2.0):\n• Kotlin &amp; kotlinx.coroutines &amp; kotlinx.serialization\n• AndroidX Jetpack Compose, Material 3, Room, DataStore, Glance, Navigation</string>
 
@@ -377,6 +379,8 @@
     <string name="status_updated_weight">Updated spool weight to %1$d g</string>
     <string name="status_deducted_grams">Deducted %1$d g for %2$s</string>
     <string name="status_select_spool">Select a spool</string>
+    <string name="status_add_spool_first">Add a filament spool in Vault before deducting</string>
+    <string name="status_action_failed">Unable to complete action right now</string>
     <string name="status_pro_for_drying">Upgrade or enable Pro to log drying cycles</string>
     <string name="status_logged_drying">Logged %1$d°C drying cycle (%2$d%% RH)</string>
     <string name="status_checked_play_purchases">Checked Google Play purchases</string>
@@ -406,6 +410,7 @@
     <string name="share_app_subject">SpoolLedger — 3D Print Cost &amp; Filament Tracker</string>
     <string name="msg_feedback_github">Send feedback via GitHub Issues</string>
     <string name="err_no_sharing_app">No sharing app found on this device</string>
+    <string name="err_no_browser_app">No browser app found to open link</string>
 
     <!-- Exported Markdown & PDF Quotes -->
     <string name="export_md_title"># %1$s — 3D Print Quote</string>

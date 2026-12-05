@@ -53,7 +53,7 @@
 | Feature | FOSS Flavor (`foss`) | Play Store Flavor (`play`) |
 | :--- | :--- | :--- |
 | **Ads** | None | None |
-| **Trackers & Analytics** | None | Optional Crashlytics / Remote Config |
+| **Trackers & Analytics** | None | None |
 | **Network & Sync** | Strict 100% Offline (No Internet Permission) | Optional Google Sign-In, Email Auth & Isolated Cloud Sync |
 | **Data Storage** | Local Room Database (Fully Offline) | Local Room Database + Optional Cloud Sync |
 

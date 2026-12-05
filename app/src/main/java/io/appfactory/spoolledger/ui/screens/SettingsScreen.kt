@@ -53,6 +53,7 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.input.KeyboardType
@@ -66,9 +67,12 @@ import io.appfactory.spoolledger.platform.CloudSyncState
 import io.appfactory.spoolledger.platform.CloudSyncStatus
 import io.appfactory.spoolledger.platform.DistributionInfo
 import io.appfactory.spoolledger.ui.SpoolLedgerUiState
+import io.appfactory.spoolledger.ui.StudioHubLinks
+import io.appfactory.spoolledger.ui.UiText
 import io.appfactory.spoolledger.ui.components.IndustrialCard
 import io.appfactory.spoolledger.ui.components.ProBadge
 import io.appfactory.spoolledger.ui.components.TestTags
+import io.appfactory.spoolledger.ui.openExternalUrl
 import java.text.DateFormat
 import java.util.Date
 
@@ -105,10 +109,70 @@ fun SettingsScreen(
     onRateApp: () -> Unit,
     onShareApp: () -> Unit,
     onSendFeedback: () -> Unit,
+    onPostStatus: (UiText) -> Unit = {},
     modifier: Modifier = Modifier,
 ) {
+    val context = LocalContext.current
     var activeDialog by rememberSaveable { mutableStateOf(SettingsDialogKind.NONE) }
 
+    SettingsListBody(
+        state = state,
+        onOpenAuth = onOpenAuth,
+        onOpenSubscription = onOpenSubscription,
+        onSyncNow = onSyncNow,
+        onSetTier = onSetTier,
+        onSetDarkTheme = onSetDarkTheme,
+        onSetDynamicColor = onSetDynamicColor,
+        onSetHapticsEnabled = onSetHapticsEnabled,
+        onSaveWorkshopDefaults = onSaveWorkshopDefaults,
+        onExportJson = onExportJson,
+        onExportCsv = onExportCsv,
+        onRateApp = onRateApp,
+        onShareApp = onShareApp,
+        onSendFeedback = onSendFeedback,
+        onOpenDialog = { activeDialog = it },
+        onOpenDeleteWeb = {
+            openExternalUrl(context, StudioHubLinks.DELETE_ACCOUNT_URL, onFallback = onPostStatus)
+        },
+        onOpenPrivacyWeb = {
+            openExternalUrl(context, StudioHubLinks.PRIVACY_POLICY_URL, onFallback = onPostStatus)
+        },
+        modifier = modifier,
+    )
+
+    SettingsDialogsHost(
+        activeDialog = activeDialog,
+        accountState = state.accountState,
+        onChangeDialog = { activeDialog = it },
+        onImportJson = onImportJson,
+        onSignOut = onSignOut,
+        onRequestDeleteAccount = onRequestDeleteAccount,
+        onClearCache = onClearCache,
+        onPostStatus = onPostStatus,
+    )
+}
+
+@Composable
+private fun SettingsListBody(
+    state: SpoolLedgerUiState,
+    onOpenAuth: () -> Unit,
+    onOpenSubscription: () -> Unit,
+    onSyncNow: () -> Unit,
+    onSetTier: (AppTier) -> Unit,
+    onSetDarkTheme: (String) -> Unit,
+    onSetDynamicColor: (Boolean) -> Unit,
+    onSetHapticsEnabled: (Boolean) -> Unit,
+    onSaveWorkshopDefaults: (kwhRate: Double, watts: Double, studioName: String) -> Unit,
+    onExportJson: () -> Unit,
+    onExportCsv: () -> Unit,
+    onRateApp: () -> Unit,
+    onShareApp: () -> Unit,
+    onSendFeedback: () -> Unit,
+    onOpenDialog: (SettingsDialogKind) -> Unit,
+    onOpenDeleteWeb: () -> Unit,
+    onOpenPrivacyWeb: () -> Unit,
+    modifier: Modifier = Modifier,
+) {
     LazyColumn(
         modifier = modifier.fillMaxSize().imePadding(),
         contentPadding = PaddingValues(start = 16.dp, end = 16.dp, top = 12.dp, bottom = 96.dp),
@@ -119,8 +183,9 @@ fun SettingsScreen(
                 state = state,
                 onOpenAuth = onOpenAuth,
                 onSyncNow = onSyncNow,
-                onLogoutClick = { activeDialog = SettingsDialogKind.LOGOUT },
-                onDeleteClick = { activeDialog = SettingsDialogKind.DELETE_STEP_1 },
+                onLogoutClick = { onOpenDialog(SettingsDialogKind.LOGOUT) },
+                onDeleteClick = { onOpenDialog(SettingsDialogKind.DELETE_STEP_1) },
+                onOpenDeleteWeb = onOpenDeleteWeb,
             )
         }
         item(key = "plan_card") {
@@ -137,7 +202,7 @@ fun SettingsScreen(
             )
         }
         item(key = "language") {
-            LanguageSectionCard(onOpenLanguagePicker = { activeDialog = SettingsDialogKind.LANGUAGE })
+            LanguageSectionCard(onOpenLanguagePicker = { onOpenDialog(SettingsDialogKind.LANGUAGE) })
         }
         item(key = "workshop_defaults") {
             WorkshopDefaultsCard(
@@ -151,10 +216,11 @@ fun SettingsScreen(
             DataPrivacyCard(
                 onExportJson = onExportJson,
                 onExportCsv = onExportCsv,
-                onOpenImport = { activeDialog = SettingsDialogKind.IMPORT },
-                onOpenClearCache = { activeDialog = SettingsDialogKind.CLEAR_CACHE },
-                onOpenPrivacy = { activeDialog = SettingsDialogKind.PRIVACY },
-                onOpenTerms = { activeDialog = SettingsDialogKind.TERMS },
+                onOpenImport = { onOpenDialog(SettingsDialogKind.IMPORT) },
+                onOpenClearCache = { onOpenDialog(SettingsDialogKind.CLEAR_CACHE) },
+                onOpenPrivacy = { onOpenDialog(SettingsDialogKind.PRIVACY) },
+                onOpenPrivacyWeb = onOpenPrivacyWeb,
+                onOpenTerms = { onOpenDialog(SettingsDialogKind.TERMS) },
             )
         }
         item(key = "about_growth") {
@@ -162,23 +228,13 @@ fun SettingsScreen(
                 onRateApp = onRateApp,
                 onShareApp = onShareApp,
                 onSendFeedback = onSendFeedback,
-                onOpenLicenses = { activeDialog = SettingsDialogKind.LICENSES },
+                onOpenLicenses = { onOpenDialog(SettingsDialogKind.LICENSES) },
             )
         }
         item(key = "developer_preview") {
             DeveloperPreviewSection(tier = state.tier, onSetTier = onSetTier)
         }
     }
-
-    SettingsDialogsHost(
-        activeDialog = activeDialog,
-        accountState = state.accountState,
-        onChangeDialog = { activeDialog = it },
-        onImportJson = onImportJson,
-        onSignOut = onSignOut,
-        onRequestDeleteAccount = onRequestDeleteAccount,
-        onClearCache = onClearCache,
-    )
 }
 
 @Composable
@@ -190,6 +246,7 @@ private fun SettingsDialogsHost(
     onSignOut: () -> Unit,
     onRequestDeleteAccount: () -> Unit,
     onClearCache: () -> Unit,
+    onPostStatus: (UiText) -> Unit,
 ) {
     when (activeDialog) {
         SettingsDialogKind.NONE -> Unit
@@ -213,6 +270,7 @@ private fun SettingsDialogsHost(
             DeleteAccountStepOneDialog(
                 onDismiss = { onChangeDialog(SettingsDialogKind.NONE) },
                 onContinueToFinalConfirm = { onChangeDialog(SettingsDialogKind.DELETE_STEP_2) },
+                onPostStatus = onPostStatus,
             )
         SettingsDialogKind.DELETE_STEP_2 -> {
             val email = (accountState as? AccountState.SignedIn)?.email.orEmpty()
@@ -234,7 +292,11 @@ private fun SettingsDialogsHost(
                 },
             )
         SettingsDialogKind.LANGUAGE -> LanguagePickerDialog { onChangeDialog(SettingsDialogKind.NONE) }
-        SettingsDialogKind.PRIVACY -> PrivacyPolicyDialog { onChangeDialog(SettingsDialogKind.NONE) }
+        SettingsDialogKind.PRIVACY ->
+            PrivacyPolicyDialog(
+                onPostStatus = onPostStatus,
+                onDismiss = { onChangeDialog(SettingsDialogKind.NONE) },
+            )
         SettingsDialogKind.TERMS -> TermsOfServiceDialog { onChangeDialog(SettingsDialogKind.NONE) }
         SettingsDialogKind.LICENSES -> OpenSourceLicensesDialog { onChangeDialog(SettingsDialogKind.NONE) }
     }
@@ -247,6 +309,7 @@ private fun AccountSyncCard(
     onSyncNow: () -> Unit,
     onLogoutClick: () -> Unit,
     onDeleteClick: () -> Unit,
+    onOpenDeleteWeb: () -> Unit,
 ) {
     IndustrialCard {
         Column(
@@ -265,6 +328,7 @@ private fun AccountSyncCard(
                             onSyncNow = onSyncNow,
                             onLogoutClick = onLogoutClick,
                             onDeleteClick = onDeleteClick,
+                            onOpenDeleteWeb = onOpenDeleteWeb,
                         )
                 }
             }
@@ -317,6 +381,7 @@ private fun SignedInAccountContent(
     onSyncNow: () -> Unit,
     onLogoutClick: () -> Unit,
     onDeleteClick: () -> Unit,
+    onOpenDeleteWeb: () -> Unit,
 ) {
     SignedInProfileHeader(account = account)
     SignedInSyncStatusRow(syncState = syncState)
@@ -347,6 +412,12 @@ private fun SignedInAccountContent(
         Icon(Icons.Outlined.DeleteForever, contentDescription = null, modifier = Modifier.size(18.dp))
         Spacer(Modifier.size(6.dp))
         Text(stringResource(R.string.settings_btn_delete_account), maxLines = 1, overflow = TextOverflow.Ellipsis)
+    }
+    TextButton(
+        onClick = onOpenDeleteWeb,
+        modifier = Modifier.fillMaxWidth(),
+    ) {
+        Text(stringResource(R.string.settings_btn_delete_account_web), maxLines = 1, overflow = TextOverflow.Ellipsis)
     }
 }
 
@@ -606,6 +677,7 @@ private fun DataPrivacyCard(
     onOpenImport: () -> Unit,
     onOpenClearCache: () -> Unit,
     onOpenPrivacy: () -> Unit,
+    onOpenPrivacyWeb: () -> Unit,
     onOpenTerms: () -> Unit,
 ) {
     IndustrialCard {
@@ -655,29 +727,52 @@ private fun DataPrivacyCard(
                 }
             }
             HorizontalDivider()
-            Row(modifier = Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                TextButton(
-                    onClick = onOpenPrivacy,
-                    modifier = Modifier.weight(1f).testTag(TestTags.BTN_PRIVACY_POLICY),
-                ) {
-                    Text(
-                        stringResource(R.string.settings_btn_privacy_policy),
-                        maxLines = 1,
-                        overflow = TextOverflow.Ellipsis,
-                    )
-                }
-                TextButton(
-                    onClick = onOpenTerms,
-                    modifier = Modifier.weight(1f).testTag(TestTags.BTN_TERMS_OF_SERVICE),
-                ) {
-                    Text(
-                        stringResource(R.string.settings_btn_terms),
-                        maxLines = 1,
-                        overflow = TextOverflow.Ellipsis,
-                    )
-                }
-            }
+            DataPrivacyLegalRow(
+                onOpenPrivacy = onOpenPrivacy,
+                onOpenPrivacyWeb = onOpenPrivacyWeb,
+                onOpenTerms = onOpenTerms,
+            )
         }
+    }
+}
+
+@Composable
+private fun DataPrivacyLegalRow(
+    onOpenPrivacy: () -> Unit,
+    onOpenPrivacyWeb: () -> Unit,
+    onOpenTerms: () -> Unit,
+) {
+    Row(modifier = Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+        TextButton(
+            onClick = onOpenPrivacy,
+            modifier = Modifier.weight(1f).testTag(TestTags.BTN_PRIVACY_POLICY),
+        ) {
+            Text(
+                stringResource(R.string.settings_btn_privacy_policy),
+                maxLines = 1,
+                overflow = TextOverflow.Ellipsis,
+            )
+        }
+        TextButton(
+            onClick = onOpenTerms,
+            modifier = Modifier.weight(1f).testTag(TestTags.BTN_TERMS_OF_SERVICE),
+        ) {
+            Text(
+                stringResource(R.string.settings_btn_terms),
+                maxLines = 1,
+                overflow = TextOverflow.Ellipsis,
+            )
+        }
+    }
+    TextButton(
+        onClick = onOpenPrivacyWeb,
+        modifier = Modifier.fillMaxWidth(),
+    ) {
+        Text(
+            stringResource(R.string.settings_btn_privacy_policy_web),
+            maxLines = 1,
+            overflow = TextOverflow.Ellipsis,
+        )
     }
 }
 

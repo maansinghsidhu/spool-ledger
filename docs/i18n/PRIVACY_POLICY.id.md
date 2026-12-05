@@ -11,10 +11,12 @@ Inventaris gulungan filamen, pengurangan cetak, log pengeringan, dan kutipan bia
 SpoolLedger **tidak mengandung SDK iklan**, **analitik perilaku**, atau **pustaka pelacakan maupun penjualan data**.
 
 ## 3. Mode Offline Open-Source (Varian `foss`)
-Build `foss` menyatakan **nol izin `INTERNET`** dan tanpa Google Play Services atau Firebase. Semuanya berjalan 100% di perangkat Anda.
+Build `foss` menyatakan **nol izin `INTERNET`** dan tanpa Google Play Services atau Firebase. Pada varian `foss` (serta mode fallback offline varian `play`), seluruh inventaris dan heuristik penasihat AI berjalan 100% di perangkat Anda.
 
-## 4. Sinkronisasi Cloud Opsional (Varian `play`)
+## 4. Sinkronisasi Cloud Opsional & Penasihat AI (`play`)
 Masuk akun bersifat opsional. Jika Anda memilih masuk dengan Google atau Email pada build Google Play, data Anda disinkronkan ke ruang cloud terisolasi (`spool-ledger`). Anda dapat keluar atau menghapus akun cloud secara permanen kapan saja dari **Setelan**.
+
+Saat Anda menjalankan **Penasihat Cetak AI** di versi Google Play, SpoolLedger mengirimkan ringkasan kutipan cetak (nama pekerjaan, material, metrik gram/biaya/margin, dan pertanyaan opsional) ke **Google Gemini** melalui **Firebase AI Logic** untuk menghasilkan rekomendasi (otomatis kembali ke perangkat saat offline).
 
 ## 5. Portabilitas & Kontrol Data
 Ekspor atau impor brankas Anda sebagai JSON atau CSV dari **Setelan**, bersihkan cache PDF sementara, atau hapus akun langsung dari dalam aplikasi.

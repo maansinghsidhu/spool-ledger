@@ -16,9 +16,12 @@ import androidx.test.core.app.ApplicationProvider
 import io.appfactory.spoolledger.data.AppPreferencesRepository
 import io.appfactory.spoolledger.data.SpoolLedgerDatabase
 import io.appfactory.spoolledger.data.SpoolRepository
+import io.appfactory.spoolledger.data.SpoolVaultBackup
 import io.appfactory.spoolledger.domain.AiAdvisorRepository
 import io.appfactory.spoolledger.domain.AiAdvisorRequest
 import io.appfactory.spoolledger.domain.AiAdvisorResponse
+import io.appfactory.spoolledger.domain.FilamentMaterial
+import io.appfactory.spoolledger.domain.FilamentSpool
 import io.appfactory.spoolledger.domain.OfflineFilamentAdvisorEngine
 import io.appfactory.spoolledger.platform.AccountAuthRepository
 import io.appfactory.spoolledger.platform.AccountState
@@ -42,6 +45,8 @@ import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.runBlocking
+import kotlinx.serialization.encodeToString
+import kotlinx.serialization.json.Json
 import org.junit.After
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertTrue
@@ -240,6 +245,108 @@ class AppRootUiTest {
             assertEquals(4, imported.getOrNull())
             assertEquals(8, spoolRepository.spools.first().size)
             assertTrue(spoolRepository.importSpoolsFromJson("{not-valid-json").isFailure)
+        }
+
+    @Test
+    fun spoolRepository_importBackupRejectsInvalidSchemaEmptyAndOversized() =
+        runBlocking {
+            val json = Json { encodeDefaults = true }
+            assertTrue(spoolRepository.importSpoolsFromJson("   ").isFailure)
+
+            val wrongSchema =
+                json.encodeToString(
+                    SpoolVaultBackup(
+                        schemaVersion = 2,
+                        exportedAtEpochMs = 1_700_000_000_000L,
+                        spools =
+                        listOf(
+                            FilamentSpool(
+                                brand = "Prusament",
+                                name = "PLA Orange",
+                                material = FilamentMaterial.PLA,
+                                colorName = "Orange",
+                                colorHex = 0xFFEA580C,
+                            ),
+                        ),
+                    ),
+                )
+            assertTrue(spoolRepository.importSpoolsFromJson(wrongSchema).isFailure)
+
+            val emptyBackup =
+                json.encodeToString(
+                    SpoolVaultBackup(
+                        schemaVersion = 1,
+                        exportedAtEpochMs = 1_700_000_000_000L,
+                        spools = emptyList(),
+                    ),
+                )
+            assertTrue(spoolRepository.importSpoolsFromJson(emptyBackup).isFailure)
+
+            val oversizedSpools =
+                List(1001) { idx ->
+                    FilamentSpool(
+                        brand = "Brand",
+                        name = "Spool $idx",
+                        material = FilamentMaterial.PLA,
+                        colorName = "Orange",
+                        colorHex = 0xFFEA580C,
+                    )
+                }
+            val oversizedBackup =
+                json.encodeToString(
+                    SpoolVaultBackup(
+                        schemaVersion = 1,
+                        exportedAtEpochMs = 1_700_000_000_000L,
+                        spools = oversizedSpools,
+                    ),
+                )
+            assertTrue(spoolRepository.importSpoolsFromJson(oversizedBackup).isFailure)
+        }
+
+    @Test
+    fun spoolRepository_importBackupSanitizesAndBoundsOutOfRangeFields() =
+        runBlocking {
+            val json = Json { encodeDefaults = true }
+            val unboundedBackup =
+                json.encodeToString(
+                    SpoolVaultBackup(
+                        schemaVersion = 1,
+                        exportedAtEpochMs = 1_700_000_000_000L,
+                        spools =
+                        listOf(
+                            FilamentSpool(
+                                id = 999L,
+                                brand = "   ",
+                                name = "   ",
+                                material = FilamentMaterial.PETG,
+                                colorName = "Teal",
+                                colorHex = 0xFF0D9488,
+                                diameterMm = 99.0,
+                                initialNetGrams = 1e9,
+                                remainingGrams = -50.0,
+                                emptySpoolTareGrams = 99_999.0,
+                                purchasePrice = -10.0,
+                                nozzleTempC = 999,
+                                bedTempC = -20,
+                                storageHumidityPct = 500,
+                            ),
+                        ),
+                    ),
+                )
+            val result = spoolRepository.importSpoolsFromJson(unboundedBackup)
+            assertTrue(result.isSuccess)
+            assertEquals(1, result.getOrNull())
+            val importedSpool = spoolRepository.spools.first().single()
+            assertEquals("Generic", importedSpool.brand)
+            assertEquals("PETG Teal", importedSpool.name)
+            assertEquals(3.2, importedSpool.diameterMm, 1e-6)
+            assertEquals(50_000.0, importedSpool.initialNetGrams, 1e-6)
+            assertEquals(0.0, importedSpool.remainingGrams, 1e-6)
+            assertEquals(5_000.0, importedSpool.emptySpoolTareGrams, 1e-6)
+            assertEquals(0.0, importedSpool.purchasePrice, 1e-6)
+            assertEquals(400, importedSpool.nozzleTempC)
+            assertEquals(0, importedSpool.bedTempC)
+            assertEquals(99, importedSpool.storageHumidityPct)
         }
 
     private class FakeAccountAuthRepository : AccountAuthRepository {

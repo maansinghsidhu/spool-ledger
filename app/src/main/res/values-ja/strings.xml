@@ -253,6 +253,8 @@
     <string name="settings_btn_import_json">JSON読込</string>
     <string name="settings_btn_clear_cache">キャッシュ削除</string>
     <string name="settings_btn_privacy_policy">プライバシーポリシー</string>
+    <string name="settings_btn_privacy_policy_web">オンラインのプライバシーポリシー</string>
+    <string name="settings_btn_delete_account_web">Webでのアカウント削除</string>
     <string name="settings_btn_terms">利用規約</string>
 
     <string name="settings_about_title">アプリ情報とコミュニティ</string>
@@ -354,7 +356,7 @@
     <string name="dialog_clear_cache_body">一時的な書き出しPDFとアドバイザーのキャッシュを消去します。スプールや保存済み見積もりには影響しません。</string>
 
     <string name="legal_privacy_foss" formatted="false">SpoolLedger (FOSS版) はネットワーク権限ゼロ、広告ゼロ、解析やテレメトリなしで100%オフライン動作します。\n\nすべてのフィラメントスプール、印刷消費、乾燥記録、見積もりは端末のローカルデータベースのみに保存されます。いつでも書き出しや削除が可能です。</string>
-    <string name="legal_privacy_play">SpoolLedgerはスプール保管庫、印刷ログ、見積もりをまず端末内にローカル保存します。\n\n任意のアカウントとクラウド同期: Googleまたはメールでログインすると、暗号化されたスナップショットを専用のクラウド領域に保存します。\n\n広告ゼロ・データ販売なし: 広告SDKは含まれていません。設定 -&gt; アカウントからいつでもJSON/CSV書出やクラウドアカウントの完全削除が可能です。</string>
+    <string name="legal_privacy_play">SpoolLedgerはスプール保管庫、印刷ログ、見積もりをまず端末内にローカル保存します。\n\n任意のアカウントとクラウド同期: Googleまたはメールでログインすると、暗号化されたスナップショットを専用のクラウド領域に保存します。\n\nAIアドバイザー: Play版でAI印刷アドバイザーを実行すると、見積もり概要（ジョブ名、材質、コスト指標、任意の質問）がFirebase AI Logic経由でGoogle Geminiへ送信されます（オフライン時は端末内ロジックで動作）。\n\n広告ゼロ・データ販売なし: 広告SDKは含まれていません。設定 -&gt; アカウントからいつでもJSON/CSV書出やクラウドアカウントの完全削除が可能です。</string>
     <string name="legal_terms_body">SpoolLedgerは3Dプリント用フィラメントの在庫管理、材料費・電気代の見積もり、乾燥サイクル記録のための工房ユーティリティです。\n\n見積金額や材質の提案は参考値です。商用生産前には必ずノズル/ベッド温度、スプール重量、販売価格をご確認ください。\n\nMITライセンスのオープンソースソフトウェアです。Google PlayのサブスクリプションはGoogle Play規約に準拠します。</string>
     <string name="legal_licenses_body">SpoolLedger — MIT License\n\n同梱フォント (SIL Open Font License 1.1):\n• Space Grotesk\n• IBM Plex Sans\n• JetBrains Mono\n\nライブラリ (Apache License 2.0):\n• Kotlin &amp; kotlinx.coroutines &amp; kotlinx.serialization\n• AndroidX Jetpack Compose, Material 3, Room, DataStore, Glance, Navigation</string>
 
@@ -377,6 +379,8 @@
     <string name="status_updated_weight">スプール重量を %1$d g に更新しました</string>
     <string name="status_deducted_grams">%2$s で %1$d g を差し引きました</string>
     <string name="status_select_spool">スプールを選択してください</string>
+    <string name="status_add_spool_first">差し引く前に保管庫へスプールを追加してください</string>
+    <string name="status_action_failed">現在この操作を完了できません</string>
     <string name="status_pro_for_drying">乾燥ログを記録するにはProを有効にしてください</string>
     <string name="status_logged_drying">%1$d°C 乾燥サイクルを記録しました (%2$d%% RH)</string>
     <string name="status_checked_play_purchases">Google Playの購入を確認しました</string>
@@ -406,6 +410,7 @@
     <string name="share_app_subject">SpoolLedger — 3Dプリント原価＆フィラメント管理</string>
     <string name="msg_feedback_github">GitHub Issuesからフィードバックを送信</string>
     <string name="err_no_sharing_app">共有アプリが見つかりませんでした</string>
+    <string name="err_no_browser_app">リンクを開くブラウザが見つかりません</string>
 
     <!-- Exported Markdown & PDF Quotes -->
     <string name="export_md_title"># %1$s — 3Dプリント見積書</string>

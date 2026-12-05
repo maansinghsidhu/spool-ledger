@@ -194,6 +194,58 @@ class PrintCostEngineTest {
     }
 
     @Test
+    fun calculate_extremeFiniteInputs_boundOverflowAndNeverProduceNaNOrInfinity() {
+        val extremeInput =
+            PrintCostInput(
+                jobName = "Extreme Overflow Test",
+                allocations =
+                listOf(
+                    SpoolAllocation(
+                        spoolName = "Extreme Spool",
+                        material = FilamentMaterial.PLA,
+                        gramsUsed = 1e308,
+                        costPerKg = 1e308,
+                    ),
+                ),
+                printDurationHours = 1e308,
+                printerWatts = 1e308,
+                electricityRatePerKwh = 1e308,
+                failureBufferPercent = 100.0,
+                commercialMode = true,
+                printerDepreciationPerHour = 1e308,
+                laborMinutes = 1e308,
+                laborHourlyRate = 1e308,
+                hardwareInsertsCost = 1e308,
+                packagingCost = 1e308,
+                marketplaceFeePercent = 45.0,
+                profitMarginPercent = 90.0,
+            )
+
+        val breakdown = PrintCostEngine.calculate(extremeInput)
+
+        assertTrue(breakdown.totalGrams.isFinite())
+        assertTrue(breakdown.materialCost.isFinite())
+        assertTrue(breakdown.electricityKwh.isFinite())
+        assertTrue(breakdown.electricityCost.isFinite())
+        assertTrue(breakdown.failureAllowanceCost.isFinite())
+        assertTrue(breakdown.depreciationCost.isFinite())
+        assertTrue(breakdown.laborCost.isFinite())
+        assertTrue(breakdown.extrasCost.isFinite())
+        assertTrue(breakdown.baseProductionCost.isFinite())
+        assertTrue(breakdown.platformFeeCost.isFinite())
+        assertTrue(breakdown.suggestedUnitPrice.isFinite())
+        assertTrue(breakdown.netProfitPerUnit.isFinite())
+        assertTrue(breakdown.effectiveMarginPercent.isFinite())
+        assertTrue(breakdown.netProfitPerUnit >= 0.0)
+        assertEquals(5, breakdown.batchMatrix.size)
+        breakdown.batchMatrix.forEach { row ->
+            assertTrue(row.unitPrice.isFinite())
+            assertTrue(row.totalPrice.isFinite())
+            assertTrue(row.totalNetProfit.isFinite())
+        }
+    }
+
+    @Test
     fun offlineFilamentAdvisorEngine_evaluatesFreeHobbyModeAndResinGuidance() {
         val freeBreakdown =
             PrintCostEngine.calculate(

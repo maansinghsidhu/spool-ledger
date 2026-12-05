@@ -99,9 +99,15 @@ internal object PlayFirebaseEnv {
         }
 }
 
+internal class SyncPayloadTooLargeException(
+    message: String,
+) : IllegalStateException(message)
+
 internal object PlayAuthErrorMapper {
     fun map(error: Throwable): String =
         when (error) {
+            is SyncPayloadTooLargeException ->
+                error.message ?: "Your vault backup exceeds the 500 KB cloud sync limit."
             is GetCredentialCancellationException -> "Google Sign-In was canceled."
             is NoCredentialException ->
                 "No Google account was found on this device. Try Email Sign-In or continue offline."

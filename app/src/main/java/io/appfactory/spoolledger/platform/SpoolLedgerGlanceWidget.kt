@@ -14,6 +14,7 @@ import androidx.glance.appwidget.GlanceAppWidget
 import androidx.glance.appwidget.GlanceAppWidgetReceiver
 import androidx.glance.appwidget.cornerRadius
 import androidx.glance.appwidget.provideContent
+import androidx.glance.appwidget.updateAll
 import androidx.glance.background
 import androidx.glance.layout.Alignment
 import androidx.glance.layout.Column
@@ -31,6 +32,7 @@ import io.appfactory.spoolledger.MainActivity
 import io.appfactory.spoolledger.R
 import io.appfactory.spoolledger.data.SpoolLedgerDatabase
 import io.appfactory.spoolledger.domain.FilamentPhysicsEngine
+import kotlinx.coroutines.CancellationException
 
 private data class WidgetSummary(
     val title: String,
@@ -42,6 +44,16 @@ private data class WidgetSummary(
 )
 
 class SpoolLedgerGlanceWidget : GlanceAppWidget() {
+    companion object {
+        suspend fun refreshAll(context: Context) {
+            runCatching {
+                SpoolLedgerGlanceWidget().updateAll(context.applicationContext)
+            }.onFailure { err ->
+                if (err is CancellationException) throw err
+            }
+        }
+    }
+
     override suspend fun provideGlance(
         context: Context,
         id: GlanceId,

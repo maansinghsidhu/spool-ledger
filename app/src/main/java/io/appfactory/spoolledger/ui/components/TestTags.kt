@@ -62,6 +62,8 @@ object TestTags {
 
     const val BTN_TOGGLE_DEV_SECTION = "btn_toggle_dev_section"
     const val BTN_PRIVACY_POLICY = "btn_privacy_policy"
+    const val BTN_PRIVACY_POLICY_WEB = "btn_privacy_policy_web"
     const val BTN_TERMS_OF_SERVICE = "btn_terms_of_service"
+    const val BTN_DELETE_ACCOUNT_WEB = "btn_delete_account_web"
     const val BTN_CLEAR_CACHE = "btn_clear_cache"
 }

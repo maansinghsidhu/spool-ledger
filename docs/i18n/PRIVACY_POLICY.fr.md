@@ -11,10 +11,12 @@ Votre inventaire de bobines, déductions d'impression, journaux de séchage et d
 SpoolLedger ne contient **aucun SDK publicitaire**, **aucune analyse comportementale** ni **aucune bibliothèque de pistage ou de revente de données**.
 
 ## 3. Mode hors ligne open source (variante `foss`)
-La version `foss` ne déclare **aucune permission `INTERNET`** et n'inclut ni Google Play Services ni Firebase. Tout s'exécute 100% sur votre appareil.
+La version `foss` ne déclare **aucune permission `INTERNET`** et n'inclut ni Google Play Services ni Firebase. Dans la variante `foss` (et hors ligne ou sans configuration sur `play`), l'inventaire et les heuristiques du conseiller IA s'exécutent à 100% sur votre appareil.
 
-## 4. Synchronisation cloud optionnelle (variante `play`)
+## 4. Synchronisation cloud optionnelle et Conseiller IA (variante `play`)
 La connexion est strictement optionnelle. Si vous vous connectez avec Google ou par e-mail sur Google Play, votre coffre est synchronisé dans un espace cloud isolé (`spool-ledger`). Vous pouvez vous déconnecter ou supprimer votre compte cloud à tout moment dans **Paramètres**.
+
+Lorsque vous utilisez le **Conseiller IA** dans la version Google Play, SpoolLedger transmet un résumé du devis (nom du projet, matériau, métriques de coût/marge et question facultative) à **Google Gemini** via **Firebase AI Logic** pour générer des recommandations (avec repli local hors ligne).
 
 ## 5. Portabilité et contrôle des données
 Exportez ou importez votre stock en JSON ou CSV depuis **Paramètres**, videz le cache PDF temporaire en un geste ou supprimez définitivement votre compte.

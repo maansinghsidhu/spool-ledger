@@ -253,6 +253,8 @@
     <string name="settings_btn_import_json">Importer JSON</string>
     <string name="settings_btn_clear_cache">Vider le cache</string>
     <string name="settings_btn_privacy_policy">Politique de confidentialité</string>
+    <string name="settings_btn_privacy_policy_web">Politique de confidentialité en ligne</string>
+    <string name="settings_btn_delete_account_web">Suppression de compte en ligne</string>
     <string name="settings_btn_terms">Conditions d\'utilisation</string>
 
     <string name="settings_about_title">À propos &amp; communauté</string>
@@ -354,7 +356,7 @@
     <string name="dialog_clear_cache_body">Efface les PDF temporaires exportés et le cache du conseiller. Vos bobines et devis enregistrés restent intacts.</string>
 
     <string name="legal_privacy_foss" formatted="false">SpoolLedger (Édition FOSS) fonctionne 100% hors ligne sans aucune permission réseau, sans publicité et sans suivi analytique.\n\nToutes vos bobines, déductions, séchages et devis sont stockés uniquement sur votre appareil. Vous pouvez exporter ou effacer vos données à tout moment.</string>
-    <string name="legal_privacy_play">SpoolLedger stocke d\'abord votre stock de bobines, journaux et devis localement sur votre appareil.\n\nCompte et synchro optionnels : si vous vous connectez avec Google ou e-mail, SpoolLedger enregistre votre sauvegarde chiffrée dans un espace cloud isolé.\n\nZéro pub et zéro revente : aucun SDK publicitaire. Exportez en JSON/CSV ou supprimez votre compte cloud à tout moment dans Paramètres -&gt; Compte.</string>
+    <string name="legal_privacy_play">SpoolLedger stocke d\'abord votre stock de bobines, journaux et devis localement sur votre appareil.\n\nCompte et synchro optionnels : si vous vous connectez avec Google ou e-mail, SpoolLedger enregistre votre sauvegarde chiffrée dans un espace cloud isolé.\n\nConseiller IA : lorsque vous lancez le Conseiller d\'impression IA sur la version Play, un résumé du devis (nom, matériau, coûts et question facultative) est envoyé à Google Gemini via Firebase AI Logic (avec repli hors ligne sur l\'appareil).\n\nZéro pub et zéro revente : aucun SDK publicitaire. Exportez en JSON/CSV ou supprimez votre compte cloud à tout moment dans Paramètres -&gt; Compte.</string>
     <string name="legal_terms_body">SpoolLedger est fourni comme outil d\'atelier pour gérer les stocks de filament 3D, estimer les coûts matière/énergie et suivre les séchages.\n\nLes devis et conseils matériaux sont des estimations : vérifiez toujours températures, poids et prix avant toute production commerciale.\n\nLogiciel open source sous licence MIT. Les abonnements optionnels Google Play sont régis par Google Play.</string>
     <string name="legal_licenses_body">SpoolLedger — Licence MIT\n\nPolices incluses (SIL Open Font License 1.1) :\n• Space Grotesk\n• IBM Plex Sans\n• JetBrains Mono\n\nBibliothèques (Licence Apache 2.0) :\n• Kotlin &amp; kotlinx.coroutines &amp; kotlinx.serialization\n• AndroidX Jetpack Compose, Material 3, Room, DataStore, Glance, Navigation</string>
 
@@ -377,6 +379,8 @@
     <string name="status_updated_weight">Poids mis à jour à %1$d g</string>
     <string name="status_deducted_grams">%1$d g déduits pour %2$s</string>
     <string name="status_select_spool">Sélectionnez une bobine</string>
+    <string name="status_add_spool_first">Ajoutez une bobine dans le stock avant de déduire</string>
+    <string name="status_action_failed">Impossible d\'effectuer cette action pour le moment</string>
     <string name="status_pro_for_drying">Activez Pro pour enregistrer des séchages</string>
     <string name="status_logged_drying">Cycle %1$d°C enregistré (%2$d%% HR)</string>
     <string name="status_checked_play_purchases">Achats Google Play vérifiés</string>
@@ -406,6 +410,7 @@
     <string name="share_app_subject">SpoolLedger — Coûts et bobines 3D</string>
     <string name="msg_feedback_github">Envoyer un avis via GitHub Issues</string>
     <string name="err_no_sharing_app">Aucune app de partage trouvée</string>
+    <string name="err_no_browser_app">Aucun navigateur trouvé pour ouvrir le lien</string>
 
     <!-- Exported Markdown & PDF Quotes -->
     <string name="export_md_title"># %1$s — Devis d\'impression 3D</string>

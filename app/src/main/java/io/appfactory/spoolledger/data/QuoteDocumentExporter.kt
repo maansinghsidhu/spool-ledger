@@ -106,84 +106,172 @@ object QuoteDocumentExporter {
         breakdown: PrintCostBreakdown,
     ): Uri {
         val doc = PdfDocument()
-        val pageInfo = PdfDocument.PageInfo.Builder(595, 842, 1).create()
-        val page = doc.startPage(pageInfo)
-        val canvas = page.canvas
+        return try {
+            val pageInfo = PdfDocument.PageInfo.Builder(595, 842, 1).create()
+            val page = doc.startPage(pageInfo)
+            drawQuotePdfPage(
+                context = context,
+                canvas = page.canvas,
+                request = PdfQuoteRequest(studioName, customerName, input, breakdown),
+            )
+            doc.finishPage(page)
+            val outDir = File(context.cacheDir, "quotes").apply { mkdirs() }
+            val safeFile = File(outDir, "spoolledger-quote-${System.currentTimeMillis()}.pdf")
+            FileOutputStream(safeFile).use { doc.writeTo(it) }
+            FileProvider.getUriForFile(context, "${context.packageName}.fileprovider", safeFile)
+        } finally {
+            doc.close()
+        }
+    }
 
-        val titlePaint =
+    private data class PdfQuoteRequest(
+        val studioName: String,
+        val customerName: String,
+        val input: PrintCostInput,
+        val breakdown: PrintCostBreakdown,
+    )
+
+    private data class PdfPaints(
+        val title: Paint,
+        val accent: Paint,
+        val body: Paint,
+        val mono: Paint,
+    )
+
+    private fun createPdfPaints(): PdfPaints =
+        PdfPaints(
+            title =
             Paint().apply {
                 color = Color.parseColor("#141619")
                 textSize = 22f
                 typeface = Typeface.create(Typeface.DEFAULT, Typeface.BOLD)
-            }
-        val accentPaint =
+            },
+            accent =
             Paint().apply {
                 color = Color.parseColor("#EA580C")
                 textSize = 13f
                 typeface = Typeface.create(Typeface.DEFAULT, Typeface.BOLD)
-            }
-        val bodyPaint =
+            },
+            body =
             Paint().apply {
                 color = Color.parseColor("#1F2937")
                 textSize = 12f
-            }
-        val monoPaint =
+            },
+            mono =
             Paint().apply {
                 color = Color.parseColor("#141619")
                 textSize = 12f
                 typeface = Typeface.MONOSPACE
-            }
+            },
+        )
+
+    private fun drawQuotePdfPage(
+        context: Context,
+        canvas: android.graphics.Canvas,
+        request: PdfQuoteRequest,
+    ) {
+        val paints = createPdfPaints()
+        val safeStudio = boundSingleLine(request.studioName, MAX_TITLE_CHARS, "Maker Bench Studio")
+        val safeJob = boundSingleLine(request.input.jobName, MAX_FIELD_CHARS, "3D Print")
+        val safeCustomer = boundSingleLine(request.customerName, MAX_FIELD_CHARS, "")
 
         var y = 56f
-        canvas.drawText(studioName, 44f, y, titlePaint)
+        canvas.drawText(safeStudio, 44f, y, paints.title)
         y += 22f
-        canvas.drawText(context.getString(R.string.export_pdf_subtitle), 44f, y, accentPaint)
+        canvas.drawText(
+            boundSingleLine(context.getString(R.string.export_pdf_subtitle), MAX_LINE_CHARS),
+            44f,
+            y,
+            paints.accent,
+        )
         y += 28f
-        canvas.drawText(context.getString(R.string.export_pdf_job, input.jobName), 44f, y, bodyPaint)
+        canvas.drawText(
+            boundSingleLine(context.getString(R.string.export_pdf_job, safeJob), MAX_LINE_CHARS),
+            44f,
+            y,
+            paints.body,
+        )
         y += 18f
-        if (customerName.isNotBlank()) {
-            canvas.drawText(context.getString(R.string.export_pdf_customer, customerName), 44f, y, bodyPaint)
+        if (safeCustomer.isNotBlank()) {
+            canvas.drawText(
+                boundSingleLine(context.getString(R.string.export_pdf_customer, safeCustomer), MAX_LINE_CHARS),
+                44f,
+                y,
+                paints.body,
+            )
             y += 18f
         }
         canvas.drawText(
-            context.getString(R.string.export_pdf_summary, breakdown.totalGrams.toInt(), fmt(input.printDurationHours)),
+            boundSingleLine(
+                context.getString(
+                    R.string.export_pdf_summary,
+                    request.breakdown.totalGrams.toInt(),
+                    fmt(request.input.printDurationHours),
+                ),
+                MAX_LINE_CHARS,
+            ),
             44f,
             y,
-            bodyPaint,
+            paints.body,
         )
         y += 30f
 
-        val lines = buildPdfLines(context, input, breakdown)
-        lines.forEach { (label, amount) ->
-            canvas.drawText(label, 44f, y, bodyPaint)
-            canvas.drawText(amount, 420f, y, monoPaint)
+        buildPdfLines(context, request.input, request.breakdown).forEach { (label, amount) ->
+            canvas.drawText(boundSingleLine(label, MAX_LABEL_CHARS), 44f, y, paints.body)
+            canvas.drawText(boundSingleLine(amount, MAX_AMOUNT_CHARS), 420f, y, paints.mono)
             y += 22f
         }
 
-        if (breakdown.batchMatrix.isNotEmpty()) {
-            y += 18f
-            canvas.drawText(context.getString(R.string.export_pdf_batch_header), 44f, y, accentPaint)
-            y += 22f
-            breakdown.batchMatrix.forEach { row ->
-                val text =
+        if (request.breakdown.batchMatrix.isNotEmpty()) {
+            drawPdfBatchSection(context, canvas, paints, y + 18f, request.breakdown)
+        }
+    }
+
+    private fun drawPdfBatchSection(
+        context: Context,
+        canvas: android.graphics.Canvas,
+        paints: PdfPaints,
+        startY: Float,
+        breakdown: PrintCostBreakdown,
+    ) {
+        var y = startY
+        canvas.drawText(
+            boundSingleLine(context.getString(R.string.export_pdf_batch_header), MAX_LINE_CHARS),
+            44f,
+            y,
+            paints.accent,
+        )
+        y += 22f
+        breakdown.batchMatrix.forEach { row ->
+            val text =
+                boundSingleLine(
                     context.getString(
                         R.string.export_pdf_batch_row,
                         row.quantity,
                         row.discountPercent,
                         fmt(row.unitPrice),
                         fmt(row.totalPrice),
-                    )
-                canvas.drawText(text, 44f, y, monoPaint)
-                y += 20f
-            }
+                    ),
+                    MAX_LINE_CHARS,
+                )
+            canvas.drawText(text, 44f, y, paints.mono)
+            y += 20f
         }
+    }
 
-        doc.finishPage(page)
-        val outDir = File(context.cacheDir, "quotes").apply { mkdirs() }
-        val safeFile = File(outDir, "spoolledger-quote-${System.currentTimeMillis()}.pdf")
-        FileOutputStream(safeFile).use { doc.writeTo(it) }
-        doc.close()
-        return FileProvider.getUriForFile(context, "${context.packageName}.fileprovider", safeFile)
+    private const val MAX_TITLE_CHARS = 38
+    private const val MAX_FIELD_CHARS = 48
+    private const val MAX_LINE_CHARS = 68
+    private const val MAX_LABEL_CHARS = 42
+    private const val MAX_AMOUNT_CHARS = 18
+
+    private fun boundSingleLine(
+        raw: String,
+        maxChars: Int,
+        fallback: String = "",
+    ): String {
+        val clean = raw.replace('\n', ' ').replace('\r', ' ').trim().ifEmpty { fallback }
+        return if (clean.length > maxChars) "${clean.take(maxChars - 1)}…" else clean
     }
 
     private fun buildPdfLines(

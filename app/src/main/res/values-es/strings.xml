@@ -253,6 +253,8 @@
     <string name="settings_btn_import_json">Importar JSON</string>
     <string name="settings_btn_clear_cache">Limpiar caché</string>
     <string name="settings_btn_privacy_policy">Política de privacidad</string>
+    <string name="settings_btn_privacy_policy_web">Política de privacidad en línea</string>
+    <string name="settings_btn_delete_account_web">Eliminación de cuenta en la web</string>
     <string name="settings_btn_terms">Términos de servicio</string>
 
     <string name="settings_about_title">Acerca de y comunidad</string>
@@ -354,7 +356,7 @@
     <string name="dialog_clear_cache_body">Borra PDF temporales de presupuestos exportados y respuestas en caché del asesor. Tus bobinas y presupuestos guardados no se tocan.</string>
 
     <string name="legal_privacy_foss" formatted="false">SpoolLedger (Edición FOSS) funciona 100% sin conexión, sin permisos de red, sin anuncios y sin analíticas ni telemetría.\n\nTodas las bobinas de filamento, descuentos de impresión, ciclos de secado y presupuestos se almacenan exclusivamente en la base de datos local de tu dispositivo. Puedes exportar o borrar tus datos en cualquier momento.</string>
-    <string name="legal_privacy_play">SpoolLedger guarda tu almacén de bobinas, registros de impresión y presupuestos localmente en tu dispositivo primero.\n\nCuenta y sincronización opcional: si eliges iniciar sesión con Google o correo/contraseña, SpoolLedger guarda tu copia cifrada y preferencias en un espacio en la nube aislado.\n\nCero anuncios y cero venta de datos: SpoolLedger no contiene SDK de anuncios y nunca vende tus datos. Puedes exportar copias JSON/CSV o eliminar tu cuenta en la nube en Ajustes -&gt; Cuenta.</string>
+    <string name="legal_privacy_play">SpoolLedger guarda tu almacén de bobinas, registros de impresión y presupuestos localmente en tu dispositivo primero.\n\nCuenta y sincronización opcional: si eliges iniciar sesión con Google o correo/contraseña, SpoolLedger guarda tu copia cifrada y preferencias en un espacio en la nube aislado.\n\nAsesor de IA: al usar el Asesor de impresión con IA en la versión Play, se envía un resumen del presupuesto (nombre del trabajo, material, métricas de coste y consulta opcional) a Google Gemini mediante Firebase AI Logic (con respaldo local sin conexión).\n\nCero anuncios y cero venta de datos: SpoolLedger no contiene SDK de anuncios y nunca vende tus datos. Puedes exportar copias JSON/CSV o eliminar tu cuenta en la nube en Ajustes -&gt; Cuenta.</string>
     <string name="legal_terms_body">SpoolLedger se ofrece como una utilidad de taller para controlar inventario de filamento 3D, estimar costes de material y energía y registrar ciclos de secado.\n\nLos presupuestos y sugerencias de material son estimaciones: verifica siempre temperaturas de boquilla/cama, peso de bobinas y precios antes de producir.\n\nSpoolLedger es software libre bajo licencia MIT. Las suscripciones opcionales en Google Play se rigen por las condiciones de Google Play.</string>
     <string name="legal_licenses_body">SpoolLedger — Licencia MIT\n\nFuentes incluidas (SIL Open Font License 1.1):\n• Space Grotesk\n• IBM Plex Sans\n• JetBrains Mono\n\nBibliotecas (Licencia Apache 2.0):\n• Kotlin &amp; kotlinx.coroutines &amp; kotlinx.serialization\n• AndroidX Jetpack Compose, Material 3, Room, DataStore, Glance, Navigation</string>
 
@@ -377,6 +379,8 @@
     <string name="status_updated_weight">Peso de bobina actualizado a %1$d g</string>
     <string name="status_deducted_grams">Descontados %1$d g para %2$s</string>
     <string name="status_select_spool">Selecciona una bobina</string>
+    <string name="status_add_spool_first">Añade una bobina en el almacén antes de descontar</string>
+    <string name="status_action_failed">No se pudo completar la acción ahora</string>
     <string name="status_pro_for_drying">Activa o mejora a Pro para registrar ciclos de secado</string>
     <string name="status_logged_drying">Registrado ciclo a %1$d°C (%2$d%% HR)</string>
     <string name="status_checked_play_purchases">Compras de Google Play comprobadas</string>
@@ -406,6 +410,7 @@
     <string name="share_app_subject">SpoolLedger — Coste de impresión 3D y filamento</string>
     <string name="msg_feedback_github">Envía comentarios vía GitHub Issues</string>
     <string name="err_no_sharing_app">No se encontró aplicación para compartir</string>
+    <string name="err_no_browser_app">No se encontró navegador para abrir el enlace</string>
 
     <!-- Exported Markdown & PDF Quotes -->
     <string name="export_md_title"># %1$s — Presupuesto de impresión 3D</string>

@@ -253,6 +253,8 @@
     <string name="settings_btn_import_json">JSON importieren</string>
     <string name="settings_btn_clear_cache">Cache leeren</string>
     <string name="settings_btn_privacy_policy">Datenschutz</string>
+    <string name="settings_btn_privacy_policy_web">Online-Datenschutzerklärung</string>
+    <string name="settings_btn_delete_account_web">Kontolöschung im Web</string>
     <string name="settings_btn_terms">Nutzungsbedingungen</string>
 
     <string name="settings_about_title">Über &amp; Community</string>
@@ -354,7 +356,7 @@
     <string name="dialog_clear_cache_body">Löscht temporäre exportierte Angebots-PDFs und zwischengespeicherte Berater-Antworten. Deine Spulen und Angebote bleiben unberührt.</string>
 
     <string name="legal_privacy_foss" formatted="false">SpoolLedger (FOSS-Edition) arbeitet zu 100% offline – ohne Netzwerkberechtigungen, ohne Werbung und ohne Analysen oder Telemetrie.\n\nAlle Filamentspulen, Druckabzüge, Trocknungszyklen und Kalkulationen bleiben ausschließlich in der lokalen Datenbank deines Geräts. Du kannst deine Daten jederzeit exportieren oder löschen.</string>
-    <string name="legal_privacy_play">SpoolLedger speichert dein Spulenlager, Drucklogs und Angebote zuerst lokal auf deinem Gerät.\n\nOptionales Konto &amp; Cloud-Sync: Wenn du dich mit Google oder E-Mail anmeldest, speichert SpoolLedger dein verschlüsseltes Backup in einem isolierten Cloud-Bereich.\n\nKeine Werbung &amp; kein Datenverkauf: SpoolLedger enthält keine Werbe-SDKs. Exportiere JSON/CSV oder lösche dein Cloud-Konto jederzeit unter Einstellungen -&gt; Konto.</string>
+    <string name="legal_privacy_play">SpoolLedger speichert dein Spulenlager, Drucklogs und Angebote zuerst lokal auf deinem Gerät.\n\nOptionales Konto &amp; Cloud-Sync: Wenn du dich mit Google oder E-Mail anmeldest, speichert SpoolLedger dein verschlüsseltes Backup in einem isolierten Cloud-Bereich.\n\nKI-Druckberater: Wenn du in der Play-Version den KI-Druckberater startest, wird eine Angebotszusammenfassung (Auftragsname, Material, Kostenwerte und optionale Frage) über Firebase AI Logic an Google Gemini gesendet (offline lokaler Fallback).\n\nKeine Werbung &amp; kein Datenverkauf: SpoolLedger enthält keine Werbe-SDKs. Exportiere JSON/CSV oder lösche dein Cloud-Konto jederzeit unter Einstellungen -&gt; Konto.</string>
     <string name="legal_terms_body">SpoolLedger ist ein Werkstatt-Tool zur Verwaltung von 3D-Druck-Filament, Kalkulation von Material- und Stromkosten sowie Dokumentation von Trocknungszyklen.\n\nAngebote und Materialhinweise sind Schätzwerte – prüfe vor gewerblicher Produktion stets Düsen-/Betttemperaturen, Spulengewicht und Preise.\n\nSpoolLedger ist Open-Source-Software unter MIT-Lizenz. Optionale Google-Play-Abos unterliegen den Google-Play-Bedingungen.</string>
     <string name="legal_licenses_body">SpoolLedger — MIT-Lizenz\n\nGebündelte Schriften (SIL Open Font License 1.1):\n• Space Grotesk\n• IBM Plex Sans\n• JetBrains Mono\n\nBibliotheken (Apache-Lizenz 2.0):\n• Kotlin &amp; kotlinx.coroutines &amp; kotlinx.serialization\n• AndroidX Jetpack Compose, Material 3, Room, DataStore, Glance, Navigation</string>
 
@@ -377,6 +379,8 @@
     <string name="status_updated_weight">Spulengewicht auf %1$d g aktualisiert</string>
     <string name="status_deducted_grams">%1$d g für %2$s abgezogen</string>
     <string name="status_select_spool">Spule auswählen</string>
+    <string name="status_add_spool_first">Füge zuerst eine Spule im Lager hinzu</string>
+    <string name="status_action_failed">Aktion konnte gerade nicht abgeschlossen werden</string>
     <string name="status_pro_for_drying">Pro aktivieren, um Trocknungen zu loggen</string>
     <string name="status_logged_drying">%1$d°C Trocknungszyklus erfasst (%2$d%% RF)</string>
     <string name="status_checked_play_purchases">Google-Play-Käufe geprüft</string>
@@ -406,6 +410,7 @@
     <string name="share_app_subject">SpoolLedger — 3D-Druckkosten &amp; Filament</string>
     <string name="msg_feedback_github">Feedback über GitHub Issues senden</string>
     <string name="err_no_sharing_app">Keine Teilen-App auf diesem Gerät gefunden</string>
+    <string name="err_no_browser_app">Kein Browser zum Öffnen des Links gefunden</string>
 
     <!-- Exported Markdown & PDF Quotes -->
     <string name="export_md_title"># %1$s — 3D-Druck-Angebot</string>

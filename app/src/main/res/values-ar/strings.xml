@@ -253,6 +253,8 @@
     <string name="settings_btn_import_json">استيراد JSON</string>
     <string name="settings_btn_clear_cache">مسح الذاكرة المؤقتة</string>
     <string name="settings_btn_privacy_policy">سياسة الخصوصية</string>
+    <string name="settings_btn_privacy_policy_web">سياسة الخصوصية على الويب</string>
+    <string name="settings_btn_delete_account_web">حذف الحساب عبر الويب</string>
     <string name="settings_btn_terms">شروط الخدمة</string>
 
     <string name="settings_about_title">حول التطبيق والمجتمع</string>
@@ -354,7 +356,7 @@
     <string name="dialog_clear_cache_body">يمسح ملفات PDF المؤقتة للعروض المصدرة وذاكرة المستشار. تبقى البكرات والعروض المحفوظة كما هي.</string>
 
     <string name="legal_privacy_foss" formatted="false">يعمل سبول ليدجر (نسخة FOSS) دون اتصال بالإنترنت بنسبة 100%، بدون أذونات شبكة، وبدون إعلانات أو تحليلات أو تتبع.\n\nتُحفظ جميع بكرات الفيلامنت وخصومات الطباعة ودورات التجفيف وعروض الأسعار حصرياً في قاعدة البيانات المحلية لجهازك. يمكنك تصدير بياناتك أو حذفها في أي وقت.</string>
-    <string name="legal_privacy_play">يحفظ سبول ليدجر مخزن البكرات وسجلات الطباعة وعروض الأسعار محلياً على جهازك أولاً.\n\nالحساب والمزامنة السحابية الاختيارية: إذا اخترت تسجيل الدخول عبر Google أو البريد، يحفظ التطبيق نسختك المشفرة في مساحة سحابية معزولة.\n\nبدون إعلانات وبدون بيع للبيانات: لا يحتوي التطبيق على أي حزم إعلانية. يمكنك تصدير JSON/CSV أو حذف حسابك السحابي من الإعدادات -&gt; الحساب.</string>
+    <string name="legal_privacy_play">يحفظ سبول ليدجر مخزن البكرات وسجلات الطباعة وعروض الأسعار محلياً على جهازك أولاً.\n\nالحساب والمزامنة السحابية الاختيارية: إذا اخترت تسجيل الدخول عبر Google أو البريد، يحفظ التطبيق نسختك المشفرة في مساحة سحابية معزولة.\n\nمستشار الطباعة بالذكاء الاصطناعي: عند تشغيل المستشار في نسخة Play، يُرسل ملخص موجز لعرض السعر (اسم المهمة والمادة وقياسات التكلفة وسؤالك الاختياري) إلى Google Gemini عبر Firebase AI Logic (مع التحليل المحلي عند عدم الاتصال).\n\nبدون إعلانات وبدون بيع للبيانات: لا يحتوي التطبيق على أي حزم إعلانية. يمكنك تصدير JSON/CSV أو حذف حسابك السحابي من الإعدادات -&gt; الحساب.</string>
     <string name="legal_terms_body">يُقدّم سبول ليدجر كأداة ورشة لتتبّع مخزون الفيلامنت ثلاثي الأبعاد وتقدير تكاليف المواد والطاقة وتسجيل دورات التجفيف.\n\nالعروض واقتراحات المواد تقديرية — تحقق دائماً من درجات حرارة الفوهة والسرير وأوزان البكرات والأسعار قبل الإنتاج التجاري.\n\nبرنامج مفتوح المصدر بموجب رخصة MIT. تخضع اشتراكات Google Play الاختيارية لشروط Google Play.</string>
     <string name="legal_licenses_body">SpoolLedger — رخصة MIT\n\nالخطوط المضمنة (SIL Open Font License 1.1):\n• Space Grotesk\n• IBM Plex Sans\n• JetBrains Mono\n\nالمكتبات (رخصة Apache 2.0):\n• Kotlin &amp; kotlinx.coroutines &amp; kotlinx.serialization\n• AndroidX Jetpack Compose, Material 3, Room, DataStore, Glance, Navigation</string>
 
@@ -377,6 +379,8 @@
     <string name="status_updated_weight">تم تحديث وزن البكرة إلى %1$d غ</string>
     <string name="status_deducted_grams">تم خصم %1$d غ لمهمة %2$s</string>
     <string name="status_select_spool">اختر بكرة</string>
+    <string name="status_add_spool_first">أضف بكرة في المخزن أولاً قبل الخصم</string>
+    <string name="status_action_failed">تعذر إكمال الإجراء حالياً</string>
     <string name="status_pro_for_drying">فعّل Pro لتسجيل دورات التجفيف</string>
     <string name="status_logged_drying">تم تسجيل دورة تجفيف %1$d°م (%2$d%% RH)</string>
     <string name="status_checked_play_purchases">تم فحص مشتريات Google Play</string>
@@ -406,6 +410,7 @@
     <string name="share_app_subject">سبول ليدجر — تتبّع الفيلامنت وتكاليف الطباعة 3D</string>
     <string name="msg_feedback_github">أرسل ملاحظاتك عبر GitHub Issues</string>
     <string name="err_no_sharing_app">لم يُعثر على تطبيق مشاركة على هذا الجهاز</string>
+    <string name="err_no_browser_app">لم يُعثر على متصفح لفتح الرابط</string>
 
     <!-- Exported Markdown & PDF Quotes -->
     <string name="export_md_title"># %1$s — عرض سعر طباعة 3D</string>

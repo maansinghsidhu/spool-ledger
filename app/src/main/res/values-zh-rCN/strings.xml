@@ -253,6 +253,8 @@
     <string name="settings_btn_import_json">导入 JSON</string>
     <string name="settings_btn_clear_cache">清除缓存</string>
     <string name="settings_btn_privacy_policy">隐私政策</string>
+    <string name="settings_btn_privacy_policy_web">在线隐私政策</string>
+    <string name="settings_btn_delete_account_web">网页端删除账号</string>
     <string name="settings_btn_terms">服务条款</string>
 
     <string name="settings_about_title">关于与社区</string>
@@ -354,7 +356,7 @@
     <string name="dialog_clear_cache_body">清除临时导出的报价单 PDF 与顾问缓存。您的线轴与已保存报价不受影响。</string>
 
     <string name="legal_privacy_foss" formatted="false">线轴账本（FOSS 版）100% 离线运行，无网络权限，无广告，无分析或遥测。\n\n所有耗材线轴、打印扣减、烘干周期和成本报价仅保存在您设备的本地数据库中。您可随时导出或删除数据。</string>
-    <string name="legal_privacy_play">线轴账本首先将您的线轴库、打印日志和报价保存在本地设备。\n\n可选账号与云同步：若您选择通过 Google 或邮箱登录，线轴账本会将加密快照存储在隔离的云端空间中。\n\n零广告与零数据出售：本应用不含广告 SDK。您可随时在 设置 -&gt; 账号 中导出 JSON/CSV 备份或永久删除云端账号。</string>
+    <string name="legal_privacy_play">线轴账本首先将您的线轴库、打印日志和报价保存在本地设备。\n\n可选账号与云同步：若您选择通过 Google 或邮箱登录，线轴账本会将加密快照存储在隔离的云端空间中。\n\nAI 打印顾问：在 Play 版本中运行 AI 打印顾问时，系统会通过 Firebase AI Logic 将简明报价摘要（任务名称、材料、成本指标及可选提问）发送至 Google Gemini（离线时回退至本地算法）。\n\n零广告与零数据出售：本应用不含广告 SDK。您可随时在 设置 -&gt; 账号 中导出 JSON/CSV 备份或永久删除云端账号。</string>
     <string name="legal_terms_body">线轴账本作为工坊辅助工具提供，用于追踪 3D 打印耗材库存、估算材料与电力成本及记录烘干周期。\n\n报价与材料建议仅供参考 — 商业生产前请务必核实喷嘴/热床温度、线轴克重和客户定价。\n\n本软件基于 MIT 协议开源。可选的 Google Play 订阅受 Google Play 计费条款约束。</string>
     <string name="legal_licenses_body">线轴账本 — MIT 许可证\n\n内嵌字体 (SIL Open Font License 1.1)：\n• Space Grotesk\n• IBM Plex Sans\n• JetBrains Mono\n\n开源库 (Apache License 2.0)：\n• Kotlin &amp; kotlinx.coroutines &amp; kotlinx.serialization\n• AndroidX Jetpack Compose, Material 3, Room, DataStore, Glance, Navigation</string>
 
@@ -377,6 +379,8 @@
     <string name="status_updated_weight">线轴重量已更新为 %1$d g</string>
     <string name="status_deducted_grams">已为 %2$s 扣减 %1$d g</string>
     <string name="status_select_spool">请选择线轴</string>
+    <string name="status_add_spool_first">请先在耗材库中添加线轴再扣减</string>
+    <string name="status_action_failed">当前无法完成该操作</string>
     <string name="status_pro_for_drying">启用或升级 Pro 以记录烘干周期</string>
     <string name="status_logged_drying">已记录 %1$d°C 烘干周期 (%2$d%% RH)</string>
     <string name="status_checked_play_purchases">已检查 Google Play 购买记录</string>
@@ -406,6 +410,7 @@
     <string name="share_app_subject">线轴账本 — 3D 打印成本与耗材管理</string>
     <string name="msg_feedback_github">通过 GitHub Issues 提交反馈</string>
     <string name="err_no_sharing_app">设备上未找到分享应用</string>
+    <string name="err_no_browser_app">未找到用于打开链接的浏览器</string>
 
     <!-- Exported Markdown & PDF Quotes -->
     <string name="export_md_title"># %1$s — 3D 打印报价单</string>

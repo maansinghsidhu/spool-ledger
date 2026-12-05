@@ -60,47 +60,41 @@ data class PrintCostBreakdown(
  * depreciation, post-processing labor, hardware/packaging, marketplace fee gross-up, margin & batch tiers.
  */
 object PrintCostEngine {
+    private const val MAX_GRAMS = 1_000_000.0
+    private const val MAX_COST_PER_KG = 100_000.0
+    private const val MAX_HOURS = 100_000.0
+    private const val MAX_WATTS = 100_000.0
+    private const val MAX_KWH_RATE = 1_000.0
+    private const val MAX_DEPRECIATION_PER_HR = 10_000.0
+    private const val MAX_LABOR_MINUTES = 1_000_000.0
+    private const val MAX_LABOR_RATE = 10_000.0
+    private const val MAX_EXTRAS = 1_000_000.0
+
     private val batchTiers = listOf(1 to 0, 5 to 8, 10 to 15, 25 to 22, 50 to 28)
 
-    private fun finiteNonNeg(value: Double): Double = if (value.isFinite()) max(0.0, value) else 0.0
-
-    private fun finiteCoerce(
-        value: Double,
-        minVal: Double,
-        maxVal: Double,
-    ): Double = if (value.isFinite()) value.coerceIn(minVal, maxVal) else minVal
-
     fun calculate(input: PrintCostInput): PrintCostBreakdown {
-        val totalGrams = input.allocations.sumOf { finiteNonNeg(it.gramsUsed) }
+        val totalGrams = input.allocations.sumOf { boundedNonNeg(it.gramsUsed, MAX_GRAMS) }
         val materialCost =
             input.allocations.sumOf { alloc ->
-                (finiteNonNeg(alloc.gramsUsed) / 1000.0) * finiteNonNeg(alloc.costPerKg)
+                (boundedNonNeg(alloc.gramsUsed, MAX_GRAMS) / 1000.0) *
+                    boundedNonNeg(alloc.costPerKg, MAX_COST_PER_KG)
             }
-        val safeHours = finiteNonNeg(input.printDurationHours)
-        val safeWatts = finiteNonNeg(input.printerWatts)
+        val safeHours = boundedNonNeg(input.printDurationHours, MAX_HOURS)
+        val safeWatts = boundedNonNeg(input.printerWatts, MAX_WATTS)
         val electricityKwh = (safeWatts * safeHours) / 1000.0
-        val electricityCost = electricityKwh * finiteNonNeg(input.electricityRatePerKwh)
+        val electricityCost = electricityKwh * boundedNonNeg(input.electricityRatePerKwh, MAX_KWH_RATE)
 
         val failureRatio = finiteCoerce(input.failureBufferPercent, 0.0, 100.0) / 100.0
         val failureAllowanceCost = (materialCost + electricityCost) * failureRatio
 
-        val depreciationCost =
-            if (input.commercialMode) safeHours * finiteNonNeg(input.printerDepreciationPerHour) else 0.0
-        val laborCost =
-            if (input.commercialMode) {
-                (finiteNonNeg(input.laborMinutes) / 60.0) * finiteNonNeg(input.laborHourlyRate)
-            } else {
-                0.0
-            }
-        val extrasCost =
-            if (input.commercialMode) {
-                finiteNonNeg(input.hardwareInsertsCost) + finiteNonNeg(input.packagingCost)
-            } else {
-                0.0
-            }
+        val depreciationCost = computeDepreciationCost(input, safeHours)
+        val laborCost = computeLaborCost(input)
+        val extrasCost = computeExtrasCost(input)
 
         val baseProductionCost =
-            materialCost + electricityCost + failureAllowanceCost + depreciationCost + laborCost + extrasCost
+            safeFinite(
+                materialCost + electricityCost + failureAllowanceCost + depreciationCost + laborCost + extrasCost,
+            )
 
         val marginRatio =
             if (input.commercialMode) finiteCoerce(input.profitMarginPercent, 0.0, 90.0) / 100.0 else 0.0
@@ -109,30 +103,26 @@ object PrintCostEngine {
 
         val denominator = (1.0 - feeRatio - marginRatio).coerceAtLeast(0.08)
         val suggestedUnitPrice =
-            if (input.commercialMode) {
-                baseProductionCost / denominator
-            } else {
-                baseProductionCost
-            }
-        val platformFeeCost = if (input.commercialMode) suggestedUnitPrice * feeRatio else 0.0
-        val netProfitPerUnit = max(0.0, suggestedUnitPrice - baseProductionCost - platformFeeCost)
+            safeFinite(
+                if (input.commercialMode) {
+                    baseProductionCost / denominator
+                } else {
+                    baseProductionCost
+                },
+            )
+        val platformFeeCost = safeFinite(if (input.commercialMode) suggestedUnitPrice * feeRatio else 0.0)
+        val rawProfit = suggestedUnitPrice - baseProductionCost - platformFeeCost
+        val netProfitPerUnit = if (rawProfit.isFinite()) max(0.0, rawProfit) else 0.0
         val effectiveMarginPercent =
-            if (suggestedUnitPrice > 0.0) (netProfitPerUnit / suggestedUnitPrice) * 100.0 else 0.0
+            if (suggestedUnitPrice > 0.0 && suggestedUnitPrice.isFinite()) {
+                safeFinite((netProfitPerUnit / suggestedUnitPrice) * 100.0)
+            } else {
+                0.0
+            }
 
         val batchMatrix =
             if (input.commercialMode) {
-                batchTiers.map { (qty, discountPct) ->
-                    val discountedUnit = suggestedUnitPrice * (1.0 - discountPct / 100.0)
-                    val tierFee = discountedUnit * feeRatio
-                    val tierProfitPerUnit = discountedUnit - baseProductionCost - tierFee
-                    BatchTierRow(
-                        quantity = qty,
-                        discountPercent = discountPct,
-                        unitPrice = round2(discountedUnit),
-                        totalPrice = round2(discountedUnit * qty),
-                        totalNetProfit = round2(tierProfitPerUnit * qty),
-                    )
-                }
+                buildBatchMatrix(suggestedUnitPrice, baseProductionCost, feeRatio)
             } else {
                 emptyList()
             }
@@ -155,9 +145,66 @@ object PrintCostEngine {
         )
     }
 
-    private fun round1(value: Double): Double = round(value * 10.0) / 10.0
+    private fun computeDepreciationCost(
+        input: PrintCostInput,
+        safeHours: Double,
+    ): Double =
+        if (input.commercialMode) {
+            safeHours * boundedNonNeg(input.printerDepreciationPerHour, MAX_DEPRECIATION_PER_HR)
+        } else {
+            0.0
+        }
 
-    private fun round2(value: Double): Double = round(value * 100.0) / 100.0
+    private fun computeLaborCost(input: PrintCostInput): Double =
+        if (input.commercialMode) {
+            (boundedNonNeg(input.laborMinutes, MAX_LABOR_MINUTES) / 60.0) *
+                boundedNonNeg(input.laborHourlyRate, MAX_LABOR_RATE)
+        } else {
+            0.0
+        }
 
-    private fun round3(value: Double): Double = round(value * 1000.0) / 1000.0
+    private fun computeExtrasCost(input: PrintCostInput): Double =
+        if (input.commercialMode) {
+            boundedNonNeg(input.hardwareInsertsCost, MAX_EXTRAS) +
+                boundedNonNeg(input.packagingCost, MAX_EXTRAS)
+        } else {
+            0.0
+        }
+
+    private fun buildBatchMatrix(
+        suggestedUnitPrice: Double,
+        baseProductionCost: Double,
+        feeRatio: Double,
+    ): List<BatchTierRow> =
+        batchTiers.map { (qty, discountPct) ->
+            val discountedUnit = safeFinite(suggestedUnitPrice * (1.0 - discountPct / 100.0))
+            val tierFee = safeFinite(discountedUnit * feeRatio)
+            val tierProfitPerUnit = safeFinite(discountedUnit - baseProductionCost - tierFee)
+            BatchTierRow(
+                quantity = qty,
+                discountPercent = discountPct,
+                unitPrice = round2(discountedUnit),
+                totalPrice = round2(safeFinite(discountedUnit * qty)),
+                totalNetProfit = round2(safeFinite(tierProfitPerUnit * qty)),
+            )
+        }
 }
+
+private fun boundedNonNeg(
+    value: Double,
+    maxVal: Double,
+): Double = if (value.isFinite()) value.coerceIn(0.0, maxVal) else 0.0
+
+private fun finiteCoerce(
+    value: Double,
+    minVal: Double,
+    maxVal: Double,
+): Double = if (value.isFinite()) value.coerceIn(minVal, maxVal) else minVal
+
+private fun safeFinite(value: Double): Double = if (value.isFinite()) value else 0.0
+
+private fun round1(value: Double): Double = if (value.isFinite()) safeFinite(round(value * 10.0) / 10.0) else 0.0
+
+private fun round2(value: Double): Double = if (value.isFinite()) safeFinite(round(value * 100.0) / 100.0) else 0.0
+
+private fun round3(value: Double): Double = if (value.isFinite()) safeFinite(round(value * 1000.0) / 1000.0) else 0.0

@@ -253,6 +253,8 @@
     <string name="settings_btn_import_json">Importa JSON</string>
     <string name="settings_btn_clear_cache">Svuota cache</string>
     <string name="settings_btn_privacy_policy">Privacy Policy</string>
+    <string name="settings_btn_privacy_policy_web">Privacy Policy online</string>
+    <string name="settings_btn_delete_account_web">Eliminazione account sul web</string>
     <string name="settings_btn_terms">Termini di servizio</string>
 
     <string name="settings_about_title">Info e community</string>
@@ -354,7 +356,7 @@
     <string name="dialog_clear_cache_body">Rimuove i PDF temporanei esportati e le risposte in cache del consulente. Bobine e preventivi salvati restano intatti.</string>
 
     <string name="legal_privacy_foss" formatted="false">SpoolLedger (Edizione FOSS) funziona al 100% offline, senza permessi di rete, senza pubblicità e senza analisi o telemetria.\n\nTutte le bobine, i consumi, le essiccazioni e i preventivi restano esclusivamente nel database locale del dispositivo. Puoi esportare o eliminare i dati quando vuoi.</string>
-    <string name="legal_privacy_play">SpoolLedger salva prima localmente archivio bobine, log e preventivi sul dispositivo.\n\nAccount e sincronizzazione facoltativi: accedendo con Google o e-mail, SpoolLedger salva un backup cifrato in uno spazio cloud isolato.\n\nZero pubblicità e zero vendita dati: nessun SDK pubblicitario. Esporta JSON/CSV o elimina l\'account cloud in Impostazioni -&gt; Account.</string>
+    <string name="legal_privacy_play">SpoolLedger salva prima localmente archivio bobine, log e preventivi sul dispositivo.\n\nAccount e sincronizzazione facoltativi: accedendo con Google o e-mail, SpoolLedger salva un backup cifrato in uno spazio cloud isolato.\n\nConsulente IA: avviando il Consulente stampa IA nella versione Play, un riepilogo del preventivo (nome lavoro, materiale, metriche di costo e domanda facoltativa) viene inviato a Google Gemini tramite Firebase AI Logic (con fallback locale offline).\n\nZero pubblicità e zero vendita dati: nessun SDK pubblicitario. Esporta JSON/CSV o elimina l\'account cloud in Impostazioni -&gt; Account.</string>
     <string name="legal_terms_body">SpoolLedger è un\'utility da laboratorio per tracciare filamenti 3D, stimare costi di materiale/energia e registrare cicli di essiccazione.\n\nPreventivi e suggerimenti sono stime: verifica sempre temperature ugello/piatto, peso e prezzi prima della produzione commerciale.\n\nSoftware open source con licenza MIT. Gli abbonamenti Google Play seguono i termini di Google Play.</string>
     <string name="legal_licenses_body">SpoolLedger — Licenza MIT\n\nFont inclusi (SIL Open Font License 1.1):\n• Space Grotesk\n• IBM Plex Sans\n• JetBrains Mono\n\nLibrerie (Licenza Apache 2.0):\n• Kotlin &amp; kotlinx.coroutines &amp; kotlinx.serialization\n• AndroidX Jetpack Compose, Material 3, Room, DataStore, Glance, Navigation</string>
 
@@ -377,6 +379,8 @@
     <string name="status_updated_weight">Peso aggiornato a %1$d g</string>
     <string name="status_deducted_grams">Scalati %1$d g per %2$s</string>
     <string name="status_select_spool">Seleziona una bobina</string>
+    <string name="status_add_spool_first">Aggiungi prima una bobina nell\'archivio per scalare</string>
+    <string name="status_action_failed">Impossibile completare l\'azione ora</string>
     <string name="status_pro_for_drying">Attiva Pro per registrare l\'essiccazione</string>
     <string name="status_logged_drying">Ciclo %1$d°C registrato (%2$d%% UR)</string>
     <string name="status_checked_play_purchases">Acquisti Google Play verificati</string>
@@ -406,6 +410,7 @@
     <string name="share_app_subject">SpoolLedger — Costi stampa 3D e bobine</string>
     <string name="msg_feedback_github">Invia feedback tramite GitHub Issues</string>
     <string name="err_no_sharing_app">Nessuna app di condivisione trovata</string>
+    <string name="err_no_browser_app">Nessun browser trovato per aprire il link</string>
 
     <!-- Exported Markdown & PDF Quotes -->
     <string name="export_md_title"># %1$s — Preventivo stampa 3D</string>

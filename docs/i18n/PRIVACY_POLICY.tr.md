@@ -11,10 +11,12 @@ Filament makarası envanteriniz, baskı düşümleriniz, kurutma günlükleriniz
 SpoolLedger **hiçbir reklam SDK'sı**, **davranışsal analiz** veya **izleme / veri satışı kütüphanesi** içermez.
 
 ## 3. Açık Kaynak Çevrimdışı Mod (`foss` Sürümü)
-`foss` derlemesi **sıfır `INTERNET` izni** beyan eder ve Google Play Hizmetleri ya da Firebase içermez. Her şey %100 cihazınızda çalışır.
+`foss` derlemesi **sıfır `INTERNET` izni** beyan eder ve Google Play Hizmetleri ya da Firebase içermez. `foss` sürümünde (ve `play` sürümünün çevrimdışı/yapılandırılmamış yedeğinde) tüm envanter ve yapay zeka danışmanı hesaplamaları %100 cihazınızda çalışır.
 
-## 4. İsteğe Bağlı Bulut Senkronizasyonu (`play` Sürümü)
+## 4. İsteğe Bağlı Bulut Senkronizasyonu ve Yapay Zeka Danışmanı (`play` Sürümü)
 Hesap girişi tamamen isteğe bağlıdır. Google Play sürümünde Google veya E-posta ile giriş yaparsanız verileriniz izole `spool-ledger` bulut alanına eşitlenir. **Ayarlar** içinden istediğiniz zaman çıkış yapabilir veya bulut hesabınızı kalıcı olarak silebilirsiniz.
+
+Google Play sürümünde **Yapay Zeka Baskı Danışmanı** çalıştırıldığında, öneri üretmek için **Firebase AI Logic** üzerinden **Google Gemini**'ye kısa bir teklif özeti (iş adı, malzeme, gram/maliyet/kâr metrikleri ve isteğe bağlı soru) gönderilir (çevrimdışıyken cihaz içi yöntemlere geri döner).
 
 ## 5. Veri Taşınabilirliği ve Kontrol
 **Ayarlar** üzerinden kasanızı JSON veya CSV olarak dışa/içe aktarın, geçici PDF önbelleğini temizleyin veya hesabınızı doğrudan uygulama içinden silin.

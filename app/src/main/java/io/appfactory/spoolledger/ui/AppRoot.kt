@@ -2,8 +2,9 @@ package io.appfactory.spoolledger.ui
 
 import android.content.Context
 import android.content.Intent
-import android.net.Uri
 import androidx.activity.compose.BackHandler
+import androidx.compose.foundation.layout.ExperimentalLayoutApi
+import androidx.compose.foundation.layout.consumeWindowInsets
 import androidx.compose.foundation.layout.padding
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.outlined.Add
@@ -54,10 +55,12 @@ import io.appfactory.spoolledger.ui.screens.SettingsScreen
 import io.appfactory.spoolledger.ui.screens.SubscriptionScreen
 import io.appfactory.spoolledger.ui.screens.TermsOfServiceDialog
 import io.appfactory.spoolledger.ui.screens.VaultScreen
+import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
+import java.io.File
 
 private enum class AppOverlay {
     NONE,
@@ -161,8 +164,9 @@ private fun AppRootEffects(
     }
 
     LaunchedEffect(state.statusMessage, state.exportedBackupPayload) {
+        val handledStatus = state.statusMessage
         val payload = state.exportedBackupPayload
-        val msg = state.statusMessage?.asString(context)
+        val msg = handledStatus?.asString(context)
         if (payload != null || msg != null) {
             try {
                 if (payload != null) {
@@ -178,13 +182,13 @@ private fun AppRootEffects(
                     snackbarHostState.showSnackbar(msg)
                 }
             } finally {
-                viewModel.onAction(SpoolAction.ClearStatus)
+                viewModel.onAction(SpoolAction.ClearHandledStatus(handledStatus, payload))
             }
         }
     }
 }
 
-@OptIn(ExperimentalMaterial3Api::class, ExperimentalComposeUiApi::class)
+@OptIn(ExperimentalMaterial3Api::class, ExperimentalComposeUiApi::class, ExperimentalLayoutApi::class)
 @Composable
 private fun AppRootOverlayOrMain(
     overlay: AppOverlay,
@@ -232,7 +236,12 @@ private fun AppRootOverlayOrMain(
                 onClose = { onChangeOverlay(AppOverlay.NONE) },
                 modifier = modifier,
             )
-            if (showSubscriptionPrivacy) PrivacyPolicyDialog { showSubscriptionPrivacy = false }
+            if (showSubscriptionPrivacy) {
+                PrivacyPolicyDialog(
+                    onPostStatus = { viewModel.onAction(SpoolAction.PostStatus(it)) },
+                    onDismiss = { showSubscriptionPrivacy = false },
+                )
+            }
             if (showSubscriptionTerms) TermsOfServiceDialog { showSubscriptionTerms = false }
         }
         AppOverlay.NONE ->
@@ -269,7 +278,7 @@ private fun AppRootOverlayOrMain(
                     onEditSpool = onEditSpool,
                     onDeductSpool = onDeductSpool,
                     onScaleSpool = onScaleSpool,
-                    modifier = Modifier.padding(innerPadding),
+                    modifier = Modifier.padding(innerPadding).consumeWindowInsets(innerPadding),
                 )
             }
     }
@@ -380,6 +389,7 @@ private fun AppTabContent(
                 onRateApp = { openRateApp(context, viewModel) },
                 onShareApp = { shareAppLink(context, viewModel) },
                 onSendFeedback = { openFeedback(context, viewModel) },
+                onPostStatus = { viewModel.onAction(SpoolAction.PostStatus(it)) },
                 modifier = modifier,
             )
     }
@@ -470,6 +480,8 @@ private fun deductFromCurrentQuote(
                 estimatedCost = state.quoteBreakdown.suggestedUnitPrice,
             ),
         )
+    } else {
+        viewModel.onAction(SpoolAction.PostStatus(UiText.Resource(R.string.status_add_spool_first)))
     }
 }
 
@@ -484,7 +496,7 @@ private fun shareQuoteMarkdown(
             context = context,
             studioName = state.preferences.studioBrandName,
             customerName = state.quoteDraft.customerName,
-            input = viewModel.currentCostInput(),
+            input = viewModel.currentCostInput(state),
             breakdown = state.quoteBreakdown,
         )
     sharePlainText(
@@ -503,7 +515,7 @@ private fun shareQuotePdf(
     viewModel: SpoolLedgerViewModel,
 ) {
     if (!state.isPro) return
-    val costInput = viewModel.currentCostInput()
+    val costInput = viewModel.currentCostInput(state)
     scope.launch {
         runCatching {
             val uri =
@@ -525,7 +537,8 @@ private fun shareQuotePdf(
             context.startActivity(
                 Intent.createChooser(intent, context.getString(R.string.share_quote_pdf_chooser)),
             )
-        }.onFailure {
+        }.onFailure { err ->
+            if (err is CancellationException) throw err
             viewModel.onAction(SpoolAction.PostStatus(UiText.Resource(R.string.err_no_pdf_app)))
         }
     }
@@ -538,6 +551,9 @@ private fun clearLocalAppCache(
 ) {
     scope.launch {
         withContext(Dispatchers.IO) {
+            File(context.cacheDir, "quotes").listFiles()?.forEach { file ->
+                if (file.name.endsWith(".pdf")) file.delete()
+            }
             context.cacheDir.listFiles()?.forEach { file ->
                 if (file.name.endsWith(".pdf")) file.delete()
             }
@@ -551,8 +567,12 @@ private fun openPlaySubscriptions(
     viewModel: SpoolLedgerViewModel,
 ) {
     val url = "https://play.google.com/store/account/subscriptions"
-    openExternalUrl(context, url) {
-        viewModel.onAction(SpoolAction.PostStatus(UiText.Resource(R.string.msg_open_play_subscriptions)))
+    openExternalUrl(
+        context = context,
+        url = url,
+        fallbackMessage = UiText.Resource(R.string.msg_open_play_subscriptions),
+    ) { msg ->
+        viewModel.onAction(SpoolAction.PostStatus(msg))
     }
 }
 
@@ -567,8 +587,12 @@ private fun openRateApp(
         } else {
             "https://play.google.com/store/apps/details?id=$pkg"
         }
-    openExternalUrl(context, target) {
-        viewModel.onAction(SpoolAction.PostStatus(UiText.Resource(R.string.msg_thanks_supporting)))
+    openExternalUrl(
+        context = context,
+        url = target,
+        fallbackMessage = UiText.Resource(R.string.msg_thanks_supporting),
+    ) { msg ->
+        viewModel.onAction(SpoolAction.PostStatus(msg))
     }
 }
 
@@ -586,19 +610,13 @@ private fun openFeedback(
     context: Context,
     viewModel: SpoolLedgerViewModel,
 ) {
-    openExternalUrl(context, "https://github.com/maansinghsidhu/spool-ledger/issues") {
-        viewModel.onAction(SpoolAction.PostStatus(UiText.Resource(R.string.msg_feedback_github)))
+    openExternalUrl(
+        context = context,
+        url = "https://github.com/maansinghsidhu/spool-ledger/issues",
+        fallbackMessage = UiText.Resource(R.string.msg_feedback_github),
+    ) { msg ->
+        viewModel.onAction(SpoolAction.PostStatus(msg))
     }
-}
-
-private fun openExternalUrl(
-    context: Context,
-    url: String,
-    onFallback: () -> Unit,
-) {
-    runCatching {
-        context.startActivity(Intent(Intent.ACTION_VIEW, Uri.parse(url)))
-    }.onFailure { onFallback() }
 }
 
 private fun sharePlainText(

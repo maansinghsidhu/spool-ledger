@@ -20,7 +20,8 @@ import io.appfactory.spoolledger.ui.SpoolLedgerViewModel
 import io.appfactory.spoolledger.ui.theme.SpoolLedgerTheme
 
 class MainActivity : ComponentActivity() {
-    private val container by lazy { AppContainer(applicationContext) }
+    private val container: AppContainer
+        get() = (application as SpoolLedgerApplication).container
     private var shortcutActionState by mutableStateOf<String?>(null)
 
     override fun attachBaseContext(newBase: Context) {
@@ -59,7 +60,10 @@ class MainActivity : ComponentActivity() {
                 AppRoot(
                     viewModel = vm,
                     initialShortcutAction = shortcutActionState,
-                    onConsumeShortcutAction = { shortcutActionState = null },
+                    onConsumeShortcutAction = {
+                        shortcutActionState = null
+                        intent?.removeExtra("shortcut_action")
+                    },
                 )
             }
         }

@@ -229,4 +229,9 @@ sealed interface SpoolAction {
     ) : SpoolAction
 
     data object ClearStatus : SpoolAction
+
+    data class ClearHandledStatus(
+        val message: UiText?,
+        val payload: String?,
+    ) : SpoolAction
 }

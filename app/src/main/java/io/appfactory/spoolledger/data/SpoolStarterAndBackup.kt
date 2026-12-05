@@ -1,5 +1,6 @@
 package io.appfactory.spoolledger.data
 
+import androidx.room.withTransaction
 import io.appfactory.spoolledger.domain.FilamentMaterial
 import io.appfactory.spoolledger.domain.FilamentSpool
 import io.appfactory.spoolledger.domain.SavedQuote
@@ -108,9 +109,11 @@ private fun csvEscape(raw: String): String {
 
 class SpoolSyncStore(
     private val database: SpoolLedgerDatabase,
+    private val onVaultMutated: suspend () -> Unit = {},
 ) {
     suspend fun deleteQuote(quoteId: Long) {
         database.savedQuoteDao().deleteById(quoteId)
+        onVaultMutated()
     }
 
     suspend fun getSpoolsSnapshot(): List<FilamentSpool> =
@@ -123,30 +126,38 @@ class SpoolSyncStore(
         remoteSpools: List<FilamentSpool>,
         remoteQuotes: List<SavedQuote>,
     ) {
-        val existingSpoolKeys =
-            database
-                .spoolDao()
-                .getAllSnapshot()
-                .map { "${it.brand.lowercase()}|${it.name.lowercase()}|${it.material}" }
-                .toSet()
-        val missingSpools =
-            remoteSpools.filter {
-                "${it.brand.lowercase()}|${it.name.lowercase()}|${it.material.name}" !in existingSpoolKeys
-            }
-        if (missingSpools.isNotEmpty()) {
-            database.spoolDao().insertAll(missingSpools.map { it.copy(id = 0L).toEntity() })
-        }
+        val changed =
+            database.withTransaction {
+                var anyInserted = false
+                val existingSpoolKeys =
+                    database
+                        .spoolDao()
+                        .getAllSnapshot()
+                        .map { "${it.brand.lowercase()}|${it.name.lowercase()}|${it.material}" }
+                        .toSet()
+                val missingSpools =
+                    remoteSpools.filter {
+                        "${it.brand.lowercase()}|${it.name.lowercase()}|${it.material.name}" !in existingSpoolKeys
+                    }
+                if (missingSpools.isNotEmpty()) {
+                    database.spoolDao().insertAll(missingSpools.map { it.copy(id = 0L).toEntity() })
+                    anyInserted = true
+                }
 
-        val existingQuoteKeys =
-            database
-                .savedQuoteDao()
-                .getAllSnapshot()
-                .map { "${it.jobName.lowercase()}|${it.createdAtEpochMs}" }
-                .toSet()
-        remoteQuotes
-            .filter { "${it.jobName.lowercase()}|${it.createdAtEpochMs}" !in existingQuoteKeys }
-            .forEach { quote ->
-                database.savedQuoteDao().insert(quote.copy(id = 0L).toEntity())
+                val existingQuoteKeys =
+                    database
+                        .savedQuoteDao()
+                        .getAllSnapshot()
+                        .map { "${it.jobName.lowercase()}|${it.createdAtEpochMs}" }
+                        .toSet()
+                remoteQuotes
+                    .filter { "${it.jobName.lowercase()}|${it.createdAtEpochMs}" !in existingQuoteKeys }
+                    .forEach { quote ->
+                        database.savedQuoteDao().insert(quote.copy(id = 0L).toEntity())
+                        anyInserted = true
+                    }
+                anyInserted
             }
+        if (changed) onVaultMutated()
     }
 }

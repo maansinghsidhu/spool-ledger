@@ -253,6 +253,8 @@
     <string name="settings_btn_import_json">JSON आयात</string>
     <string name="settings_btn_clear_cache">कैश साफ़ करें</string>
     <string name="settings_btn_privacy_policy">गोपनीयता नीति</string>
+    <string name="settings_btn_privacy_policy_web">ऑनलाइन गोपनीयता नीति</string>
+    <string name="settings_btn_delete_account_web">वेब खाता हटाना</string>
     <string name="settings_btn_terms">सेवा की शर्तें</string>
 
     <string name="settings_about_title">परिचय व समुदाय</string>
@@ -354,7 +356,7 @@
     <string name="dialog_clear_cache_body">अस्थायी निर्यात किए गए कोट PDF और कैश किए गए सलाहकार उत्तर हटाता है। आपके स्पूल और सहेजे गए कोट सुरक्षित रहते हैं।</string>
 
     <string name="legal_privacy_foss" formatted="false">SpoolLedger (FOSS संस्करण) शून्य नेटवर्क अनुमतियों, शून्य विज्ञापन और शून्य एनालिटिक्स या टेलीमेट्री के साथ 100% ऑफ़लाइन काम करता है।\n\nसभी फिलामेंट स्पूल, प्रिंट कटौतियाँ, सुखाने के चक्र और कोट केवल आपके डिवाइस के स्थानीय डेटाबेस में सहेजे जाते हैं। आप कभी भी डेटा निर्यात या हटा सकते हैं।</string>
-    <string name="legal_privacy_play">SpoolLedger आपके स्पूल वॉल्ट, प्रिंट लॉग और कोट को पहले आपके डिवाइस पर स्थानीय रूप से सहेजता है।\n\nवैकल्पिक खाता व क्लाउड सिंक: यदि आप Google या ईमेल से साइन इन चुनते हैं, तो SpoolLedger आपका एन्क्रिप्टेड स्नैपशॉट अलग क्लाउड स्थान में सहेजता है।\n\nशून्य विज्ञापन व डेटा बिक्री नहीं: कोई विज्ञापन SDK नहीं। आप सेटिंग्स -&gt; खाता से कभी भी JSON/CSV निर्यात या क्लाउड खाता हटा सकते हैं।</string>
+    <string name="legal_privacy_play">SpoolLedger आपके स्पूल वॉल्ट, प्रिंट लॉग और कोट को पहले आपके डिवाइस पर स्थानीय रूप से सहेजता है।\n\nवैकल्पिक खाता व क्लाउड सिंक: यदि आप Google या ईमेल से साइन इन चुनते हैं, तो SpoolLedger आपका एन्क्रिप्टेड स्नैपशॉट अलग क्लाउड स्थान में सहेजता है।\n\nAI प्रिंट सलाहकार: Play संस्करण में AI प्रिंट सलाहकार चलाने पर, कोट का संक्षिप्त सारांश (कार्य का नाम, सामग्री, लागत विवरण और वैकल्पिक प्रश्न) Firebase AI Logic के माध्यम से Google Gemini को भेजा जाता है (ऑफ़लाइन होने पर डिवाइस पर ही चलता है)।\n\nशून्य विज्ञापन व डेटा बिक्री नहीं: कोई विज्ञापन SDK नहीं। आप सेटिंग्स -&gt; खाता से कभी भी JSON/CSV निर्यात या क्लाउड खाता हटा सकते हैं।</string>
     <string name="legal_terms_body">SpoolLedger 3D प्रिंटिंग फिलामेंट इन्वेंटरी ट्रैक करने, सामग्री व बिजली लागत का अनुमान लगाने और सुखाने के चक्र दर्ज करने हेतु कार्यशाला उपयोगिता के रूप में प्रदान किया गया है।\n\nलागत कोट और सामग्री सुझाव अनुमान हैं — व्यावसायिक उत्पादन से पहले हमेशा नोज़ल/बेड तापमान, स्पूल वजन और मूल्य सत्यापित करें।\n\nMIT लाइसेंस के तहत ओपन-सोर्स सॉफ़्टवेयर। वैकल्पिक Google Play सदस्यताएं Google Play की शर्तों के अधीन हैं।</string>
     <string name="legal_licenses_body">SpoolLedger — MIT लाइसेंस\n\nबंडल फ़ॉन्ट (SIL Open Font License 1.1):\n• Space Grotesk\n• IBM Plex Sans\n• JetBrains Mono\n\nलाइब्रेरी (Apache License 2.0):\n• Kotlin &amp; kotlinx.coroutines &amp; kotlinx.serialization\n• AndroidX Jetpack Compose, Material 3, Room, DataStore, Glance, Navigation</string>
 
@@ -377,6 +379,8 @@
     <string name="status_updated_weight">स्पूल वजन %1$d g पर अपडेट हुआ</string>
     <string name="status_deducted_grams">%2$s के लिए %1$d g घटाया गया</string>
     <string name="status_select_spool">एक स्पूल चुनें</string>
+    <string name="status_add_spool_first">कटौती करने से पहले वॉल्ट में एक स्पूल जोड़ें</string>
+    <string name="status_action_failed">अभी कार्रवाई पूरी नहीं हो सकी</string>
     <string name="status_pro_for_drying">सुखाने का चक्र दर्ज करने हेतु Pro सक्षम करें</string>
     <string name="status_logged_drying">%1$d°C सुखाने का चक्र दर्ज (%2$d%% RH)</string>
     <string name="status_checked_play_purchases">Google Play खरीदारी जांची गई</string>
@@ -406,6 +410,7 @@
     <string name="share_app_subject">SpoolLedger — 3D प्रिंट लागत व फिलामेंट ट्रैकर</string>
     <string name="msg_feedback_github">GitHub Issues के ज़रिए प्रतिक्रिया भेजें</string>
     <string name="err_no_sharing_app">इस डिवाइस पर कोई साझाकरण ऐप नहीं मिला</string>
+    <string name="err_no_browser_app">लिंक खोलने के लिए कोई ब्राउज़र ऐप नहीं मिला</string>
 
     <!-- Exported Markdown & PDF Quotes -->
     <string name="export_md_title"># %1$s — 3D प्रिंट कोट</string>

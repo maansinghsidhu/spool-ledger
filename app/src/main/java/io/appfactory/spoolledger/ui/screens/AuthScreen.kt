@@ -70,6 +70,7 @@ import io.appfactory.spoolledger.platform.AccountState
 import io.appfactory.spoolledger.ui.AuthUiState
 import io.appfactory.spoolledger.ui.components.IndustrialCard
 import io.appfactory.spoolledger.ui.components.TestTags
+import io.appfactory.spoolledger.ui.findActivity
 import kotlin.math.PI
 import kotlin.math.cos
 import kotlin.math.sin
@@ -88,7 +89,7 @@ fun AuthScreen(
     onContinueOffline: () -> Unit,
     modifier: Modifier = Modifier,
 ) {
-    val activity = LocalContext.current as? Activity
+    val activity = LocalContext.current.findActivity()
     var isCreateAccount by rememberSaveable { mutableStateOf(false) }
     var displayName by rememberSaveable { mutableStateOf("") }
     var email by rememberSaveable { mutableStateOf("") }

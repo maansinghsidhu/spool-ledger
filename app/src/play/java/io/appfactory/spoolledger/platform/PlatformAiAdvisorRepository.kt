@@ -10,6 +10,7 @@ import io.appfactory.spoolledger.domain.AiAdvisorRepository
 import io.appfactory.spoolledger.domain.AiAdvisorRequest
 import io.appfactory.spoolledger.domain.AiAdvisorResponse
 import io.appfactory.spoolledger.domain.OfflineFilamentAdvisorEngine
+import kotlinx.coroutines.CancellationException
 import java.util.Locale
 
 /**
@@ -61,7 +62,10 @@ class PlatformAiAdvisorRepository(
                     engineLabel = "Gemini 2.5 Flash (Firebase AI Logic)",
                 )
             }
-        }.recover { baseline }
+        }.recover { err ->
+            if (err is CancellationException) throw err
+            baseline
+        }
     }
 
     private fun buildPrompt(request: AiAdvisorRequest): String {

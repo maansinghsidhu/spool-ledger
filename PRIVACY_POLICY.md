@@ -11,10 +11,12 @@ Your filament spool inventory, print deductions, drying cycle logs, and cost quo
 SpoolLedger contains **no advertising SDKs**, **no behavioral analytics**, and **no third-party tracking or data-selling libraries**.
 
 ## 3. Open-Source Offline Mode (`foss` Flavor)
-The open-source `foss` build (distributed on F-Droid, IzzyOnDroid, and GitHub Releases) declares **zero `INTERNET` permission** and includes no Google Play Services or Firebase SDKs. All inventory and AI advisor heuristics run 100% on your device.
+The open-source `foss` build (distributed on F-Droid, IzzyOnDroid, and GitHub Releases) declares **zero `INTERNET` permission** and includes no Google Play Services or Firebase SDKs. In the `foss` flavor (and when the `play` flavor is offline or unprovisioned), all inventory and AI advisor heuristics run 100% on your device.
 
-## 4. Optional Cloud Sync (`play` Flavor)
+## 4. Optional Cloud Sync & AI Print Advisor (`play` Flavor)
 Account sign-in is strictly optional. If you choose to sign in with Google or Email/Password in the Google Play build, your spool vault, saved quotes, and workshop defaults are synced to an isolated SpoolLedger cloud workspace (`spool-ledger` Firestore database). You can log out with one tap or permanently delete your cloud account and synced data anytime from **Settings**.
+
+When you tap **Analyze Quote & Spools** in the Google Play build, SpoolLedger transmits a concise print quote summary (job name, selected material, gram/cost/margin metrics, and your optional maker prompt) to **Google Gemini** via **Firebase AI Logic** to generate recommendations. If the device is offline or Firebase is unprovisioned, the advisor falls back to on-device heuristics with no network request.
 
 ## 5. Data Portability & Control
 You retain full ownership of your data at all times:

@@ -253,6 +253,8 @@
     <string name="settings_btn_import_json">Importar JSON</string>
     <string name="settings_btn_clear_cache">Limpar cache</string>
     <string name="settings_btn_privacy_policy">Política de privacidade</string>
+    <string name="settings_btn_privacy_policy_web">Política de privacidade online</string>
+    <string name="settings_btn_delete_account_web">Exclusão de conta na web</string>
     <string name="settings_btn_terms">Termos de serviço</string>
 
     <string name="settings_about_title">Sobre e comunidade</string>
@@ -354,7 +356,7 @@
     <string name="dialog_clear_cache_body">Remove PDFs temporários de orçamentos exportados e respostas em cache do consultor. Seus carretéis e orçamentos salvos permanecem intactos.</string>
 
     <string name="legal_privacy_foss" formatted="false">O SpoolLedger (Edição FOSS) opera 100% offline, sem permissões de rede, sem anúncios e sem análises ou telemetria.\n\nTodos os carretéis, deduções de impressão, ciclos de secagem e orçamentos ficam exclusivamente no banco de dados local do seu aparelho. Você pode exportar ou apagar seus dados quando quiser.</string>
-    <string name="legal_privacy_play">O SpoolLedger armazena seu estoque de carretéis, registros e orçamentos localmente no seu aparelho primeiro.\n\nConta e sincronização opcional: se você optar por entrar com Google ou e-mail/senha, o SpoolLedger armazena seu instantâneo criptografado em um espaço isolado na nuvem.\n\nZero anúncios e zero venda de dados: o SpoolLedger não inclui SDKs de anúncios e nunca vende seus dados. Você pode exportar backups JSON/CSV ou excluir sua conta em Ajustes -&gt; Conta.</string>
+    <string name="legal_privacy_play">O SpoolLedger armazena seu estoque de carretéis, registros e orçamentos localmente no seu aparelho primeiro.\n\nConta e sincronização opcional: se você optar por entrar com Google ou e-mail/senha, o SpoolLedger armazena seu instantâneo criptografado em um espaço isolado na nuvem.\n\nConsultor de IA: ao usar o Consultor de impressão com IA na versão Play, um resumo do orçamento (nome do trabalho, material, métricas de custo e pergunta opcional) é enviado ao Google Gemini via Firebase AI Logic (com fallback local offline).\n\nZero anúncios e zero venda de dados: o SpoolLedger não inclui SDKs de anúncios e nunca vende seus dados. Você pode exportar backups JSON/CSV ou excluir sua conta em Ajustes -&gt; Conta.</string>
     <string name="legal_terms_body">O SpoolLedger é fornecido como utilitário de oficina para controlar estoque de filamento 3D, estimar custos de material e energia e registrar secagens.\n\nOrçamentos e sugestões de material são estimativas — sempre verifique temperaturas de bico/mesa, pesos e preços antes da produção comercial.\n\nO SpoolLedger é software de código aberto sob a Licença MIT. Assinaturas opcionais no Google Play seguem os termos de cobrança do Google Play.</string>
     <string name="legal_licenses_body">SpoolLedger — Licença MIT\n\nFontes incluídas (SIL Open Font License 1.1):\n• Space Grotesk\n• IBM Plex Sans\n• JetBrains Mono\n\nBibliotecas (Licença Apache 2.0):\n• Kotlin &amp; kotlinx.coroutines &amp; kotlinx.serialization\n• AndroidX Jetpack Compose, Material 3, Room, DataStore, Glance, Navigation</string>
 
@@ -377,6 +379,8 @@
     <string name="status_updated_weight">Peso atualizado para %1$d g</string>
     <string name="status_deducted_grams">Descontados %1$d g para %2$s</string>
     <string name="status_select_spool">Selecione um carretel</string>
+    <string name="status_add_spool_first">Adicione um carretel no estoque antes de deduzir</string>
+    <string name="status_action_failed">Não foi possível concluir a ação agora</string>
     <string name="status_pro_for_drying">Ative ou assine o Pro para registrar secagens</string>
     <string name="status_logged_drying">Secagem a %1$d°C registrada (%2$d%% UR)</string>
     <string name="status_checked_play_purchases">Compras do Google Play verificadas</string>
@@ -406,6 +410,7 @@
     <string name="share_app_subject">SpoolLedger — Custos e estoque 3D</string>
     <string name="msg_feedback_github">Envie feedback via GitHub Issues</string>
     <string name="err_no_sharing_app">Nenhum app de compartilhamento encontrado</string>
+    <string name="err_no_browser_app">Nenhum navegador encontrado para abrir o link</string>
 
     <!-- Exported Markdown & PDF Quotes -->
     <string name="export_md_title"># %1$s — Orçamento de impressão 3D</string>

@@ -6,10 +6,13 @@ import io.appfactory.spoolledger.data.SpoolLedgerDatabase
 import io.appfactory.spoolledger.data.SpoolSyncStore
 import io.appfactory.spoolledger.domain.FilamentSpool
 import io.appfactory.spoolledger.domain.SavedQuote
+import kotlinx.coroutines.CancellationException
+import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.flow.first
+import kotlinx.coroutines.withContext
 import kotlinx.serialization.Serializable
 import kotlinx.serialization.encodeToString
 import kotlinx.serialization.json.Json
@@ -32,7 +35,7 @@ class PlatformCloudSyncRepository(
     private val preferencesRepository: AppPreferencesRepository,
     private val entitlementRepository: EntitlementRepository,
 ) : CloudSyncRepository {
-    private val syncStore = SpoolSyncStore(database)
+    private val syncStore = SpoolSyncStore(database) { SpoolLedgerGlanceWidget.refreshAll(context) }
     private val _syncState = MutableStateFlow(CloudSyncState())
     override val syncState: StateFlow<CloudSyncState> = _syncState.asStateFlow()
     override val isCloudSyncSupported: Boolean = true
@@ -91,7 +94,7 @@ class PlatformCloudSyncRepository(
                     spools = spools,
                     savedQuotes = quotes,
                 )
-            val (payloadJson, includedCount) = boundedSnapshotJson(snapshot)
+            val (payloadJson, includedCount) = encodeValidatedSnapshotJson(snapshot)
 
             val backupDoc =
                 mapOf(
@@ -125,6 +128,7 @@ class PlatformCloudSyncRepository(
             _syncState.value = synced
             synced
         }.recoverCatching { err ->
+            if (err is CancellationException) throw err
             val msg = PlayAuthErrorMapper.map(err)
             _syncState.value = _syncState.value.copy(status = CloudSyncStatus.ERROR, lastError = msg)
             throw IllegalStateException(msg, err)
@@ -143,6 +147,7 @@ class PlatformCloudSyncRepository(
                 resetLocalSyncMetadata()
                 Unit
             }.recoverCatching { err ->
+                if (err is CancellationException) throw err
                 throw IllegalStateException(PlayAuthErrorMapper.map(err), err)
             }
         }
@@ -153,26 +158,24 @@ class PlatformCloudSyncRepository(
 
     private suspend fun restoreMissingRemoteItems(remotePayload: String?) {
         if (remotePayload.isNullOrBlank()) return
-        val remote = runCatching { json.decodeFromString<SpoolCloudSnapshot>(remotePayload) }.getOrNull() ?: return
+        val remote =
+            withContext(Dispatchers.Default) {
+                runCatching { json.decodeFromString<SpoolCloudSnapshot>(remotePayload) }.getOrNull()
+            } ?: return
         syncStore.mergeRemoteSnapshot(
             remoteSpools = remote.spools,
             remoteQuotes = remote.savedQuotes,
         )
     }
 
-    private fun boundedSnapshotJson(snapshot: SpoolCloudSnapshot): Pair<String, Int> {
-        var spools = snapshot.spools
-        var quotes = snapshot.savedQuotes
-        var encoded = json.encodeToString(snapshot)
-        while (encoded.encodeToByteArray().size > MAX_PAYLOAD_BYTES && (spools.isNotEmpty() || quotes.isNotEmpty())) {
-            if (quotes.isNotEmpty()) {
-                quotes = quotes.take(quotes.size / 2)
-            } else {
-                spools = spools.take(spools.size / 2)
-            }
-            encoded = json.encodeToString(snapshot.copy(spools = spools, savedQuotes = quotes))
+    private suspend fun encodeValidatedSnapshotJson(snapshot: SpoolCloudSnapshot): Pair<String, Int> {
+        val encoded = withContext(Dispatchers.Default) { json.encodeToString(snapshot) }
+        if (encoded.encodeToByteArray().size > MAX_PAYLOAD_BYTES) {
+            throw SyncPayloadTooLargeException(
+                "Vault backup exceeds the 500 KB cloud sync limit. Export a local backup or remove old quotes before syncing.",
+            )
         }
-        return encoded to (spools.size + quotes.size)
+        return encoded to (snapshot.spools.size + snapshot.savedQuotes.size)
     }
 
     private companion object {

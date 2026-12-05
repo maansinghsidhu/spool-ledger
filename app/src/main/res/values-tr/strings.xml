@@ -253,6 +253,8 @@
     <string name="settings_btn_import_json">JSON içe aktar</string>
     <string name="settings_btn_clear_cache">Önbelleği temizle</string>
     <string name="settings_btn_privacy_policy">Gizlilik Politikası</string>
+    <string name="settings_btn_privacy_policy_web">Çevrimiçi Gizlilik Politikası</string>
+    <string name="settings_btn_delete_account_web">Web Üzerinden Hesap Silme</string>
     <string name="settings_btn_terms">Hizmet Koşulları</string>
 
     <string name="settings_about_title">Hakkında ve topluluk</string>
@@ -354,7 +356,7 @@
     <string name="dialog_clear_cache_body">Dışa aktarılan geçici PDF tekliflerini ve danışman önbelleğini temizler. Makaralarınız ve kayıtlı teklifleriniz korunur.</string>
 
     <string name="legal_privacy_foss" formatted="false">SpoolLedger (FOSS Sürümü) ağ izni olmadan, reklamsız ve analiz veya telemetri olmadan %100 çevrimdışı çalışır.\n\nTüm filament makaraları, baskı düşümleri, kurutma döngüleri ve teklifler yalnızca cihazınızın yerel veritabanında saklanır. Verilerinizi istediğiniz zaman dışa aktarabilir veya silebilirsiniz.</string>
-    <string name="legal_privacy_play">SpoolLedger makara kasanızı, baskı günlüklerinizi ve tekliflerinizi öncelikle cihazınızda yerel olarak saklar.\n\nİsteğe Bağlı Hesap ve Bulut Senkronizasyonu: Google veya E-posta ile giriş yapmayı seçerseniz SpoolLedger şifreli kasa yedeğinizi izole bir bulut alanında saklar.\n\nReklamsız ve Veri Satışı Yok: Reklam SDK\'sı içermez. Ayarlar -&gt; Hesap bölümünden JSON/CSV dışa aktarabilir veya bulut hesabınızı kalıcı olarak silebilirsiniz.</string>
+    <string name="legal_privacy_play">SpoolLedger makara kasanızı, baskı günlüklerinizi ve tekliflerinizi öncelikle cihazınızda yerel olarak saklar.\n\nİsteğe Bağlı Hesap ve Bulut Senkronizasyonu: Google veya E-posta ile giriş yapmayı seçerseniz SpoolLedger şifreli kasa yedeğinizi izole bir bulut alanında saklar.\n\nYapay Zeka Baskı Danışmanı: Play sürümünde Yapay Zeka Baskı Danışmanı çalıştırıldığında, teklif özeti (iş adı, malzeme, maliyet metrikleri ve isteğe bağlı soru) Firebase AI Logic üzerinden Google Gemini\'ye gönderilir (çevrimdışıyken cihaz içi analiz kullanılır).\n\nReklamsız ve Veri Satışı Yok: Reklam SDK\'sı içermez. Ayarlar -&gt; Hesap bölümünden JSON/CSV dışa aktarabilir veya bulut hesabınızı kalıcı olarak silebilirsiniz.</string>
     <string name="legal_terms_body">SpoolLedger, 3B baskı filament envanterini izlemek, malzeme ve elektrik maliyetlerini tahmin etmek ve kurutma döngülerini kaydetmek için bir atölye aracı olarak sunulur.\n\nMaliyet teklifleri ve malzeme önerileri tahminidir — ticari üretim öncesi nozul/tabla sıcaklıklarını, makara ağırlıklarını ve fiyatları mutlaka doğrulayın.\n\nMIT Lisansı altında açık kaynak yazılımdır. İsteğe bağlı Google Play abonelikleri Google Play koşullarına tabidir.</string>
     <string name="legal_licenses_body">SpoolLedger — MIT Lisansı\n\nDahil Edilen Yazı Tipleri (SIL Open Font License 1.1):\n• Space Grotesk\n• IBM Plex Sans\n• JetBrains Mono\n\nKütüphaneler (Apache Lisansı 2.0):\n• Kotlin &amp; kotlinx.coroutines &amp; kotlinx.serialization\n• AndroidX Jetpack Compose, Material 3, Room, DataStore, Glance, Navigation</string>
 
@@ -377,6 +379,8 @@
     <string name="status_updated_weight">Makara ağırlığı %1$d g olarak güncellendi</string>
     <string name="status_deducted_grams">%2$s için %1$d g düşüldü</string>
     <string name="status_select_spool">Bir makara seçin</string>
+    <string name="status_add_spool_first">Düşüm yapmadan önce Kasaya bir makara ekleyin</string>
+    <string name="status_action_failed">İşlem şu anda tamamlanamıyor</string>
     <string name="status_pro_for_drying">Kurutma kaydetmek için Pro\'yu etkinleştirin</string>
     <string name="status_logged_drying">%1$d°C kurutma döngüsü kaydedildi (%%%2$d RH)</string>
     <string name="status_checked_play_purchases">Google Play satın alımları kontrol edildi</string>
@@ -406,6 +410,7 @@
     <string name="share_app_subject">SpoolLedger — 3B Baskı Maliyet ve Filament Takibi</string>
     <string name="msg_feedback_github">GitHub Issues üzerinden geri bildirim gönderin</string>
     <string name="err_no_sharing_app">Bu cihazda paylaşım uygulaması bulunamadı</string>
+    <string name="err_no_browser_app">Bağlantıyı açacak tarayıcı uygulaması bulunamadı</string>
 
     <!-- Exported Markdown & PDF Quotes -->
     <string name="export_md_title"># %1$s — 3B Baskı Teklifi</string>

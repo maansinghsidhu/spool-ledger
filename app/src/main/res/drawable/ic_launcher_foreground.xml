@@ -1,0 +1,63 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+    <!-- Outer machined spool flange -->
+    <path
+        android:fillColor="#2D323B"
+        android:strokeColor="#6B7484"
+        android:strokeWidth="1.5"
+        android:pathData="M54,23a31,31 0 1,0 0,62a31,31 0 1,0 0,-62z" />
+    <!-- Recessed filament bed -->
+    <path
+        android:fillColor="#0E1013"
+        android:pathData="M54,26.5a27.5,27.5 0 1,0 0,55a27.5,27.5 0 1,0 0,-55z" />
+    <!-- Faint track ring -->
+    <path
+        android:fillColor="#00000000"
+        android:strokeColor="#3A261B"
+        android:strokeWidth="11"
+        android:pathData="M54,34a20,20 0 1,0 0,40a20,20 0 1,0 0,-40z" />
+    <!-- Filament-Orange primary winding arc (~250 deg) -->
+    <path
+        android:fillColor="#00000000"
+        android:strokeColor="#EA580C"
+        android:strokeWidth="11"
+        android:strokeLineCap="round"
+        android:pathData="M54,34 A20,20 0 1,1 34.8,59.8" />
+    <!-- Luminous orange highlight filament strand -->
+    <path
+        android:fillColor="#00000000"
+        android:strokeColor="#FB923C"
+        android:strokeWidth="3.5"
+        android:strokeLineCap="round"
+        android:pathData="M54,34 A20,20 0 1,1 37.5,65.2" />
+    <!-- Calibration-Violet telemetry segment -->
+    <path
+        android:fillColor="#00000000"
+        android:strokeColor="#A78BFA"
+        android:strokeWidth="6.5"
+        android:strokeLineCap="round"
+        android:pathData="M35.5,46 A20,20 0 0,1 46,35.6" />
+    <!-- Inner hub housing -->
+    <path
+        android:fillColor="#1C1F24"
+        android:strokeColor="#4B525E"
+        android:strokeWidth="1.5"
+        android:pathData="M54,41a13,13 0 1,0 0,26a13,13 0 1,0 0,-26z" />
+    <!-- Four hub ribs -->
+    <path
+        android:fillColor="#00000000"
+        android:strokeColor="#6B7484"
+        android:strokeWidth="2"
+        android:strokeLineCap="round"
+        android:pathData="M45,45l3.5,3.5M63,45l-3.5,3.5M45,63l3.5,-3.5M63,63l-3.5,-3.5" />
+    <!-- Hollow arbor core -->
+    <path
+        android:fillColor="#0E1013"
+        android:strokeColor="#FB923C"
+        android:strokeWidth="1.4"
+        android:pathData="M54,47.5a6.5,6.5 0 1,0 0,13a6.5,6.5 0 1,0 0,-13z" />
+</vector>

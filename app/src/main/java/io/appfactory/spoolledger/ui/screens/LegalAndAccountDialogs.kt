@@ -39,7 +39,11 @@ import io.appfactory.spoolledger.platform.AccountState
 import io.appfactory.spoolledger.platform.AuthProvider
 import io.appfactory.spoolledger.platform.DistributionInfo
 import io.appfactory.spoolledger.ui.AuthUiState
+import io.appfactory.spoolledger.ui.StudioHubLinks
+import io.appfactory.spoolledger.ui.UiText
 import io.appfactory.spoolledger.ui.components.TestTags
+import io.appfactory.spoolledger.ui.findActivity
+import io.appfactory.spoolledger.ui.openExternalUrl
 
 @OptIn(ExperimentalComposeUiApi::class)
 @Composable
@@ -78,17 +82,34 @@ fun LogoutConfirmDialog(
 fun DeleteAccountStepOneDialog(
     onDismiss: () -> Unit,
     onContinueToFinalConfirm: () -> Unit,
+    onPostStatus: (UiText) -> Unit = {},
 ) {
+    val context = LocalContext.current
     AlertDialog(
         onDismissRequest = onDismiss,
         modifier = Modifier.semantics { testTagsAsResourceId = true },
         title = { Text(stringResource(R.string.dialog_delete1_title), style = MaterialTheme.typography.titleLarge) },
         text = {
-            Column(modifier = Modifier.verticalScroll(rememberScrollState())) {
+            Column(
+                modifier = Modifier.verticalScroll(rememberScrollState()),
+                verticalArrangement = Arrangement.spacedBy(8.dp),
+            ) {
                 Text(
                     text = stringResource(R.string.dialog_delete1_body),
                     style = MaterialTheme.typography.bodyMedium,
                 )
+                TextButton(
+                    onClick = {
+                        openExternalUrl(
+                            context = context,
+                            url = StudioHubLinks.DELETE_ACCOUNT_URL,
+                            onFallback = onPostStatus,
+                        )
+                    },
+                    modifier = Modifier.testTag(TestTags.BTN_DELETE_ACCOUNT_WEB),
+                ) {
+                    Text(stringResource(R.string.settings_btn_delete_account_web))
+                }
             }
         },
         confirmButton = {
@@ -166,7 +187,7 @@ fun ReauthenticateForDeleteDialog(
     onReauthEmail: (String) -> Unit,
     onDismiss: () -> Unit,
 ) {
-    val activity = LocalContext.current as? Activity
+    val activity = LocalContext.current.findActivity()
     val signedIn = accountState as? AccountState.SignedIn
     val isGoogleProvider = signedIn?.provider == AuthProvider.GOOGLE
     var password by rememberSaveable { mutableStateOf("") }
@@ -274,8 +295,13 @@ fun ClearCacheConfirmDialog(
     )
 }
 
+@OptIn(ExperimentalComposeUiApi::class)
 @Composable
-fun PrivacyPolicyDialog(onDismiss: () -> Unit) {
+fun PrivacyPolicyDialog(
+    onPostStatus: (UiText) -> Unit = {},
+    onDismiss: () -> Unit,
+) {
+    val context = LocalContext.current
     val body =
         stringResource(
             if (DistributionInfo.IS_FOSS) R.string.legal_privacy_foss else R.string.legal_privacy_play,
@@ -284,6 +310,20 @@ fun PrivacyPolicyDialog(onDismiss: () -> Unit) {
         title = stringResource(R.string.settings_btn_privacy_policy),
         body = body,
         onDismiss = onDismiss,
+        footerContent = {
+            TextButton(
+                onClick = {
+                    openExternalUrl(
+                        context = context,
+                        url = StudioHubLinks.PRIVACY_POLICY_URL,
+                        onFallback = onPostStatus,
+                    )
+                },
+                modifier = Modifier.testTag(TestTags.BTN_PRIVACY_POLICY_WEB),
+            ) {
+                Text(stringResource(R.string.settings_btn_privacy_policy_web))
+            }
+        },
     )
 }
 
@@ -305,18 +345,25 @@ fun OpenSourceLicensesDialog(onDismiss: () -> Unit) {
     )
 }
 
+@OptIn(ExperimentalComposeUiApi::class)
 @Composable
 private fun ScrollableDocumentDialog(
     title: String,
     body: String,
     onDismiss: () -> Unit,
+    footerContent: (@Composable () -> Unit)? = null,
 ) {
     AlertDialog(
         onDismissRequest = onDismiss,
+        modifier = Modifier.semantics { testTagsAsResourceId = true },
         title = { Text(title, style = MaterialTheme.typography.titleLarge) },
         text = {
-            Column(modifier = Modifier.verticalScroll(rememberScrollState())) {
+            Column(
+                modifier = Modifier.verticalScroll(rememberScrollState()),
+                verticalArrangement = Arrangement.spacedBy(8.dp),
+            ) {
                 Text(text = body, style = MaterialTheme.typography.bodyMedium)
+                footerContent?.invoke()
             }
         },
         confirmButton = {

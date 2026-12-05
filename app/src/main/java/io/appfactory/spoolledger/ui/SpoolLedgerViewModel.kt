@@ -23,6 +23,9 @@ import io.appfactory.spoolledger.platform.CloudSyncRepository
 import io.appfactory.spoolledger.platform.CloudSyncState
 import io.appfactory.spoolledger.platform.EntitlementRepository
 import io.appfactory.spoolledger.platform.EntitlementSource
+import kotlinx.coroutines.CancellationException
+import kotlinx.coroutines.CoroutineExceptionHandler
+import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.StateFlow
@@ -59,7 +62,7 @@ private data class PlatformSnapshot(
 class SpoolLedgerViewModel(
     private val spoolRepository: SpoolRepository,
     private val preferencesRepository: AppPreferencesRepository,
-    entitlementRepository: EntitlementRepository,
+    private val entitlementRepository: EntitlementRepository,
     private val accountAuthRepository: AccountAuthRepository,
     cloudSyncRepository: CloudSyncRepository,
     private val aiAdvisorRepository: AiAdvisorRepository,
@@ -97,7 +100,7 @@ class SpoolLedgerViewModel(
             PlatformSnapshot(tier, source, account, syncState, prefs)
         }
 
-    val uiState: StateFlow<SpoolLedgerUiState> =
+    private val liveUiStateFlow: Flow<SpoolLedgerUiState> =
         combine(dataFlow, platformFlow, localState) { data, platform, local ->
             val isPro = platform.tier == AppTier.PRO
             val effectiveDraft =
@@ -129,7 +132,10 @@ class SpoolLedgerViewModel(
                 statusMessage = local.statusMessage,
                 exportedBackupPayload = local.exportedBackupPayload,
             )
-        }.stateIn(
+        }
+
+    val uiState: StateFlow<SpoolLedgerUiState> =
+        liveUiStateFlow.stateIn(
             scope = viewModelScope,
             started = SharingStarted.WhileSubscribed(5_000L),
             initialValue =
@@ -139,18 +145,29 @@ class SpoolLedgerViewModel(
             ),
         )
 
+    private val coroutineExceptionHandler =
+        CoroutineExceptionHandler { _, _ ->
+            localState.update { it.copy(statusMessage = UiText.Resource(R.string.status_action_failed)) }
+        }
+
     init {
-        viewModelScope.launch {
-            spoolRepository.seedIfEmpty()
-            val prefs = preferencesRepository.preferences.first()
-            localState.update { state ->
-                state.copy(
-                    quoteDraft =
-                    state.quoteDraft.copy(
-                        kwhRateText = prefs.defaultKwhRate.toString(),
-                        printerWattsText = prefs.defaultPrinterWatts.toInt().toString(),
-                    ),
-                )
+        viewModelScope.launch(coroutineExceptionHandler) {
+            try {
+                spoolRepository.seedIfEmpty()
+                val prefs = preferencesRepository.preferences.first()
+                localState.update { state ->
+                    state.copy(
+                        quoteDraft =
+                        state.quoteDraft.copy(
+                            kwhRateText = prefs.defaultKwhRate.toString(),
+                            printerWattsText = prefs.defaultPrinterWatts.toInt().toString(),
+                        ),
+                    )
+                }
+            } catch (ce: CancellationException) {
+                throw ce
+            } catch (_: Throwable) {
+                localState.update { it.copy(statusMessage = UiText.Resource(R.string.status_action_failed)) }
             }
         }
     }
@@ -163,6 +180,15 @@ class SpoolLedgerViewModel(
                 localState.update { it.copy(advisor = it.advisor.copy(prompt = action.prompt)) }
             is SpoolAction.ClearStatus ->
                 localState.update { it.copy(statusMessage = null, exportedBackupPayload = null) }
+            is SpoolAction.ClearHandledStatus ->
+                localState.update { state ->
+                    state.copy(
+                        statusMessage =
+                        if (state.statusMessage == action.message) null else state.statusMessage,
+                        exportedBackupPayload =
+                        if (state.exportedBackupPayload == action.payload) null else state.exportedBackupPayload,
+                    )
+                }
             is SpoolAction.ClearAuthMessages ->
                 localState.update { it.copy(authFlow = it.authFlow.copy(errorMessage = null, infoMessage = null)) }
             is SpoolAction.DismissReauthPrompt ->
@@ -189,12 +215,11 @@ class SpoolLedgerViewModel(
         }
     }
 
-    fun currentCostInput(): PrintCostInput {
-        val state = uiState.value
-        return buildCostInput(state.quoteDraft, state.spools, state.isPro)
-    }
+    fun currentCostInput(state: SpoolLedgerUiState = uiState.value): PrintCostInput =
+        buildCostInput(state.quoteDraft, state.spools, state.isPro)
 
     private fun loadSavedQuote(quote: SavedQuote) {
+        val isProLive = entitlementRepository.tier.value == AppTier.PRO
         localState.update { state ->
             state.copy(
                 quoteDraft =
@@ -204,7 +229,7 @@ class SpoolLedgerViewModel(
                     gramsUsedText = quote.totalGrams.toInt().toString(),
                     durationHoursText = quote.durationHours.toString(),
                     profitMarginText = quote.marginPercent.toInt().toString(),
-                    commercialMode = quote.commercialMode && uiState.value.isPro,
+                    commercialMode = quote.commercialMode && isProLive,
                 ),
                 statusMessage = UiText.Resource(R.string.status_loaded_quote, listOf(quote.jobName)),
             )
@@ -212,20 +237,26 @@ class SpoolLedgerViewModel(
     }
 
     private fun dispatchAsyncAction(action: SpoolAction) {
-        val snapshot = uiState.value
-        viewModelScope.launch {
-            when (action) {
-                is SpoolAction.SignInWithGoogle,
-                is SpoolAction.SignInWithEmail,
-                is SpoolAction.CreateAccountWithEmail,
-                is SpoolAction.SendPasswordReset,
-                is SpoolAction.SignOut,
-                is SpoolAction.SyncNow,
-                is SpoolAction.RequestDeleteAccount,
-                is SpoolAction.ReauthWithGoogleForDelete,
-                is SpoolAction.ReauthWithEmailForDelete,
-                -> accountCoordinator.handle(action, snapshot)
-                else -> dataExecutor.handleDataAndPrefs(action, snapshot)
+        viewModelScope.launch(coroutineExceptionHandler) {
+            try {
+                val snapshot = liveUiStateFlow.first()
+                when (action) {
+                    is SpoolAction.SignInWithGoogle,
+                    is SpoolAction.SignInWithEmail,
+                    is SpoolAction.CreateAccountWithEmail,
+                    is SpoolAction.SendPasswordReset,
+                    is SpoolAction.SignOut,
+                    is SpoolAction.SyncNow,
+                    is SpoolAction.RequestDeleteAccount,
+                    is SpoolAction.ReauthWithGoogleForDelete,
+                    is SpoolAction.ReauthWithEmailForDelete,
+                    -> accountCoordinator.handle(action, snapshot)
+                    else -> dataExecutor.handleDataAndPrefs(action, snapshot)
+                }
+            } catch (ce: CancellationException) {
+                throw ce
+            } catch (_: Throwable) {
+                localState.update { it.copy(statusMessage = UiText.Resource(R.string.status_action_failed)) }
             }
         }
     }
