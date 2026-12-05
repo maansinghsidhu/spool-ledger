@@ -56,6 +56,7 @@ import androidx.compose.ui.semantics.testTagsAsResourceId
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.LayoutDirection
 import androidx.compose.ui.unit.dp
+import io.appfactory.spoolledger.BuildConfig
 import io.appfactory.spoolledger.R
 import io.appfactory.spoolledger.platform.AppTier
 import io.appfactory.spoolledger.ui.SpoolLedgerUiState
@@ -205,7 +206,9 @@ private fun UpgradeComingSoonDialog(
             }
         },
         confirmButton = {
-            Button(onClick = onEnablePreview) { Text(stringResource(R.string.sub_upgrade_btn_enable)) }
+            if (BuildConfig.DEBUG) {
+                Button(onClick = onEnablePreview) { Text(stringResource(R.string.sub_upgrade_btn_enable)) }
+            }
         },
         dismissButton = {
             TextButton(onClick = onDismiss) { Text(stringResource(R.string.sub_upgrade_btn_not_now)) }
@@ -266,18 +269,20 @@ private fun CurrentPlanStatusCard(
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
             )
 
-            FilledTonalButton(
-                onClick = onTryPreview,
-                modifier = Modifier.fillMaxWidth().testTag(TestTags.BTN_SUBSCRIPTION_TRY_PREVIEW),
-            ) {
-                Text(
-                    text =
-                    stringResource(
-                        if (isPro) R.string.sub_btn_switch_free else R.string.sub_btn_try_pro,
-                    ),
-                    maxLines = 1,
-                    overflow = TextOverflow.Ellipsis,
-                )
+            if (BuildConfig.DEBUG) {
+                FilledTonalButton(
+                    onClick = onTryPreview,
+                    modifier = Modifier.fillMaxWidth().testTag(TestTags.BTN_SUBSCRIPTION_TRY_PREVIEW),
+                ) {
+                    Text(
+                        text =
+                        stringResource(
+                            if (isPro) R.string.sub_btn_switch_free else R.string.sub_btn_try_pro,
+                        ),
+                        maxLines = 1,
+                        overflow = TextOverflow.Ellipsis,
+                    )
+                }
             }
         }
     }
