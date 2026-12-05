@@ -44,6 +44,7 @@ android {
         }
         create("play") {
             dimension = "distribution"
+            applicationId = "com.spoolledger"
             buildConfigField(
                 "String",
                 "FIREBASE_TENANT_ID",
