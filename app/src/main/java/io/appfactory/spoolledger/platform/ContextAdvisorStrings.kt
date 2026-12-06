@@ -1,74 +1,51 @@
 package io.appfactory.spoolledger.platform
 
 import android.content.Context
+import androidx.annotation.StringRes
 import io.appfactory.spoolledger.R
-import io.appfactory.spoolledger.domain.AdvisorStrings
+import io.appfactory.spoolledger.domain.AdvisorStringResolver
+import io.appfactory.spoolledger.domain.AdvisorTextKey
 import io.appfactory.spoolledger.domain.FilamentMaterial
 
 internal class ContextAdvisorStrings(
     private val baseContext: Context,
-) : AdvisorStrings {
+) : AdvisorStringResolver {
     private val ctx: Context
         get() = AppLocaleManager.wrapContext(baseContext)
 
     override fun materialName(material: FilamentMaterial): String = ctx.getString(material.displayNameRes)
 
-    override fun headline(
-        jobName: String,
-        materialName: String,
-    ): String = ctx.getString(R.string.advisor_headline_format, jobName, materialName)
+    @Suppress("SpreadOperator")
+    override fun format(
+        key: AdvisorTextKey,
+        vararg args: Any,
+    ): String {
+        val resId = key.stringRes()
+        return if (args.isEmpty()) ctx.getString(resId) else ctx.getString(resId, *args)
+    }
 
-    override fun marginHobby(baseCost: String): String =
-        ctx.getString(R.string.advisor_margin_hobby, baseCost)
-
-    override fun marginThin(marginPercent: String): String =
-        ctx.getString(R.string.advisor_margin_thin, marginPercent)
-
-    override fun marginModerate(
-        marginPercent: String,
-        netProfit: String,
-    ): String = ctx.getString(R.string.advisor_margin_moderate, marginPercent, netProfit)
-
-    override fun marginStrong(
-        marginPercent: String,
-        netProfit: String,
-    ): String = ctx.getString(R.string.advisor_margin_strong, marginPercent, netProfit)
-
-    override fun recFailureBuffer(): String = ctx.getString(R.string.advisor_rec_failure_buffer)
-
-    override fun recHeavyPrint(grams: Int): String =
-        ctx.getString(R.string.advisor_rec_heavy_print, grams)
-
-    override fun recLowSpools(names: String): String =
-        ctx.getString(R.string.advisor_rec_low_spools, names)
-
-    override fun recHumidSpools(count: Int): String =
-        ctx.getString(R.string.advisor_rec_humid_spools, count)
-
-    override fun recUserPrompt(prompt: String): String =
-        ctx.getString(R.string.advisor_rec_user_prompt, prompt)
-
-    override fun recBalanced(): String = ctx.getString(R.string.advisor_rec_balanced)
-
-    override fun dryingResin(): String = ctx.getString(R.string.advisor_drying_resin)
-
-    override fun dryingFdm(
-        materialName: String,
-        tempC: Int,
-        hours: Int,
-        maxHumidityPct: Int,
-    ): String = ctx.getString(R.string.advisor_drying_fdm, materialName, tempC, hours, maxHumidityPct)
-
-    override fun swapTip(material: FilamentMaterial): String =
-        ctx.getString(
-            when (material) {
-                FilamentMaterial.PLA -> R.string.advisor_swap_pla
-                FilamentMaterial.PETG -> R.string.advisor_swap_petg
-                FilamentMaterial.ABS -> R.string.advisor_swap_abs
-                FilamentMaterial.TPU -> R.string.advisor_swap_tpu
-                FilamentMaterial.ASA -> R.string.advisor_swap_asa
-                FilamentMaterial.NYLON -> R.string.advisor_swap_nylon
-                FilamentMaterial.RESIN -> R.string.advisor_swap_resin
-            },
-        )
+    @StringRes
+    private fun AdvisorTextKey.stringRes(): Int =
+        when (this) {
+            AdvisorTextKey.HEADLINE -> R.string.advisor_headline_format
+            AdvisorTextKey.MARGIN_HOBBY -> R.string.advisor_margin_hobby
+            AdvisorTextKey.MARGIN_THIN -> R.string.advisor_margin_thin
+            AdvisorTextKey.MARGIN_MODERATE -> R.string.advisor_margin_moderate
+            AdvisorTextKey.MARGIN_STRONG -> R.string.advisor_margin_strong
+            AdvisorTextKey.REC_FAILURE_BUFFER -> R.string.advisor_rec_failure_buffer
+            AdvisorTextKey.REC_HEAVY_PRINT -> R.string.advisor_rec_heavy_print
+            AdvisorTextKey.REC_LOW_SPOOLS -> R.string.advisor_rec_low_spools
+            AdvisorTextKey.REC_HUMID_SPOOLS -> R.string.advisor_rec_humid_spools
+            AdvisorTextKey.REC_USER_PROMPT -> R.string.advisor_rec_user_prompt
+            AdvisorTextKey.REC_BALANCED -> R.string.advisor_rec_balanced
+            AdvisorTextKey.DRYING_RESIN -> R.string.advisor_drying_resin
+            AdvisorTextKey.DRYING_FDM -> R.string.advisor_drying_fdm
+            AdvisorTextKey.SWAP_PLA -> R.string.advisor_swap_pla
+            AdvisorTextKey.SWAP_PETG -> R.string.advisor_swap_petg
+            AdvisorTextKey.SWAP_ABS -> R.string.advisor_swap_abs
+            AdvisorTextKey.SWAP_TPU -> R.string.advisor_swap_tpu
+            AdvisorTextKey.SWAP_ASA -> R.string.advisor_swap_asa
+            AdvisorTextKey.SWAP_NYLON -> R.string.advisor_swap_nylon
+            AdvisorTextKey.SWAP_RESIN -> R.string.advisor_swap_resin
+        }
 }

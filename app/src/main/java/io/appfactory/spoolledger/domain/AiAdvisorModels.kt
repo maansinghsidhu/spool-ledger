@@ -31,131 +31,109 @@ interface AiAdvisorRepository {
     suspend fun analyzeQuoteAndSpools(request: AiAdvisorRequest): Result<AiAdvisorResponse>
 }
 
-interface AdvisorStrings {
-    fun materialName(material: FilamentMaterial): String
+enum class AdvisorTextKey {
+    HEADLINE,
+    MARGIN_HOBBY,
+    MARGIN_THIN,
+    MARGIN_MODERATE,
+    MARGIN_STRONG,
+    REC_FAILURE_BUFFER,
+    REC_HEAVY_PRINT,
+    REC_LOW_SPOOLS,
+    REC_HUMID_SPOOLS,
+    REC_USER_PROMPT,
+    REC_BALANCED,
+    DRYING_RESIN,
+    DRYING_FDM,
+    SWAP_PLA,
+    SWAP_PETG,
+    SWAP_ABS,
+    SWAP_TPU,
+    SWAP_ASA,
+    SWAP_NYLON,
+    SWAP_RESIN,
+    ;
 
-    fun headline(
-        jobName: String,
-        materialName: String,
-    ): String
-
-    fun marginHobby(baseCost: String): String
-
-    fun marginThin(marginPercent: String): String
-
-    fun marginModerate(
-        marginPercent: String,
-        netProfit: String,
-    ): String
-
-    fun marginStrong(
-        marginPercent: String,
-        netProfit: String,
-    ): String
-
-    fun recFailureBuffer(): String
-
-    fun recHeavyPrint(grams: Int): String
-
-    fun recLowSpools(names: String): String
-
-    fun recHumidSpools(count: Int): String
-
-    fun recUserPrompt(prompt: String): String
-
-    fun recBalanced(): String
-
-    fun dryingResin(): String
-
-    fun dryingFdm(
-        materialName: String,
-        tempC: Int,
-        hours: Int,
-        maxHumidityPct: Int,
-    ): String
-
-    fun swapTip(material: FilamentMaterial): String
+    companion object {
+        fun forSwapTip(material: FilamentMaterial): AdvisorTextKey =
+            when (material) {
+                FilamentMaterial.PLA -> SWAP_PLA
+                FilamentMaterial.PETG -> SWAP_PETG
+                FilamentMaterial.ABS -> SWAP_ABS
+                FilamentMaterial.TPU -> SWAP_TPU
+                FilamentMaterial.ASA -> SWAP_ASA
+                FilamentMaterial.NYLON -> SWAP_NYLON
+                FilamentMaterial.RESIN -> SWAP_RESIN
+            }
+    }
 }
 
-object EnglishAdvisorStrings : AdvisorStrings {
+interface AdvisorStringResolver {
+    fun materialName(material: FilamentMaterial): String
+
+    fun format(
+        key: AdvisorTextKey,
+        vararg args: Any,
+    ): String
+}
+
+object EnglishAdvisorStrings : AdvisorStringResolver {
     override fun materialName(material: FilamentMaterial): String = material.displayName
 
-    override fun headline(
-        jobName: String,
-        materialName: String,
-    ): String = "$jobName — $materialName Pricing & Filament Audit"
-
-    override fun marginHobby(baseCost: String): String =
-        "At-cost hobby mode (\$$baseCost base cost). " +
-            "Enable Commercial Quote mode to protect margin & marketplace fees."
-
-    override fun marginThin(marginPercent: String): String =
-        "Thin margin ($marginPercent%). Raise target margin to 35-45% " +
-            "to absorb failed prints and nozzle wear."
-
-    override fun marginModerate(
-        marginPercent: String,
-        netProfit: String,
-    ): String =
-        "Moderate margin ($marginPercent%, \$$netProfit/unit). " +
-            "Healthy for repeat B2B batches."
-
-    override fun marginStrong(
-        marginPercent: String,
-        netProfit: String,
-    ): String =
-        "Strong commercial margin ($marginPercent%, \$$netProfit/unit). " +
-            "Price comfortably covers depreciation and platform fees."
-
-    override fun recFailureBuffer(): String =
-        "Bump failure buffer to at least 10-12% for overnight or tall prints."
-
-    override fun recHeavyPrint(grams: Int): String =
-        "Heavy print ($grams g): verify spool remaining weight before starting."
-
-    override fun recLowSpools(names: String): String =
-        "Low-filament alert (<200 g) on: $names. Queue a reorder or enable filament-runout sensor."
-
-    override fun recHumidSpools(count: Int): String =
-        "$count spool(s) exceed safe humidity — dry before customer prints " +
-            "to avoid stringing and weak layer adhesion."
-
-    override fun recUserPrompt(prompt: String): String =
-        "Prompt note considered: \"$prompt\" — prioritize consistent wall count."
-
-    override fun recBalanced(): String =
-        "Quote ratios look balanced. Lock in batch pricing for 5+ unit orders to improve bed utilization."
-
-    override fun dryingResin(): String =
-        "Resin: store UV-shielded at 20-25 C, mix gently before pouring, and post-cure per spec."
-
-    override fun dryingFdm(
-        materialName: String,
-        tempC: Int,
-        hours: Int,
-        maxHumidityPct: Int,
-    ): String =
-        "$materialName: dry at $tempC C for ${hours}h; " +
-            "store below $maxHumidityPct% RH with fresh silica desiccant."
-
-    override fun swapTip(material: FilamentMaterial): String =
-        when (material) {
-            FilamentMaterial.PLA ->
-                "Need heat/UV resistance (>55 C)? Swap PLA -> PETG (+6% cost) or ASA for outdoor parts."
-            FilamentMaterial.PETG ->
-                "For stiffer cosmetic brackets with less stringing, PLA+ prints 20% faster; " +
-                    "for UV outdoor durability, step up to ASA."
-            FilamentMaterial.ABS ->
-                "ASA offers nearly identical strength to ABS with superior UV resistance and lower odor."
-            FilamentMaterial.TPU ->
-                "Print slowly (25-35 mm/s) on direct-drive; dry at 55 C for 6h right before printing."
-            FilamentMaterial.ASA ->
-                "Enclosure at 45-55 C prevents warping; consider PETG if indoor-only to save warm-up power."
-            FilamentMaterial.NYLON ->
-                "Print directly from an active drybox (<20% RH); CF-PETG is a lower-warp alternative."
-            FilamentMaterial.RESIN ->
-                "Hollow large models with 2.5 mm drain holes to cut resin cost by 35-50%."
-        }
+    @Suppress("SpreadOperator")
+    override fun format(
+        key: AdvisorTextKey,
+        vararg args: Any,
+    ): String {
+        val template =
+            when (key) {
+                AdvisorTextKey.HEADLINE -> "%1\$s — %2\$s Pricing & Filament Audit"
+                AdvisorTextKey.MARGIN_HOBBY ->
+                    "At-cost hobby mode ($%1\$s base cost). " +
+                        "Enable Commercial Quote mode to protect margin & marketplace fees."
+                AdvisorTextKey.MARGIN_THIN ->
+                    "Thin margin (%1\$s%%). Raise target margin to 35-45%% " +
+                        "to absorb failed prints and nozzle wear."
+                AdvisorTextKey.MARGIN_MODERATE ->
+                    "Moderate margin (%1\$s%%, $%2\$s/unit). Healthy for repeat B2B batches."
+                AdvisorTextKey.MARGIN_STRONG ->
+                    "Strong commercial margin (%1\$s%%, $%2\$s/unit). " +
+                        "Price comfortably covers depreciation and platform fees."
+                AdvisorTextKey.REC_FAILURE_BUFFER ->
+                    "Bump failure buffer to at least 10-12% for overnight or tall prints."
+                AdvisorTextKey.REC_HEAVY_PRINT ->
+                    "Heavy print (%1\$d g): verify spool remaining weight before starting."
+                AdvisorTextKey.REC_LOW_SPOOLS ->
+                    "Low-filament alert (<200 g) on: %1\$s. Queue a reorder or enable filament-runout sensor."
+                AdvisorTextKey.REC_HUMID_SPOOLS ->
+                    "%1\$d spool(s) exceed safe humidity — dry before customer prints " +
+                        "to avoid stringing and weak layer adhesion."
+                AdvisorTextKey.REC_USER_PROMPT ->
+                    "Prompt note considered: \"%1\$s\" — prioritize consistent wall count."
+                AdvisorTextKey.REC_BALANCED ->
+                    "Quote ratios look balanced. Lock in batch pricing for 5+ unit orders to improve bed utilization."
+                AdvisorTextKey.DRYING_RESIN ->
+                    "Resin: store UV-shielded at 20-25 C, mix gently before pouring, and post-cure per spec."
+                AdvisorTextKey.DRYING_FDM ->
+                    "%1\$s: dry at %2\$d C for %3\$dh; store below %4\$d%% RH with fresh silica desiccant."
+                AdvisorTextKey.SWAP_PLA ->
+                    "Need heat/UV resistance (>55 C)? Swap PLA -> PETG (+6% cost) or ASA for outdoor parts."
+                AdvisorTextKey.SWAP_PETG ->
+                    "For stiffer cosmetic brackets with less stringing, PLA+ prints 20% faster; " +
+                        "for UV outdoor durability, step up to ASA."
+                AdvisorTextKey.SWAP_ABS ->
+                    "ASA offers nearly identical strength to ABS with superior UV resistance and lower odor."
+                AdvisorTextKey.SWAP_TPU ->
+                    "Print slowly (25-35 mm/s) on direct-drive; dry at 55 C for 6h right before printing."
+                AdvisorTextKey.SWAP_ASA ->
+                    "Enclosure at 45-55 C prevents warping; consider PETG if indoor-only to save warm-up power."
+                AdvisorTextKey.SWAP_NYLON ->
+                    "Print directly from an active drybox (<20% RH); CF-PETG is a lower-warp alternative."
+                AdvisorTextKey.SWAP_RESIN ->
+                    "Hollow large models with 2.5 mm drain holes to cut resin cost by 35-50%."
+            }
+        return if (args.isEmpty()) template else String.format(Locale.US, template, *args)
+    }
 }
 
 /**
@@ -166,7 +144,7 @@ object OfflineFilamentAdvisorEngine {
     fun analyze(
         request: AiAdvisorRequest,
         engineLabel: String = "Offline Smart Heuristic Engine",
-        strings: AdvisorStrings = EnglishAdvisorStrings,
+        strings: AdvisorStringResolver = EnglishAdvisorStrings,
     ): AiAdvisorResponse {
         val b = request.breakdown
         val mat = request.selectedMaterial
@@ -175,16 +153,22 @@ object OfflineFilamentAdvisorEngine {
         val recommendations = buildRecommendations(request, b, strings)
         val dryingGuidance =
             if (mat == FilamentMaterial.RESIN) {
-                strings.dryingResin()
+                strings.format(AdvisorTextKey.DRYING_RESIN)
             } else {
-                strings.dryingFdm(matName, mat.dryingTempC, mat.dryingHours, mat.maxSafeHumidityPct)
+                strings.format(
+                    AdvisorTextKey.DRYING_FDM,
+                    matName,
+                    mat.dryingTempC,
+                    mat.dryingHours,
+                    mat.maxSafeHumidityPct,
+                )
             }
         return AiAdvisorResponse(
-            headline = strings.headline(request.jobName, matName),
+            headline = strings.format(AdvisorTextKey.HEADLINE, request.jobName, matName),
             marginVerdict = marginVerdict,
             recommendations = recommendations,
             dryingGuidance = dryingGuidance,
-            materialSwapTip = strings.swapTip(mat),
+            materialSwapTip = strings.format(AdvisorTextKey.forSwapTip(mat)),
             engineLabel = engineLabel,
         )
     }
@@ -192,43 +176,53 @@ object OfflineFilamentAdvisorEngine {
     private fun evaluateMargin(
         commercialMode: Boolean,
         b: PrintCostBreakdown,
-        strings: AdvisorStrings,
+        strings: AdvisorStringResolver,
     ): String =
         when {
-            !commercialMode -> strings.marginHobby(fmt(b.baseProductionCost))
-            b.effectiveMarginPercent < 20.0 -> strings.marginThin(b.effectiveMarginPercent.toString())
+            !commercialMode -> strings.format(AdvisorTextKey.MARGIN_HOBBY, fmt(b.baseProductionCost))
+            b.effectiveMarginPercent < 20.0 ->
+                strings.format(AdvisorTextKey.MARGIN_THIN, b.effectiveMarginPercent.toString())
             b.effectiveMarginPercent < 35.0 ->
-                strings.marginModerate(b.effectiveMarginPercent.toString(), fmt(b.netProfitPerUnit))
-            else -> strings.marginStrong(b.effectiveMarginPercent.toString(), fmt(b.netProfitPerUnit))
+                strings.format(
+                    AdvisorTextKey.MARGIN_MODERATE,
+                    b.effectiveMarginPercent.toString(),
+                    fmt(b.netProfitPerUnit),
+                )
+            else ->
+                strings.format(
+                    AdvisorTextKey.MARGIN_STRONG,
+                    b.effectiveMarginPercent.toString(),
+                    fmt(b.netProfitPerUnit),
+                )
         }
 
     private fun buildRecommendations(
         request: AiAdvisorRequest,
         b: PrintCostBreakdown,
-        strings: AdvisorStrings,
+        strings: AdvisorStringResolver,
     ): List<String> =
         buildList {
             if (b.failureAllowanceCost < b.materialCost * 0.08) {
-                add(strings.recFailureBuffer())
+                add(strings.format(AdvisorTextKey.REC_FAILURE_BUFFER))
             }
             if (b.totalGrams > 150.0) {
-                add(strings.recHeavyPrint(b.totalGrams.toInt()))
+                add(strings.format(AdvisorTextKey.REC_HEAVY_PRINT, b.totalGrams.toInt()))
             }
             val lowSpools = request.spools.filter { it.isLow }
             if (lowSpools.isNotEmpty()) {
                 val names = lowSpools.take(2).joinToString(", ") { "${it.brand} ${it.colorName}" }
-                add(strings.recLowSpools(names))
+                add(strings.format(AdvisorTextKey.REC_LOW_SPOOLS, names))
             }
             val humidSpools =
                 request.spools.filter { it.storageHumidityPct > it.material.maxSafeHumidityPct }
             if (humidSpools.isNotEmpty()) {
-                add(strings.recHumidSpools(humidSpools.size))
+                add(strings.format(AdvisorTextKey.REC_HUMID_SPOOLS, humidSpools.size))
             }
             if (request.userPrompt.isNotBlank()) {
-                add(strings.recUserPrompt(request.userPrompt.take(70)))
+                add(strings.format(AdvisorTextKey.REC_USER_PROMPT, request.userPrompt.take(70)))
             }
             if (isEmpty()) {
-                add(strings.recBalanced())
+                add(strings.format(AdvisorTextKey.REC_BALANCED))
             }
         }
 
