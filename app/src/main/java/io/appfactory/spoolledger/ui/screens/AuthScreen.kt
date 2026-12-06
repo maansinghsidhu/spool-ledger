@@ -15,6 +15,7 @@ import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.imePadding
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.text.KeyboardOptions
@@ -65,6 +66,7 @@ import androidx.compose.ui.text.input.PasswordVisualTransformation
 import androidx.compose.ui.text.input.VisualTransformation
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
+import androidx.compose.ui.window.DialogProperties
 import io.appfactory.spoolledger.R
 import io.appfactory.spoolledger.platform.AccountState
 import io.appfactory.spoolledger.ui.AuthUiState
@@ -473,6 +475,8 @@ private fun ForgotPasswordDialog(
     var resetEmail by rememberSaveable(initialEmail) { mutableStateOf(initialEmail) }
     AlertDialog(
         onDismissRequest = onDismiss,
+        properties = DialogProperties(usePlatformDefaultWidth = false),
+        modifier = Modifier.fillMaxWidth(0.92f).widthIn(max = 520.dp),
         title = { Text(stringResource(R.string.auth_reset_title), style = MaterialTheme.typography.titleLarge) },
         text = {
             Column(

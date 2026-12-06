@@ -8,6 +8,7 @@ import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.imePadding
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.itemsIndexed
 import androidx.compose.foundation.rememberScrollState
@@ -41,6 +42,7 @@ import androidx.compose.ui.semantics.testTagsAsResourceId
 import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
+import androidx.compose.ui.window.DialogProperties
 import io.appfactory.spoolledger.R
 import io.appfactory.spoolledger.domain.AiAdvisorResponse
 import io.appfactory.spoolledger.domain.FilamentMaterial
@@ -369,7 +371,8 @@ private fun LogDryingDialog(
 
     AlertDialog(
         onDismissRequest = onDismiss,
-        modifier = Modifier.semantics { testTagsAsResourceId = true },
+        properties = DialogProperties(usePlatformDefaultWidth = false),
+        modifier = Modifier.fillMaxWidth(0.92f).widthIn(max = 520.dp).semantics { testTagsAsResourceId = true },
         title = { Text(stringResource(R.string.drylab_dialog_title), style = MaterialTheme.typography.titleLarge) },
         text = {
             Column(
