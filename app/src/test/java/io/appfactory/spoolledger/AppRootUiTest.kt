@@ -219,11 +219,17 @@ class AppRootUiTest {
 
         // Dismiss onboarding welcome card
         composeRule.onNodeWithTag(TestTags.BTN_DISMISS_ONBOARDING).performClick()
-        composeRule.waitForIdle()
+        composeRule.waitUntil(timeoutMillis = 5_000L) {
+            ShadowLooper.idleMainLooper()
+            viewModel.uiState.value.preferences.onboardingDismissed
+        }
 
         // Scale weight updates remaining grams in Room
         composeRule.onNodeWithTag(TestTags.BTN_SCALE_FIRST).performClick()
-        composeRule.waitForIdle()
+        composeRule.waitUntil(timeoutMillis = 5_000L) {
+            ShadowLooper.idleMainLooper()
+            composeRule.onAllNodesWithTag(TestTags.INPUT_SCALE_GROSS).fetchSemanticsNodes().isNotEmpty()
+        }
         composeRule.onNodeWithTag(TestTags.INPUT_SCALE_GROSS).performTextClearance()
         composeRule.onNodeWithTag(TestTags.INPUT_SCALE_GROSS).performTextInput("701")
         composeRule.onNodeWithTag(TestTags.BTN_APPLY_SCALE).performClick()
@@ -234,7 +240,10 @@ class AppRootUiTest {
 
         // Edit and delete a newly added spool
         composeRule.onNodeWithTag(TestTags.FAB_ADD_SPOOL).performClick()
-        composeRule.waitForIdle()
+        composeRule.waitUntil(timeoutMillis = 5_000L) {
+            ShadowLooper.idleMainLooper()
+            composeRule.onAllNodesWithTag(TestTags.INPUT_SPOOL_BRAND).fetchSemanticsNodes().isNotEmpty()
+        }
         composeRule.onNodeWithTag(TestTags.INPUT_SPOOL_BRAND).performTextInput("Polymaker")
         composeRule.onNodeWithTag(TestTags.INPUT_SPOOL_NAME).performTextInput("Temp Test Spool")
         composeRule.onNodeWithTag(TestTags.BTN_SAVE_SPOOL).performClick()
@@ -243,7 +252,10 @@ class AppRootUiTest {
             viewModel.uiState.value.spools.any { it.name == "Temp Test Spool" }
         }
         composeRule.onNodeWithTag(TestTags.BTN_EDIT_FIRST).performClick()
-        composeRule.waitForIdle()
+        composeRule.waitUntil(timeoutMillis = 5_000L) {
+            ShadowLooper.idleMainLooper()
+            composeRule.onAllNodesWithTag(TestTags.BTN_DELETE_SPOOL).fetchSemanticsNodes().isNotEmpty()
+        }
         composeRule.onNodeWithTag(TestTags.BTN_DELETE_SPOOL).performClick()
         composeRule.waitUntil(timeoutMillis = 5_000L) {
             ShadowLooper.idleMainLooper()
@@ -252,7 +264,10 @@ class AppRootUiTest {
 
         // Enable Pro and log drying + commercial quote save & delete
         composeRule.onNodeWithTag(TestTags.NAV_SETTINGS).performClick()
-        composeRule.waitForIdle()
+        composeRule.waitUntil(timeoutMillis = 5_000L) {
+            ShadowLooper.idleMainLooper()
+            composeRule.onAllNodesWithTag(TestTags.BTN_TOGGLE_DEV_SECTION).fetchSemanticsNodes().isNotEmpty()
+        }
         composeRule.onNode(hasScrollAction()).performScrollToNode(hasTestTag(TestTags.BTN_TOGGLE_DEV_SECTION))
         composeRule.onNodeWithTag(TestTags.BTN_TOGGLE_DEV_SECTION).performClick()
         composeRule.onNode(hasScrollAction()).performScrollToNode(hasTestTag(TestTags.TOGGLE_TIER_PRO))
@@ -263,9 +278,15 @@ class AppRootUiTest {
         }
 
         composeRule.onNodeWithTag(TestTags.NAV_DRY_AI).performClick()
-        composeRule.waitForIdle()
+        composeRule.waitUntil(timeoutMillis = 5_000L) {
+            ShadowLooper.idleMainLooper()
+            composeRule.onAllNodesWithTag(TestTags.BTN_LOG_DRY_FIRST).fetchSemanticsNodes().isNotEmpty()
+        }
         composeRule.onNodeWithTag(TestTags.BTN_LOG_DRY_FIRST).performClick()
-        composeRule.waitForIdle()
+        composeRule.waitUntil(timeoutMillis = 5_000L) {
+            ShadowLooper.idleMainLooper()
+            composeRule.onAllNodesWithTag(TestTags.BTN_SAVE_DRYING).fetchSemanticsNodes().isNotEmpty()
+        }
         composeRule.onNodeWithTag(TestTags.BTN_SAVE_DRYING).performClick()
         composeRule.waitUntil(timeoutMillis = 5_000L) {
             ShadowLooper.idleMainLooper()
@@ -273,7 +294,10 @@ class AppRootUiTest {
         }
 
         composeRule.onNodeWithTag(TestTags.NAV_QUOTE).performClick()
-        composeRule.waitForIdle()
+        composeRule.waitUntil(timeoutMillis = 5_000L) {
+            ShadowLooper.idleMainLooper()
+            composeRule.onAllNodesWithTag(TestTags.BTN_SAVE_QUOTE).fetchSemanticsNodes().isNotEmpty()
+        }
         composeRule.onNodeWithTag(TestTags.BTN_SAVE_QUOTE).performClick()
         composeRule.waitUntil(timeoutMillis = 5_000L) {
             ShadowLooper.idleMainLooper()
