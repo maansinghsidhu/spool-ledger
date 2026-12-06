@@ -1,5 +1,6 @@
 import com.diffplug.spotless.LineEnding
 import java.util.Properties
+import org.gradle.api.tasks.testing.logging.TestExceptionFormat
 
 plugins {
     alias(libs.plugins.android.application)
@@ -107,7 +108,15 @@ android {
             isReturnDefaultValues = true
             all {
                 it.maxHeapSize = "2048m"
+                it.forkEvery = 2
                 it.jvmArgs("-XX:+UseG1GC")
+                it.testLogging {
+                    events("failed")
+                    exceptionFormat = TestExceptionFormat.FULL
+                    showExceptions = true
+                    showCauses = true
+                    showStackTraces = true
+                }
             }
         }
     }
@@ -214,6 +223,10 @@ tasks.matching { it.name.startsWith("kspFossRelease") }.configureEach {
 }
 tasks.matching { it.name.startsWith("kspPlay") }.configureEach {
     mustRunAfter(tasks.matching { it.name.startsWith("kspFoss") })
+}
+
+tasks.matching { it.name == "testPlayDebugUnitTest" }.configureEach {
+    mustRunAfter(tasks.matching { it.name == "testFossDebugUnitTest" })
 }
 
 // Ensure FOSS tasks never accidentally trigger Google Services tasks
