@@ -94,7 +94,7 @@
     <string name="vault_btn_deduct_print">خصم طباعة</string>
     <string name="vault_btn_scale">ميزان</string>
     <string name="vault_meters_left">متبقي %1$.0f م</string>
-    <string name="vault_temps_format">&#x2066;%1$d°/%2$d°C&#x2069;</string>
+    <string name="vault_temps_format">&#x2066;%1$d°C / %2$d°C&#x2069;</string>
     <string name="vault_chip_low">منخفض</string>
     <string name="vault_empty_title">لا توجد بكرات مطابقة</string>
     <string name="vault_empty_body">أضف بكرة PLA أو PETG أو ABS أو TPU أو ASA لتتبّع الغرامات والأمتار دون اتصال.</string>
