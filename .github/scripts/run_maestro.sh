@@ -47,7 +47,7 @@ fi
 # Collect ALL captured button screenshots whether Maestro wrote to CWD, debug-output, or ~/.maestro/tests
 while IFS= read -r -d '' png; do
   cp -f "$png" "maestro-artifacts/buttons/$(basename "$png")"
-done < <(find . "$HOME/.maestro" maestro-artifacts -type f -name '[0-9][0-9]_*.png' ! -path '*/maestro-artifacts/buttons/*' -print0 2>/dev/null || true)
+done < <(find . "$HOME/.maestro" -type f -name '[0-9][0-9]_*.png' ! -path '*maestro-artifacts/buttons*' -print0 2>/dev/null || true)
 
 adb exec-out screencap -p > maestro-artifacts/final-screen.png || true
 adb shell pkill -INT screenrecord || true
