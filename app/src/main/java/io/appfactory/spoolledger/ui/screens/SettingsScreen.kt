@@ -948,7 +948,7 @@ private fun ImportBackupDialog(
         modifier = Modifier.semantics { testTagsAsResourceId = true },
         title = { Text(stringResource(R.string.dialog_import_title), style = MaterialTheme.typography.titleLarge) },
         text = {
-            Column(modifier = Modifier.verticalScroll(rememberScrollState())) {
+            Column(modifier = Modifier.fillMaxWidth().verticalScroll(rememberScrollState())) {
                 OutlinedTextField(
                     value = rawJson,
                     onValueChange = { rawJson = it },

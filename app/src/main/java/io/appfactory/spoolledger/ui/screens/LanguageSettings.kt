@@ -102,7 +102,7 @@ internal fun LanguagePickerDialog(onDismiss: () -> Unit) {
         modifier = Modifier.semantics { testTagsAsResourceId = true },
         title = { Text(stringResource(R.string.settings_language_dialog_title)) },
         text = {
-            Column(modifier = Modifier.verticalScroll(rememberScrollState())) {
+            Column(modifier = Modifier.fillMaxWidth().verticalScroll(rememberScrollState())) {
                 for ((tag, label) in options) {
                     val selected = currentTag.equals(tag, ignoreCase = true)
                     Row(

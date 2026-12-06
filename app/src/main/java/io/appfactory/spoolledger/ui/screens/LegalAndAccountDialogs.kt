@@ -198,7 +198,7 @@ fun ReauthenticateForDeleteDialog(
         title = { Text(stringResource(R.string.dialog_reauth_title), style = MaterialTheme.typography.titleLarge) },
         text = {
             Column(
-                modifier = Modifier.verticalScroll(rememberScrollState()),
+                modifier = Modifier.fillMaxWidth().verticalScroll(rememberScrollState()),
                 verticalArrangement = Arrangement.spacedBy(10.dp),
             ) {
                 Text(

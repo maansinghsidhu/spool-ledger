@@ -373,11 +373,11 @@ private fun LogDryingDialog(
         title = { Text(stringResource(R.string.drylab_dialog_title), style = MaterialTheme.typography.titleLarge) },
         text = {
             Column(
-                modifier = Modifier.verticalScroll(rememberScrollState()),
+                modifier = Modifier.fillMaxWidth().verticalScroll(rememberScrollState()),
                 verticalArrangement = Arrangement.spacedBy(8.dp),
             ) {
                 Text("${spool.brand} ${spool.name}", style = MaterialTheme.typography.bodyMedium)
-                Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                Row(modifier = Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                     OutlinedTextField(
                         value = tempText,
                         onValueChange = { tempText = it },

@@ -78,7 +78,7 @@ fun AddEditSpoolDialog(
         },
         text = {
             Column(
-                modifier = Modifier.verticalScroll(rememberScrollState()),
+                modifier = Modifier.fillMaxWidth().verticalScroll(rememberScrollState()),
                 verticalArrangement = Arrangement.spacedBy(10.dp),
             ) {
                 SpoolIdentityFields(
@@ -316,8 +316,11 @@ private fun SpoolMetricsInputs(
     form: SpoolFormValues,
     onFormChange: (SpoolFormValues) -> Unit,
 ) {
-    Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
-        Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+    Column(
+        modifier = Modifier.fillMaxWidth(),
+        verticalArrangement = Arrangement.spacedBy(8.dp),
+    ) {
+        Row(modifier = Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
             OutlinedTextField(
                 value = form.remainingGrams,
                 onValueChange = { onFormChange(form.copy(remainingGrams = it)) },
@@ -335,7 +338,7 @@ private fun SpoolMetricsInputs(
                 modifier = Modifier.weight(1f),
             )
         }
-        Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+        Row(modifier = Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
             OutlinedTextField(
                 value = form.price,
                 onValueChange = { onFormChange(form.copy(price = it)) },
@@ -353,7 +356,7 @@ private fun SpoolMetricsInputs(
                 modifier = Modifier.weight(1f),
             )
         }
-        Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+        Row(modifier = Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
             OutlinedTextField(
                 value = form.diameterMm,
                 onValueChange = { onFormChange(form.copy(diameterMm = it)) },
@@ -397,7 +400,7 @@ fun DeductPrintDialog(
         title = { Text(stringResource(R.string.dialog_deduct_title), style = MaterialTheme.typography.titleLarge) },
         text = {
             Column(
-                modifier = Modifier.verticalScroll(rememberScrollState()),
+                modifier = Modifier.fillMaxWidth().verticalScroll(rememberScrollState()),
                 verticalArrangement = Arrangement.spacedBy(10.dp),
             ) {
                 Text(
@@ -418,7 +421,7 @@ fun DeductPrintDialog(
                     singleLine = true,
                     modifier = Modifier.fillMaxWidth().testTag(TestTags.INPUT_DEDUCT_JOB),
                 )
-                Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                Row(modifier = Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                     OutlinedTextField(
                         value = gramsText,
                         onValueChange = { gramsText = it },
@@ -494,7 +497,7 @@ fun ScaleWeightDialog(
         title = { Text(stringResource(R.string.dialog_scale_title), style = MaterialTheme.typography.titleLarge) },
         text = {
             Column(
-                modifier = Modifier.verticalScroll(rememberScrollState()),
+                modifier = Modifier.fillMaxWidth().verticalScroll(rememberScrollState()),
                 verticalArrangement = Arrangement.spacedBy(10.dp),
             ) {
                 Text(
