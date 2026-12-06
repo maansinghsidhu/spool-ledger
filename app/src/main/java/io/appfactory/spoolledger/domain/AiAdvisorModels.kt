@@ -31,27 +31,60 @@ interface AiAdvisorRepository {
     suspend fun analyzeQuoteAndSpools(request: AiAdvisorRequest): Result<AiAdvisorResponse>
 }
 
-enum class AdvisorTextKey {
-    HEADLINE,
-    MARGIN_HOBBY,
-    MARGIN_THIN,
-    MARGIN_MODERATE,
-    MARGIN_STRONG,
-    REC_FAILURE_BUFFER,
-    REC_HEAVY_PRINT,
-    REC_LOW_SPOOLS,
-    REC_HUMID_SPOOLS,
-    REC_USER_PROMPT,
-    REC_BALANCED,
-    DRYING_RESIN,
-    DRYING_FDM,
-    SWAP_PLA,
-    SWAP_PETG,
-    SWAP_ABS,
-    SWAP_TPU,
-    SWAP_ASA,
-    SWAP_NYLON,
-    SWAP_RESIN,
+enum class AdvisorTextKey(
+    val englishTemplate: String,
+) {
+    HEADLINE("%1\$s — %2\$s Pricing & Filament Audit"),
+    MARGIN_HOBBY(
+        "At-cost hobby mode ($%1\$s base cost). " +
+            "Enable Commercial Quote mode to protect margin & marketplace fees.",
+    ),
+    MARGIN_THIN(
+        "Thin margin (%1\$s%%). Raise target margin to 35-45%% " +
+            "to absorb failed prints and nozzle wear.",
+    ),
+    MARGIN_MODERATE("Moderate margin (%1\$s%%, $%2\$s/unit). Healthy for repeat B2B batches."),
+    MARGIN_STRONG(
+        "Strong commercial margin (%1\$s%%, $%2\$s/unit). " +
+            "Price comfortably covers depreciation and platform fees.",
+    ),
+    REC_FAILURE_BUFFER("Bump failure buffer to at least 10-12% for overnight or tall prints."),
+    REC_HEAVY_PRINT("Heavy print (%1\$d g): verify spool remaining weight before starting."),
+    REC_LOW_SPOOLS(
+        "Low-filament alert (<200 g) on: %1\$s. Queue a reorder or enable filament-runout sensor.",
+    ),
+    REC_HUMID_SPOOLS(
+        "%1\$d spool(s) exceed safe humidity — dry before customer prints " +
+            "to avoid stringing and weak layer adhesion.",
+    ),
+    REC_USER_PROMPT("Prompt note considered: \"%1\$s\" — prioritize consistent wall count."),
+    REC_BALANCED(
+        "Quote ratios look balanced. Lock in batch pricing for 5+ unit orders to improve bed utilization.",
+    ),
+    DRYING_RESIN(
+        "Resin: store UV-shielded at 20-25 C, mix gently before pouring, and post-cure per spec.",
+    ),
+    DRYING_FDM("%1\$s: dry at %2\$d C for %3\$dh; store below %4\$d%% RH with fresh silica desiccant."),
+    SWAP_PLA(
+        "Need heat/UV resistance (>55 C)? Swap PLA -> PETG (+6% cost) or ASA for outdoor parts.",
+    ),
+    SWAP_PETG(
+        "For stiffer cosmetic brackets with less stringing, PLA+ prints 20% faster; " +
+            "for UV outdoor durability, step up to ASA.",
+    ),
+    SWAP_ABS(
+        "ASA offers nearly identical strength to ABS with superior UV resistance and lower odor.",
+    ),
+    SWAP_TPU(
+        "Print slowly (25-35 mm/s) on direct-drive; dry at 55 C for 6h right before printing.",
+    ),
+    SWAP_ASA(
+        "Enclosure at 45-55 C prevents warping; consider PETG if indoor-only to save warm-up power.",
+    ),
+    SWAP_NYLON(
+        "Print directly from an active drybox (<20% RH); CF-PETG is a lower-warp alternative.",
+    ),
+    SWAP_RESIN("Hollow large models with 2.5 mm drain holes to cut resin cost by 35-50%."),
     ;
 
     companion object {
@@ -84,56 +117,7 @@ object EnglishAdvisorStrings : AdvisorStringResolver {
     override fun format(
         key: AdvisorTextKey,
         vararg args: Any,
-    ): String {
-        val template =
-            when (key) {
-                AdvisorTextKey.HEADLINE -> "%1\$s — %2\$s Pricing & Filament Audit"
-                AdvisorTextKey.MARGIN_HOBBY ->
-                    "At-cost hobby mode ($%1\$s base cost). " +
-                        "Enable Commercial Quote mode to protect margin & marketplace fees."
-                AdvisorTextKey.MARGIN_THIN ->
-                    "Thin margin (%1\$s%%). Raise target margin to 35-45%% " +
-                        "to absorb failed prints and nozzle wear."
-                AdvisorTextKey.MARGIN_MODERATE ->
-                    "Moderate margin (%1\$s%%, $%2\$s/unit). Healthy for repeat B2B batches."
-                AdvisorTextKey.MARGIN_STRONG ->
-                    "Strong commercial margin (%1\$s%%, $%2\$s/unit). " +
-                        "Price comfortably covers depreciation and platform fees."
-                AdvisorTextKey.REC_FAILURE_BUFFER ->
-                    "Bump failure buffer to at least 10-12% for overnight or tall prints."
-                AdvisorTextKey.REC_HEAVY_PRINT ->
-                    "Heavy print (%1\$d g): verify spool remaining weight before starting."
-                AdvisorTextKey.REC_LOW_SPOOLS ->
-                    "Low-filament alert (<200 g) on: %1\$s. Queue a reorder or enable filament-runout sensor."
-                AdvisorTextKey.REC_HUMID_SPOOLS ->
-                    "%1\$d spool(s) exceed safe humidity — dry before customer prints " +
-                        "to avoid stringing and weak layer adhesion."
-                AdvisorTextKey.REC_USER_PROMPT ->
-                    "Prompt note considered: \"%1\$s\" — prioritize consistent wall count."
-                AdvisorTextKey.REC_BALANCED ->
-                    "Quote ratios look balanced. Lock in batch pricing for 5+ unit orders to improve bed utilization."
-                AdvisorTextKey.DRYING_RESIN ->
-                    "Resin: store UV-shielded at 20-25 C, mix gently before pouring, and post-cure per spec."
-                AdvisorTextKey.DRYING_FDM ->
-                    "%1\$s: dry at %2\$d C for %3\$dh; store below %4\$d%% RH with fresh silica desiccant."
-                AdvisorTextKey.SWAP_PLA ->
-                    "Need heat/UV resistance (>55 C)? Swap PLA -> PETG (+6% cost) or ASA for outdoor parts."
-                AdvisorTextKey.SWAP_PETG ->
-                    "For stiffer cosmetic brackets with less stringing, PLA+ prints 20% faster; " +
-                        "for UV outdoor durability, step up to ASA."
-                AdvisorTextKey.SWAP_ABS ->
-                    "ASA offers nearly identical strength to ABS with superior UV resistance and lower odor."
-                AdvisorTextKey.SWAP_TPU ->
-                    "Print slowly (25-35 mm/s) on direct-drive; dry at 55 C for 6h right before printing."
-                AdvisorTextKey.SWAP_ASA ->
-                    "Enclosure at 45-55 C prevents warping; consider PETG if indoor-only to save warm-up power."
-                AdvisorTextKey.SWAP_NYLON ->
-                    "Print directly from an active drybox (<20% RH); CF-PETG is a lower-warp alternative."
-                AdvisorTextKey.SWAP_RESIN ->
-                    "Hollow large models with 2.5 mm drain holes to cut resin cost by 35-50%."
-            }
-        return if (args.isEmpty()) template else String.format(Locale.US, template, *args)
-    }
+    ): String = if (args.isEmpty()) key.englishTemplate else String.format(Locale.US, key.englishTemplate, *args)
 }
 
 /**
