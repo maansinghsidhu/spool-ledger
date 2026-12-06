@@ -8,8 +8,9 @@ import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.imePadding
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.lazy.LazyColumn
-import androidx.compose.foundation.lazy.items
+import androidx.compose.foundation.lazy.itemsIndexed
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.text.KeyboardOptions
@@ -32,12 +33,16 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
+import androidx.compose.ui.ExperimentalComposeUiApi
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.semantics.testTagsAsResourceId
 import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
+import androidx.compose.ui.window.DialogProperties
 import io.appfactory.spoolledger.R
 import io.appfactory.spoolledger.domain.AiAdvisorResponse
 import io.appfactory.spoolledger.domain.FilamentMaterial
@@ -95,11 +100,12 @@ fun DryLabScreen(
                 )
             }
         }
-        items(state.spools, key = { "humid_${it.id}" }) { spool ->
+        itemsIndexed(state.spools, key = { _, s -> "humid_${s.id}" }) { index, spool ->
             SpoolHumidityCard(
                 spool = spool,
                 status = MoistureEvaluator.evaluate(spool, nowMs),
                 isPro = state.isPro,
+                isFirst = index == 0,
                 onLogDryClick = { dryingTargetId = spool.id },
                 onUnlockPro = onOpenSubscription,
             )
@@ -160,7 +166,10 @@ private fun AiAdvisorSectionCard(
                     style = MaterialTheme.typography.bodyMedium,
                     color = MaterialTheme.colorScheme.onSurfaceVariant,
                 )
-                FilledTonalButton(onClick = onOpenSubscription) {
+                FilledTonalButton(
+                    onClick = onOpenSubscription,
+                    modifier = Modifier.testTag(TestTags.BTN_DRYLAB_EXPLORE_PRO),
+                ) {
                     Text(stringResource(R.string.action_explore_pro))
                 }
             } else {
@@ -185,7 +194,7 @@ private fun AiAdvisorProControls(
         onValueChange = onUpdatePrompt,
         label = { Text(stringResource(R.string.drylab_prompt_label)) },
         singleLine = true,
-        modifier = Modifier.fillMaxWidth(),
+        modifier = Modifier.fillMaxWidth().testTag(TestTags.INPUT_ADVISOR_PROMPT),
     )
     Button(
         onClick = onRunAdvisor,
@@ -205,7 +214,7 @@ private fun AiAdvisorProControls(
             modifier = Modifier.fillMaxWidth(),
         ) {
             Text(
-                text = err,
+                text = err.asString(),
                 style = MaterialTheme.typography.bodySmall,
                 color = MaterialTheme.colorScheme.onErrorContainer,
                 modifier = Modifier.padding(10.dp),
@@ -259,6 +268,7 @@ private fun SpoolHumidityCard(
     spool: FilamentSpool,
     status: HumidityStatus,
     isPro: Boolean,
+    isFirst: Boolean,
     onLogDryClick: () -> Unit,
     onUnlockPro: () -> Unit,
 ) {
@@ -283,7 +293,10 @@ private fun SpoolHumidityCard(
             horizontalArrangement = Arrangement.SpaceBetween,
             verticalAlignment = Alignment.CenterVertically,
         ) {
-            Column(modifier = Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(3.dp)) {
+            Column(
+                modifier = Modifier.weight(1f).padding(end = 8.dp),
+                verticalArrangement = Arrangement.spacedBy(3.dp),
+            ) {
                 Row(
                     horizontalArrangement = Arrangement.spacedBy(8.dp),
                     verticalAlignment = Alignment.CenterVertically,
@@ -310,7 +323,10 @@ private fun SpoolHumidityCard(
                     overflow = TextOverflow.Ellipsis,
                 )
             }
-            OutlinedButton(onClick = if (isPro) onLogDryClick else onUnlockPro) {
+            OutlinedButton(
+                onClick = if (isPro) onLogDryClick else onUnlockPro,
+                modifier = if (isFirst) Modifier.testTag(TestTags.BTN_LOG_DRY_FIRST) else Modifier,
+            ) {
                 Text(
                     text = stringResource(if (isPro) R.string.drylab_btn_log_dry else R.string.drylab_btn_pro),
                     maxLines = 1,
@@ -340,6 +356,7 @@ private fun DryingReferenceTableCard() {
     }
 }
 
+@OptIn(ExperimentalComposeUiApi::class)
 @Composable
 private fun LogDryingDialog(
     spool: FilamentSpool,
@@ -354,14 +371,16 @@ private fun LogDryingDialog(
 
     AlertDialog(
         onDismissRequest = onDismiss,
+        properties = DialogProperties(usePlatformDefaultWidth = false),
+        modifier = Modifier.fillMaxWidth(0.92f).widthIn(max = 520.dp).semantics { testTagsAsResourceId = true },
         title = { Text(stringResource(R.string.drylab_dialog_title), style = MaterialTheme.typography.titleLarge) },
         text = {
             Column(
-                modifier = Modifier.verticalScroll(rememberScrollState()),
+                modifier = Modifier.fillMaxWidth().verticalScroll(rememberScrollState()),
                 verticalArrangement = Arrangement.spacedBy(8.dp),
             ) {
                 Text("${spool.brand} ${spool.name}", style = MaterialTheme.typography.bodyMedium)
-                Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                Row(modifier = Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                     OutlinedTextField(
                         value = tempText,
                         onValueChange = { tempText = it },
@@ -385,7 +404,7 @@ private fun LogDryingDialog(
                     label = { Text(stringResource(R.string.drylab_dialog_label_humidity)) },
                     singleLine = true,
                     keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Number),
-                    modifier = Modifier.fillMaxWidth(),
+                    modifier = Modifier.fillMaxWidth().testTag(TestTags.INPUT_DRY_HUMIDITY),
                 )
                 OutlinedTextField(
                     value = notes,
@@ -406,6 +425,7 @@ private fun LogDryingDialog(
                         notes,
                     )
                 },
+                modifier = Modifier.testTag(TestTags.BTN_SAVE_DRYING),
             ) {
                 Text(stringResource(R.string.drylab_dialog_btn_save))
             }

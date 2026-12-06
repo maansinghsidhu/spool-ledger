@@ -25,16 +25,20 @@ import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
+import androidx.compose.ui.ExperimentalComposeUiApi
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.semantics.testTagsAsResourceId
 import androidx.compose.ui.unit.dp
 import io.appfactory.spoolledger.R
 import io.appfactory.spoolledger.platform.AppLocaleManager
 import io.appfactory.spoolledger.ui.components.IndustrialCard
+import io.appfactory.spoolledger.ui.components.TestTags
 
 @Composable
 internal fun LanguageSectionCard(onOpenLanguagePicker: () -> Unit) {
@@ -45,7 +49,11 @@ internal fun LanguageSectionCard(onOpenLanguagePicker: () -> Unit) {
             stringResource(R.string.language_system_default),
         )
     IndustrialCard(
-        modifier = Modifier.heightIn(min = 56.dp).clickable(onClick = onOpenLanguagePicker),
+        modifier =
+        Modifier
+            .heightIn(min = 56.dp)
+            .clickable(onClick = onOpenLanguagePicker)
+            .testTag(TestTags.CARD_LANGUAGE_PICKER),
     ) {
         Row(
             modifier = Modifier.fillMaxWidth().padding(16.dp),
@@ -53,7 +61,7 @@ internal fun LanguageSectionCard(onOpenLanguagePicker: () -> Unit) {
             verticalAlignment = Alignment.CenterVertically,
         ) {
             Row(
-                modifier = Modifier.weight(1f),
+                modifier = Modifier.weight(1f).padding(end = 8.dp),
                 verticalAlignment = Alignment.CenterVertically,
                 horizontalArrangement = Arrangement.spacedBy(10.dp),
             ) {
@@ -80,6 +88,7 @@ internal fun LanguageSectionCard(onOpenLanguagePicker: () -> Unit) {
     }
 }
 
+@OptIn(ExperimentalComposeUiApi::class)
 @Composable
 internal fun LanguagePickerDialog(onDismiss: () -> Unit) {
     val context = LocalContext.current
@@ -90,9 +99,10 @@ internal fun LanguagePickerDialog(onDismiss: () -> Unit) {
 
     AlertDialog(
         onDismissRequest = onDismiss,
+        modifier = Modifier.semantics { testTagsAsResourceId = true },
         title = { Text(stringResource(R.string.settings_language_dialog_title)) },
         text = {
-            Column(modifier = Modifier.verticalScroll(rememberScrollState())) {
+            Column(modifier = Modifier.fillMaxWidth().verticalScroll(rememberScrollState())) {
                 for ((tag, label) in options) {
                     val selected = currentTag.equals(tag, ignoreCase = true)
                     Row(
@@ -120,7 +130,10 @@ internal fun LanguagePickerDialog(onDismiss: () -> Unit) {
             }
         },
         confirmButton = {
-            TextButton(onClick = onDismiss, modifier = Modifier.heightIn(min = 48.dp)) {
+            TextButton(
+                onClick = onDismiss,
+                modifier = Modifier.heightIn(min = 48.dp).testTag(TestTags.BTN_CANCEL_LANGUAGE),
+            ) {
                 Text(stringResource(R.string.action_cancel))
             }
         },

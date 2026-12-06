@@ -454,4 +454,26 @@
     <string name="advisor_engine_on_device">Asesor inteligente de filamento local</string>
     <string name="advisor_engine_gemini">Asesor inteligente Gemini 2.5 Flash</string>
     <string name="advisor_label_on_device">Asesor inteligente local</string>
+
+    <!-- AI Advisor Localized Output -->
+    <string name="advisor_headline_format">%1$s — Auditoría de precios y filamento (%2$s)</string>
+    <string name="advisor_margin_hobby">Modo aficionado al costo ($%1$s costo base). Activa el modo Comercial para proteger margen y comisiones.</string>
+    <string name="advisor_margin_thin">Margen bajo (%1$s%%). Sube el margen objetivo al 35-45%% para cubrir fallos y desgaste de boquilla.</string>
+    <string name="advisor_margin_moderate">Margen moderado (%1$s%%, $%2$s/u). Saludable para lotes B2B recurrentes.</string>
+    <string name="advisor_margin_strong">Margen comercial sólido (%1$s%%, $%2$s/u). El precio cubre depreciación y comisiones con holgura.</string>
+    <string name="advisor_rec_failure_buffer" formatted="false">Sube el margen de fallos al 10-12% como mínimo para piezas altas o nocturnas.</string>
+    <string name="advisor_rec_heavy_print">Impresión pesada (%1$d g): verifica el peso restante de la bobina antes de empezar.</string>
+    <string name="advisor_rec_low_spools">Alerta de filamento bajo (&lt;200 g) en: %1$s. Repón existencias o activa el sensor de filamento.</string>
+    <string name="advisor_rec_humid_spools">%1$d bobina(s) superan la humedad segura — sécalas antes de imprimir para evitar hilos y mala adhesión.</string>
+    <string name="advisor_rec_user_prompt">Nota considerada: "%1$s" — prioriza un grosor de pared uniforme.</string>
+    <string name="advisor_rec_balanced">Las proporciones son equilibradas. Ofrece precios por lote de 5+ unidades para aprovechar la cama.</string>
+    <string name="advisor_drying_resin">Resina: guarda protegida de UV a 20-25°C, mezcla suavemente antes de verter y poscura según ficha.</string>
+    <string name="advisor_drying_fdm">%1$s: seca a %2$d°C durante %3$dh; guarda bajo %4$d%% HR con gel de sílice nuevo.</string>
+    <string name="advisor_swap_pla" formatted="false">¿Necesitas resistencia térmica/UV (&gt;55°C)? Cambia PLA -&gt; PETG (+6% costo) o ASA para exterior.</string>
+    <string name="advisor_swap_petg" formatted="false">Para soportes más rígidos y con menos hilos, PLA+ imprime un 20% más rápido; para exterior UV, pasa a ASA.</string>
+    <string name="advisor_swap_abs">ASA ofrece resistencia casi igual al ABS con mejor resistencia UV y menos olor.</string>
+    <string name="advisor_swap_tpu">Imprime despacio (25-35 mm/s) en extrusor directo; seca a 55°C por 6h justo antes de imprimir.</string>
+    <string name="advisor_swap_asa">Cámara a 45-55°C evita deformaciones; usa PETG si es para interior y ahorra precalentamiento.</string>
+    <string name="advisor_swap_nylon" formatted="false">Imprime directo desde caja seca activa (&lt;20% HR); CF-PETG es alternativa con menos warping.</string>
+    <string name="advisor_swap_resin" formatted="false">Ahueca modelos grandes con orificios de drenaje de 2.5 mm para reducir el costo de resina un 35-50%.</string>
 </resources>

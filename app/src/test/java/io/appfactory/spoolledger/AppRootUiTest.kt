@@ -3,6 +3,8 @@ package io.appfactory.spoolledger
 import android.app.Activity
 import android.content.Context
 import androidx.compose.ui.test.assertIsDisplayed
+import androidx.compose.ui.test.hasScrollAction
+import androidx.compose.ui.test.hasTestTag
 import androidx.compose.ui.test.junit4.createComposeRule
 import androidx.compose.ui.test.onAllNodesWithTag
 import androidx.compose.ui.test.onAllNodesWithText
@@ -10,6 +12,9 @@ import androidx.compose.ui.test.onNodeWithTag
 import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.performClick
 import androidx.compose.ui.test.performScrollTo
+import androidx.compose.ui.test.performScrollToNode
+import androidx.compose.ui.test.performTextClearance
+import androidx.compose.ui.test.performTextInput
 import androidx.datastore.preferences.core.PreferenceDataStoreFactory
 import androidx.room.Room
 import androidx.test.core.app.ApplicationProvider
@@ -196,6 +201,98 @@ class AppRootUiTest {
 
         composeRule.onNodeWithTag(TestTags.AI_ADVISOR_RESULT).assertIsDisplayed()
         composeRule.onNodeWithText("Pricing & Filament Audit", substring = true).assertIsDisplayed()
+    }
+
+    @Test
+    fun appRoot_exercisesVaultScaleAndAddDeleteSpool() {
+        val viewModel = createViewModel()
+        composeRule.setContent {
+            SpoolLedgerTheme {
+                AppRoot(viewModel = viewModel)
+            }
+        }
+
+        composeRule.waitUntil(timeoutMillis = 8_000L) {
+            ShadowLooper.idleMainLooper()
+            composeRule.onAllNodesWithText("PLA Prusa Orange").fetchSemanticsNodes().isNotEmpty()
+        }
+
+        composeRule.onNodeWithTag(TestTags.BTN_DISMISS_ONBOARDING).performClick()
+        composeRule.waitUntil(timeoutMillis = 5_000L) {
+            ShadowLooper.idleMainLooper()
+            viewModel.uiState.value.preferences.onboardingDismissed
+        }
+
+        composeRule.onNodeWithTag(TestTags.BTN_SCALE_FIRST).performClick()
+        composeRule.onNodeWithTag(TestTags.INPUT_SCALE_GROSS).assertIsDisplayed()
+        composeRule.onNodeWithTag(TestTags.INPUT_SCALE_GROSS).performTextClearance()
+        composeRule.onNodeWithTag(TestTags.INPUT_SCALE_GROSS).performTextInput("701")
+        composeRule.onNodeWithTag(TestTags.BTN_APPLY_SCALE).performClick()
+        composeRule.waitUntil(timeoutMillis = 5_000L) {
+            ShadowLooper.idleMainLooper()
+            viewModel.uiState.value.spools.firstOrNull()?.remainingGrams == 500.0
+        }
+
+        composeRule.onNodeWithTag(TestTags.FAB_ADD_SPOOL).performClick()
+        composeRule.onNodeWithTag(TestTags.INPUT_SPOOL_BRAND).assertIsDisplayed()
+        composeRule.onNodeWithTag(TestTags.INPUT_SPOOL_BRAND).performTextInput("Polymaker")
+        composeRule.onNodeWithTag(TestTags.INPUT_SPOOL_NAME).performTextInput("Temp Test Spool")
+        composeRule.onNodeWithTag(TestTags.BTN_SAVE_SPOOL).performClick()
+        composeRule.waitUntil(timeoutMillis = 5_000L) {
+            ShadowLooper.idleMainLooper()
+            viewModel.uiState.value.spools.any { it.name == "Temp Test Spool" }
+        }
+        composeRule.onNodeWithTag(TestTags.BTN_EDIT_FIRST).performClick()
+        composeRule.onNodeWithTag(TestTags.BTN_DELETE_SPOOL).assertIsDisplayed()
+        composeRule.onNodeWithTag(TestTags.BTN_DELETE_SPOOL).performClick()
+        composeRule.waitUntil(timeoutMillis = 5_000L) {
+            ShadowLooper.idleMainLooper()
+            viewModel.uiState.value.spools.none { it.name == "Temp Test Spool" }
+        }
+    }
+
+    @Test
+    fun appRoot_exercisesProDryingLogAndQuoteSave() {
+        val viewModel = createViewModel()
+        composeRule.setContent {
+            SpoolLedgerTheme {
+                AppRoot(viewModel = viewModel)
+            }
+        }
+
+        composeRule.waitUntil(timeoutMillis = 8_000L) {
+            ShadowLooper.idleMainLooper()
+            composeRule.onAllNodesWithText("PLA Prusa Orange").fetchSemanticsNodes().isNotEmpty()
+        }
+
+        composeRule.onNodeWithTag(TestTags.NAV_SETTINGS).performClick()
+        composeRule.onNodeWithText("Subscription & Plan").assertIsDisplayed()
+        composeRule.onNode(hasScrollAction()).performScrollToNode(hasTestTag(TestTags.BTN_TOGGLE_DEV_SECTION))
+        composeRule.onNodeWithTag(TestTags.BTN_TOGGLE_DEV_SECTION).performClick()
+        composeRule.onNode(hasScrollAction()).performScrollToNode(hasTestTag(TestTags.TOGGLE_TIER_PRO))
+        composeRule.onNodeWithTag(TestTags.TOGGLE_TIER_PRO).performClick()
+        composeRule.waitUntil(timeoutMillis = 5_000L) {
+            ShadowLooper.idleMainLooper()
+            viewModel.uiState.value.isPro
+        }
+
+        composeRule.onNodeWithTag(TestTags.NAV_DRY_AI).performClick()
+        composeRule.onNodeWithTag(TestTags.BTN_LOG_DRY_FIRST).assertIsDisplayed()
+        composeRule.onNodeWithTag(TestTags.BTN_LOG_DRY_FIRST).performClick()
+        composeRule.onNodeWithTag(TestTags.BTN_SAVE_DRYING).assertIsDisplayed()
+        composeRule.onNodeWithTag(TestTags.BTN_SAVE_DRYING).performClick()
+        composeRule.waitUntil(timeoutMillis = 5_000L) {
+            ShadowLooper.idleMainLooper()
+            viewModel.uiState.value.recentDryingLogs.isNotEmpty()
+        }
+
+        composeRule.onNodeWithTag(TestTags.NAV_QUOTE).performClick()
+        composeRule.onNodeWithTag(TestTags.BTN_SAVE_QUOTE).assertIsDisplayed()
+        composeRule.onNodeWithTag(TestTags.BTN_SAVE_QUOTE).performClick()
+        composeRule.waitUntil(timeoutMillis = 5_000L) {
+            ShadowLooper.idleMainLooper()
+            viewModel.uiState.value.recentQuotes.size >= 2
+        }
     }
 
     @Test

@@ -454,4 +454,26 @@
     <string name="advisor_engine_on_device">端末内スマートフィラメント助言</string>
     <string name="advisor_engine_gemini">Gemini 2.5 Flash スマート助言</string>
     <string name="advisor_label_on_device">端末内スマート助言</string>
+
+    <!-- AI Advisor Localized Output -->
+    <string name="advisor_headline_format">%1$s — %2$s 価格・フィラメント診断</string>
+    <string name="advisor_margin_hobby">原価モード（基本原価 $%1$s）。利益と手数料を確保するには商用見積モードを有効化してください。</string>
+    <string name="advisor_margin_thin">利益率が低めです（%1$s%%）。失敗やノズル摩耗に備え 35-45%% を目安に設定しましょう。</string>
+    <string name="advisor_margin_moderate">適正な利益率です（%1$s%%、単価利益 $%2$s）。継続的なB2B案件に向いています。</string>
+    <string name="advisor_margin_strong">十分な商用利益率です（%1$s%%、単価利益 $%2$s）。減価償却と手数料を無理なくカバーします。</string>
+    <string name="advisor_rec_failure_buffer" formatted="false">長時間の夜間造形や背の高い造形では失敗バッファを 10-12% 以上に設定してください。</string>
+    <string name="advisor_rec_heavy_print">重量のある造形（%1$d g）：開始前にスプール残量を必ず確認してください。</string>
+    <string name="advisor_rec_low_spools">残量低下アラート（&lt;200 g）：%1$s。補充手配またはフィラメント切れセンサーを有効にしてください。</string>
+    <string name="advisor_rec_humid_spools">%1$d 本のスプールが安全湿度を超過 — 糸引きや層間剥離を防ぐため造形前に乾燥してください。</string>
+    <string name="advisor_rec_user_prompt">入力メモを反映：「%1$s」— 壁厚の一貫性を優先してください。</string>
+    <string name="advisor_rec_balanced">見積バランスは良好です。5個以上のロット割引でベッド稼働率を高めましょう。</string>
+    <string name="advisor_drying_resin">レジン：20-25°Cで遮光保管し、注ぐ前に静かに撹拌して仕様通りに二次硬化してください。</string>
+    <string name="advisor_drying_fdm">%1$s：%2$d°Cで %3$d時間乾燥し、新しいシリカゲルと %4$d%% RH 以下で保管してください。</string>
+    <string name="advisor_swap_pla" formatted="false">耐熱・耐UV（&gt;55°C）が必要なら PLA -&gt; PETG（+6%コスト）または屋外向け ASA に変更してください。</string>
+    <string name="advisor_swap_petg" formatted="false">糸引きを抑え剛性を出すなら PLA+ が20%高速。屋外耐候性なら ASA が最適です。</string>
+    <string name="advisor_swap_abs">ASA は ABS に近い強度を保ちつつ耐UV性が高く臭いも少なめです。</string>
+    <string name="advisor_swap_tpu">ダイレクトドライブで低速（25-35 mm/s）造形し、直前に 55°Cで6時間乾燥してください。</string>
+    <string name="advisor_swap_asa">45-55°Cのエンクロージャで反りを防止。屋内用途なら PETG で予熱電力を節約できます。</string>
+    <string name="advisor_swap_nylon" formatted="false">アクティブドライボックス（&lt;20% RH）から直接給糸してください。低反り代替には CF-PETG が有効です。</string>
+    <string name="advisor_swap_resin" formatted="false">大型モデルは 2.5 mm の水抜き穴付きで中空化するとレジン消費を 35-50% 削減できます。</string>
 </resources>

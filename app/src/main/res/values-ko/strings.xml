@@ -454,4 +454,26 @@
     <string name="advisor_engine_on_device">온디바이스 스마트 필라멘트 어드바이저</string>
     <string name="advisor_engine_gemini">Gemini 2.5 Flash 스마트 어드바이저</string>
     <string name="advisor_label_on_device">온디바이스 스마트 어드바이저</string>
+
+    <!-- AI Advisor Localized Output -->
+    <string name="advisor_headline_format">%1$s — %2$s 가격·필라멘트 진단</string>
+    <string name="advisor_margin_hobby">원가 취미 모드(기본 원가 $%1$s). 마진과 수수료를 보호하려면 상업 견적 모드를 켜세요.</string>
+    <string name="advisor_margin_thin">마진이 낮습니다(%1$s%%). 출력 실패와 노즐 마모를 흡수하려면 목표 마진을 35-45%%로 높이세요.</string>
+    <string name="advisor_margin_moderate">적정 마진입니다(%1$s%%, 개당 순이익 $%2$s). 반복 B2B 배치에 적합합니다.</string>
+    <string name="advisor_margin_strong">탄탄한 상업 마진입니다(%1$s%%, 개당 순이익 $%2$s). 감가상각과 수수료를 충분히 충당합니다.</string>
+    <string name="advisor_rec_failure_buffer" formatted="false">야간 출력이나 높은 출력물은 실패 버퍼를 최소 10-12%로 설정하세요.</string>
+    <string name="advisor_rec_heavy_print">대용량 출력(%1$d g): 시작 전 스풀 잔량을 꼭 확인하세요.</string>
+    <string name="advisor_rec_low_spools">필라멘트 부족 경고(&lt;200 g): %1$s. 재주문하거나 필라멘트 감지 센서를 켜세요.</string>
+    <string name="advisor_rec_humid_spools">%1$d개 스풀이 안전 습도를 초과했습니다 — 거미줄과 층간 박리를 막기 위해 건조 후 출력하세요.</string>
+    <string name="advisor_rec_user_prompt">질문 반영: "%1$s" — 외벽 두께 균일도를 우선하세요.</string>
+    <string name="advisor_rec_balanced">견적 비율이 균형 잡혀 있습니다. 5개 이상 배치 단가로 베드 가동률을 높이세요.</string>
+    <string name="advisor_drying_resin">레진: 20-25°C 차광 보관하고 붓기 전에 부드럽게 섞은 뒤 규격대로 후경화하세요.</string>
+    <string name="advisor_drying_fdm">%1$s: %2$d°C에서 %3$d시간 건조 후 새 실리카겔과 함께 %4$d%% RH 이하로 보관하세요.</string>
+    <string name="advisor_swap_pla" formatted="false">내열/UV 내구성(&gt;55°C)이 필요하면 PLA -&gt; PETG(+6% 비용) 또는 실외용 ASA로 교체하세요.</string>
+    <string name="advisor_swap_petg" formatted="false">거미줄을 줄이고 강성을 높이려면 PLA+가 20% 빠르며, 실외 UV 환경은 ASA를 권장합니다.</string>
+    <string name="advisor_swap_abs">ASA는 ABS와 유사한 강도를 제공하면서 UV 내구성이 뛰어나고 냄새가 적습니다.</string>
+    <string name="advisor_swap_tpu">직결식 익스트루더에서 저속(25-35 mm/s)으로 출력하고 직전 55°C 6시간 건조하세요.</string>
+    <string name="advisor_swap_asa">45-55°C 챔버로 뒤틀림을 방지하세요. 실내용이면 PETG로 예열 전력을 절약할 수 있습니다.</string>
+    <string name="advisor_swap_nylon" formatted="false">액티브 드라이박스(&lt;20% RH)에서 바로 급지하세요. 뒤틀림을 줄이려면 CF-PETG가 대안입니다.</string>
+    <string name="advisor_swap_resin" formatted="false">대형 모델은 2.5 mm 배수 구멍을 뚫어 속을 비우면 레진 비용을 35-50% 줄일 수 있습니다.</string>
 </resources>

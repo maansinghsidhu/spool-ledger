@@ -454,4 +454,26 @@
     <string name="advisor_engine_on_device">Consulente intelligente filamento locale</string>
     <string name="advisor_engine_gemini">Consulente intelligente Gemini 2.5 Flash</string>
     <string name="advisor_label_on_device">Consulente intelligente locale</string>
+
+    <!-- AI Advisor Localized Output -->
+    <string name="advisor_headline_format">%1$s — Audit prezzi e filamento (%2$s)</string>
+    <string name="advisor_margin_hobby">Modalità hobby al costo ($%1$s base). Attiva modalità Commerciale per margine e commissioni.</string>
+    <string name="advisor_margin_thin">Margine basso (%1$s%%). Alza il target al 35-45%% per coprire scarti e usura ugello.</string>
+    <string name="advisor_margin_moderate">Margine moderato (%1$s%%, $%2$s/pz). Sano per lotti B2B ricorrenti.</string>
+    <string name="advisor_margin_strong">Margine commerciale forte (%1$s%%, $%2$s/pz). Copre ammortamento e commissioni.</string>
+    <string name="advisor_rec_failure_buffer" formatted="false">Alza il margine di errore almeno al 10-12% per stampe alte o notturne.</string>
+    <string name="advisor_rec_heavy_print">Stampa pesante (%1$d g): verifica il peso residuo della bobina prima di iniziare.</string>
+    <string name="advisor_rec_low_spools">Avviso filamento scarso (&lt;200 g) su: %1$s. Riordina o attiva il sensore di fine filamento.</string>
+    <string name="advisor_rec_humid_spools">%1$d bobina/e oltre l\'umidità sicura — asciuga prima della stampa per evitare fili e scarsa adesione.</string>
+    <string name="advisor_rec_user_prompt">Nota considerata: "%1$s" — mantieni uno spessore pareti uniforme.</string>
+    <string name="advisor_rec_balanced">Rapporti bilanciati. Proponi prezzi a lotti da 5+ unità per ottimizzare il piatto.</string>
+    <string name="advisor_drying_resin">Resina: conserva al riparo dai raggi UV a 20-25°C, mescola piano e fai post-curing da scheda.</string>
+    <string name="advisor_drying_fdm">%1$s: asciuga a %2$d°C per %3$dh; conserva sotto %4$d%% UR con gel di silice fresco.</string>
+    <string name="advisor_swap_pla" formatted="false">Serve resistenza termica/UV (&gt;55°C)? Passa da PLA a PETG (+6%) o ASA per esterni.</string>
+    <string name="advisor_swap_petg" formatted="false">Per staffe più rigide e senza fili, PLA+ stampa il 20% più veloce; per esterni UV scegli ASA.</string>
+    <string name="advisor_swap_abs">ASA offre resistenza quasi identica all\'ABS con migliore tenuta UV e meno odore.</string>
+    <string name="advisor_swap_tpu">Stampa lento (25-35 mm/s) in direct-drive; asciuga a 55°C per 6h subito prima.</string>
+    <string name="advisor_swap_asa">Camera chiusa a 45-55°C evita deformazioni; in interni usa PETG per risparmiare energia.</string>
+    <string name="advisor_swap_nylon" formatted="false">Stampa da drybox attiva (&lt;20% UR); CF-PETG è un\'alternativa a minore deformazione.</string>
+    <string name="advisor_swap_resin" formatted="false">Svuota i modelli grandi con fori di drenaggio da 2.5 mm per ridurre il costo resina del 35-50%.</string>
 </resources>

@@ -11,6 +11,7 @@ import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.text.KeyboardOptions
@@ -40,6 +41,7 @@ import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.semantics.testTagsAsResourceId
 import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.unit.dp
+import androidx.compose.ui.window.DialogProperties
 import io.appfactory.spoolledger.R
 import io.appfactory.spoolledger.domain.FilamentMaterial
 import io.appfactory.spoolledger.domain.FilamentPhysicsEngine
@@ -66,7 +68,8 @@ fun AddEditSpoolDialog(
 
     AlertDialog(
         onDismissRequest = onDismiss,
-        modifier = Modifier.semantics { testTagsAsResourceId = true },
+        properties = DialogProperties(usePlatformDefaultWidth = false),
+        modifier = Modifier.fillMaxWidth(0.92f).widthIn(max = 520.dp).semantics { testTagsAsResourceId = true },
         title = {
             Text(
                 text =
@@ -78,7 +81,7 @@ fun AddEditSpoolDialog(
         },
         text = {
             Column(
-                modifier = Modifier.verticalScroll(rememberScrollState()),
+                modifier = Modifier.fillMaxWidth().verticalScroll(rememberScrollState()),
                 verticalArrangement = Arrangement.spacedBy(10.dp),
             ) {
                 SpoolIdentityFields(
@@ -116,11 +119,17 @@ fun AddEditSpoolDialog(
         dismissButton = {
             Row {
                 if (initialSpool != null && onDelete != null) {
-                    TextButton(onClick = { onDelete(initialSpool.id) }) {
+                    TextButton(
+                        onClick = { onDelete(initialSpool.id) },
+                        modifier = Modifier.testTag(TestTags.BTN_DELETE_SPOOL),
+                    ) {
                         Text(stringResource(R.string.action_delete), color = MaterialTheme.colorScheme.error)
                     }
                 }
-                TextButton(onClick = onDismiss) { Text(stringResource(R.string.action_cancel)) }
+                TextButton(
+                    onClick = onDismiss,
+                    modifier = Modifier.testTag(TestTags.BTN_CANCEL_SPOOL_DIALOG),
+                ) { Text(stringResource(R.string.action_cancel)) }
             }
         },
     )
@@ -310,8 +319,11 @@ private fun SpoolMetricsInputs(
     form: SpoolFormValues,
     onFormChange: (SpoolFormValues) -> Unit,
 ) {
-    Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
-        Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+    Column(
+        modifier = Modifier.fillMaxWidth(),
+        verticalArrangement = Arrangement.spacedBy(8.dp),
+    ) {
+        Row(modifier = Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
             OutlinedTextField(
                 value = form.remainingGrams,
                 onValueChange = { onFormChange(form.copy(remainingGrams = it)) },
@@ -329,7 +341,7 @@ private fun SpoolMetricsInputs(
                 modifier = Modifier.weight(1f),
             )
         }
-        Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+        Row(modifier = Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
             OutlinedTextField(
                 value = form.price,
                 onValueChange = { onFormChange(form.copy(price = it)) },
@@ -347,7 +359,7 @@ private fun SpoolMetricsInputs(
                 modifier = Modifier.weight(1f),
             )
         }
-        Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+        Row(modifier = Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
             OutlinedTextField(
                 value = form.diameterMm,
                 onValueChange = { onFormChange(form.copy(diameterMm = it)) },
@@ -387,11 +399,12 @@ fun DeductPrintDialog(
 
     AlertDialog(
         onDismissRequest = onDismiss,
-        modifier = Modifier.semantics { testTagsAsResourceId = true },
+        properties = DialogProperties(usePlatformDefaultWidth = false),
+        modifier = Modifier.fillMaxWidth(0.92f).widthIn(max = 520.dp).semantics { testTagsAsResourceId = true },
         title = { Text(stringResource(R.string.dialog_deduct_title), style = MaterialTheme.typography.titleLarge) },
         text = {
             Column(
-                modifier = Modifier.verticalScroll(rememberScrollState()),
+                modifier = Modifier.fillMaxWidth().verticalScroll(rememberScrollState()),
                 verticalArrangement = Arrangement.spacedBy(10.dp),
             ) {
                 Text(
@@ -412,7 +425,7 @@ fun DeductPrintDialog(
                     singleLine = true,
                     modifier = Modifier.fillMaxWidth().testTag(TestTags.INPUT_DEDUCT_JOB),
                 )
-                Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                Row(modifier = Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                     OutlinedTextField(
                         value = gramsText,
                         onValueChange = { gramsText = it },
@@ -465,6 +478,7 @@ private fun DeductMetricsPreviewRow(
     }
 }
 
+@OptIn(ExperimentalComposeUiApi::class)
 @Composable
 fun ScaleWeightDialog(
     spool: FilamentSpool,
@@ -483,10 +497,12 @@ fun ScaleWeightDialog(
 
     AlertDialog(
         onDismissRequest = onDismiss,
+        properties = DialogProperties(usePlatformDefaultWidth = false),
+        modifier = Modifier.fillMaxWidth(0.92f).widthIn(max = 520.dp).semantics { testTagsAsResourceId = true },
         title = { Text(stringResource(R.string.dialog_scale_title), style = MaterialTheme.typography.titleLarge) },
         text = {
             Column(
-                modifier = Modifier.verticalScroll(rememberScrollState()),
+                modifier = Modifier.fillMaxWidth().verticalScroll(rememberScrollState()),
                 verticalArrangement = Arrangement.spacedBy(10.dp),
             ) {
                 Text(
@@ -500,7 +516,7 @@ fun ScaleWeightDialog(
                     label = { Text(stringResource(R.string.dialog_scale_label_gross)) },
                     singleLine = true,
                     keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Number),
-                    modifier = Modifier.fillMaxWidth(),
+                    modifier = Modifier.fillMaxWidth().testTag(TestTags.INPUT_SCALE_GROSS),
                 )
                 OutlinedTextField(
                     value = tareText,
@@ -508,7 +524,7 @@ fun ScaleWeightDialog(
                     label = { Text(stringResource(R.string.dialog_scale_label_tare)) },
                     singleLine = true,
                     keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Number),
-                    modifier = Modifier.fillMaxWidth(),
+                    modifier = Modifier.fillMaxWidth().testTag(TestTags.INPUT_SCALE_TARE),
                 )
                 Row(
                     modifier = Modifier.fillMaxWidth(),
@@ -528,7 +544,10 @@ fun ScaleWeightDialog(
             }
         },
         confirmButton = {
-            Button(onClick = { onApply(netGrams) }) {
+            Button(
+                onClick = { onApply(netGrams) },
+                modifier = Modifier.testTag(TestTags.BTN_APPLY_SCALE),
+            ) {
                 Text(stringResource(R.string.dialog_scale_btn_apply))
             }
         },

@@ -18,6 +18,7 @@ import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.LazyRow
 import androidx.compose.foundation.lazy.items
+import androidx.compose.foundation.lazy.itemsIndexed
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.material.icons.Icons
@@ -118,9 +119,10 @@ fun QuoteScreen(
             item(key = "saved_quotes_header") {
                 Text(stringResource(R.string.quote_saved_quotes_header), style = MaterialTheme.typography.titleMedium)
             }
-            items(state.recentQuotes.take(8), key = { "quote_${it.id}" }) { quote ->
+            itemsIndexed(state.recentQuotes.take(8), key = { _, q -> "quote_${q.id}" }) { index, quote ->
                 SavedQuoteRowCard(
                     quote = quote,
+                    isFirst = index == 0,
                     onLoad = { onLoadSavedQuote(quote) },
                     onDelete = { onDeleteSavedQuote(quote.id) },
                 )
@@ -227,7 +229,7 @@ private fun QuoteActionButtons(
             }
             FilledTonalButton(
                 onClick = onLogPrintAndDeduct,
-                modifier = Modifier.weight(1f),
+                modifier = Modifier.weight(1f).testTag(TestTags.BTN_QUOTE_LOG_DEDUCT),
             ) {
                 Text(stringResource(R.string.quote_btn_log_deduct), maxLines = 1, overflow = TextOverflow.Ellipsis)
             }
@@ -605,18 +607,22 @@ private fun QuoteBreakdownLegend(isCommercial: Boolean) {
 @Composable
 private fun SavedQuoteRowCard(
     quote: SavedQuote,
+    isFirst: Boolean,
     onLoad: () -> Unit,
     onDelete: () -> Unit,
 ) {
     IndustrialCard(
-        modifier = Modifier.clickable(onClick = onLoad),
+        modifier =
+        Modifier
+            .clickable(onClick = onLoad)
+            .then(if (isFirst) Modifier.testTag(TestTags.CARD_SAVED_QUOTE_FIRST) else Modifier),
     ) {
         Row(
             modifier = Modifier.fillMaxWidth().padding(start = 14.dp, top = 10.dp, bottom = 10.dp, end = 6.dp),
             horizontalArrangement = Arrangement.SpaceBetween,
             verticalAlignment = Alignment.CenterVertically,
         ) {
-            Column(modifier = Modifier.weight(1f)) {
+            Column(modifier = Modifier.weight(1f).padding(end = 8.dp)) {
                 Text(
                     text = quote.jobName,
                     style = MaterialTheme.typography.titleSmall,
@@ -641,7 +647,10 @@ private fun SavedQuoteRowCard(
                 style = SpoolMonoSmall,
                 color = MaterialTheme.colorScheme.primary,
             )
-            IconButton(onClick = onDelete) {
+            IconButton(
+                onClick = onDelete,
+                modifier = if (isFirst) Modifier.testTag(TestTags.BTN_DELETE_QUOTE_FIRST) else Modifier,
+            ) {
                 Icon(
                     Icons.Outlined.DeleteOutline,
                     contentDescription = stringResource(R.string.cd_delete_quote, quote.jobName),

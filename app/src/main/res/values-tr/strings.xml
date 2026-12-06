@@ -454,4 +454,26 @@
     <string name="advisor_engine_on_device">Cihaz İçi Akıllı Filament Danışmanı</string>
     <string name="advisor_engine_gemini">Gemini 2.5 Flash Akıllı Danışman</string>
     <string name="advisor_label_on_device">Cihaz İçi Akıllı Danışman</string>
+
+    <!-- AI Advisor Localized Output -->
+    <string name="advisor_headline_format">%1$s — %2$s Fiyat &amp; Filament Denetimi</string>
+    <string name="advisor_margin_hobby">Maliyetine hobi modu ($%1$s temel maliyet). Kâr marjını ve komisyonları korumak için Ticari Teklif modunu açın.</string>
+    <string name="advisor_margin_thin">Düşük marj (%1$s%%). Hatalı baskı ve nozül aşınmasını karşılamak için hedef marjı %%35-45 yapın.</string>
+    <string name="advisor_margin_moderate">Dengeli marj (%1$s%%, $%2$s/adet). Tekrarlayan B2B partiler için sağlıklı.</string>
+    <string name="advisor_margin_strong">Güçlü ticari marj (%1$s%%, $%2$s/adet). Fiyat, amortismanı ve platform kesintilerini rahatça karşılar.</string>
+    <string name="advisor_rec_failure_buffer" formatted="false">Gece veya uzun baskılar için hata payını en az %10-12 seviyesine çıkarın.</string>
+    <string name="advisor_rec_heavy_print">Ağır baskı (%1$d g): başlatmadan önce makaradaki kalan ağırlığı doğrulayın.</string>
+    <string name="advisor_rec_low_spools">Düşük filament uyarısı (&lt;200 g): %1$s. Yeniden sipariş verin veya bitiş sensörünü açın.</string>
+    <string name="advisor_rec_humid_spools">%1$d makara güvenli nem sınırını aşıyor — ipliklenme olmaması için müşteri baskısından önce kurutun.</string>
+    <string name="advisor_rec_user_prompt">Not dikkate alındı: "%1$s" — tutarlı duvar kalınlığına öncelik verin.</string>
+    <string name="advisor_rec_balanced">Teklif oranları dengeli. Tabla verimi için 5+ adet toplu fiyatlandırma sunun.</string>
+    <string name="advisor_drying_resin">Reçine: 20-25°C\'de UV korumalı saklayın, dökmeden önce nazikçe karıştırın ve kürleyin.</string>
+    <string name="advisor_drying_fdm">%1$s: %2$d°C\'de %3$dsa kurutun; taze silika ile %4$d%% RH altında saklayın.</string>
+    <string name="advisor_swap_pla" formatted="false">Isı/UV dayanımı (&gt;55°C) gerekirse PLA -&gt; PETG (+%6 maliyet) veya dış mekân için ASA seçin.</string>
+    <string name="advisor_swap_petg" formatted="false">Daha rijit ve az iplikli parçalar için PLA+ %20 hızlıdır; dış mekân UV için ASA\'ya geçin.</string>
+    <string name="advisor_swap_abs">ASA, ABS ile neredeyse aynı dayanımı daha iyi UV direnci ve daha az kokuyla sunar.</string>
+    <string name="advisor_swap_tpu">Direct-drive\'da yavaş (25-35 mm/s) basın; hemen önce 55°C\'de 6sa kurutun.</string>
+    <string name="advisor_swap_asa">45-55°C kapalı kabin çarpılmayı önler; iç mekânda ısıtma tasarrufu için PETG kullanın.</string>
+    <string name="advisor_swap_nylon" formatted="false">Doğrudan aktif kurutucu kutudan (&lt;20% RH) basın; daha az çarpılma için CF-PETG alternatiftir.</string>
+    <string name="advisor_swap_resin" formatted="false">Büyük modelleri 2.5 mm tahliye deliğiyle oyuk basmak reçine maliyetini %35-50 azaltır.</string>
 </resources>

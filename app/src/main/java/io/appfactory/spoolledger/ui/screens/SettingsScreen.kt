@@ -16,6 +16,7 @@ import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.imePadding
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.CircleShape
@@ -51,14 +52,18 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
+import androidx.compose.ui.ExperimentalComposeUiApi
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.semantics.testTagsAsResourceId
 import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
+import androidx.compose.ui.window.DialogProperties
 import io.appfactory.spoolledger.BuildConfig
 import io.appfactory.spoolledger.R
 import io.appfactory.spoolledger.platform.AccountState
@@ -562,14 +567,15 @@ private fun AppearanceAndPrefsCard(
                 verticalArrangement = Arrangement.spacedBy(6.dp),
             ) {
                 listOf(
-                    "SYSTEM" to R.string.theme_system,
-                    "LIGHT" to R.string.theme_light,
-                    "DARK" to R.string.theme_dark,
-                ).forEach { (key, labelRes) ->
+                    Triple("SYSTEM", R.string.theme_system, TestTags.CHIP_THEME_SYSTEM),
+                    Triple("LIGHT", R.string.theme_light, TestTags.CHIP_THEME_LIGHT),
+                    Triple("DARK", R.string.theme_dark, TestTags.CHIP_THEME_DARK),
+                ).forEach { (key, labelRes, tag) ->
                     FilterChip(
                         selected = darkTheme == key,
                         onClick = { onSetDarkTheme(key) },
                         label = { Text(stringResource(labelRes)) },
+                        modifier = Modifier.testTag(tag),
                     )
                 }
             }
@@ -578,12 +584,14 @@ private fun AppearanceAndPrefsCard(
                 subtitle = stringResource(R.string.settings_dynamic_color_subtitle),
                 checked = dynamicColor,
                 onCheckedChange = onSetDynamicColor,
+                switchTag = TestTags.SWITCH_DYNAMIC_COLOR,
             )
             PreferenceSwitchRow(
                 title = stringResource(R.string.settings_haptics_title),
                 subtitle = stringResource(R.string.settings_haptics_subtitle),
                 checked = hapticsEnabled,
                 onCheckedChange = onSetHapticsEnabled,
+                switchTag = TestTags.SWITCH_HAPTICS,
             )
         }
     }
@@ -595,6 +603,7 @@ private fun PreferenceSwitchRow(
     subtitle: String,
     checked: Boolean,
     onCheckedChange: (Boolean) -> Unit,
+    switchTag: String,
 ) {
     Row(
         modifier = Modifier.fillMaxWidth(),
@@ -609,7 +618,11 @@ private fun PreferenceSwitchRow(
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
             )
         }
-        Switch(checked = checked, onCheckedChange = onCheckedChange)
+        Switch(
+            checked = checked,
+            onCheckedChange = onCheckedChange,
+            modifier = Modifier.testTag(switchTag),
+        )
     }
 }
 
@@ -635,7 +648,7 @@ private fun WorkshopDefaultsCard(
                 onValueChange = { brand = it },
                 label = { Text(stringResource(R.string.settings_workshop_studio_label)) },
                 singleLine = true,
-                modifier = Modifier.fillMaxWidth(),
+                modifier = Modifier.fillMaxWidth().testTag(TestTags.INPUT_WORKSHOP_STUDIO),
             )
             Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                 OutlinedTextField(
@@ -663,6 +676,7 @@ private fun WorkshopDefaultsCard(
                         brand,
                     )
                 },
+                modifier = Modifier.testTag(TestTags.BTN_SAVE_WORKSHOP_DEFAULTS),
             ) {
                 Text(stringResource(R.string.settings_workshop_btn_save))
             }
@@ -692,14 +706,20 @@ private fun DataPrivacyCard(
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
             )
             Row(modifier = Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                OutlinedButton(onClick = onExportJson, modifier = Modifier.weight(1f)) {
+                OutlinedButton(
+                    onClick = onExportJson,
+                    modifier = Modifier.weight(1f).testTag(TestTags.BTN_EXPORT_JSON),
+                ) {
                     Text(
                         stringResource(R.string.settings_btn_export_json),
                         maxLines = 1,
                         overflow = TextOverflow.Ellipsis,
                     )
                 }
-                OutlinedButton(onClick = onExportCsv, modifier = Modifier.weight(1f)) {
+                OutlinedButton(
+                    onClick = onExportCsv,
+                    modifier = Modifier.weight(1f).testTag(TestTags.BTN_EXPORT_CSV),
+                ) {
                     Text(
                         stringResource(R.string.settings_btn_export_csv),
                         maxLines = 1,
@@ -708,7 +728,10 @@ private fun DataPrivacyCard(
                 }
             }
             Row(modifier = Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                FilledTonalButton(onClick = onOpenImport, modifier = Modifier.weight(1f)) {
+                FilledTonalButton(
+                    onClick = onOpenImport,
+                    modifier = Modifier.weight(1f).testTag(TestTags.BTN_IMPORT_JSON),
+                ) {
                     Text(
                         stringResource(R.string.settings_btn_import_json),
                         maxLines = 1,
@@ -797,17 +820,26 @@ private fun AboutGrowthCard(
                 horizontalArrangement = Arrangement.spacedBy(8.dp),
                 verticalArrangement = Arrangement.spacedBy(8.dp),
             ) {
-                OutlinedButton(onClick = onRateApp) {
+                OutlinedButton(
+                    onClick = onRateApp,
+                    modifier = Modifier.testTag(TestTags.BTN_RATE_APP),
+                ) {
                     Icon(Icons.Outlined.StarOutline, contentDescription = null, modifier = Modifier.size(16.dp))
                     Spacer(Modifier.size(4.dp))
                     Text(stringResource(R.string.action_rate), maxLines = 1)
                 }
-                OutlinedButton(onClick = onShareApp) {
+                OutlinedButton(
+                    onClick = onShareApp,
+                    modifier = Modifier.testTag(TestTags.BTN_SHARE_APP),
+                ) {
                     Icon(Icons.Outlined.Share, contentDescription = null, modifier = Modifier.size(16.dp))
                     Spacer(Modifier.size(4.dp))
                     Text(stringResource(R.string.action_share), maxLines = 1)
                 }
-                OutlinedButton(onClick = onSendFeedback) {
+                OutlinedButton(
+                    onClick = onSendFeedback,
+                    modifier = Modifier.testTag(TestTags.BTN_SEND_FEEDBACK),
+                ) {
                     Icon(Icons.Outlined.Feedback, contentDescription = null, modifier = Modifier.size(16.dp))
                     Spacer(Modifier.size(4.dp))
                     Text(stringResource(R.string.action_feedback), maxLines = 1)
@@ -826,7 +858,10 @@ private fun AboutGrowthCard(
                     maxLines = 1,
                     overflow = TextOverflow.Ellipsis,
                 )
-                TextButton(onClick = onOpenLicenses) { Text(stringResource(R.string.settings_btn_licenses)) }
+                TextButton(
+                    onClick = onOpenLicenses,
+                    modifier = Modifier.testTag(TestTags.BTN_LICENSES),
+                ) { Text(stringResource(R.string.settings_btn_licenses)) }
             }
         }
     }
@@ -903,6 +938,7 @@ private fun DeveloperPreviewSection(
     }
 }
 
+@OptIn(ExperimentalComposeUiApi::class)
 @Composable
 private fun ImportBackupDialog(
     onDismiss: () -> Unit,
@@ -911,20 +947,27 @@ private fun ImportBackupDialog(
     var rawJson by rememberSaveable { mutableStateOf("") }
     AlertDialog(
         onDismissRequest = onDismiss,
+        properties = DialogProperties(usePlatformDefaultWidth = false),
+        modifier = Modifier.fillMaxWidth(0.92f).widthIn(max = 520.dp).semantics { testTagsAsResourceId = true },
         title = { Text(stringResource(R.string.dialog_import_title), style = MaterialTheme.typography.titleLarge) },
         text = {
-            Column(modifier = Modifier.verticalScroll(rememberScrollState())) {
+            Column(modifier = Modifier.fillMaxWidth().verticalScroll(rememberScrollState())) {
                 OutlinedTextField(
                     value = rawJson,
                     onValueChange = { rawJson = it },
                     label = { Text(stringResource(R.string.dialog_import_label)) },
                     minLines = 4,
                     maxLines = 8,
-                    modifier = Modifier.fillMaxWidth(),
+                    modifier = Modifier.fillMaxWidth().testTag(TestTags.INPUT_IMPORT_JSON),
                 )
             }
         },
-        confirmButton = { Button(onClick = { onImport(rawJson) }) { Text(stringResource(R.string.action_import)) } },
+        confirmButton = {
+            Button(
+                onClick = { onImport(rawJson) },
+                modifier = Modifier.testTag(TestTags.BTN_CONFIRM_IMPORT),
+            ) { Text(stringResource(R.string.action_import)) }
+        },
         dismissButton = { TextButton(onClick = onDismiss) { Text(stringResource(R.string.action_cancel)) } },
     )
 }

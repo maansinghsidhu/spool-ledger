@@ -87,14 +87,14 @@
     <string name="vault_kpi_spools">البكرات</string>
     <string name="vault_kpi_on_rack">على الرف</string>
     <string name="vault_kpi_on_rack_value">%1$.2f كغ</string>
-    <string name="vault_kpi_low" formatted="false">منخفض (&lt;200غ)</string>
+    <string name="vault_kpi_low" formatted="false">منخفض (&#x2066;&lt;200&#x2069; غ)</string>
     <string name="vault_filter_all">الكل</string>
     <string name="cd_weigh_spool">وزن البكرة على الميزان</string>
     <string name="cd_edit_spool">تعديل %1$s</string>
     <string name="vault_btn_deduct_print">خصم طباعة</string>
     <string name="vault_btn_scale">ميزان</string>
     <string name="vault_meters_left">متبقي %1$.0f م</string>
-    <string name="vault_temps_format">%1$d°/%2$d°م</string>
+    <string name="vault_temps_format">&#x2066;%1$d°C / %2$d°C&#x2069;</string>
     <string name="vault_chip_low">منخفض</string>
     <string name="vault_empty_title">لا توجد بكرات مطابقة</string>
     <string name="vault_empty_body">أضف بكرة PLA أو PETG أو ABS أو TPU أو ASA لتتبّع الغرامات والأمتار دون اتصال.</string>
@@ -454,4 +454,26 @@
     <string name="advisor_engine_on_device">مستشار الفيلامنت الذكي على الجهاز</string>
     <string name="advisor_engine_gemini">مستشار Gemini 2.5 Flash الذكي</string>
     <string name="advisor_label_on_device">مستشار ذكي على الجهاز</string>
+
+    <!-- AI Advisor Localized Output -->
+    <string name="advisor_headline_format">%1$s — تدقيق التسعير والفيلامنت (%2$s)</string>
+    <string name="advisor_margin_hobby">وضع الهواة بالتكلفة ($%1$s التكلفة الأساسية). فعّل وضع العروض التجارية لحماية الهامش والرسوم.</string>
+    <string name="advisor_margin_thin">هامش منخفض (%1$s%%). ارفع الهامش المستهدف إلى 35-45%% لتغطية الطبعات الفاشلة وتآكل الفوهة.</string>
+    <string name="advisor_margin_moderate">هامش متوسط (%1$s%%، $%2$s/قطعة). مناسب لطلبات الجملة المتكررة.</string>
+    <string name="advisor_margin_strong">هامش تجاري قوي (%1$s%%، $%2$s/قطعة). يغطي الاستهلاك ورسوم المنصة بأمان.</string>
+    <string name="advisor_rec_failure_buffer" formatted="false">ارفع احتياطي الفشل إلى 10-12% على الأقل للطبعات الطويلة أو الليلية.</string>
+    <string name="advisor_rec_heavy_print">طبعة ثقيلة (%1$d غ): تحقق من الوزن المتبقي في البكرة قبل البدء.</string>
+    <string name="advisor_rec_low_spools">تنبيه نفاد الفيلامنت (&#x2066;&lt;200&#x2069; غ) في: %1$s. اطلب بديلاً أو فعّل حساس النفاد.</string>
+    <string name="advisor_rec_humid_spools">%1$d بكرة تتجاوز الرطوبة الآمنة — جففها قبل طباعة طلبات العملاء لتفادي الخيوط وضعف التماسك.</string>
+    <string name="advisor_rec_user_prompt">تمت مراعاة الملاحظة: "%1$s" — أعطِ الأولوية لثبات سماكة الجدران.</string>
+    <string name="advisor_rec_balanced">نسب العرض متوازنة. قدّم أسعار كميات لطلبات 5+ قطع لتحسين استغلال السرير.</string>
+    <string name="advisor_drying_resin">الراتنج: يُحفظ بعيداً عن UV عند 20-25°م، يُخلط بلطف قبل الصب، ويُعالج بعد الطباعة حسب المواصفات.</string>
+    <string name="advisor_drying_fdm">%1$s: يُجفف عند %2$d°م لمدة %3$dس؛ يُحفظ دون %4$d%% رطوبة مع سيليكا جديدة.</string>
+    <string name="advisor_swap_pla" formatted="false">تحتاج مقاومة حرارة/UV (&#x2066;&gt;55°C&#x2069;)؟ بدّل PLA إلى PETG (+6% تكلفة) أو ASA للخارج.</string>
+    <string name="advisor_swap_petg" formatted="false">لدعامات أصلب بخيوط أقل، PLA+ أسرع بـ 20%؛ وللأشعة الشمسية في الخارج انتقل إلى ASA.</string>
+    <string name="advisor_swap_abs">يوفر ASA صلابة مقاربة لـ ABS مع مقاومة أفضل لـ UV ورائحة أقل.</string>
+    <string name="advisor_swap_tpu">اطبع ببطء (25-35 مم/ث) على سحب مباشر؛ جففه عند 55°م لـ 6 ساعات قبل الطباعة مباشرة.</string>
+    <string name="advisor_swap_asa">حجرة مغلقة عند 45-55°م تمنع الالتواء؛ استخدم PETG للداخل لتوفير طاقة التسخين.</string>
+    <string name="advisor_swap_nylon" formatted="false">اطبع مباشرة من صندوق تجفيف نشط (&#x2066;&lt;20%&#x2069; رطوبة)؛ CF-PETG بديل أقل التواءً.</string>
+    <string name="advisor_swap_resin" formatted="false">تفريغ المجسمات الكبيرة مع ثقوب تصريف 2.5 مم يخفض تكلفة الراتنج بنسبة 35-50%.</string>
 </resources>

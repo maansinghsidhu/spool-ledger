@@ -181,6 +181,7 @@ fun SubscriptionScreen(
     }
 }
 
+@OptIn(ExperimentalComposeUiApi::class)
 @Composable
 private fun UpgradeComingSoonDialog(
     selectedPlan: BillingPlanOption,
@@ -191,6 +192,7 @@ private fun UpgradeComingSoonDialog(
     val planPrice = stringResource(selectedPlan.priceRes)
     AlertDialog(
         onDismissRequest = onDismiss,
+        modifier = Modifier.semantics { testTagsAsResourceId = true },
         title = {
             Text(
                 stringResource(R.string.sub_upgrade_dialog_title),
@@ -206,12 +208,18 @@ private fun UpgradeComingSoonDialog(
             }
         },
         confirmButton = {
-            if (BuildConfig.DEBUG) {
-                Button(onClick = onEnablePreview) { Text(stringResource(R.string.sub_upgrade_btn_enable)) }
+            if (BuildConfig.DEBUG || BuildConfig.FLAVOR == "foss") {
+                Button(
+                    onClick = onEnablePreview,
+                    modifier = Modifier.testTag(TestTags.BTN_ENABLE_PRO_DIALOG),
+                ) { Text(stringResource(R.string.sub_upgrade_btn_enable)) }
             }
         },
         dismissButton = {
-            TextButton(onClick = onDismiss) { Text(stringResource(R.string.sub_upgrade_btn_not_now)) }
+            TextButton(
+                onClick = onDismiss,
+                modifier = Modifier.testTag(TestTags.BTN_CANCEL_UPGRADE_DIALOG),
+            ) { Text(stringResource(R.string.sub_upgrade_btn_not_now)) }
         },
     )
 }
@@ -269,7 +277,7 @@ private fun CurrentPlanStatusCard(
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
             )
 
-            if (BuildConfig.DEBUG) {
+            if (BuildConfig.DEBUG || BuildConfig.FLAVOR == "foss") {
                 FilledTonalButton(
                     onClick = onTryPreview,
                     modifier = Modifier.fillMaxWidth().testTag(TestTags.BTN_SUBSCRIPTION_TRY_PREVIEW),
@@ -303,16 +311,23 @@ private fun PlanTierSelectorCard(
         ) {
             Text(stringResource(R.string.sub_choose_plan_title), style = MaterialTheme.typography.titleMedium)
             BillingPlanOption.entries.forEach { option ->
+                val optionTag =
+                    when (option) {
+                        BillingPlanOption.MONTHLY -> TestTags.PLAN_MONTHLY
+                        BillingPlanOption.YEARLY -> TestTags.PLAN_YEARLY
+                        BillingPlanOption.LIFETIME -> TestTags.PLAN_LIFETIME
+                    }
                 PlanOptionRow(
                     option = option,
                     selected = selectedPlan == option,
                     onClick = { onSelectPlan(option) },
+                    modifier = Modifier.testTag(optionTag),
                 )
             }
             Button(
                 onClick = onUpgradeClick,
                 enabled = !isPro,
-                modifier = Modifier.fillMaxWidth(),
+                modifier = Modifier.fillMaxWidth().testTag(TestTags.BTN_UPGRADE_PLAN),
             ) {
                 Icon(Icons.Outlined.WorkspacePremium, contentDescription = null)
                 Spacer(Modifier.size(6.dp))
@@ -336,6 +351,7 @@ private fun PlanOptionRow(
     option: BillingPlanOption,
     selected: Boolean,
     onClick: () -> Unit,
+    modifier: Modifier = Modifier,
 ) {
     val borderColor = if (selected) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.outlineVariant
     val bgColor =
@@ -348,7 +364,7 @@ private fun PlanOptionRow(
         shape = RoundedCornerShape(12.dp),
         color = bgColor,
         modifier =
-        Modifier
+        modifier
             .fillMaxWidth()
             .border(width = if (selected) 2.dp else 1.dp, color = borderColor, shape = RoundedCornerShape(12.dp))
             .clickable(onClick = onClick),
@@ -460,22 +476,29 @@ private fun SubscriptionLinksCard(
             modifier = Modifier.fillMaxWidth().padding(16.dp),
             verticalArrangement = Arrangement.spacedBy(8.dp),
         ) {
-            FlowRow(
+            Row(
                 modifier = Modifier.fillMaxWidth(),
                 horizontalArrangement = Arrangement.spacedBy(8.dp),
-                verticalArrangement = Arrangement.spacedBy(8.dp),
             ) {
                 OutlinedButton(
                     onClick = onRestorePurchases,
                     modifier = Modifier.weight(1f).testTag(TestTags.BTN_RESTORE_PURCHASES),
                 ) {
-                    Text(stringResource(R.string.sub_btn_restore), maxLines = 1, overflow = TextOverflow.Ellipsis)
+                    Text(
+                        stringResource(R.string.sub_btn_restore),
+                        maxLines = 2,
+                        overflow = TextOverflow.Ellipsis,
+                    )
                 }
                 OutlinedButton(
                     onClick = onManageSubscription,
                     modifier = Modifier.weight(1f).testTag(TestTags.BTN_MANAGE_SUBSCRIPTION),
                 ) {
-                    Text(stringResource(R.string.sub_btn_manage), maxLines = 1, overflow = TextOverflow.Ellipsis)
+                    Text(
+                        stringResource(R.string.sub_btn_manage),
+                        maxLines = 2,
+                        overflow = TextOverflow.Ellipsis,
+                    )
                 }
             }
             FlowRow(
