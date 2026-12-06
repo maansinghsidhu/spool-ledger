@@ -204,7 +204,7 @@ class AppRootUiTest {
     }
 
     @Test
-    fun appRoot_exercisesVaultScaleEditDeleteAndQuoteAndDryingFlows() {
+    fun appRoot_exercisesVaultScaleAndAddDeleteSpool() {
         val viewModel = createViewModel()
         composeRule.setContent {
             SpoolLedgerTheme {
@@ -217,14 +217,12 @@ class AppRootUiTest {
             composeRule.onAllNodesWithText("PLA Prusa Orange").fetchSemanticsNodes().isNotEmpty()
         }
 
-        // Dismiss onboarding welcome card
         composeRule.onNodeWithTag(TestTags.BTN_DISMISS_ONBOARDING).performClick()
         composeRule.waitUntil(timeoutMillis = 5_000L) {
             ShadowLooper.idleMainLooper()
             viewModel.uiState.value.preferences.onboardingDismissed
         }
 
-        // Scale weight updates remaining grams in Room
         composeRule.onNodeWithTag(TestTags.BTN_SCALE_FIRST).performClick()
         composeRule.waitUntil(timeoutMillis = 5_000L) {
             ShadowLooper.idleMainLooper()
@@ -238,7 +236,6 @@ class AppRootUiTest {
             viewModel.uiState.value.spools.firstOrNull()?.remainingGrams == 500.0
         }
 
-        // Edit and delete a newly added spool
         composeRule.onNodeWithTag(TestTags.FAB_ADD_SPOOL).performClick()
         composeRule.waitUntil(timeoutMillis = 5_000L) {
             ShadowLooper.idleMainLooper()
@@ -261,8 +258,22 @@ class AppRootUiTest {
             ShadowLooper.idleMainLooper()
             viewModel.uiState.value.spools.none { it.name == "Temp Test Spool" }
         }
+    }
 
-        // Enable Pro and log drying + commercial quote save & delete
+    @Test
+    fun appRoot_exercisesProDryingLogAndQuoteSave() {
+        val viewModel = createViewModel()
+        composeRule.setContent {
+            SpoolLedgerTheme {
+                AppRoot(viewModel = viewModel)
+            }
+        }
+
+        composeRule.waitUntil(timeoutMillis = 8_000L) {
+            ShadowLooper.idleMainLooper()
+            composeRule.onAllNodesWithText("PLA Prusa Orange").fetchSemanticsNodes().isNotEmpty()
+        }
+
         composeRule.onNodeWithTag(TestTags.NAV_SETTINGS).performClick()
         composeRule.waitUntil(timeoutMillis = 5_000L) {
             ShadowLooper.idleMainLooper()
