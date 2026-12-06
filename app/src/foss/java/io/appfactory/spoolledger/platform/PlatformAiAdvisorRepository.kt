@@ -5,6 +5,7 @@ import io.appfactory.spoolledger.R
 import io.appfactory.spoolledger.domain.AiAdvisorRepository
 import io.appfactory.spoolledger.domain.AiAdvisorRequest
 import io.appfactory.spoolledger.domain.AiAdvisorResponse
+import io.appfactory.spoolledger.domain.EnglishAdvisorStrings
 import io.appfactory.spoolledger.domain.OfflineFilamentAdvisorEngine
 
 /**
@@ -15,13 +16,21 @@ class PlatformAiAdvisorRepository(
     private val context: Context? = null,
 ) : AiAdvisorRepository {
     override val engineDescription: String
-        get() = context?.getString(R.string.advisor_engine_on_device) ?: "On-Device Smart Filament Advisor"
+        get() =
+            context?.let { AppLocaleManager.wrapContext(it).getString(R.string.advisor_engine_on_device) }
+                ?: "On-Device Smart Filament Advisor"
 
-    override suspend fun analyzeQuoteAndSpools(request: AiAdvisorRequest): Result<AiAdvisorResponse> =
-        Result.success(
+    override suspend fun analyzeQuoteAndSpools(request: AiAdvisorRequest): Result<AiAdvisorResponse> {
+        val localizedContext = context?.let { AppLocaleManager.wrapContext(it) }
+        val strings = localizedContext?.let { ContextAdvisorStrings(it) } ?: EnglishAdvisorStrings
+        val engineLabel =
+            localizedContext?.getString(R.string.advisor_label_on_device) ?: "On-Device Smart Advisor"
+        return Result.success(
             OfflineFilamentAdvisorEngine.analyze(
                 request = request,
-                engineLabel = context?.getString(R.string.advisor_label_on_device) ?: "On-Device Smart Advisor",
+                engineLabel = engineLabel,
+                strings = strings,
             ),
         )
+    }
 }

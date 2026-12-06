@@ -33,10 +33,12 @@ class PlatformAiAdvisorRepository(
             }
 
     override suspend fun analyzeQuoteAndSpools(request: AiAdvisorRequest): Result<AiAdvisorResponse> {
+        val localizedContext = AppLocaleManager.wrapContext(context)
         val baseline =
             OfflineFilamentAdvisorEngine.analyze(
                 request = request,
-                engineLabel = context.getString(R.string.advisor_label_on_device),
+                engineLabel = localizedContext.getString(R.string.advisor_label_on_device),
+                strings = ContextAdvisorStrings(localizedContext),
             )
         if (!isProvisioned) {
             return Result.success(baseline)

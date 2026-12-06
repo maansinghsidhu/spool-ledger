@@ -454,4 +454,26 @@
     <string name="advisor_engine_on_device">On-Device Smart Filament Advisor</string>
     <string name="advisor_engine_gemini">Gemini 2.5 Flash Smart Advisor</string>
     <string name="advisor_label_on_device">On-Device Smart Advisor</string>
+
+    <!-- AI Advisor Localized Output -->
+    <string name="advisor_headline_format">%1$s — %2$s Pricing &amp; Filament Audit</string>
+    <string name="advisor_margin_hobby">At-cost hobby mode ($%1$s base cost). Enable Commercial Quote mode to protect margin &amp; marketplace fees.</string>
+    <string name="advisor_margin_thin">Thin margin (%1$s%%). Raise target margin to 35-45%% to absorb failed prints and nozzle wear.</string>
+    <string name="advisor_margin_moderate">Moderate margin (%1$s%%, $%2$s/unit). Healthy for repeat B2B batches.</string>
+    <string name="advisor_margin_strong">Strong commercial margin (%1$s%%, $%2$s/unit). Price comfortably covers depreciation and platform fees.</string>
+    <string name="advisor_rec_failure_buffer" formatted="false">Bump failure buffer to at least 10-12% for overnight or tall prints.</string>
+    <string name="advisor_rec_heavy_print">Heavy print (%1$d g): verify spool remaining weight before starting.</string>
+    <string name="advisor_rec_low_spools">Low-filament alert (&lt;200 g) on: %1$s. Queue a reorder or enable filament-runout sensor.</string>
+    <string name="advisor_rec_humid_spools">%1$d spool(s) exceed safe humidity — dry before customer prints to avoid stringing and weak layer adhesion.</string>
+    <string name="advisor_rec_user_prompt">Prompt note considered: "%1$s" — prioritize consistent wall count.</string>
+    <string name="advisor_rec_balanced">Quote ratios look balanced. Lock in batch pricing for 5+ unit orders to improve bed utilization.</string>
+    <string name="advisor_drying_resin">Resin: store UV-shielded at 20-25°C, mix gently before pouring, and post-cure per spec.</string>
+    <string name="advisor_drying_fdm">%1$s: dry at %2$d°C for %3$dh; store below %4$d%% RH with fresh silica desiccant.</string>
+    <string name="advisor_swap_pla" formatted="false">Need heat/UV resistance (&gt;55°C)? Swap PLA -&gt; PETG (+6% cost) or ASA for outdoor parts.</string>
+    <string name="advisor_swap_petg" formatted="false">For stiffer cosmetic brackets with less stringing, PLA+ prints 20% faster; for UV outdoor durability, step up to ASA.</string>
+    <string name="advisor_swap_abs">ASA offers nearly identical strength to ABS with superior UV resistance and lower odor.</string>
+    <string name="advisor_swap_tpu">Print slowly (25-35 mm/s) on direct-drive; dry at 55°C for 6h right before printing.</string>
+    <string name="advisor_swap_asa">Enclosure at 45-55°C prevents warping; consider PETG if indoor-only to save warm-up power.</string>
+    <string name="advisor_swap_nylon" formatted="false">Print directly from an active drybox (&lt;20% RH); CF-PETG is a lower-warp alternative.</string>
+    <string name="advisor_swap_resin" formatted="false">Hollow large models with 2.5 mm drain holes to cut resin cost by 35-50%.</string>
 </resources>

@@ -42,7 +42,7 @@ data class AdvisorUiState(
     val prompt: String = "",
     val isLoading: Boolean = false,
     val response: AiAdvisorResponse? = null,
-    val error: String? = null,
+    val error: UiText? = null,
 )
 
 data class AuthUiState(

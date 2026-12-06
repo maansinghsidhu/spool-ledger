@@ -116,11 +116,17 @@ fun AddEditSpoolDialog(
         dismissButton = {
             Row {
                 if (initialSpool != null && onDelete != null) {
-                    TextButton(onClick = { onDelete(initialSpool.id) }) {
+                    TextButton(
+                        onClick = { onDelete(initialSpool.id) },
+                        modifier = Modifier.testTag(TestTags.BTN_DELETE_SPOOL),
+                    ) {
                         Text(stringResource(R.string.action_delete), color = MaterialTheme.colorScheme.error)
                     }
                 }
-                TextButton(onClick = onDismiss) { Text(stringResource(R.string.action_cancel)) }
+                TextButton(
+                    onClick = onDismiss,
+                    modifier = Modifier.testTag(TestTags.BTN_CANCEL_SPOOL_DIALOG),
+                ) { Text(stringResource(R.string.action_cancel)) }
             }
         },
     )
@@ -465,6 +471,7 @@ private fun DeductMetricsPreviewRow(
     }
 }
 
+@OptIn(ExperimentalComposeUiApi::class)
 @Composable
 fun ScaleWeightDialog(
     spool: FilamentSpool,
@@ -483,6 +490,7 @@ fun ScaleWeightDialog(
 
     AlertDialog(
         onDismissRequest = onDismiss,
+        modifier = Modifier.semantics { testTagsAsResourceId = true },
         title = { Text(stringResource(R.string.dialog_scale_title), style = MaterialTheme.typography.titleLarge) },
         text = {
             Column(
@@ -500,7 +508,7 @@ fun ScaleWeightDialog(
                     label = { Text(stringResource(R.string.dialog_scale_label_gross)) },
                     singleLine = true,
                     keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Number),
-                    modifier = Modifier.fillMaxWidth(),
+                    modifier = Modifier.fillMaxWidth().testTag(TestTags.INPUT_SCALE_GROSS),
                 )
                 OutlinedTextField(
                     value = tareText,
@@ -508,7 +516,7 @@ fun ScaleWeightDialog(
                     label = { Text(stringResource(R.string.dialog_scale_label_tare)) },
                     singleLine = true,
                     keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Number),
-                    modifier = Modifier.fillMaxWidth(),
+                    modifier = Modifier.fillMaxWidth().testTag(TestTags.INPUT_SCALE_TARE),
                 )
                 Row(
                     modifier = Modifier.fillMaxWidth(),
@@ -528,7 +536,10 @@ fun ScaleWeightDialog(
             }
         },
         confirmButton = {
-            Button(onClick = { onApply(netGrams) }) {
+            Button(
+                onClick = { onApply(netGrams) },
+                modifier = Modifier.testTag(TestTags.BTN_APPLY_SCALE),
+            ) {
                 Text(stringResource(R.string.dialog_scale_btn_apply))
             }
         },

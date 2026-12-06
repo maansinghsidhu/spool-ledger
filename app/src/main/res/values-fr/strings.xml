@@ -454,4 +454,26 @@
     <string name="advisor_engine_on_device">Conseiller filament intelligent local</string>
     <string name="advisor_engine_gemini">Conseiller intelligent Gemini 2.5 Flash</string>
     <string name="advisor_label_on_device">Conseiller intelligent local</string>
+
+    <!-- AI Advisor Localized Output -->
+    <string name="advisor_headline_format">%1$s — Audit prix &amp; filament (%2$s)</string>
+    <string name="advisor_margin_hobby">Mode loisir à prix coûtant ($%1$s base). Activez le mode Commercial pour protéger marge et frais.</string>
+    <string name="advisor_margin_thin">Marge faible (%1$s%%). Visez 35-45%% pour absorber les échecs d\'impression et l\'usure de buse.</string>
+    <string name="advisor_margin_moderate">Marge modérée (%1$s%%, $%2$s/u). Sain pour des séries B2B récurrentes.</string>
+    <string name="advisor_margin_strong">Forte marge commerciale (%1$s%%, $%2$s/u). Couvre largement l\'amortissement et les frais.</string>
+    <string name="advisor_rec_failure_buffer" formatted="false">Montez la marge d\'échec à au moins 10-12% pour les impressions hautes ou de nuit.</string>
+    <string name="advisor_rec_heavy_print">Impression lourde (%1$d g) : vérifiez le poids restant sur la bobine avant de lancer.</string>
+    <string name="advisor_rec_low_spools">Alerte filament bas (&lt;200 g) sur : %1$s. Prévoyez un réassort ou activez le capteur de fin.</string>
+    <string name="advisor_rec_humid_spools">%1$d bobine(s) dépassent l\'humidité sûre — séchez avant production pour éviter le stringing.</string>
+    <string name="advisor_rec_user_prompt">Note prise en compte : « %1$s » — privilégiez des parois régulières.</string>
+    <string name="advisor_rec_balanced">Les ratios sont équilibrés. Proposez des tarifs par lots de 5+ pièces pour optimiser le plateau.</string>
+    <string name="advisor_drying_resin">Résine : stockez à l\'abri des UV à 20-25°C, mélangez doucement et post-polymérisez selon la fiche.</string>
+    <string name="advisor_drying_fdm">%1$s : séchez à %2$d°C pendant %3$dh ; stockez sous %4$d%% HR avec silice fraîche.</string>
+    <string name="advisor_swap_pla" formatted="false">Besoin de tenue chaleur/UV (&gt;55°C) ? Passez de PLA à PETG (+6%) ou ASA pour l\'extérieur.</string>
+    <string name="advisor_swap_petg" formatted="false">Pour des supports plus rigides sans fils, le PLA+ imprime 20% plus vite ; pour les UV, passez à l\'ASA.</string>
+    <string name="advisor_swap_abs">L\'ASA offre une solidité quasi identique à l\'ABS avec une meilleure tenue UV et moins d\'odeur.</string>
+    <string name="advisor_swap_tpu">Imprimez lentement (25-35 mm/s) en direct-drive ; séchez à 55°C pendant 6h juste avant.</string>
+    <string name="advisor_swap_asa">Une enceinte à 45-55°C évite le gauchissement ; utilisez du PETG en intérieur pour économiser l\'énergie.</string>
+    <string name="advisor_swap_nylon" formatted="false">Imprimez depuis une drybox active (&lt;20% HR) ; le CF-PETG est une alternative à faible retrait.</string>
+    <string name="advisor_swap_resin" formatted="false">Évidez les grands modèles avec des trous de 2.5 mm pour réduire le coût résine de 35-50%.</string>
 </resources>

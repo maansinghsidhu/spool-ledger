@@ -3,6 +3,8 @@ package io.appfactory.spoolledger
 import android.app.Activity
 import android.content.Context
 import androidx.compose.ui.test.assertIsDisplayed
+import androidx.compose.ui.test.hasScrollAction
+import androidx.compose.ui.test.hasTestTag
 import androidx.compose.ui.test.junit4.createComposeRule
 import androidx.compose.ui.test.onAllNodesWithTag
 import androidx.compose.ui.test.onAllNodesWithText
@@ -10,6 +12,9 @@ import androidx.compose.ui.test.onNodeWithTag
 import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.performClick
 import androidx.compose.ui.test.performScrollTo
+import androidx.compose.ui.test.performScrollToNode
+import androidx.compose.ui.test.performTextClearance
+import androidx.compose.ui.test.performTextInput
 import androidx.datastore.preferences.core.PreferenceDataStoreFactory
 import androidx.room.Room
 import androidx.test.core.app.ApplicationProvider
@@ -196,6 +201,84 @@ class AppRootUiTest {
 
         composeRule.onNodeWithTag(TestTags.AI_ADVISOR_RESULT).assertIsDisplayed()
         composeRule.onNodeWithText("Pricing & Filament Audit", substring = true).assertIsDisplayed()
+    }
+
+    @Test
+    fun appRoot_exercisesVaultScaleEditDeleteAndQuoteAndDryingFlows() {
+        val viewModel = createViewModel()
+        composeRule.setContent {
+            SpoolLedgerTheme {
+                AppRoot(viewModel = viewModel)
+            }
+        }
+
+        composeRule.waitUntil(timeoutMillis = 8_000L) {
+            ShadowLooper.idleMainLooper()
+            composeRule.onAllNodesWithText("PLA Prusa Orange").fetchSemanticsNodes().isNotEmpty()
+        }
+
+        // Dismiss onboarding welcome card
+        composeRule.onNodeWithTag(TestTags.BTN_DISMISS_ONBOARDING).performClick()
+        composeRule.waitForIdle()
+
+        // Scale weight updates remaining grams in Room
+        composeRule.onNodeWithTag(TestTags.BTN_SCALE_FIRST).performClick()
+        composeRule.waitForIdle()
+        composeRule.onNodeWithTag(TestTags.INPUT_SCALE_GROSS).performTextClearance()
+        composeRule.onNodeWithTag(TestTags.INPUT_SCALE_GROSS).performTextInput("701")
+        composeRule.onNodeWithTag(TestTags.BTN_APPLY_SCALE).performClick()
+        composeRule.waitUntil(timeoutMillis = 5_000L) {
+            ShadowLooper.idleMainLooper()
+            viewModel.uiState.value.spools.firstOrNull()?.remainingGrams == 500.0
+        }
+
+        // Edit and delete a newly added spool
+        composeRule.onNodeWithTag(TestTags.FAB_ADD_SPOOL).performClick()
+        composeRule.waitForIdle()
+        composeRule.onNodeWithTag(TestTags.INPUT_SPOOL_BRAND).performTextInput("Polymaker")
+        composeRule.onNodeWithTag(TestTags.INPUT_SPOOL_NAME).performTextInput("Temp Test Spool")
+        composeRule.onNodeWithTag(TestTags.BTN_SAVE_SPOOL).performClick()
+        composeRule.waitUntil(timeoutMillis = 5_000L) {
+            ShadowLooper.idleMainLooper()
+            viewModel.uiState.value.spools.any { it.name == "Temp Test Spool" }
+        }
+        composeRule.onNodeWithTag(TestTags.BTN_EDIT_FIRST).performClick()
+        composeRule.waitForIdle()
+        composeRule.onNodeWithTag(TestTags.BTN_DELETE_SPOOL).performClick()
+        composeRule.waitUntil(timeoutMillis = 5_000L) {
+            ShadowLooper.idleMainLooper()
+            viewModel.uiState.value.spools.none { it.name == "Temp Test Spool" }
+        }
+
+        // Enable Pro and log drying + commercial quote save & delete
+        composeRule.onNodeWithTag(TestTags.NAV_SETTINGS).performClick()
+        composeRule.waitForIdle()
+        composeRule.onNode(hasScrollAction()).performScrollToNode(hasTestTag(TestTags.BTN_TOGGLE_DEV_SECTION))
+        composeRule.onNodeWithTag(TestTags.BTN_TOGGLE_DEV_SECTION).performClick()
+        composeRule.onNode(hasScrollAction()).performScrollToNode(hasTestTag(TestTags.TOGGLE_TIER_PRO))
+        composeRule.onNodeWithTag(TestTags.TOGGLE_TIER_PRO).performClick()
+        composeRule.waitUntil(timeoutMillis = 5_000L) {
+            ShadowLooper.idleMainLooper()
+            viewModel.uiState.value.isPro
+        }
+
+        composeRule.onNodeWithTag(TestTags.NAV_DRY_AI).performClick()
+        composeRule.waitForIdle()
+        composeRule.onNodeWithTag(TestTags.BTN_LOG_DRY_FIRST).performClick()
+        composeRule.waitForIdle()
+        composeRule.onNodeWithTag(TestTags.BTN_SAVE_DRYING).performClick()
+        composeRule.waitUntil(timeoutMillis = 5_000L) {
+            ShadowLooper.idleMainLooper()
+            viewModel.uiState.value.recentDryingLogs.isNotEmpty()
+        }
+
+        composeRule.onNodeWithTag(TestTags.NAV_QUOTE).performClick()
+        composeRule.waitForIdle()
+        composeRule.onNodeWithTag(TestTags.BTN_SAVE_QUOTE).performClick()
+        composeRule.waitUntil(timeoutMillis = 5_000L) {
+            ShadowLooper.idleMainLooper()
+            viewModel.uiState.value.recentQuotes.size >= 2
+        }
     }
 
     @Test

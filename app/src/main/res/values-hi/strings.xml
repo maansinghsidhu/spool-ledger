@@ -454,4 +454,26 @@
     <string name="advisor_engine_on_device">ऑन-डिवाइस स्मार्ट फिलामेंट सलाहकार</string>
     <string name="advisor_engine_gemini">Gemini 2.5 Flash स्मार्ट सलाहकार</string>
     <string name="advisor_label_on_device">ऑन-डिवाइस स्मार्ट सलाहकार</string>
+
+    <!-- AI Advisor Localized Output -->
+    <string name="advisor_headline_format">%1$s — %2$s मूल्य और फ़िलामेंट ऑडिट</string>
+    <string name="advisor_margin_hobby">लागत-आधारित हॉबी मोड ($%1$s आधार लागत)। मार्जिन और शुल्क सुरक्षित रखने के लिए कमर्शियल कोट मोड चालू करें।</string>
+    <string name="advisor_margin_thin">कम मार्जिन (%1$s%%)। विफल प्रिंट और नोज़ल घिसाव संभालने के लिए लक्ष्य मार्जिन 35-45%% रखें।</string>
+    <string name="advisor_margin_moderate">संतुलित मार्जिन (%1$s%%, $%2$s/यूनिट)। दोहराए जाने वाले B2B बैच के लिए उपयुक्त।</string>
+    <string name="advisor_margin_strong">मजबूत कमर्शियल मार्जिन (%1$s%%, $%2$s/यूनिट)। कीमत डेप्रिसिएशन और प्लेटफॉर्म शुल्क आराम से कवर करती है।</string>
+    <string name="advisor_rec_failure_buffer" formatted="false">रात भर या ऊंचे प्रिंट के लिए फेलियर बफ़र कम से कम 10-12% रखें।</string>
+    <string name="advisor_rec_heavy_print">भारी प्रिंट (%1$d g): शुरू करने से पहले स्पूल का शेष वजन जांचें।</string>
+    <string name="advisor_rec_low_spools">कम फ़िलामेंट चेतावनी (&lt;200 g): %1$s। रीऑर्डर करें या रनआउट सेंसर चालू करें।</string>
+    <string name="advisor_rec_humid_spools">%1$d स्पूल सुरक्षित नमी से ऊपर हैं — स्ट्रिंगिंग से बचने के लिए ग्राहक प्रिंट से पहले सुखाएं।</string>
+    <string name="advisor_rec_user_prompt">नोट शामिल: "%1$s" — समान वॉल मोटाई को प्राथमिकता दें।</string>
+    <string name="advisor_rec_balanced">कोट अनुपात संतुलित हैं। बेड उपयोग बढ़ाने के लिए 5+ यूनिट बैच मूल्य तय करें।</string>
+    <string name="advisor_drying_resin">रेज़िन: 20-25°C पर UV-सुरक्षित रखें, डालने से पहले धीरे मिलाएं और निर्देश अनुसार पोस्ट-क्योर करें।</string>
+    <string name="advisor_drying_fdm">%1$s: %2$d°C पर %3$dघं सुखाएं; ताज़ा सिलिका के साथ %4$d%% RH से कम पर रखें।</string>
+    <string name="advisor_swap_pla" formatted="false">गर्मी/UV सुरक्षा (&gt;55°C) चाहिए? बाहरी हिस्सों के लिए PLA -&gt; PETG (+6% लागत) या ASA चुनें।</string>
+    <string name="advisor_swap_petg" formatted="false">कम स्ट्रिंगिंग और सख्त ब्रैकेट के लिए PLA+ 20% तेज़ प्रिंट होता है; आउटडोर UV के लिए ASA लें।</string>
+    <string name="advisor_swap_abs">ASA, ABS जैसी मज़बूती देता है लेकिन बेहतर UV प्रतिरोध और कम गंध के साथ।</string>
+    <string name="advisor_swap_tpu">डायरेक्ट-ड्राइव पर धीमे (25-35 mm/s) प्रिंट करें; प्रिंट से पहले 55°C पर 6घं सुखाएं।</string>
+    <string name="advisor_swap_asa">45-55°C एनक्लोज़र वॉर्पिंग रोकता है; इनडोर उपयोग में बिजली बचाने के लिए PETG चुनें।</string>
+    <string name="advisor_swap_nylon" formatted="false">सक्रिय ड्रायबॉक्स (&lt;20% RH) से सीधे प्रिंट करें; कम वॉर्प विकल्प के लिए CF-PETG आज़माएं।</string>
+    <string name="advisor_swap_resin" formatted="false">रेज़िन लागत 35-50% घटाने के लिए बड़े मॉडल में 2.5 mm ड्रेन होल के साथ खोखला करें।</string>
 </resources>

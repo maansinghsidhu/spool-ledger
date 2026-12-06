@@ -265,6 +265,7 @@ fun ReauthenticateForDeleteDialog(
     )
 }
 
+@OptIn(ExperimentalComposeUiApi::class)
 @Composable
 fun ClearCacheConfirmDialog(
     onDismiss: () -> Unit,
@@ -272,6 +273,7 @@ fun ClearCacheConfirmDialog(
 ) {
     AlertDialog(
         onDismissRequest = onDismiss,
+        modifier = Modifier.semantics { testTagsAsResourceId = true },
         title = {
             Text(
                 stringResource(R.string.dialog_clear_cache_title),
@@ -287,7 +289,10 @@ fun ClearCacheConfirmDialog(
             }
         },
         confirmButton = {
-            Button(onClick = onConfirm) { Text(stringResource(R.string.settings_btn_clear_cache)) }
+            Button(
+                onClick = onConfirm,
+                modifier = Modifier.testTag(TestTags.BTN_CONFIRM_CLEAR_CACHE),
+            ) { Text(stringResource(R.string.settings_btn_clear_cache)) }
         },
         dismissButton = {
             TextButton(onClick = onDismiss) { Text(stringResource(R.string.action_cancel)) }
@@ -367,7 +372,10 @@ private fun ScrollableDocumentDialog(
             }
         },
         confirmButton = {
-            TextButton(onClick = onDismiss) { Text(stringResource(R.string.action_close)) }
+            TextButton(
+                onClick = onDismiss,
+                modifier = Modifier.testTag(TestTags.BTN_CLOSE_DOC_DIALOG),
+            ) { Text(stringResource(R.string.action_close)) }
         },
     )
 }

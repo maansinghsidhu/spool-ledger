@@ -3,7 +3,14 @@ package io.appfactory.spoolledger
 import android.content.Context
 import android.view.View
 import androidx.test.core.app.ApplicationProvider
+import io.appfactory.spoolledger.domain.AiAdvisorRequest
+import io.appfactory.spoolledger.domain.FilamentMaterial
+import io.appfactory.spoolledger.domain.OfflineFilamentAdvisorEngine
+import io.appfactory.spoolledger.domain.PrintCostEngine
+import io.appfactory.spoolledger.domain.PrintCostInput
+import io.appfactory.spoolledger.domain.SpoolAllocation
 import io.appfactory.spoolledger.platform.AppLocaleManager
+import io.appfactory.spoolledger.platform.ContextAdvisorStrings
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
 import org.junit.Assert.assertNotEquals
@@ -62,6 +69,41 @@ class LocalizationTest {
             assertFalse("Blank nav_settings for ${locale.languageTag}", settingsTitle.isBlank())
             assertFalse("Blank settings_language_title for ${locale.languageTag}", langTitle.isBlank())
             assertNotEquals("Untranslated nav_settings for ${locale.languageTag}", enSettings, settingsTitle)
+
+            val advice =
+                OfflineFilamentAdvisorEngine.analyze(
+                    request =
+                    AiAdvisorRequest(
+                        jobName = "Test Bracket",
+                        breakdown =
+                        PrintCostEngine.calculate(
+                            PrintCostInput(
+                                allocations =
+                                listOf(
+                                    SpoolAllocation(
+                                        spoolName = "PLA",
+                                        material = FilamentMaterial.PLA,
+                                        gramsUsed = 180.0,
+                                        costPerKg = 25.0,
+                                    ),
+                                ),
+                                printDurationHours = 2.0,
+                                commercialMode = true,
+                                profitMarginPercent = 40.0,
+                            ),
+                        ),
+                        commercialMode = true,
+                        spools = emptyList(),
+                        selectedMaterial = FilamentMaterial.PETG,
+                        userPrompt = "Outdoor",
+                    ),
+                    engineLabel = localized.getString(R.string.advisor_label_on_device),
+                    strings = ContextAdvisorStrings(localized),
+                )
+            assertFalse("Blank advisor headline for ${locale.languageTag}", advice.headline.isBlank())
+            assertFalse("Blank advisor margin for ${locale.languageTag}", advice.marginVerdict.isBlank())
+            assertFalse("Blank advisor drying for ${locale.languageTag}", advice.dryingGuidance.isBlank())
+            assertFalse("Blank advisor swap for ${locale.languageTag}", advice.materialSwapTip.isBlank())
         }
     }
 }

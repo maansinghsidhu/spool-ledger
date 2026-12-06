@@ -10,12 +10,117 @@ appId: io.appfactory.spoolledger
 - extendedWaitUntil:
     visible: "SpoolLedger"
     timeout: 15000
+
 - tapOn:
     id: "nav_settings"
 - extendedWaitUntil:
     visible: "Subscription & Plan"
     timeout: 8000
-- takeScreenshot: "08-settings-hub"
+- takeScreenshot: "maestro-artifacts/buttons/30_settings_top"
+
+# Theme chips & Preference switches
+- scrollUntilVisible:
+    element:
+      id: "chip_theme_dark"
+    direction: DOWN
+- tapOn:
+    id: "chip_theme_dark"
+- waitForAnimationToEnd
+- takeScreenshot: "maestro-artifacts/buttons/31_settings_theme_dark"
+
+- tapOn:
+    id: "chip_theme_light"
+- waitForAnimationToEnd
+- takeScreenshot: "maestro-artifacts/buttons/32_settings_theme_light"
+
+- tapOn:
+    id: "chip_theme_system"
+- tapOn:
+    id: "switch_dynamic_color"
+- tapOn:
+    id: "switch_haptics"
+- takeScreenshot: "maestro-artifacts/buttons/33_settings_switches"
+
+# Language Picker dialog
+- scrollUntilVisible:
+    element:
+      id: "card_language_picker"
+    direction: DOWN
+- tapOn:
+    id: "card_language_picker"
+- extendedWaitUntil:
+    visible: "Choose Language"
+    timeout: 5000
+- takeScreenshot: "maestro-artifacts/buttons/34_settings_language_dialog"
+- tapOn:
+    id: "btn_cancel_language"
+
+# Workshop Defaults save
+- scrollUntilVisible:
+    element:
+      id: "btn_save_workshop_defaults"
+    direction: DOWN
+- tapOn:
+    id: "btn_save_workshop_defaults"
+- extendedWaitUntil:
+    visible: "Workshop defaults updated"
+    timeout: 5000
+- takeScreenshot: "maestro-artifacts/buttons/35_settings_workshop_saved"
+
+# Import JSON dialog + Export JSON/CSV + Clear Cache
+- scrollUntilVisible:
+    element:
+      id: "btn_import_json"
+    direction: DOWN
+- tapOn:
+    id: "btn_import_json"
+- extendedWaitUntil:
+    visible: "Paste JSON Backup"
+    timeout: 5000
+- takeScreenshot: "maestro-artifacts/buttons/36_settings_import_dialog"
+- tapOn: "Cancel"
+
+- tapOn:
+    id: "btn_export_json"
+- waitForAnimationToEnd
+- runFlow:
+    when:
+      notVisible:
+        id: "nav_settings"
+    commands:
+      - pressKey: back
+- extendedWaitUntil:
+    visible:
+      id: "nav_settings"
+    timeout: 5000
+
+- tapOn:
+    id: "btn_export_csv"
+- waitForAnimationToEnd
+- runFlow:
+    when:
+      notVisible:
+        id: "nav_settings"
+    commands:
+      - pressKey: back
+- extendedWaitUntil:
+    visible:
+      id: "nav_settings"
+    timeout: 5000
+
+- tapOn:
+    id: "btn_clear_cache"
+- extendedWaitUntil:
+    visible: "Clear Local Cache?"
+    timeout: 5000
+- tapOn:
+    id: "btn_confirm_clear_cache"
+- extendedWaitUntil:
+    visible: "Cleared cached data"
+    timeout: 5000
+- takeScreenshot: "maestro-artifacts/buttons/37_settings_cache_cleared"
+
+# Legal dialogs (Privacy Policy, Terms of Service, Open-Source Licenses)
 - scrollUntilVisible:
     element:
       id: "btn_privacy_policy"
@@ -25,7 +130,48 @@ appId: io.appfactory.spoolledger
 - extendedWaitUntil:
     visible: "Privacy Policy"
     timeout: 5000
-- tapOn: "Close"
+- takeScreenshot: "maestro-artifacts/buttons/38_settings_privacy_dialog"
+- tapOn:
+    id: "btn_close_doc_dialog"
+
+- tapOn:
+    id: "btn_terms_of_service"
+- extendedWaitUntil:
+    visible: "Terms of Service"
+    timeout: 5000
+- takeScreenshot: "maestro-artifacts/buttons/39_settings_terms_dialog"
+- tapOn:
+    id: "btn_close_doc_dialog"
+
+- scrollUntilVisible:
+    element:
+      id: "btn_licenses"
+    direction: DOWN
+- tapOn:
+    id: "btn_licenses"
+- extendedWaitUntil:
+    visible: "Open-Source Licenses"
+    timeout: 5000
+- takeScreenshot: "maestro-artifacts/buttons/40_settings_licenses_dialog"
+- tapOn:
+    id: "btn_close_doc_dialog"
+
+# Share app button
+- tapOn:
+    id: "btn_share_app"
+- waitForAnimationToEnd
+- runFlow:
+    when:
+      notVisible:
+        id: "nav_settings"
+    commands:
+      - pressKey: back
+- extendedWaitUntil:
+    visible:
+      id: "nav_settings"
+    timeout: 5000
+
+# Developer & Preview Options -> Pro Preview & Free Bench toggles
 - scrollUntilVisible:
     element:
       id: "btn_toggle_dev_section"
@@ -41,4 +187,11 @@ appId: io.appfactory.spoolledger
 - extendedWaitUntil:
     visible: "PRO"
     timeout: 5000
-- takeScreenshot: "09-settings-dev-preview"
+- takeScreenshot: "maestro-artifacts/buttons/41_settings_dev_pro"
+
+- tapOn:
+    id: "toggle_tier_free"
+- extendedWaitUntil:
+    visible: "Switched to Free Bench"
+    timeout: 5000
+- takeScreenshot: "maestro-artifacts/buttons/42_settings_dev_free"

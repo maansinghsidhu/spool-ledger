@@ -454,4 +454,26 @@
     <string name="advisor_engine_on_device">Lokaler smarter Filament-Berater</string>
     <string name="advisor_engine_gemini">Gemini 2.5 Flash Berater</string>
     <string name="advisor_label_on_device">Lokaler smarter Berater</string>
+
+    <!-- AI Advisor Localized Output -->
+    <string name="advisor_headline_format">%1$s — Preis- &amp; Filament-Audit (%2$s)</string>
+    <string name="advisor_margin_hobby">Selbstkosten-Hobbymodus ($%1$s Basis). Aktiviere Gewerbe-Modus für Marge &amp; Plattformgebühren.</string>
+    <string name="advisor_margin_thin">Geringe Marge (%1$s%%). Erhöhe Zielmarge auf 35-45%% für Fehldrucke und Düsenverschleiß.</string>
+    <string name="advisor_margin_moderate">Solide Marge (%1$s%%, $%2$s/Stk.). Gut geeignet für wiederkehrende B2B-Serien.</string>
+    <string name="advisor_margin_strong">Starke Gewerbemarge (%1$s%%, $%2$s/Stk.). Deckt Abschreibung und Gebühren komfortabel.</string>
+    <string name="advisor_rec_failure_buffer" formatted="false">Erhöhe Ausschuss-Puffer auf mindestens 10-12% für hohe oder Übernacht-Drucke.</string>
+    <string name="advisor_rec_heavy_print">Schwerer Druck (%1$d g): Restgewicht der Spule vor dem Start prüfen.</string>
+    <string name="advisor_rec_low_spools">Wenig Filament (&lt;200 g) bei: %1$s. Nachbestellen oder Runout-Sensor aktivieren.</string>
+    <string name="advisor_rec_humid_spools">%1$d Spule(n) über sicherer Feuchte — vor Kundendrucken trocknen gegen Stringing.</string>
+    <string name="advisor_rec_user_prompt">Hinweis berücksichtigt: „%1$s“ — auf gleichmäßige Wandstärke achten.</string>
+    <string name="advisor_rec_balanced">Kalkulation ausgewogen. Staffelpreise ab 5+ Stück verbessern die Bettauslastung.</string>
+    <string name="advisor_drying_resin">Resin: UV-geschützt bei 20-25°C lagern, vor dem Gießen sanft mischen und nachhärten.</string>
+    <string name="advisor_drying_fdm">%1$s: bei %2$d°C für %3$dh trocknen; unter %4$d%% RF mit frischem Silika lagern.</string>
+    <string name="advisor_swap_pla" formatted="false">Hitze-/UV-Schutz (&gt;55°C) nötig? Wechsel PLA -&gt; PETG (+6% Kosten) oder ASA für draußen.</string>
+    <string name="advisor_swap_petg" formatted="false">Für steifere Halter ohne Fäden druckt PLA+ 20% schneller; für UV im Freien ASA wählen.</string>
+    <string name="advisor_swap_abs">ASA bietet ähnliche Festigkeit wie ABS bei besserer UV-Beständigkeit und weniger Geruch.</string>
+    <string name="advisor_swap_tpu">Langsam (25-35 mm/s) mit Direct-Drive drucken; direkt vorher 6h bei 55°C trocknen.</string>
+    <string name="advisor_swap_asa">Bauraum auf 45-55°C vermeidet Warping; innen spart PETG Aufheizenergie.</string>
+    <string name="advisor_swap_nylon" formatted="false">Direkt aus aktiver Trockenbox (&lt;20% RF) drucken; CF-PETG verzieht sich deutlich weniger.</string>
+    <string name="advisor_swap_resin" formatted="false">Große Modelle mit 2,5-mm-Ablaufbohrungen aushöhlen spart 35-50% Resinkosten.</string>
 </resources>

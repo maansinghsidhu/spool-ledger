@@ -23,7 +23,8 @@ sealed interface UiText {
                 if (formatArgs.isEmpty()) {
                     context.getString(resId)
                 } else {
-                    context.getString(resId, *formatArgs.toTypedArray())
+                    val resolved = formatArgs.map { if (it is UiText) it.asString(context) else it }.toTypedArray()
+                    context.getString(resId, *resolved)
                 }
         }
 
@@ -36,7 +37,8 @@ sealed interface UiText {
                 if (formatArgs.isEmpty()) {
                     stringResource(resId)
                 } else {
-                    stringResource(resId, *formatArgs.toTypedArray())
+                    val resolved = formatArgs.map { if (it is UiText) it.asString() else it }.toTypedArray()
+                    stringResource(resId, *resolved)
                 }
         }
 }

@@ -454,4 +454,26 @@
     <string name="advisor_engine_on_device">Penasihat Filamen Cerdas Lokal</string>
     <string name="advisor_engine_gemini">Penasihat Cerdas Gemini 2.5 Flash</string>
     <string name="advisor_label_on_device">Penasihat Cerdas Lokal</string>
+
+    <!-- AI Advisor Localized Output -->
+    <string name="advisor_headline_format">%1$s — Audit Harga &amp; Filamen %2$s</string>
+    <string name="advisor_margin_hobby">Mode hobi biaya pokok ($%1$s biaya dasar). Aktifkan mode Penawaran Komersial untuk menjaga margin &amp; biaya platform.</string>
+    <string name="advisor_margin_thin">Margin tipis (%1$s%%). Naikkan target margin ke 35-45%% untuk menutup gagal cetak &amp; aus nozzle.</string>
+    <string name="advisor_margin_moderate">Margin moderat (%1$s%%, $%2$s/unit). Sehat untuk pesanan batch B2B berulang.</string>
+    <string name="advisor_margin_strong">Margin komersial kuat (%1$s%%, $%2$s/unit). Harga menutup depresiasi &amp; biaya platform dengan aman.</string>
+    <string name="advisor_rec_failure_buffer" formatted="false">Naikkan cadangan gagal minimal 10-12% untuk cetak semalaman atau tinggi.</string>
+    <string name="advisor_rec_heavy_print">Cetakan berat (%1$d g): pastikan sisa berat gulungan cukup sebelum mulai.</string>
+    <string name="advisor_rec_low_spools">Peringatan filamen menipis (&lt;200 g) pada: %1$s. Jadwalkan pemesanan ulang atau aktifkan sensor habis.</string>
+    <string name="advisor_rec_humid_spools">%1$d gulungan melebihi batas lembap aman — keringkan sebelum cetak pesanan agar tidak berserabut.</string>
+    <string name="advisor_rec_user_prompt">Catatan dipertimbangkan: "%1$s" — utamakan ketebalan dinding yang konsisten.</string>
+    <string name="advisor_rec_balanced">Rasio penawaran seimbang. Tetapkan harga grosir 5+ unit untuk maksimalkan bed.</string>
+    <string name="advisor_drying_resin">Resin: simpan terlindung UV pada 20-25°C, aduk perlahan sebelum tuang, lalu post-cure sesuai panduan.</string>
+    <string name="advisor_drying_fdm">%1$s: keringkan pada %2$d°C selama %3$dj; simpan di bawah %4$d%% RH dengan silika gel baru.</string>
+    <string name="advisor_swap_pla" formatted="false">Butuh tahan panas/UV (&gt;55°C)? Ganti PLA -&gt; PETG (+6% biaya) atau ASA untuk luar ruangan.</string>
+    <string name="advisor_swap_petg" formatted="false">Untuk braket lebih kaku tanpa serabut, PLA+ 20% lebih cepat; untuk UV luar ruang, naik ke ASA.</string>
+    <string name="advisor_swap_abs">ASA menawarkan kekuatan setara ABS dengan ketahanan UV lebih baik dan bau lebih ringan.</string>
+    <string name="advisor_swap_tpu">Cetak perlahan (25-35 mm/s) di direct-drive; keringkan 55°C selama 6j tepat sebelum cetak.</string>
+    <string name="advisor_swap_asa">Ruang tertutup 45-55°C mencegah melengkung; pakai PETG jika hanya di dalam ruang untuk hemat listrik.</string>
+    <string name="advisor_swap_nylon" formatted="false">Cetak langsung dari drybox aktif (&lt;20% RH); CF-PETG adalah alternatif dengan lengkungan lebih minim.</string>
+    <string name="advisor_swap_resin" formatted="false">Kosongkan model besar dengan lubang kuras 2.5 mm untuk memangkas biaya resin 35-50%.</string>
 </resources>

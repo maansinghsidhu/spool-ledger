@@ -142,7 +142,7 @@ private fun RecentPrintJobRow(
             horizontalArrangement = Arrangement.SpaceBetween,
             verticalAlignment = Alignment.CenterVertically,
         ) {
-            Column(modifier = Modifier.weight(1f)) {
+            Column(modifier = Modifier.weight(1f).padding(end = 8.dp)) {
                 Text(
                     text = jobName,
                     style = MaterialTheme.typography.titleSmall,
@@ -238,6 +238,7 @@ private fun MaterialFilterBar(
                 selected = selected == null,
                 onClick = { onSelect(null) },
                 label = { Text(stringResource(R.string.vault_filter_all)) },
+                modifier = Modifier.testTag(TestTags.CHIP_FILTER_ALL),
             )
         }
         items(FilamentMaterial.entries, key = { it.name }) { mat ->
@@ -245,6 +246,7 @@ private fun MaterialFilterBar(
                 selected = selected == mat,
                 onClick = { onSelect(if (selected == mat) null else mat) },
                 label = { Text(stringResource(mat.displayNameRes)) },
+                modifier = Modifier.testTag("chip_filter_${mat.name.lowercase()}"),
             )
         }
     }
@@ -296,7 +298,10 @@ private fun SpoolVaultCard(
                             overflow = TextOverflow.Ellipsis,
                             modifier = Modifier.weight(1f),
                         )
-                        IconButton(onClick = onEdit) {
+                        IconButton(
+                            onClick = onEdit,
+                            modifier = if (isFirstCard) Modifier.testTag(TestTags.BTN_EDIT_FIRST) else Modifier,
+                        ) {
                             Icon(Icons.Outlined.Edit, contentDescription = editLabel)
                         }
                     }
@@ -345,7 +350,10 @@ private fun SpoolCardActionsRow(
         }
         OutlinedButton(
             onClick = onScale,
-            modifier = Modifier.weight(1f),
+            modifier =
+            Modifier
+                .weight(1f)
+                .then(if (isFirstCard) Modifier.testTag(TestTags.BTN_SCALE_FIRST) else Modifier),
         ) {
             Icon(Icons.Outlined.Scale, contentDescription = null)
             Spacer(Modifier.padding(horizontal = 3.dp))
@@ -409,7 +417,10 @@ private fun EmptyVaultCard(onAddSpoolClick: () -> Unit) {
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
             )
             Spacer(Modifier.height(4.dp))
-            Button(onClick = onAddSpoolClick) {
+            Button(
+                onClick = onAddSpoolClick,
+                modifier = Modifier.testTag(TestTags.BTN_EMPTY_ADD_SPOOL),
+            ) {
                 Icon(Icons.Outlined.Add, contentDescription = null)
                 Spacer(Modifier.padding(horizontal = 4.dp))
                 Text(stringResource(R.string.vault_btn_add_spool))

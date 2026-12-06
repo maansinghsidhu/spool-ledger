@@ -454,4 +454,26 @@
     <string name="advisor_engine_on_device">本地智能耗材顾问</string>
     <string name="advisor_engine_gemini">Gemini 2.5 Flash 智能顾问</string>
     <string name="advisor_label_on_device">本地智能顾问</string>
+
+    <!-- AI Advisor Localized Output -->
+    <string name="advisor_headline_format">%1$s — %2$s 定价与耗材诊断</string>
+    <string name="advisor_margin_hobby">按成本爱好模式（基础成本 $%1$s）。开启商业报价模式以保障利润与平台手续费。</string>
+    <string name="advisor_margin_thin">利润率偏低（%1$s%%）。建议将目标利润率提高至 35-45%%，覆盖失败件和喷嘴损耗。</string>
+    <string name="advisor_margin_moderate">利润率适中（%1$s%%，单件净利润 $%2$s），适合重复 B2B 批量订单。</string>
+    <string name="advisor_margin_strong">商业利润率充足（%1$s%%，单件净利润 $%2$s），可轻松覆盖设备折旧和平台费用。</string>
+    <string name="advisor_rec_failure_buffer" formatted="false">通宵或高件打印建议将失败损耗缓冲提高至至少 10-12%。</string>
+    <string name="advisor_rec_heavy_print">大克重打印（%1$d g）：开打前请核对料盘剩余重量。</string>
+    <string name="advisor_rec_low_spools">低余量提醒（&lt;200 g）：%1$s。请及时补货或开启断料检测。</string>
+    <string name="advisor_rec_humid_spools">%1$d 盘耗材超出安全湿度 — 客户件开打前请先烘干，避免拉丝和层间粘结变弱。</string>
+    <string name="advisor_rec_user_prompt">已考虑备注：“%1$s”— 请优先保证壁厚一致。</string>
+    <string name="advisor_rec_balanced">当前报价比例均衡。可针对 5 件以上订单设置批量折扣以提高热床利用率。</string>
+    <string name="advisor_drying_resin">光敏树脂：20-25°C 避光保存，倒料前轻柔摇匀，并按规范二次固化。</string>
+    <string name="advisor_drying_fdm">%1$s：%2$d°C 烘干 %3$d 小时；配合新鲜硅胶干燥剂保存在 %4$d%% RH 以下。</string>
+    <string name="advisor_swap_pla" formatted="false">需要耐温/抗紫外线（&gt;55°C）？将 PLA 换为 PETG（成本 +6%）或户外用的 ASA。</string>
+    <string name="advisor_swap_petg" formatted="false">若追求更高刚性和更少拉丝，PLA+ 可提速 20%；户外耐晒场景请升级为 ASA。</string>
+    <string name="advisor_swap_abs">ASA 强度与 ABS 相近，但抗紫外线更强且气味更低。</string>
+    <string name="advisor_swap_tpu">直驱近程低速打印（25-35 mm/s）；开打前 55°C 烘干 6 小时。</string>
+    <string name="advisor_swap_asa">45-55°C 恒温封箱可防止翘边；室内件改用 PETG 可节省预热电费。</string>
+    <string name="advisor_swap_nylon" formatted="false">建议直接从主动干燥箱（&lt;20% RH）进料；CF-PETG 是翘曲更小的替代方案。</string>
+    <string name="advisor_swap_resin" formatted="false">大型模型抽壳并留 2.5 mm 排液孔，可节省 35-50% 树脂成本。</string>
 </resources>

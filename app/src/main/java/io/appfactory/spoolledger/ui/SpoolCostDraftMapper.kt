@@ -393,7 +393,9 @@ internal class SpoolDataActionExecutor(
         postStatus(
             UiText.Resource(
                 R.string.status_saved_quote,
-                listOf(draft.jobName.ifBlank { "print job" }),
+                listOf(
+                    draft.jobName.ifBlank { UiText.Resource(R.string.status_fallback_print_job) },
+                ),
             ),
         )
     }
@@ -422,7 +424,15 @@ internal class SpoolDataActionExecutor(
             },
             onFailure = { err ->
                 localState.update {
-                    it.copy(advisor = it.advisor.copy(isLoading = false, error = err.message ?: "Advisor error"))
+                    it.copy(
+                        advisor =
+                        it.advisor.copy(
+                            isLoading = false,
+                            error =
+                            err.message?.let { msg -> UiText.Dynamic(msg) }
+                                ?: UiText.Resource(R.string.err_advisor_generic),
+                        ),
+                    )
                 }
             },
         )
