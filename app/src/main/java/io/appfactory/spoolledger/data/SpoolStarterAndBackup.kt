@@ -104,8 +104,9 @@ internal fun formatSpoolsCsv(snapshot: List<FilamentSpool>): String {
 
 private fun csvEscape(raw: String): String {
     val flattened = raw.replace("\r", " ").replace("\n", " ")
+    val trimmedFirst = flattened.trimStart().firstOrNull()
     val formulaSafe =
-        if (flattened.trimStart().firstOrNull() in charArrayOf('=', '+', '-', '@', '\t')) {
+        if (trimmedFirst != null && trimmedFirst in charArrayOf('=', '+', '-', '@', '\t')) {
             "'$flattened"
         } else {
             flattened

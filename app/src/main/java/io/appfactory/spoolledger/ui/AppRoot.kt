@@ -280,19 +280,7 @@ private fun AppRootOverlayOrMain(
                     snackbarHost = { SnackbarHost(snackbarHostState) },
                     topBar = { SpoolTopBar(isPro = state.isPro) },
                     floatingActionButton = {
-                        if (currentTab == SpoolTab.VAULT) {
-                            FloatingActionButton(
-                                onClick = onAddSpool,
-                                containerColor = MaterialTheme.colorScheme.primary,
-                                contentColor = MaterialTheme.colorScheme.onPrimary,
-                                modifier = Modifier.testTag(TestTags.FAB_ADD_SPOOL),
-                            ) {
-                                Icon(
-                                    Icons.Outlined.Add,
-                                    contentDescription = stringResource(R.string.cd_add_filament_spool),
-                                )
-                            }
-                        }
+                        SpoolVaultFab(visible = currentTab == SpoolTab.VAULT, onAddSpool = onAddSpool)
                     },
                     bottomBar = { SpoolBottomNavBar(currentTab = currentTab, onSelect = onSelectTab) },
                 ) { innerPadding ->
@@ -318,6 +306,25 @@ private fun AppRootOverlayOrMain(
                 modifier = Modifier.align(Alignment.BottomCenter).navigationBarsPadding().imePadding().padding(16.dp),
             )
         }
+    }
+}
+
+@Composable
+private fun SpoolVaultFab(
+    visible: Boolean,
+    onAddSpool: () -> Unit,
+) {
+    if (!visible) return
+    FloatingActionButton(
+        onClick = onAddSpool,
+        containerColor = MaterialTheme.colorScheme.primary,
+        contentColor = MaterialTheme.colorScheme.onPrimary,
+        modifier = Modifier.testTag(TestTags.FAB_ADD_SPOOL),
+    ) {
+        Icon(
+            Icons.Outlined.Add,
+            contentDescription = stringResource(R.string.cd_add_filament_spool),
+        )
     }
 }
 
