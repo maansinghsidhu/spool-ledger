@@ -11,6 +11,7 @@ import androidx.compose.ui.test.junit4.createComposeRule
 import androidx.compose.ui.test.onNodeWithTag
 import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.performClick
+import androidx.compose.ui.test.performScrollTo
 import androidx.compose.ui.test.performScrollToNode
 import androidx.compose.ui.test.performTextInput
 import androidx.datastore.preferences.core.PreferenceDataStoreFactory
@@ -255,7 +256,8 @@ class AuthSyncAndSubscriptionTest {
         composeRule.waitForIdle()
 
         composeRule.onNode(hasScrollAction()).performScrollToNode(hasTestTag(TestTags.BTN_LICENSES))
-        composeRule.onNodeWithTag(TestTags.BTN_PRIVACY_POLICY).performScrollTo().performClick()
+        composeRule.onNode(hasScrollAction()).performScrollToNode(hasTestTag(TestTags.BTN_PRIVACY_POLICY))
+        composeRule.onNodeWithTag(TestTags.BTN_PRIVACY_POLICY).performClick()
         composeRule.waitForIdle()
         composeRule.onNodeWithTag(TestTags.BTN_PRIVACY_POLICY_WEB).performScrollTo().performClick()
 
