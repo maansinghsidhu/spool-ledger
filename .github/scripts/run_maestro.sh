@@ -15,6 +15,8 @@ fi
 maestro --version
 
 # Prevent background system ANR dialogs (e.g. Pixel Launcher) from stealing focus on CI emulators
+adb shell settings put secure show_first_crash_dialog 0 || true
+adb shell settings put global anr_show_background 0 || true
 adb shell settings put secure anr_show_background 0 || true
 adb shell am broadcast -a android.intent.action.CLOSE_SYSTEM_DIALOGS || true
 
@@ -25,6 +27,25 @@ if [ -z "$APK" ]; then
 fi
 echo "Installing $APK..."
 adb install -r "$APK"
+
+adb shell am start -W -n "${APP_ID}/io.appfactory.spoolledger.MainActivity" || true
+sleep 4
+adb shell uiautomator dump /sdcard/uidump.xml >/dev/null 2>&1 || true
+if adb shell cat /sdcard/uidump.xml 2>/dev/null | grep -qi "isn't responding"; then
+  echo "Dismissing OS ANR dialog before Maestro..."
+  COORDS=$(adb shell cat /sdcard/uidump.xml | python3 -c '
+import re, sys
+xml = sys.stdin.read()
+m = re.search(r"text=\"Close app\"[^>]*bounds=\"\[(\d+),(\d+)\]\[(\d+),(\d+)\]\"", xml)
+if m:
+    x1, y1, x2, y2 = map(int, m.groups())
+    print(f"{(x1+x2)//2} {(y1+y2)//2}")
+' || true)
+  if [ -n "$COORDS" ]; then
+    adb shell input tap $COORDS
+    sleep 2
+  fi
+fi
 
 # Clear logcat buffer before E2E run for strict 0-crash assertion
 adb logcat -c

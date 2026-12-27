@@ -476,4 +476,11 @@
     <string name="advisor_swap_asa">Cámara a 45-55°C evita deformaciones; usa PETG si es para interior y ahorra precalentamiento.</string>
     <string name="advisor_swap_nylon" formatted="false">Imprime directo desde caja seca activa (&lt;20% HR); CF-PETG es alternativa con menos warping.</string>
     <string name="advisor_swap_resin" formatted="false">Ahueca modelos grandes con orificios de drenaje de 2.5 mm para reducir el costo de resina un 35-50%.</string>
+    <string name="cta_start_intro_7d">Inicia 7 días por %1$s</string>
+    <string name="plan_intro_then_cycle">7 días por %1$s, luego %2$s</string>
+    <string name="sub_disclosure_renewal">Oferta de 7 días a %1$s, luego %2$s. Se renueva automáticamente salvo cancelación en Google Play.</string>
+    <string name="sub_disclosure_renewal_standard">Se cobra a %1$s. Renovación automática salvo cancelación en Google Play.</string>
+    <string name="sub_pending_notice">Tu compra en Google Play está pendiente de confirmación. Pro se desbloqueará automáticamente al completarse.</string>
+    <string name="cycle_short_monthly">/mes</string>
+    <string name="cycle_short_yearly">/año</string>
 </resources>

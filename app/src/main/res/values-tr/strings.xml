@@ -476,4 +476,11 @@
     <string name="advisor_swap_asa">45-55°C kapalı kabin çarpılmayı önler; iç mekânda ısıtma tasarrufu için PETG kullanın.</string>
     <string name="advisor_swap_nylon" formatted="false">Doğrudan aktif kurutucu kutudan (&lt;20% RH) basın; daha az çarpılma için CF-PETG alternatiftir.</string>
     <string name="advisor_swap_resin" formatted="false">Büyük modelleri 2.5 mm tahliye deliğiyle oyuk basmak reçine maliyetini %35-50 azaltır.</string>
+    <string name="cta_start_intro_7d">%1$s ile 7 gün başlat</string>
+    <string name="plan_intro_then_cycle">7 gün %1$s, ardından %2$s</string>
+    <string name="sub_disclosure_renewal">7 gün tanıtım %1$s, ardından %2$s. Google Play üzerinden iptal edilmedikçe otomatik yenilenir.</string>
+    <string name="sub_disclosure_renewal_standard">%1$s olarak faturalandırılır. Google Play üzerinden iptal edilmedikçe otomatik yenilenir.</string>
+    <string name="sub_pending_notice">Google Play satın alımınız onay bekliyor. Tamamlandığında Pro otomatik açılır.</string>
+    <string name="cycle_short_monthly">/ay</string>
+    <string name="cycle_short_yearly">/yıl</string>
 </resources>

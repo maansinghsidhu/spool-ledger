@@ -476,4 +476,11 @@
     <string name="advisor_swap_asa">Enclosure at 45-55°C prevents warping; consider PETG if indoor-only to save warm-up power.</string>
     <string name="advisor_swap_nylon" formatted="false">Print directly from an active drybox (&lt;20% RH); CF-PETG is a lower-warp alternative.</string>
     <string name="advisor_swap_resin" formatted="false">Hollow large models with 2.5 mm drain holes to cut resin cost by 35-50%.</string>
+    <string name="cta_start_intro_7d">Start 7 days for %1$s</string>
+    <string name="plan_intro_then_cycle">7 days for %1$s, then %2$s</string>
+    <string name="sub_disclosure_renewal">7-day intro at %1$s, then %2$s. Auto-renews unless canceled in Google Play.</string>
+    <string name="sub_disclosure_renewal_standard">Billed at %1$s. Auto-renews unless canceled anytime in Google Play.</string>
+    <string name="sub_pending_notice">Your Google Play purchase is pending confirmation. Pro unlocks automatically once completed.</string>
+    <string name="cycle_short_monthly">/mo</string>
+    <string name="cycle_short_yearly">/yr</string>
 </resources>

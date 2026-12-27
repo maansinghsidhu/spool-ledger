@@ -476,4 +476,11 @@
     <string name="advisor_swap_asa">Une enceinte à 45-55°C évite le gauchissement ; utilisez du PETG en intérieur pour économiser l\'énergie.</string>
     <string name="advisor_swap_nylon" formatted="false">Imprimez depuis une drybox active (&lt;20% HR) ; le CF-PETG est une alternative à faible retrait.</string>
     <string name="advisor_swap_resin" formatted="false">Évidez les grands modèles avec des trous de 2.5 mm pour réduire le coût résine de 35-50%.</string>
+    <string name="cta_start_intro_7d">Essayer 7 jours pour %1$s</string>
+    <string name="plan_intro_then_cycle">7 jours à %1$s, puis %2$s</string>
+    <string name="sub_disclosure_renewal">Offre de 7 jours à %1$s, puis %2$s. Renouvellement automatique sauf résiliation dans Google Play.</string>
+    <string name="sub_disclosure_renewal_standard">Facturé %1$s. Renouvellement automatique sauf résiliation dans Google Play.</string>
+    <string name="sub_pending_notice">Votre achat Google Play est en attente de confirmation. Pro se débloque automatiquement dès validation.</string>
+    <string name="cycle_short_monthly">/mois</string>
+    <string name="cycle_short_yearly">/an</string>
 </resources>

@@ -476,4 +476,11 @@
     <string name="advisor_swap_asa">Ruang tertutup 45-55°C mencegah melengkung; pakai PETG jika hanya di dalam ruang untuk hemat listrik.</string>
     <string name="advisor_swap_nylon" formatted="false">Cetak langsung dari drybox aktif (&lt;20% RH); CF-PETG adalah alternatif dengan lengkungan lebih minim.</string>
     <string name="advisor_swap_resin" formatted="false">Kosongkan model besar dengan lubang kuras 2.5 mm untuk memangkas biaya resin 35-50%.</string>
+    <string name="cta_start_intro_7d">Mulai 7 hari seharga %1$s</string>
+    <string name="plan_intro_then_cycle">7 hari %1$s, lalu %2$s</string>
+    <string name="sub_disclosure_renewal">Promo 7 hari %1$s, lalu %2$s. Diperpanjang otomatis kecuali dibatalkan di Google Play.</string>
+    <string name="sub_disclosure_renewal_standard">Ditagih %1$s. Diperpanjang otomatis kecuali dibatalkan di Google Play.</string>
+    <string name="sub_pending_notice">Pembelian Google Play Anda menunggu konfirmasi. Pro otomatis terbuka setelah selesai.</string>
+    <string name="cycle_short_monthly">/bln</string>
+    <string name="cycle_short_yearly">/thn</string>
 </resources>

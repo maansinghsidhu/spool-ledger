@@ -476,4 +476,11 @@
     <string name="advisor_swap_asa">45-55°C 챔버로 뒤틀림을 방지하세요. 실내용이면 PETG로 예열 전력을 절약할 수 있습니다.</string>
     <string name="advisor_swap_nylon" formatted="false">액티브 드라이박스(&lt;20% RH)에서 바로 급지하세요. 뒤틀림을 줄이려면 CF-PETG가 대안입니다.</string>
     <string name="advisor_swap_resin" formatted="false">대형 모델은 2.5 mm 배수 구멍을 뚫어 속을 비우면 레진 비용을 35-50% 줄일 수 있습니다.</string>
+    <string name="cta_start_intro_7d">7일 %1$s로 시작</string>
+    <string name="plan_intro_then_cycle">7일 %1$s, 이후 %2$s</string>
+    <string name="sub_disclosure_renewal">7일 체험 %1$s, 이후 %2$s. Google Play에서 취소하지 않으면 자동 갱신됩니다.</string>
+    <string name="sub_disclosure_renewal_standard">%1$s로 결제됩니다. Google Play에서 취소하지 않으면 자동 갱신됩니다.</string>
+    <string name="sub_pending_notice">Google Play 결제가 확인 대기 중입니다. 완료되면 Pro가 자동으로 활성화됩니다.</string>
+    <string name="cycle_short_monthly">/월</string>
+    <string name="cycle_short_yearly">/년</string>
 </resources>

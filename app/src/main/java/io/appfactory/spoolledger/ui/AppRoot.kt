@@ -3,8 +3,12 @@ package io.appfactory.spoolledger.ui
 import android.content.Context
 import android.content.Intent
 import androidx.activity.compose.BackHandler
+import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.ExperimentalLayoutApi
 import androidx.compose.foundation.layout.consumeWindowInsets
+import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.imePadding
+import androidx.compose.foundation.layout.navigationBarsPadding
 import androidx.compose.foundation.layout.padding
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.outlined.Add
@@ -20,6 +24,7 @@ import androidx.compose.material3.SnackbarHost
 import androidx.compose.material3.SnackbarHostState
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
@@ -27,6 +32,7 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
+import androidx.compose.ui.Alignment
 import androidx.compose.ui.ExperimentalComposeUiApi
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
@@ -35,6 +41,10 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.semantics.testTagsAsResourceId
 import androidx.compose.ui.text.style.TextOverflow
+import androidx.compose.ui.unit.dp
+import androidx.lifecycle.Lifecycle
+import androidx.lifecycle.LifecycleEventObserver
+import androidx.lifecycle.compose.LocalLifecycleOwner
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import io.appfactory.spoolledger.BuildConfig
 import io.appfactory.spoolledger.R
@@ -86,6 +96,24 @@ fun AppRoot(
     var editingSpoolId by rememberSaveable { mutableStateOf<Long?>(null) }
     var deductingSpoolId by rememberSaveable { mutableStateOf<Long?>(null) }
     var scaleSpoolId by rememberSaveable { mutableStateOf<Long?>(null) }
+
+    val lifecycleOwner = LocalLifecycleOwner.current
+    DisposableEffect(lifecycleOwner, viewModel) {
+        val observer =
+            LifecycleEventObserver { _, event ->
+                if (event == Lifecycle.Event.ON_RESUME) {
+                    viewModel.onAction(SpoolAction.RefreshEntitlements)
+                }
+            }
+        lifecycleOwner.lifecycle.addObserver(observer)
+        onDispose { lifecycleOwner.lifecycle.removeObserver(observer) }
+    }
+
+    LaunchedEffect(overlay) {
+        if (overlay == AppOverlay.SUBSCRIPTION) {
+            viewModel.onAction(SpoolAction.RefreshEntitlements)
+        }
+    }
 
     AppRootEffects(
         state = state,
@@ -209,78 +237,87 @@ private fun AppRootOverlayOrMain(
     var showSubscriptionPrivacy by rememberSaveable { mutableStateOf(false) }
     var showSubscriptionTerms by rememberSaveable { mutableStateOf(false) }
 
-    when (overlay) {
-        AppOverlay.AUTH ->
-            AuthScreen(
-                accountState = state.accountState,
-                authFlow = state.authFlow,
-                isLiveFirebaseConfigured = state.authCapabilities.isLiveFirebaseConfigured,
-                onSignInWithGoogle = { viewModel.onAction(SpoolAction.SignInWithGoogle(it)) },
-                onSignInWithEmail = { email, pw -> viewModel.onAction(SpoolAction.SignInWithEmail(email, pw)) },
-                onCreateAccountWithEmail = { name, email, pw ->
-                    viewModel.onAction(SpoolAction.CreateAccountWithEmail(name, email, pw))
-                },
-                onSendPasswordReset = { viewModel.onAction(SpoolAction.SendPasswordReset(it)) },
-                onClearMessages = { viewModel.onAction(SpoolAction.ClearAuthMessages) },
-                onContinueOffline = { onChangeOverlay(AppOverlay.NONE) },
-                modifier = modifier,
-            )
-        AppOverlay.SUBSCRIPTION -> {
-            SubscriptionScreen(
-                state = state,
-                onSetTier = { viewModel.onAction(SpoolAction.SetTier(it)) },
-                onRestorePurchases = { viewModel.onAction(SpoolAction.RestorePurchases) },
-                onManageSubscription = { openPlaySubscriptions(context, viewModel) },
-                onOpenPrivacyPolicy = { showSubscriptionPrivacy = true },
-                onOpenTerms = { showSubscriptionTerms = true },
-                onClose = { onChangeOverlay(AppOverlay.NONE) },
-                modifier = modifier,
-            )
-            if (showSubscriptionPrivacy) {
-                PrivacyPolicyDialog(
-                    onPostStatus = { viewModel.onAction(SpoolAction.PostStatus(it)) },
-                    onDismiss = { showSubscriptionPrivacy = false },
+    Box(modifier = modifier.fillMaxSize().semantics { testTagsAsResourceId = true }) {
+        when (overlay) {
+            AppOverlay.AUTH ->
+                AuthScreen(
+                    accountState = state.accountState,
+                    authFlow = state.authFlow,
+                    isLiveFirebaseConfigured = state.authCapabilities.isLiveFirebaseConfigured,
+                    onSignInWithGoogle = { viewModel.onAction(SpoolAction.SignInWithGoogle(it)) },
+                    onSignInWithEmail = { email, pw -> viewModel.onAction(SpoolAction.SignInWithEmail(email, pw)) },
+                    onCreateAccountWithEmail = { name, email, pw ->
+                        viewModel.onAction(SpoolAction.CreateAccountWithEmail(name, email, pw))
+                    },
+                    onSendPasswordReset = { viewModel.onAction(SpoolAction.SendPasswordReset(it)) },
+                    onClearMessages = { viewModel.onAction(SpoolAction.ClearAuthMessages) },
+                    onContinueOffline = { onChangeOverlay(AppOverlay.NONE) },
                 )
-            }
-            if (showSubscriptionTerms) TermsOfServiceDialog { showSubscriptionTerms = false }
-        }
-        AppOverlay.NONE ->
-            Scaffold(
-                modifier = modifier.semantics { testTagsAsResourceId = true },
-                snackbarHost = { SnackbarHost(snackbarHostState) },
-                topBar = { SpoolTopBar(isPro = state.isPro) },
-                floatingActionButton = {
-                    if (currentTab == SpoolTab.VAULT) {
-                        FloatingActionButton(
-                            onClick = onAddSpool,
-                            containerColor = MaterialTheme.colorScheme.primary,
-                            contentColor = MaterialTheme.colorScheme.onPrimary,
-                            modifier = Modifier.testTag(TestTags.FAB_ADD_SPOOL),
-                        ) {
-                            Icon(
-                                Icons.Outlined.Add,
-                                contentDescription = stringResource(R.string.cd_add_filament_spool),
-                            )
-                        }
-                    }
-                },
-                bottomBar = { SpoolBottomNavBar(currentTab = currentTab, onSelect = onSelectTab) },
-            ) { innerPadding ->
-                AppTabContent(
-                    currentTab = currentTab,
+            AppOverlay.SUBSCRIPTION -> {
+                SubscriptionScreen(
                     state = state,
-                    viewModel = viewModel,
-                    context = context,
-                    scope = scope,
-                    onOpenAuth = { onChangeOverlay(AppOverlay.AUTH) },
-                    onOpenSubscription = { onChangeOverlay(AppOverlay.SUBSCRIPTION) },
-                    onAddSpool = onAddSpool,
-                    onEditSpool = onEditSpool,
-                    onDeductSpool = onDeductSpool,
-                    onScaleSpool = onScaleSpool,
-                    modifier = Modifier.padding(innerPadding).consumeWindowInsets(innerPadding),
+                    onSelectPlan = { viewModel.onAction(SpoolAction.SelectPlan(it)) },
+                    onPurchasePlan = { plan, activity ->
+                        viewModel.onAction(SpoolAction.PurchasePlan(plan, activity))
+                    },
+                    onSetTier = { viewModel.onAction(SpoolAction.SetTier(it)) },
+                    onRestorePurchases = { viewModel.onAction(SpoolAction.RestorePurchases) },
+                    onManageSubscription = { openPlaySubscriptions(context, viewModel) },
+                    onOpenPrivacyPolicy = { showSubscriptionPrivacy = true },
+                    onOpenTerms = { showSubscriptionTerms = true },
+                    onClose = { onChangeOverlay(AppOverlay.NONE) },
                 )
+                if (showSubscriptionPrivacy) {
+                    PrivacyPolicyDialog(
+                        onPostStatus = { viewModel.onAction(SpoolAction.PostStatus(it)) },
+                        onDismiss = { showSubscriptionPrivacy = false },
+                    )
+                }
+                if (showSubscriptionTerms) TermsOfServiceDialog { showSubscriptionTerms = false }
             }
+            AppOverlay.NONE ->
+                Scaffold(
+                    snackbarHost = { SnackbarHost(snackbarHostState) },
+                    topBar = { SpoolTopBar(isPro = state.isPro) },
+                    floatingActionButton = {
+                        if (currentTab == SpoolTab.VAULT) {
+                            FloatingActionButton(
+                                onClick = onAddSpool,
+                                containerColor = MaterialTheme.colorScheme.primary,
+                                contentColor = MaterialTheme.colorScheme.onPrimary,
+                                modifier = Modifier.testTag(TestTags.FAB_ADD_SPOOL),
+                            ) {
+                                Icon(
+                                    Icons.Outlined.Add,
+                                    contentDescription = stringResource(R.string.cd_add_filament_spool),
+                                )
+                            }
+                        }
+                    },
+                    bottomBar = { SpoolBottomNavBar(currentTab = currentTab, onSelect = onSelectTab) },
+                ) { innerPadding ->
+                    AppTabContent(
+                        currentTab = currentTab,
+                        state = state,
+                        viewModel = viewModel,
+                        context = context,
+                        scope = scope,
+                        onOpenAuth = { onChangeOverlay(AppOverlay.AUTH) },
+                        onOpenSubscription = { onChangeOverlay(AppOverlay.SUBSCRIPTION) },
+                        onAddSpool = onAddSpool,
+                        onEditSpool = onEditSpool,
+                        onDeductSpool = onDeductSpool,
+                        onScaleSpool = onScaleSpool,
+                        modifier = Modifier.padding(innerPadding).consumeWindowInsets(innerPadding),
+                    )
+                }
+        }
+        if (overlay != AppOverlay.NONE) {
+            SnackbarHost(
+                hostState = snackbarHostState,
+                modifier = Modifier.align(Alignment.BottomCenter).navigationBarsPadding().imePadding().padding(16.dp),
+            )
+        }
     }
 }
 

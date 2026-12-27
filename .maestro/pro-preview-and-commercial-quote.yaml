@@ -24,26 +24,24 @@ appId: io.appfactory.spoolledger
     timeout: 8000
 - takeScreenshot: "19_drylab_explore_pro"
 
-# Subscription Screen: select plan tiers, open upgrade dialog, enable Pro Preview, Restore Purchases
-- scrollUntilVisible:
-    element:
-      id: "plan_monthly"
-    direction: DOWN
+# Subscription Screen: select Play plan tiers when present, enable Pro Preview, Restore Purchases
+- runFlow:
+    when:
+      visible:
+        id: "plan_monthly"
+    commands:
+      - scrollUntilVisible:
+          element:
+            id: "plan_monthly"
+          direction: DOWN
+      - tapOn:
+          id: "plan_monthly"
+      - tapOn:
+          id: "plan_lifetime"
+      - tapOn:
+          id: "plan_yearly"
 - tapOn:
-    id: "plan_monthly"
-- tapOn:
-    id: "plan_lifetime"
-- tapOn:
-    id: "plan_yearly"
-- tapOn:
-    id: "btn_upgrade_plan"
-- extendedWaitUntil:
-    visible: "Google Play Billing Launching Soon"
-    timeout: 5000
-- takeScreenshot: "20_sub_upgrade_dialog"
-
-- tapOn:
-    id: "btn_enable_pro_dialog"
+    id: "btn_subscription_try_preview"
 - extendedWaitUntil:
     visible: "PRO ACTIVE"
     timeout: 8000

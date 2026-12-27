@@ -476,4 +476,11 @@
     <string name="advisor_swap_asa">45-55°C एनक्लोज़र वॉर्पिंग रोकता है; इनडोर उपयोग में बिजली बचाने के लिए PETG चुनें।</string>
     <string name="advisor_swap_nylon" formatted="false">सक्रिय ड्रायबॉक्स (&lt;20% RH) से सीधे प्रिंट करें; कम वॉर्प विकल्प के लिए CF-PETG आज़माएं।</string>
     <string name="advisor_swap_resin" formatted="false">रेज़िन लागत 35-50% घटाने के लिए बड़े मॉडल में 2.5 mm ड्रेन होल के साथ खोखला करें।</string>
+    <string name="cta_start_intro_7d">%1$s में 7 दिन शुरू करें</string>
+    <string name="plan_intro_then_cycle">7 दिन %1$s में, फिर %2$s</string>
+    <string name="sub_disclosure_renewal">7 दिन का परिचय %1$s में, फिर %2$s। Google Play में रद्द न करने पर स्वतः नवीनीकरण होगा।</string>
+    <string name="sub_disclosure_renewal_standard">%1$s पर बिल किया जाएगा। Google Play में रद्द न करने पर स्वतः नवीनीकरण होगा।</string>
+    <string name="sub_pending_notice">आपकी Google Play खरीदारी पुष्टि के लिए लंबित है। पूरा होते ही Pro अपने आप अनलॉक हो जाएगा।</string>
+    <string name="cycle_short_monthly">/माह</string>
+    <string name="cycle_short_yearly">/वर्ष</string>
 </resources>

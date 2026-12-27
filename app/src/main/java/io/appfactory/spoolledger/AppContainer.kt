@@ -12,10 +12,10 @@ import io.appfactory.spoolledger.platform.AccountAuthRepository
 import io.appfactory.spoolledger.platform.CloudSyncRepository
 import io.appfactory.spoolledger.platform.EntitlementRepository
 import io.appfactory.spoolledger.platform.InAppReviewHelper
-import io.appfactory.spoolledger.platform.LocalPreviewEntitlementRepository
 import io.appfactory.spoolledger.platform.PlatformAccountAuthRepository
 import io.appfactory.spoolledger.platform.PlatformAiAdvisorRepository
 import io.appfactory.spoolledger.platform.PlatformCloudSyncRepository
+import io.appfactory.spoolledger.platform.PlatformFactory
 import io.appfactory.spoolledger.platform.PlatformInAppReviewHelper
 import io.appfactory.spoolledger.platform.SpoolLedgerGlanceWidget
 
@@ -36,7 +36,7 @@ class AppContainer(
             onVaultMutated = { SpoolLedgerGlanceWidget.refreshAll(appContext) },
         )
     val preferencesRepository: AppPreferencesRepository = AppPreferencesRepository(appContext.appPrefsDataStore)
-    val entitlementRepository: EntitlementRepository = LocalPreviewEntitlementRepository(appContext)
+    val entitlementRepository: EntitlementRepository = PlatformFactory.createEntitlementRepository(appContext)
     val accountAuthRepository: AccountAuthRepository = PlatformAccountAuthRepository(appContext)
     val cloudSyncRepository: CloudSyncRepository =
         PlatformCloudSyncRepository(

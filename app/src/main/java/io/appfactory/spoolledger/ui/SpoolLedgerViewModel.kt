@@ -19,6 +19,8 @@ import io.appfactory.spoolledger.domain.SavedQuote
 import io.appfactory.spoolledger.platform.AccountAuthRepository
 import io.appfactory.spoolledger.platform.AccountState
 import io.appfactory.spoolledger.platform.AppTier
+import io.appfactory.spoolledger.platform.BillingCatalogState
+import io.appfactory.spoolledger.platform.BillingPlanOption
 import io.appfactory.spoolledger.platform.CloudSyncRepository
 import io.appfactory.spoolledger.platform.CloudSyncState
 import io.appfactory.spoolledger.platform.EntitlementRepository
@@ -54,6 +56,8 @@ private data class DataSnapshot(
 private data class PlatformSnapshot(
     val tier: AppTier,
     val source: EntitlementSource,
+    val selectedPlan: BillingPlanOption,
+    val billingCatalog: BillingCatalogState,
     val account: AccountState,
     val syncState: CloudSyncState,
     val prefs: AppPreferences,
@@ -89,15 +93,32 @@ class SpoolLedgerViewModel(
             DataSnapshot(spools, jobs, quotes, logs)
         }
 
-    private val platformFlow =
+    private val entitlementFlow =
         combine(
             entitlementRepository.tier,
             entitlementRepository.source,
+            entitlementRepository.selectedPlan,
+            entitlementRepository.billingCatalog,
+        ) { tier, source, selectedPlan, catalog ->
+            listOf(tier, source, selectedPlan, catalog)
+        }
+
+    private val platformFlow =
+        combine(
+            entitlementFlow,
             accountAuthRepository.accountState,
             cloudSyncRepository.syncState,
             preferencesRepository.preferences,
-        ) { tier, source, account, syncState, prefs ->
-            PlatformSnapshot(tier, source, account, syncState, prefs)
+        ) { ent, account, syncState, prefs ->
+            PlatformSnapshot(
+                tier = ent[0] as AppTier,
+                source = ent[1] as EntitlementSource,
+                selectedPlan = ent[2] as BillingPlanOption,
+                billingCatalog = ent[3] as BillingCatalogState,
+                account = account,
+                syncState = syncState,
+                prefs = prefs,
+            )
         }
 
     private val liveUiStateFlow: Flow<SpoolLedgerUiState> =
@@ -119,6 +140,8 @@ class SpoolLedgerViewModel(
                 selectedMaterialFilter = local.materialFilter,
                 tier = platform.tier,
                 entitlementSource = platform.source,
+                selectedPlan = platform.selectedPlan,
+                billingCatalog = platform.billingCatalog,
                 isBillingLive = entitlementRepository.isBillingLive,
                 accountState = platform.account,
                 authCapabilities = accountAuthRepository.capabilities,

@@ -476,4 +476,11 @@
     <string name="advisor_swap_asa">Camera chiusa a 45-55°C evita deformazioni; in interni usa PETG per risparmiare energia.</string>
     <string name="advisor_swap_nylon" formatted="false">Stampa da drybox attiva (&lt;20% UR); CF-PETG è un\'alternativa a minore deformazione.</string>
     <string name="advisor_swap_resin" formatted="false">Svuota i modelli grandi con fori di drenaggio da 2.5 mm per ridurre il costo resina del 35-50%.</string>
+    <string name="cta_start_intro_7d">Inizia 7 giorni a %1$s</string>
+    <string name="plan_intro_then_cycle">7 giorni a %1$s, poi %2$s</string>
+    <string name="sub_disclosure_renewal">Offerta iniziale di 7 giorni a %1$s, poi %2$s. Rinnovo automatico salvo disdetta su Google Play.</string>
+    <string name="sub_disclosure_renewal_standard">Addebito di %1$s. Rinnovo automatico salvo disdetta su Google Play.</string>
+    <string name="sub_pending_notice">Il tuo acquisto su Google Play è in attesa di conferma. Pro si sbloccherà automaticamente al completamento.</string>
+    <string name="cycle_short_monthly">/mese</string>
+    <string name="cycle_short_yearly">/anno</string>
 </resources>

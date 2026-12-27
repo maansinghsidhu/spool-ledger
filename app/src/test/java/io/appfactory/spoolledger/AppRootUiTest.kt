@@ -446,6 +446,44 @@ class AppRootUiTest {
             assertEquals(99, importedSpool.storageHumidityPct)
         }
 
+    @Test
+    fun spoolRepository_exportSpoolsToCsv_escapesFormulaInjection() =
+        runBlocking {
+            spoolRepository.upsertSpool(
+                FilamentSpool(
+                    brand = "=CMD|'/C calc'!A0",
+                    name = "@SUM(1+1)",
+                    material = FilamentMaterial.PLA,
+                    colorName = "+Orange",
+                    colorHex = 0xFFEA580C,
+                ),
+            )
+            val csv = spoolRepository.exportSpoolsToCsv()
+            assertTrue(csv.contains("\"'=CMD|'/C calc'!A0\""))
+            assertTrue(csv.contains("\"'@SUM(1+1)\""))
+            assertTrue(csv.contains("\"'+Orange\""))
+        }
+
+    @Test
+    @Config(qualifiers = "w412dp-h915dp", fontScale = 1.5f)
+    fun appRoot_rendersCleanlyAt150PercentFontScale() {
+        val viewModel = createViewModel()
+        composeRule.setContent {
+            SpoolLedgerTheme {
+                AppRoot(viewModel = viewModel)
+            }
+        }
+        composeRule.waitUntil(timeoutMillis = 8_000L) {
+            ShadowLooper.idleMainLooper()
+            composeRule.onAllNodesWithText("PLA Prusa Orange").fetchSemanticsNodes().isNotEmpty()
+        }
+        composeRule.onNodeWithTag(TestTags.NAV_SETTINGS).performClick()
+        composeRule.waitForIdle()
+        composeRule.onNodeWithTag(TestTags.BTN_OPEN_SUBSCRIPTION).performScrollTo().performClick()
+        composeRule.waitForIdle()
+        composeRule.onNodeWithText("SpoolLedger Plans").assertIsDisplayed()
+    }
+
     private class FakeAccountAuthRepository : AccountAuthRepository {
         private val _accountState = MutableStateFlow<AccountState>(AccountState.SignedOut)
         override val accountState: StateFlow<AccountState> = _accountState.asStateFlow()

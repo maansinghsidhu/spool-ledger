@@ -15,6 +15,8 @@ import io.appfactory.spoolledger.domain.SpoolAllocation
 import io.appfactory.spoolledger.platform.AccountState
 import io.appfactory.spoolledger.platform.AppTier
 import io.appfactory.spoolledger.platform.AuthCapabilities
+import io.appfactory.spoolledger.platform.BillingCatalogState
+import io.appfactory.spoolledger.platform.BillingPlanOption
 import io.appfactory.spoolledger.platform.CloudSyncState
 import io.appfactory.spoolledger.platform.EntitlementSource
 
@@ -62,6 +64,8 @@ data class SpoolLedgerUiState(
     val selectedMaterialFilter: FilamentMaterial? = null,
     val tier: AppTier = AppTier.FREE,
     val entitlementSource: EntitlementSource = EntitlementSource.DEFAULT_FREE,
+    val selectedPlan: BillingPlanOption = BillingPlanOption.YEARLY,
+    val billingCatalog: BillingCatalogState = BillingCatalogState(),
     val isBillingLive: Boolean = false,
     val accountState: AccountState = AccountState.SignedOut,
     val authCapabilities: AuthCapabilities =
@@ -156,6 +160,17 @@ sealed interface SpoolAction {
     data class SetTier(
         val tier: AppTier,
     ) : SpoolAction
+
+    data class SelectPlan(
+        val plan: BillingPlanOption,
+    ) : SpoolAction
+
+    data class PurchasePlan(
+        val plan: BillingPlanOption,
+        val activity: Activity?,
+    ) : SpoolAction
+
+    data object RefreshEntitlements : SpoolAction
 
     data object RestorePurchases : SpoolAction
 

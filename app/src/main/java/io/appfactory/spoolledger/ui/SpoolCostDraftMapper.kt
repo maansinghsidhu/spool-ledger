@@ -293,8 +293,41 @@ internal class SpoolDataActionExecutor(
     private suspend fun handleSettings(action: SpoolAction) {
         when (action) {
             is SpoolAction.SetTier -> applyTier(action.tier)
-            is SpoolAction.RestorePurchases -> {
-                entitlementRepository.refreshEntitlements()
+            is SpoolAction.SelectPlan -> entitlementRepository.selectPlan(action.plan)
+            is SpoolAction.PurchasePlan -> handlePurchasePlan(action)
+            is SpoolAction.RefreshEntitlements -> entitlementRepository.refreshEntitlements()
+            is SpoolAction.RestorePurchases -> handleRestorePurchases()
+            is SpoolAction.SetDarkTheme -> preferencesRepository.setDarkThemeOverride(action.mode)
+            is SpoolAction.SetDynamicColor -> preferencesRepository.setDynamicColor(action.enabled)
+            is SpoolAction.SetHapticsEnabled -> preferencesRepository.setHapticsEnabled(action.enabled)
+            is SpoolAction.DismissOnboarding -> preferencesRepository.dismissOnboarding()
+            else -> handleWorkshopAndBackup(action)
+        }
+    }
+
+    private suspend fun handlePurchasePlan(action: SpoolAction.PurchasePlan) {
+        entitlementRepository
+            .purchaseOrPreviewUpgrade(action.plan, action.activity)
+            .onSuccess { resolvedTier ->
+                if (resolvedTier == AppTier.PRO) {
+                    postStatus(UiText.Resource(R.string.status_pro_active))
+                }
+            }.onFailure { err ->
+                val msg = err.message
+                postStatus(
+                    if (!msg.isNullOrBlank()) {
+                        UiText.Dynamic(msg)
+                    } else {
+                        UiText.Resource(R.string.status_action_failed)
+                    },
+                )
+            }
+    }
+
+    private suspend fun handleRestorePurchases() {
+        entitlementRepository
+            .restorePurchases()
+            .onSuccess {
                 postStatus(
                     if (entitlementRepository.isBillingLive) {
                         UiText.Resource(R.string.status_checked_play_purchases)
@@ -302,13 +335,16 @@ internal class SpoolDataActionExecutor(
                         UiText.Resource(R.string.status_no_play_purchases)
                     },
                 )
+            }.onFailure { err ->
+                val msg = err.message
+                postStatus(
+                    if (!msg.isNullOrBlank()) {
+                        UiText.Dynamic(msg)
+                    } else {
+                        UiText.Resource(R.string.status_action_failed)
+                    },
+                )
             }
-            is SpoolAction.SetDarkTheme -> preferencesRepository.setDarkThemeOverride(action.mode)
-            is SpoolAction.SetDynamicColor -> preferencesRepository.setDynamicColor(action.enabled)
-            is SpoolAction.SetHapticsEnabled -> preferencesRepository.setHapticsEnabled(action.enabled)
-            is SpoolAction.DismissOnboarding -> preferencesRepository.dismissOnboarding()
-            else -> handleWorkshopAndBackup(action)
-        }
     }
 
     private suspend fun applyTier(tier: AppTier) {

@@ -46,8 +46,11 @@
 -keep class * extends androidx.glance.appwidget.GlanceAppWidget { *; }
 -keep class * extends androidx.glance.appwidget.GlanceAppWidgetReceiver { *; }
 
-# Coroutines, Firestore & Firebase AI Logic (Play flavor)
+# Coroutines, Firestore, Play Billing & Firebase AI Logic (Play flavor)
 -dontwarn kotlinx.coroutines.debug.**
 -dontwarn com.google.firebase.ai.**
 -dontwarn com.google.firebase.firestore.**
+-dontwarn com.android.billingclient.**
+-dontwarn com.google.errorprone.annotations.**
+-dontwarn javax.annotation.**
 -dontwarn io.ktor.**

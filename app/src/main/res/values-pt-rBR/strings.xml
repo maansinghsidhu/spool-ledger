@@ -476,4 +476,11 @@
     <string name="advisor_swap_asa">Câmara fechada a 45-55°C evita empenamento; use PETG em uso interno para economizar energia.</string>
     <string name="advisor_swap_nylon" formatted="false">Imprima direto de drybox ativa (&lt;20% UR); CF-PETG é alternativa com menor empenamento.</string>
     <string name="advisor_swap_resin" formatted="false">Deixe modelos grandes ocos com furos de dreno de 2.5 mm para cortar 35-50% da resina.</string>
+    <string name="cta_start_intro_7d">Comece 7 dias por %1$s</string>
+    <string name="plan_intro_then_cycle">7 dias por %1$s, depois %2$s</string>
+    <string name="sub_disclosure_renewal">Introdução de 7 dias por %1$s, depois %2$s. Renovação automática até cancelar no Google Play.</string>
+    <string name="sub_disclosure_renewal_standard">Cobrado a %1$s. Renovação automática até cancelar no Google Play.</string>
+    <string name="sub_pending_notice">Sua compra no Google Play está aguardando confirmação. O Pro será desbloqueado automaticamente ao concluir.</string>
+    <string name="cycle_short_monthly">/mês</string>
+    <string name="cycle_short_yearly">/ano</string>
 </resources>

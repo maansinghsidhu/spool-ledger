@@ -103,8 +103,22 @@ internal fun formatSpoolsCsv(snapshot: List<FilamentSpool>): String {
 }
 
 private fun csvEscape(raw: String): String {
-    val clean = raw.replace("\"", "\"\"")
-    return if (clean.contains(",") || clean.contains("\n")) "\"$clean\"" else clean
+    val flattened = raw.replace("\r", " ").replace("\n", " ")
+    val formulaSafe =
+        if (flattened.trimStart().firstOrNull() in charArrayOf('=', '+', '-', '@', '\t')) {
+            "'$flattened"
+        } else {
+            flattened
+        }
+    return if (
+        formulaSafe.contains(",") ||
+        formulaSafe.contains("\"") ||
+        formulaSafe != flattened
+    ) {
+        "\"${formulaSafe.replace("\"", "\"\"")}\""
+    } else {
+        formulaSafe
+    }
 }
 
 class SpoolSyncStore(
