@@ -254,9 +254,10 @@ class AuthSyncAndSubscriptionTest {
         composeRule.onNodeWithTag(TestTags.NAV_SETTINGS).performClick()
         composeRule.waitForIdle()
 
-        composeRule.onNode(hasScrollAction()).performScrollToNode(hasTestTag(TestTags.BTN_PRIVACY_POLICY))
-        composeRule.onNodeWithTag(TestTags.BTN_PRIVACY_POLICY).performClick()
-        composeRule.onNodeWithTag(TestTags.BTN_PRIVACY_POLICY_WEB).performClick()
+        composeRule.onNode(hasScrollAction()).performScrollToNode(hasTestTag(TestTags.BTN_LICENSES))
+        composeRule.onNodeWithTag(TestTags.BTN_PRIVACY_POLICY).performScrollTo().performClick()
+        composeRule.waitForIdle()
+        composeRule.onNodeWithTag(TestTags.BTN_PRIVACY_POLICY_WEB).performScrollTo().performClick()
 
         val privacyIntent = shadowApp.nextStartedActivity
         assertEquals(Intent.ACTION_VIEW, privacyIntent?.action)
